@@ -1,29 +1,45 @@
 {
-  "title": "Privacy Policy",
-  "description": "What this site stores and measures: cookieless aggregate counts only, songs made on your device, nothing uploaded to a server.",
+  "title": "Privacy Policy — Happy Birthday Song with Name",
+  "description": "Privacy Policy for Happy Birthday Song with Name: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "",
+  "heroText": "This page states the privacy policy for Happy Birthday Song with Name. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-you-give",
-      "title": "What the tool uses from you",
-      "body": "The name you type and the style you pick stay in your browser. The song is created entirely on your device and nothing is uploaded to a server, so it is not kept after your visit unless you save the audio file yourself."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-is-measured",
-      "title": "What the site measures",
-      "body": "The site counts pages and interactions in aggregate, with no cookies beyond what the page needs to work, no identifier, and no advertising or tracking cookies. No session recording and no consent banner are involved."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices and requests",
-      "body": "You can clear this site's data in your browser at any time. To ask what the site keeps, or for anything you sent to be deleted, write through the form on the contact page."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-13"
   }
 }

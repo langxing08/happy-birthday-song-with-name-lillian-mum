@@ -42,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "happy-birthday-db-preview"
+database_id = "e4bfcadf-d0b3-4d9d-be67-05d81919e92f"
+migrations_dir = "migrations"
+
 [env.production]
 name = "happy-birthday-song-with-name-lillian-mum"
 workers_dev = true
@@ -61,3 +67,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "happy-birthday-db"
+database_id = "14fdf6ae-3c1e-4668-8400-58472714637c"
+migrations_dir = "migrations"

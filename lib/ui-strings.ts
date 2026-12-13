@@ -12,13 +12,54 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  mainNavLabel: "Main",
+  brandHome: "Happy Birthday Song with Name — home",
+  // Song maker fields
+  fieldName: "Name or title",
+  fieldStyle: "Style",
+  namePlaceholder: "Lillian, Mum, Grandpa Joe…",
+  styleClassic: "Classic",
+  styleFunny: "Funny",
+  // Song maker actions and states
+  playNotReady: "Type a name to play",
+  play: "Play song",
+  pause: "Pause",
+  resume: "Resume song",
+  working: "Building your song…",
+  resultTitle: "Your birthday song",
+  resultEmpty: "Press play and the song builds right here, with the name sung in it.",
+  lyricLead: "Happy birthday dear",
+  errorNameRequired: "Type a name first — the song sings the name you give it.",
+  errorRender: "The browser could not build the audio. Press play to try again.",
+  seek: "Seek through the song",
+  timeNow: "{position} of {total}",
+  download: "Download audio (WAV)",
+  downloadFileBase: "happy-birthday",
+  fileVoiceNote: "The saved file sings the name with the song's own voice; while it plays here, your browser's voice speaks the name too.",
+  share: "Share",
+  shareCopied: "Copied — paste the link in a message",
+  rebuild: "Name or style changed — press play to rebuild.",
+  songRegion: "Birthday song player",
+  // Contact form
+  contactFormTitle: "Send a message",
+  contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
+  contactName: "Your name (optional)",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored — thank you. The owner reads every message.",
+  contactError: "The message could not be stored. Check the fields and try again.",
+  contactRateLimited: "Too many messages from this connection right now — try again in a few minutes.",
+  // Legal pages
+  legalUpdated: "Last updated",
+  faqTitle: "Questions people ask",
+  backToTool: "Make a birthday song now",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +69,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

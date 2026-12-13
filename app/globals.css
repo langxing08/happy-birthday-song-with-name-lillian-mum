@@ -1,45 +1,593 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* ============================================================
+   Happy Birthday Song with Name — the site's own look.
+   Warm ivory paper from the candle world: one rose accent,
+   gold flames, ivory cards. Geometry (container, spacing,
+   type scale, control sizes) stays the layout kit's; this
+   sheet carries the palette and the site's own parts.
+   ============================================================ */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  --background: #fff7ee;
+  --surface: #ffffff;
+  --surface-alt: #ffe9d6;
+  --text: #2a1a22;
+  --text-muted: #6e5a62;
+  --accent: #c2255c;
+  --accent-deep: #a81b4e;
+  --accent-press: #8e143e;
+  --accent-soft: #f9e0e9;
+  --on-accent: #ffffff;
+  --control-line: #8a6f5f;
+  --line: #f0d9c4;
+  --flame: #e8a013;
+  --flame-core: #ffd9a8;
+  --radius: 14px;
+  --radius-small: 10px;
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* Focus ---------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link (the site's own, first thing on every page) ----- */
+.ss-skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 60;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  transition: top 0.15s var(--ease);
+}
+.ss-skip:focus-visible {
+  top: 14px;
+}
+
+/* Chrome ---------------------------------------------------- */
+.ss-header {
+  background: var(--surface);
+}
+.ss-header .ss-brand {
+  color: var(--text);
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.ss-header .ss-brand:hover .ss-brand-name {
+  color: var(--accent-deep);
+}
+.ss-header .ss-brand-mark svg {
+  display: block;
+  width: 30px;
+  height: 34px;
+}
+.ss-header .ss-header-nav a {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ss-header .ss-header-nav a:hover {
+  color: var(--accent-deep);
+  background: var(--surface-alt);
+}
+.ss-header .ss-header-nav a[aria-current="page"] {
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+.ss-footer {
+  background: var(--surface);
+}
+.ss-footer .ss-footer-col h3 {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+.ss-footer .ss-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ss-footer .ss-footer-links a {
+  display: block;
+  padding: 7px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.ss-footer .ss-footer-links a:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+.ss-footer .ss-footer-small {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* The tool card: ivory with the rose rim the brand hangs on -- */
+.ss-tool {
+  background: var(--surface);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.ss-hero-tool .ss-tool {
+  animation: ss-settle 0.5s var(--ease) both;
+}
+@keyframes ss-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The song maker's inside ----------------------------------- */
+.ss-song {
+  display: grid;
+  gap: 18px;
+}
+
+/* Select keeps the design's own caret (no browser chrome,
+   no data-URL arrow): a wrapper triangle drawn in CSS. */
+.ss-select-wrap {
+  position: relative;
+  display: block;
+}
+.ss-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -7px;
+  border-right: 2.5px solid var(--control-line);
+  border-bottom: 2.5px solid var(--control-line);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.ss-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding-right: 44px;
+}
+
+/* Result zone: one ivory-deeper panel; its parts separate by
+   tone and space, never by hairlines. */
+.ss-result-zone {
+  background: var(--surface-alt);
+  border-radius: var(--radius-small);
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.ss-candles {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 22px;
+  padding: 6px 0 2px;
+}
+.ss-candle {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.ss-flame {
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--flame);
+  transform: scale(0.3) translateY(5px);
+  opacity: 0.3;
+  transform-origin: bottom center;
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+  position: relative;
+}
+.ss-flame::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 38%;
+  bottom: 16%;
+  border-radius: inherit;
+  background: var(--flame-core);
+}
+.ss-candle[data-lit] .ss-flame {
+  transform: scale(1);
+  opacity: 1;
+}
+.ss-wick {
+  width: 2px;
+  height: 6px;
+  background: #5a4632;
+  border-radius: 1px;
+}
+.ss-stick {
+  width: 13px;
+  height: 54px;
+  border-radius: 6px;
+  background: #fff3e2;
+  border: 2px solid var(--control-line);
+  position: relative;
+  overflow: hidden;
+}
+.ss-stick::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 9px;
+  background: var(--accent);
+  opacity: 0.25;
+  transition: opacity 0.6s var(--ease);
+}
+.ss-candle[data-lit] .ss-stick::after {
+  opacity: 0.85;
+}
+
+.ss-lyric {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(24px, 3.2vw, 30px);
+  line-height: 1.25;
+  text-align: center;
+  margin: 0;
+}
+.ss-lyric-name {
+  color: var(--accent);
+}
+.ss-result-empty,
+.ss-note {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0;
+}
+.ss-error {
+  color: var(--accent-deep);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Player row: the seek slider in the site's colours ---------- */
+.ss-seek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ss-seek-range {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+}
+.ss-seek-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 2px solid var(--control-line);
+}
+.ss-seek-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--control-line);
+}
+.ss-seek-range::-moz-range-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 2px solid var(--control-line);
+}
+.ss-seek-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--control-line);
+}
+.ss-seek-range:disabled {
+  opacity: 0.55;
+}
+.ss-time {
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ss-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ss-closing-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.ss-closing .ss-head {
+  text-align: center;
+}
+.ss-closing .ss-body {
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Visually hidden (the audio element, screen-reader-only text) */
+.ss-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Steps ------------------------------------------------------ */
+.ss-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.ss-steps li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.ss-step-num {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.ss-steps h3 {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.ss-steps p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Figure ----------------------------------------------------- */
+.ss-figure {
+  margin: 0;
+}
+.ss-figure-art {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  display: block;
+}
+.ss-figure figcaption {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* Motion that honours a visitor's setting -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ss-hero-tool .ss-tool {
+    animation: none;
+  }
+  .ss-flame,
+  .ss-stick::after,
+  .ss-skip {
+    transition: none;
+  }
+}
+
+/* Phone ------------------------------------------------------ */
+@media (max-width: 520px) {
+  .ss-candles {
+    gap: 16px;
+  }
+  .ss-result-zone {
+    padding: 16px;
+  }
+  .ss-seek {
+    flex-wrap: wrap;
+  }
+}
+
+/* Documents (privacy, terms, cookies): the kit's sections, the "last
+   updated" line and one quiet way back to the tool. Space separates;
+   no divider lines. */
+.ss-doc-updated {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+.ss-doc-back {
+  margin: 0;
+  padding: 10px 0 34px;
+}
+.ss-doc-back a {
+  display: inline-block;
+  padding: 10px 2px;
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ss-doc-back a:hover {
+  color: var(--accent-press);
+}
+
+/* The contact page: the working form where the eye lands, the three
+   topics beside it. The card echoes the tool's ivory body and rose rim. */
+.ss-contact-grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+}
+.ss-contact-card {
+  background: var(--surface);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  display: grid;
+  gap: 12px;
+}
+.ss-contact-card h2 {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0;
+}
+.ss-contact-lead {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+.ss-contact-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+.ss-contact-field {
+  display: grid;
+  gap: 6px;
+}
+.ss-contact-field label {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+.ss-contact-field input,
+.ss-contact-field textarea {
+  width: 100%;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.ss-contact-field textarea {
+  min-height: 138px;
+  resize: vertical;
+}
+.ss-contact-send {
+  width: 100%;
+  margin-top: 2px;
+}
+.ss-contact-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.ss-contact-status[data-state="stored"] {
+  color: var(--text);
+  font-weight: 700;
+}
+.ss-contact-status[data-state="error"],
+.ss-contact-status[data-state="rateLimited"] {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+.ss-contact-topics {
+  display: grid;
+  gap: 32px;
+}
+.ss-contact-topic h2 {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.ss-contact-topic > p {
+  margin: 0;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.ss-contact-points {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ss-contact-points li {
+  background: var(--surface);
+  border-radius: var(--radius-small);
+  padding: 14px 16px;
+}
+.ss-contact-points h3 {
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+.ss-contact-points p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* Reading measure: FAQ answers and the hero's intro never run wider than
+   the kit's 80ch column, wherever the frame does not already cap them. */
+.ss-faq-item p,
+.ss-hero-intro p {
+  max-width: 80ch;
+}
+
+@media (max-width: 900px) {
+  .ss-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }

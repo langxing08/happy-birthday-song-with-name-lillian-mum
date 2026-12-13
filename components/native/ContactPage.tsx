@@ -1,0 +1,50 @@
+// /contact/ — the page's one job: a message reaches the owner. The working
+// form sits where the eye lands; what to write, how to write it usefully and
+// what the site cannot help with sit beside it in the approved prose,
+// sections in the content's order.
+
+import { inline, Section } from "../Layout";
+import ContactForm from "./ContactForm";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { PageContent } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
+
+type TopicItem = { title?: string; body?: string };
+type TopicSection = { id: string; title?: string; body?: string; items?: TopicItem[] };
+type ContactContent = { title?: string; h1?: string; heroText?: string; sections?: TopicSection[] };
+
+export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
+  const doc = content as unknown as ContactContent;
+  const sections = doc.sections ?? [];
+  return (
+    <main id="main">
+      <Section id="opening" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText || undefined} />
+      <div className="ss-contact-grid">
+        <div className="ss-contact-card">
+          <h2>{t.contactFormTitle}</h2>
+          <p className="ss-contact-lead">{t.contactFormLead}</p>
+          <ContactForm t={t} />
+        </div>
+        <article className="ss-contact-topics">
+          {sections.map((section) => (
+            <section key={section.id} id={section.id} className="ss-contact-topic">
+              <h2>{section.title}</h2>
+              {section.body ? <p>{inline(section.body)}</p> : null}
+              {section.items?.length ? (
+                <ul className="ss-contact-points">
+                  {section.items.map((item, index) => (
+                    <li key={item.title ?? index}>
+                      <h3>{item.title}</h3>
+                      <p>{inline(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+        </article>
+      </div>
+    </main>
+  );
+}
