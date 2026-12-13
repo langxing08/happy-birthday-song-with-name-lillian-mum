@@ -20,4 +20,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-13 · 生日歌站：主按钮的未就绪态用 label + data-notready（CSS 变淡）表达，绝不加 aria-disabled="true"——QA/Playwright 把 aria-disabled 当作不可点击，工具验收样例 empty-name-error 需要按下未就绪按钮并看到报错，加了就按不下去（t17-t18 实测：click "element is not enabled"）。原生 disabled 只在 worki — why: t14 给 SongMaker 加了 aria-disabled 未就绪态后，build check 的 tool-sample 按钮按压被 Playwright 拒绝（"not visible or not enabled when pressed"）；去掉 aria-disabled 改用 data-notready + 保留按压（按压即聚焦名字框并报错）后通过。 (from run_8f5fc05f-e27)
+- 2026-12-13 · happy-birthday-song-with-name: every new migrations/*.sql must be applied with `npx wrangler d1 migrations apply DB --env preview --remote` AND `--env production --remote`; a `wrangler dev --local` probe passes on the lo — why: 2026-12-14: /api/_site/events probed 200 locally in t12 but 500 on the deployed dev Worker — 0002_events.sql had never been applied to either remote D1. Applied to both, re-probe 200. (from run_8f5fc05f-e27)
 - 2026-12-13 · 生日歌站（happy-birthday-song-with-name）：首屏渲染测出的控件必修已全部写进 visual_recipe——控制边线用 #8A6F5F（≥3:1）、select 去 data-URL 箭头改 wrapper ::after、播放态按钮用 #8E143E 深玫瑰回应、结果区分隔一律色阶不用 hairline；暖纸奶白底是检查器的「默认落点」建议项，保留但方向必须锚定蜡烛世界（蜡烛=播放进度）。 — why: render_draft 三态渲染实测发现这 7 处缺陷，check_design 已按修订重新通过；下一轮构建不得回退这些规则。 (from run_4f3550b5-502-design)

@@ -180,10 +180,11 @@
   padding-right: 44px;
 }
 
-/* Result zone: one ivory-deeper panel; its parts separate by
-   tone and space, never by hairlines. */
+/* Result zone: one barely-there warm ground so the play button stays
+   the strongest thing in the tool; its parts separate by tone and
+   space, never by hairlines. */
 .ss-result-zone {
-  background: var(--surface-alt);
+  background: #fff8ef;
   border-radius: var(--radius-small);
   padding: 22px;
   display: grid;
