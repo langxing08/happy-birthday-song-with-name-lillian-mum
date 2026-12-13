@@ -1,0 +1,639 @@
+{
+  "title": "Happy Birthday Song with Name – Free Generator",
+  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+  "brandName": "Happy Birthday Song with Name",
+  "domain": "happy-birthday-song-with-name-lillian-mum.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Happy Birthday Song with Name – Free Generator",
+    "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Song Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "df23d8058ef885fe3575b104489ce31b76b8ed6141cbd4f33ba653b57f7bd38f",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:7c9ca79b8437a1d61a561bb063133a938d09157d83614726441cd1988a7a7818",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Us",
+    "description": "Contact the owner of the free birthday song with name generator through the message form on this page. Every message is read.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8c2f09adb1ee1c3603ad741e0000b65326aadb7a413d88c7d8e614b6fe9b2830",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:06c1762f200fb6063a027c6a88597b82a59db8d092d80d28421789d5128fcd61",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy",
+    "description": "What this site stores and measures: cookieless aggregate counts only, songs made on your device, nothing uploaded to a server.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "98f73d65fa7da42265a63d02dc8a912c209b20af184f760c0087f3d78d9f6326",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:612eb77f9c3558c64bbfe36ef05097f06ffcb59a4e0bfebed292b26cd3900e6f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use",
+    "description": "Simple terms for using the free birthday song generator, including acceptable use and rights in the songs you make.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6bc12370303d5890fa38f1741e13ecceb580768eb4a24af6ac2842f0ab195078",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ceee2eaf4d37658cb35084ae6b1807226992a74ef65dbfb3d935a85c41b248ca",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "legal-cookies",
+    "title": "Cookie Policy — Happy Birthday Song with Name",
+    "description": "Cookie Policy for Happy Birthday Song with Name: data practices, commitments, and how to reach the operator.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:033a85096eedff0fae5df7ad753f551fa0cd05dbc1352c236f34910b9e61ea7a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-13"
+  }
+],
+  "nav": [
+  {
+    "label": "Song Maker",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#fff7ee",
+  "surface": "#ffffff",
+  "text": "#2a1a22",
+  "accent": "#c2255c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One wide stage: a rose-trimmed ivory tool card centred on an",
+  "navigationModel": "Header carries the tool and Contact as plain grouped links w",
+  "heroComposition": "H1 as one compact line that reads as the tool's title, then",
+  "radiusFamily": "One family: 10px on controls, 14px on the tool card and figu",
+  "buttonGeometry": "Flat rose fill with white ink, 48px minimum height, no gradi",
+  "surfaceTreatment": "Surfaces are fills one tone step from the ivory ground; the",
+  "backgroundTexture": "None — the ground stays flat ivory paper; the only ornament",
+  "dataDisplay": "Results speak: the lyric line in display type and the candle",
+  "iconLanguage": "No icon tiles; the only recurring glyph is the candle flame,",
+  "sectionSequence": [
+    "tool-first-screen",
+    "intro-short-answer",
+    "how-it-works-steps-cake-figure",
+    "closing-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "candle flames light one by one as playback progresses",
+    "a press deepens the rose fill",
+    "the lyric line rises softly into place when the song is read"
+  ],
+  "typeScale": 1.36,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 66,
+  "maxWidth": 1140,
+  "colors": {
+    "background": "#fff7ee",
+    "surface": "#ffffff",
+    "text": "#2a1a22",
+    "accent": "#c2255c",
+    "secondary": "#e8a013",
+    "gradient": {
+      "angle": 180,
+      "from": "#f8dedc",
+      "to": "#edb8c2"
+    },
+    "font": "'Nunito', system-ui, sans-serif",
+    "headingFont": "'Baloo 2', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "One full-width ivory card with a rose top rim; layout inside"
+  },
+  "aestheticDirection": "candle parlour — ivory paper, rose-red commitment, candle-fl",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The birthday song now sings any name.",
+    "lede": "Type a name or title and hear a free birthday song singing it — play, download or share in seconds."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "song-maker"
+      },
+      {
+        "type": "hero",
+        "variant": "Candle-studio stage: the H1 as one compact line, then the so",
+        "emphasis": "lead",
+        "motion": "the card settles in once, candles unlit"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "intro"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain sequence numbers at text size, three steps: type, play",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "media",
+        "variant": "the lit birthday-cake photograph set as an attributed figure",
+        "source": "how-it-works",
+        "collapse": "stack"
+      },
+      {
+        "type": "prose",
+        "variant": "closing column whose one action says the tool's own verb — m",
+        "source": "closing",
+        "emphasis": "lead"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "write-usefully"
+                },
+                {
+                  "type": "prose",
+                  "source": "cannot-help"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-you-give"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-measured"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "using-the-tool"
+        },
+        {
+          "type": "prose",
+          "source": "your-songs"
+        },
+        {
+          "type": "prose",
+          "source": "warranty-and-liability"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "song-maker"
+        },
+        {
+          "type": "hero",
+          "variant": "Candle-studio stage: the H1 as one compact line, then the so",
+          "emphasis": "lead",
+          "motion": "the card settles in once, candles unlit"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "intro"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "collapse": "stack",
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain sequence numbers at text size, three steps: type, play",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "variant": "the lit birthday-cake photograph set as an attributed figure",
+          "source": "how-it-works",
+          "collapse": "stack"
+        },
+        {
+          "type": "prose",
+          "variant": "closing column whose one action says the tool's own verb — m",
+          "source": "closing",
+          "emphasis": "lead"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "song-maker",
+    "title": "Song Maker",
+    "jtbd": "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Name or title",
+        "placeholder": "Lillian, Mum, Grandpa Joe…",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "one given name or a title such as Mum, 1–40 characters"
+        }
+      },
+      {
+        "id": "style",
+        "kind": "select",
+        "label": "Style",
+        "required": true,
+        "options": [
+          {
+            "value": "classic",
+            "label": "Classic"
+          },
+          {
+            "value": "funny",
+            "label": "Funny"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Your birthday song",
+      "description": "The tune plays in the card with the name sung in the lyric line 'Happy birthday dear {name}'; the visitor can play/stop, download the audio as a WAV file, or share it — all free, no account."
+    },
+    "acceptance": [
+      {
+        "id": "play-lillian",
+        "given": {
+          "name": "Lillian",
+          "style": "classic"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Lillian"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "playing",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "expect-audio"
+          }
+        ]
+      },
+      {
+        "id": "funny-mum-download",
+        "given": {
+          "name": "Mum",
+          "style": "funny"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Mum"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "playing",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "download",
+            "target": "Download audio (WAV)",
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ]
+      },
+      {
+        "id": "empty-name-error",
+        "given": {
+          "name": "",
+          "style": "classic"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Type a name first"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The tune is synthesised and the name is sung entirely in the visitor's browser with Web Audio and the browser speech engine; the name is never uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "9a8c9c766e977f3455e8bb3ed3ea88c8c98ad330aec0b3d441c3473a562ed51d",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#FFF7EE;--surface:#FFFFFF;--surface-alt:#FFE9D6;--text:#2A1A22;--accent:#C2255C;--accent-deep:#A81B4E;--accent-press:#8E143E;--on-accent:#FFFFFF;--control-line:#8A6F5F;--radius:14px;--radius-small:10px}\nbody{background:var(--background);color:var(--text);font-family:'Nunito',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}\nh1,h2,h3,.ss-display{font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;line-height:1.15}\n \n.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-small);min-height:48px;min-width:160px;font-weight:700;padding:0 28px}\n.ss-primary:hover{background:var(--accent-deep)}\n.ss-primary:active,.ss-primary.is-playing{background:var(--accent-press);transform:scale(0.98)}\n.ss-primary[aria-disabled='true']{opacity:0.45;cursor:not-allowed}\n.ss-primary:focus-visible{outline:3px solid var(--accent-press);outline-offset:2px}\n.ss-secondary{background:var(--surface);border:2px solid var(--control-line);border-radius:var(--radius-small);min-height:48px;color:var(--text);font-weight:600;padding:0 20px}\n.ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}\n.ss-secondary:active{background:var(--surface-alt)}\n.ss-secondary:focus-visible{outline:3px solid var(--accent-press);outline-offset:2px}\ninput,select,textarea{border:2px solid var(--control-line);border-radius:var(--radius-small);background:var(--surface);min-height:48px;max-width:100%;font:inherit;color:var(--text)}\ninput:hover,select:hover,textarea:hover{border-color:var(--accent-deep)}\ninput:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:none}\n \na.quiet{text-decoration:underline;color:var(--accent)}\na.quiet:hover{color:var(--accent-press)}\n.ss-drop{border:2px dashed var(--control-line);border-radius:var(--radius);background:var(--surface);min-height:96px}\n.ss-drop:hover,.ss-drop.dragover{border-color:var(--accent);background:var(--surface-alt)}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "song-maker"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Song Maker",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent site run by its owner — not affiliated with any song app or AI music service. Songs are made on your own device; nothing you type is uploaded."
+}

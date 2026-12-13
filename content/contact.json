@@ -1,0 +1,43 @@
+{
+  "title": "Contact Us",
+  "description": "Contact the owner of the free birthday song with name generator through the message form on this page. Every message is read.",
+  "h1": "Contact Us",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "This site is run by its owner, who reads every message sent through the form on this page.",
+      "items": [
+        {
+          "title": "A song that sounds wrong",
+          "body": "If a name comes out mangled or the melody misfires, say the exact name you typed, the style you picked, and how you expected it to sound."
+        },
+        {
+          "title": "A missing feature or an idea",
+          "body": "A style you wish existed, a sharing option, or anything else that would make the song better to give."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask what the site keeps, or ask for anything you sent to be deleted."
+        }
+      ]
+    },
+    {
+      "id": "write-usefully",
+      "title": "How to write a useful message",
+      "body": "Include the name you entered, the style you chose, and what happened on your screen. A description of the result you expected turns a vague report into one that can be fixed."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The tool makes one short browser-generated song, so requests for full songs with real sung vocals, commercial or licensed music production, or text for greeting cards are outside what this site offers. The site is independent and not affiliated with any app or brand named on it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Us"
+  }
+}

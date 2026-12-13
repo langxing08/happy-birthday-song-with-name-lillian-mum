@@ -1,0 +1,16 @@
+{
+  "name": "Happy Birthday Song with Name",
+  "short_name": "Happy Birthday Song with",
+  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff7ee",
+  "theme_color": "#fff7ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

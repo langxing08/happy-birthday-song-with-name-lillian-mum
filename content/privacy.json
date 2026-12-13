@@ -1,0 +1,29 @@
+{
+  "title": "Privacy Policy",
+  "description": "What this site stores and measures: cookieless aggregate counts only, songs made on your device, nothing uploaded to a server.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-you-give",
+      "title": "What the tool uses from you",
+      "body": "The name you type and the style you pick stay in your browser. The song is created entirely on your device and nothing is uploaded to a server, so it is not kept after your visit unless you save the audio file yourself."
+    },
+    {
+      "id": "what-is-measured",
+      "title": "What the site measures",
+      "body": "The site counts pages and interactions in aggregate, with no cookies beyond what the page needs to work, no identifier, and no advertising or tracking cookies. No session recording and no consent banner are involved."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can clear this site's data in your browser at any time. To ask what the site keeps, or for anything you sent to be deleted, write through the form on the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}
