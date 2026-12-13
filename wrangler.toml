@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
+WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
+# Waffo lane: which key set checkout charges with, and the product id for the
+# $3.99 full-MP3 unlock (offer B: free preview, paid download).
+WAFFO_MODE = "test"
+WAFFO_PRODUCT_FULL_MP3 = "PROD_3X3JunvbfybJauJlfHdFMe"
 
 [env.preview]
 name = "happy-birthday-song-with-name-lillian-mum-preview"
@@ -41,6 +47,10 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
+WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
+WAFFO_MODE = "test"
+WAFFO_PRODUCT_FULL_MP3 = "PROD_3X3JunvbfybJauJlfHdFMe"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -67,6 +77,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
+WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
+WAFFO_MODE = "live"
+WAFFO_PRODUCT_FULL_MP3 = "PROD_3X3JunvbfybJauJlfHdFMe"
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -42,6 +42,75 @@
         }
       ],
       "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/song",
+      "implementation": "handler",
+      "description": "Whether the real sung-MP3 lane is connected: the Worker reads MUSIC_API_BASE_URL and the declared FAL_KEY secret (no vendor named in code). Bound: 200 {ready:true, previewSeconds:35}. Not bound: 503 {ready:false, error:'api_key_missing'} — the page shows its graceful 'preview coming right up' state, never fake audio.",
+      "samples": [
+        {
+          "name": "status without the owner's key",
+          "request": { "method": "GET" }
+        }
+      ],
+      "responseKeys": ["ready", "error"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/song/generate",
+      "implementation": "handler",
+      "description": "Bounded generate-and-poll for the 35s sung preview: plain fetch POST to ${MUSIC_API_BASE_URL}/generate with Authorization from the declared FAL_KEY secret; polls the service's request status within a 50s budget. 200 {status:'ready', audioUrl}. Errors: 400 invalid_json, 400 name_required, 405 method_not_allowed, 503 api_key_missing (key not bound — the page keeps its graceful state, never fake audio), 502 upstream_error, 504 render_timeout.",
+      "samples": [
+        {
+          "name": "generate without the owner's key",
+          "request": {
+            "method": "POST",
+            "body": { "name": "Mateo", "style": "classic", "tier": "preview" }
+          }
+        }
+      ],
+      "responseKeys": ["error"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "implementation": "handler",
+      "description": "What checkout charges with in this environment (Waffo offer B: free sung preview, paid full-MP3 download). Test keys on the preview, live keys on production; the mode is read from WAFFO_MODE, never from which secrets are found. 200 {keysBound, mode, project, products}; 503 {keysBound:false} when the payment keys are not bound.",
+      "samples": [{ "name": "status", "request": { "method": "GET" } }],
+      "responseKeys": ["keysBound", "mode"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "implementation": "handler",
+      "description": "The $3.99 'Unlock full MP3 download' checkout (plan=full-mp3): signs a checkout create-session call to the provider and sends a browser (Accept: text/html) 302 to the provider's hosted checkout page; a script gets 200 {url, sessionId}. Errors: 404 unknown_plan, 503 payments_not_configured / product_missing, 502 checkout_failed.",
+      "samples": [{ "name": "browser buy click", "request": { "method": "GET" } }],
+      "responseKeys": ["url"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler",
+      "description": "Back from the provider's hosted checkout: remembers the purchase on this browser (shipline_buyer cookie, the provider session id) and 307s to a literal same-site path ('/').",
+      "samples": [{ "name": "return", "request": { "method": "GET" } }],
+      "responseKeys": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "description": "What this browser has bought: 200 {paid, plan, plans} from the shipline_buyer cookie against the shipsite_orders table; unpaid browsers get {paid:false}.",
+      "samples": [{ "name": "plan", "request": { "method": "GET" } }],
+      "responseKeys": ["paid", "plans"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "description": "The provider's receipt: verifies the X-Waffo-Signature with the provider's own key, then records the paid order (shipsite_orders), grants the entitlement (shipsite_entitlements) and writes checkout_completed / purchase events; refunds revoke. Errors: 400 invalid_signature, 503 payments_not_configured.",
+      "samples": [{ "name": "webhook", "request": { "method": "POST" } }],
+      "responseKeys": ["ok"]
     }
   ]
 }

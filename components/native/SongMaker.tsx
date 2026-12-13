@@ -24,6 +24,8 @@ type BuiltSong = {
   speechAt: number;
   name: string;
   style: SongStyle;
+  /** True when this build is the real sung MP3 from the studio lane. */
+  sung?: boolean;
 };
 
 type Phase = "idle" | "working" | "playing" | "paused" | "ended";
@@ -294,6 +296,12 @@ export default function SongMaker({
   const [error, setError] = useState<ErrorCode | null>(null);
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
+  // The real sung-MP3 lane (backend/song.mjs): whether the owner's music
+  // service is connected. Until it is, the control answers with the graceful
+  // "preview coming right up" note — never fake audio.
+  const [sungState, setSungState] = useState<"unknown" | "ready" | "unavailable">("unknown");
+  const [sungBusy, setSungBusy] = useState(false);
+  const [sungFailed, setSungFailed] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -310,6 +318,26 @@ export default function SongMaker({
     const sharedStyle = params.get("style");
     if (sharedName) setName(sharedName.slice(0, 40));
     if (sharedStyle === "classic" || sharedStyle === "funny") setStyle(sharedStyle);
+  }, []);
+
+  // Ask the Worker once whether the sung-MP3 lane is connected. A missing
+  // key is a designed state (503 api_key_missing), not an error: the lane's
+  // control stays and answers gracefully if pressed.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/song")
+      .then(async (response) => {
+        if (cancelled) return;
+        const data = (await response.json().catch(() => null)) as { ready?: boolean } | null;
+        if (response.ok && data?.ready) setSungState("ready");
+        else if (response.status === 503) setSungState("unavailable");
+      })
+      .catch(() => {
+        /* the probe failed — the control still tries the real lane */
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(
@@ -354,6 +382,62 @@ export default function SongMaker({
     } catch {
       setPhase("idle");
       setError("render");
+    }
+  };
+
+  /** The real sung MP3: the Worker renders a genuinely sung "Happy Birthday"
+   * with the visitor's name in it. The returned audio replaces the browser
+   * tune in the same player — the karaoke sheet and candles keep working,
+   * scaled across the sung take's own length — and the browser's speech
+   * voice stays out of it, because the real song already sings the name. */
+  const requestSungPreview = async () => {
+    if (sungBusy) return;
+    if (!trimmed) {
+      setError("name_required");
+      inputRef.current?.focus();
+      return;
+    }
+    setSungBusy(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/song/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed, style, tier: "preview" }),
+      });
+      const data = (await response.json().catch(() => null)) as { audioUrl?: string; error?: string } | null;
+      if (response.ok && data?.audioUrl) {
+        const audio = audioRef.current;
+        if (!audio) throw new Error("no-audio-element");
+        try {
+          window.speechSynthesis?.cancel();
+        } catch {
+          /* nothing speaking */
+        }
+        audio.src = data.audioUrl;
+        speechFired.current = true;
+        setSungFailed(false);
+        setSong({
+          url: data.audioUrl,
+          duration: 35,
+          thresholds: [0.04, 0.24, 0.44, 0.64, 0.84].map((fraction) => fraction * 35),
+          speechAt: Number.POSITIVE_INFINITY,
+          name: trimmed,
+          style,
+          sung: true,
+        });
+        setPhase("playing");
+        await audio.play();
+      } else if (response.status === 503 || data?.error === "api_key_missing" || data?.error === "api_base_missing") {
+        setSungState("unavailable");
+        setSungFailed(false);
+      } else {
+        setSungFailed(true);
+      }
+    } catch {
+      setSungFailed(true);
+    } finally {
+      setSungBusy(false);
     }
   };
 
@@ -571,6 +655,22 @@ export default function SongMaker({
           </button>
           <span className="ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</span>
         </div>
+        <div className="ss-actions">
+          <button
+            type="button"
+            className="ss-secondary"
+            data-sung-preview=""
+            onClick={() => void requestSungPreview()}
+            disabled={sungBusy}
+            aria-busy={sungBusy || undefined}
+          >
+            {sungBusy ? t.sungPreviewWorking : t.sungPreviewButton}
+          </button>
+        </div>
+        {sungState === "unavailable" && !sungBusy ? (
+          <p className="ss-note" data-sung-lane="coming">{t.sungPreviewComing}</p>
+        ) : null}
+        {sungFailed && !sungBusy ? <p className="ss-error" role="alert">{t.sungPreviewError}</p> : null}
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
         <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
           <div className="ss-candles" aria-hidden="true">
@@ -621,20 +721,43 @@ export default function SongMaker({
                 </span>
               </div>
               <div className="ss-actions">
-                <a className="ss-secondary" href={song.url} download={`happy-birthday-${songFileStem(song.name)}.wav`}>
-                  {t.download}
+                <a
+                  className="ss-secondary"
+                  href={song.url}
+                  download={`happy-birthday-${songFileStem(song.name)}.${song.sung ? "mp3" : "wav"}`}
+                >
+                  {song.sung ? t.downloadMp3 : t.download}
                 </a>
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
-              <p className="ss-note">{t.fileVoiceNote}</p>
+              {song.sung ? null : (
+                <div className="ss-actions">
+                  <a className="ss-primary" href="/api/pay/checkout?plan=full-mp3" data-pay-unlock="">
+                    {t.unlockMp3}
+                  </a>
+                </div>
+              )}
+              {song.sung ? null : <p className="ss-note">{t.fileVoiceNote}</p>}
             </>
           ) : null}
           <audio
             ref={audioRef}
             className="ss-visually-hidden"
             preload="auto"
+            onLoadedMetadata={() => {
+              const audio = audioRef.current;
+              if (!audio || !Number.isFinite(audio.duration)) return;
+              const sungDuration = audio.duration;
+              setSong((current) => (current && current.sung
+                ? {
+                    ...current,
+                    duration: sungDuration,
+                    thresholds: [0.04, 0.24, 0.44, 0.64, 0.84].map((fraction) => fraction * sungDuration),
+                  }
+                : current));
+            }}
             aria-hidden="true"
             tabIndex={-1}
             onPlay={() => setPhase("playing")}

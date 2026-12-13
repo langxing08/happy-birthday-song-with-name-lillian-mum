@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-13 · intent — owner's words: "精益画布，面向的用户不对，主要面向欧美市场，当然了也要做多语言，但是国内/华语不是主要目标用户，国内付费意愿不够；收款使用waffo；尽量使用低成本的方案，不然成本扛不住，可以考虑接入fal.ai 但不是必须。重新优化精益画布；还是先不要改代码，在讨论好方案之前改代码没有任何意义，只会浪费token和时间" (from dijiang:turn_0083134cf6974489857a)
 - 2026-12-13 · Before writing any code, present the plan in chat and wait for the owner's explicit confirmation this turn. Do not queue or start implementation until they say go. — owner's words: "先不着急写代码，先跟我沟通方案" — why: The owner twice asked to approve the plan before implementation starts; work must not be queued ahead of that confirmation. (from dijiang:turn_2fdfed66a5924a999b1f)
 
 ## Never do

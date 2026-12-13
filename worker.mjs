@@ -21,6 +21,14 @@
 // observable.
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
+// The real sung-MP3 lane: a configurable music service the owner points at
+// with MUSIC_API_BASE_URL, keyed by the declared FAL_KEY secret. No vendor
+// is named in code.
+import { songStatus, generateSong } from "./backend/song.mjs";
+// The $3.99 full-MP3 unlock sold on the owner's Waffo account (offer B:
+// free preview, paid download). Keys come from the declared PAYMENT_* /
+// PAYMENT_TEST_* secrets; which set charges is fixed per environment.
+import { payStatus, payCheckout, payReturn, payPlan, payWebhook } from "./backend/pay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -175,6 +183,21 @@ export default {
     // The page kit's telemetry (aggregate funnel events into D1
     // shipsite_events). POST only; a visitor who opens it lands on the site.
     if (new URL(request.url).pathname === "/api/_site/events") return handleEvents(request, env);
+    // The real sung-MP3 lane (backend/song.mjs): whether the sung-song
+    // service is connected, and a bounded generate-and-poll for the preview.
+    // Without the owner's declared FAL_KEY secret both answer 503
+    // { error: "api_key_missing" } and the page keeps its graceful state.
+    if (new URL(request.url).pathname === "/api/song") return songStatus(env);
+    if (new URL(request.url).pathname === "/api/song/generate") return generateSong(request, env);
+    // The $3.99 Waffo unlock lane: status, hosted checkout (browser buy clicks
+    // 302 to the provider's page), post-checkout return, this browser's plan,
+    // and the provider's receipt webhook.
+    const payPath = new URL(request.url).pathname;
+    if (payPath === "/api/pay/status") return payStatus(env);
+    if (payPath === "/api/pay/checkout") return payCheckout(request, env);
+    if (payPath === "/api/pay/return") return payReturn(request, env);
+    if (payPath === "/api/pay/plan") return payPlan(request, env);
+    if (payPath === "/api/pay/webhook") return payWebhook(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
