@@ -45,6 +45,9 @@ const primary = {
   shareCopied: "Copied — paste the link in a message",
   rebuild: "Name or style changed — press play to rebuild.",
   songRegion: "Birthday song player",
+  // Example control (the sample a visitor can load and play)
+  exampleButton: "Try an example: Mateo",
+  exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
   // Contact form
   contactFormTitle: "Send a message",
   contactFormLead: "Write to the site's owner. A reply goes to the email you give.",

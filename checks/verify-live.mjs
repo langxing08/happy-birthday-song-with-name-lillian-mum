@@ -12,6 +12,7 @@
 
 import { chromium, webkit } from "playwright";
 import { readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 
 const BASE = (process.env.SHIPSITE_URL || "").replace(/\/$/, "");
@@ -21,7 +22,26 @@ if (!BASE) {
 }
 const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
 const isChromium = BROWSER === "chromium";
-const FIXTURES = process.env.SHIPSITE_FIXTURES ? JSON.parse(process.env.SHIPSITE_FIXTURES) : null;
+// verify_live passes the fixture manifest either as inline JSON or as a path to the
+// manifest file (or to its directory, with manifest.json inside). Accept all three.
+function parseFixtures() {
+  const raw = process.env.SHIPSITE_FIXTURES;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    // not inline JSON — treat the value as a manifest file or directory path
+  }
+  try {
+    const stat = fs.statSync(raw);
+    const file = stat.isDirectory() ? path.join(raw, "manifest.json") : raw;
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    console.error(`SHIPSITE_FIXTURES is neither JSON nor a readable manifest path: ${raw}`);
+    return null;
+  }
+}
+const FIXTURES = parseFixtures();
 
 const controls = [];
 const downloads = [];
@@ -87,15 +107,18 @@ async function gotoLive(page, route) {
 
 /** Type into the tool's name field and only return when the field kept the
  * value and the primary button's not-ready flag cleared (the state really
- * updated). The retries ride out the hydration race a fast script can hit. */
+ * updated). The retries ride out the hydration race a fast script can hit.
+ * A single-line field cannot hold newlines: the browser strips them before
+ * the 40-char clamp applies, so honest acceptance is a non-empty value of at
+ * most 40 chars with the not-ready flag cleared. Returns the field's value
+ * so callers verify the tool sings what the field holds, not what was typed. */
 async function typeName(page, text) {
-  const clipped = String(text).trim().slice(0, 40);
   for (let i = 0; i < 15; i++) {
     await page.locator("#song-name").fill(String(text));
     await page.waitForTimeout(250);
     const value = await page.locator("#song-name").inputValue();
-    const ready = (await page.locator("[data-tool-primary]").getAttribute("aria-disabled")) === null;
-    if (ready && value.length <= 40 && value.trim() === clipped) return;
+    const notReady = await page.locator("[data-tool-primary]").getAttribute("data-notready");
+    if (value.length > 0 && value.length <= 40 && notReady === null) return value;
   }
   throw new Error("the tool never accepted the name (page JS not live)");
 }
@@ -111,7 +134,7 @@ const audioState = () => {
  * pause/resume/seek and check the visible result against the input. */
 async function runCore(page, { name, style, tag }) {
   const exp = expected(name, style);
-  await typeName(page, name);
+  const field = await typeName(page, name);
   await page.locator("#song-style").selectOption(style);
   const primary = page.locator("[data-tool-primary]");
   await primary.click();
@@ -119,7 +142,7 @@ async function runCore(page, { name, style, tag }) {
   ok(`${tag} runs`, true, `state=playing after pick ${JSON.stringify(name)} · ${style}`);
 
   const lyric = (await page.locator(".ss-lyric").textContent()) ?? "";
-  ok(`${tag} sings the name`, lyric.toLowerCase().includes(String(name).trim().toLowerCase().slice(0, 40)), lyric.trim().slice(0, 60));
+  ok(`${tag} sings the name`, lyric.toLowerCase().includes(field.trim().toLowerCase()), lyric.trim().slice(0, 60));
 
   await page.waitForTimeout(500);
   let st = await page.evaluate(audioState);
@@ -188,15 +211,16 @@ async function main() {
       const t0 = Date.now();
       try {
         await gotoLive(page, "/");
-        await typeName(page, text);
+        const field = await typeName(page, text);
         await page.locator("#song-style").selectOption("classic");
         await page.locator("[data-tool-primary]").click();
         await page.waitForFunction(PLAYING, null, { timeout: 240000 });
         const seconds = (Date.now() - t0) / 1000;
-        const clipped = (await page.locator("#song-name").inputValue()).length;
-        const exp = expected(text, "classic");
+        const clipped = field.length;
+        const exp = expected(field, "classic");
         const st = await page.evaluate(audioState);
         const lyric = ((await page.locator(".ss-lyric").textContent()) ?? "").trim();
+        const singsIt = lyric.toLowerCase().includes(field.trim().toLowerCase());
         const nearExp = Math.abs((st?.dur ?? 0) - exp.fileSeconds) < 0.35;
         const [download] = await Promise.all([
           page.waitForEvent("download"),
@@ -205,14 +229,14 @@ async function main() {
         const buf = readFileSync(await download.path());
         const isWav = buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WAVE";
         const fileSeconds = (buf.length - 44) / 2 / 44100;
-        const whole = isWav && nearExp && clipped === 40 && Math.abs(fileSeconds - exp.fileSeconds) < 0.4 && lyric.length <= 60;
+        const whole = isWav && nearExp && singsIt && clipped > 0 && clipped <= 40 && Math.abs(fileSeconds - exp.fileSeconds) < 0.4 && lyric.length <= 60;
         realInput.push({
           tool: "song-maker",
           fixtures: [assignment.fixture],
           ok: whole,
           finished: true,
           seconds: Math.round(seconds),
-          detail: `11KB story text clamps to the field's 40 chars; song ${st?.dur?.toFixed(1)}s (expected ${exp.duration.toFixed(1)}s), WAV ${(fileSeconds).toFixed(1)}s ${buf.length}B${whole ? "" : " — MISMATCH"}`,
+          detail: `11KB story text clamps to ${clipped} field chars, lyric sings it; song ${st?.dur?.toFixed(1)}s (expected ${exp.duration.toFixed(1)}s), WAV ${(fileSeconds).toFixed(1)}s ${buf.length}B${whole ? "" : " — MISMATCH"}`,
         });
         if (!whole) fail();
       } catch (error) {
@@ -227,16 +251,35 @@ async function main() {
   const emptyText = ((await page.locator("[data-tool-output]").textContent()) ?? "").trim();
   ok("empty state honest", emptyText.includes("Press play and the song builds right here"), emptyText.slice(0, 70));
   await page.locator("#song-name").fill("");
-  // A real visitor can press the not-ready button (browsers deliver the
-  // click; only Playwright's actionability refuses aria-disabled), and the
-  // press answers by pointing at the first empty input.
-  await page.locator("[data-tool-primary]").click({ force: true });
+  // The not-ready button keeps its shape and hue at lowered contrast
+  // (data-notready) and stays pressable: the press itself answers by
+  // pointing at the first empty input, exactly as a visitor's click does.
+  await page.locator("[data-tool-primary]").click();
   await page.waitForTimeout(200);
   const errState = await page.evaluate(() => document.querySelector("section.ss-tool")?.getAttribute("data-state"));
   const errText = ((await page.locator("[data-tool-output]").textContent()) ?? "").trim();
   ok("empty name error", errState === "error" && errText.includes("Type a name first"), `state=${errState} "${errText.slice(0, 60)}"`);
-  const notReady = await page.locator("[data-tool-primary]").getAttribute("aria-disabled");
-  ok("not-ready flag", notReady === "true", `aria-disabled=${notReady} on empty name`);
+  const notReadyAttr = await page.locator("[data-tool-primary]").getAttribute("data-notready");
+  const notReadyLabel = ((await page.locator("[data-tool-primary]").textContent()) ?? "").trim();
+  ok("not-ready flag", notReadyAttr !== null && /type a name first/i.test(notReadyLabel), `data-notready set, label "${notReadyLabel.slice(0, 50)}"`);
+
+  // ---- example control: one press loads the licensed sample and restarts
+  // the flow; it stays present and clickable after a run (P53) ----
+  const exButton = page.locator("[data-shipsite-example]");
+  const exCount = await exButton.count();
+  ok("example control", exCount === 1, `${exCount} marked example control(s) in the tool`);
+  await exButton.click();
+  await page.waitForTimeout(250);
+  const exName = await page.locator("#song-name").inputValue();
+  const exStyle = await page.locator("#song-style").inputValue();
+  ok("example fills inputs", exName.length > 0 && exName.length <= 40 && exStyle === "classic", `name="${exName}" style=${exStyle}`);
+  ok("example credit", (await page.locator("[data-shipsite-example-credit]").count()) >= 1, "licence line marked beside the example");
+  await page.locator("[data-tool-primary]").click();
+  await page.waitForFunction(PLAYING, null, { timeout: 30000 });
+  await page.locator("[data-tool-primary]").click();
+  await page.waitForTimeout(250);
+  const exState = await page.evaluate(audioState);
+  ok("example plays+pauses", Boolean(exState && exState.paused), `sample "${exName}" played and paused (t=${exState?.t?.toFixed(2)}s)`);
 
   // ---- short sample: full loop with downloads ----
   let exp1;

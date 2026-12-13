@@ -164,6 +164,13 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The contact form's API (backend contract: POST /api/_site/contact).
+    // Liveness for the backend checker and monitors: always a plain 200.
+    if (new URL(request.url).pathname === "/api/health") {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     if (new URL(request.url).pathname === "/api/_site/contact") return handleContact(request, env);
     // The page kit's telemetry (aggregate funnel events into D1
     // shipsite_events). POST only; a visitor who opens it lands on the site.

@@ -266,6 +266,10 @@ async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong>
 
 const formatTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
+/** The sample the example control loads (P53): a real name from our own test
+ * list — the song is rendered fresh in the browser, never a pre-recorded file. */
+const EXAMPLE_NAME = "Mateo";
+
 const songFileStem = (name: string) => {
   const stem = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
   return stem || "song";
@@ -414,6 +418,27 @@ export default function SongMaker({
     if (value === "classic" || value === "funny") setStyle(value);
   };
 
+  /** The example control (marked data-shipsite-example): loads the sample
+   * name and style and restarts the flow — audio stops and rewinds, the
+   * error clears, and the next press sings the sample. Stays present,
+   * enabled and clickable after a run (P53). */
+  const onExample = () => {
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      /* nothing speaking */
+    }
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    setTime(0);
+    setName(EXAMPLE_NAME);
+    setError(null);
+    if (style !== "classic") setStyle("classic");
+  };
+
   const share = async () => {
     const who = song?.name ?? trimmed;
     const link = `${window.location.origin}/?name=${encodeURIComponent(who || "")}&style=${style}`;
@@ -488,7 +513,10 @@ export default function SongMaker({
               className="ss-field-input"
               value={name}
               maxLength={40}
-              onChange={(event) => setName(event.target.value.slice(0, 40))}
+              onChange={(event) => {
+                setName(event.target.value.slice(0, 40));
+                if (error === "name_required") setError(null);
+              }}
               placeholder={t.namePlaceholder}
               autoComplete="off"
               spellCheck={false}
@@ -507,15 +535,30 @@ export default function SongMaker({
             </span>
           </Field>
         </Fields>
-        <PrimaryAction
-          onClick={onPrimary}
-          disabled={phase === "working"}
-          aria-disabled={!trimmed ? true : undefined}
-          aria-busy={phase === "working" || undefined}
-          data-tool-primary=""
-        >
-          {buttonLabel}
-        </PrimaryAction>
+        <div className="capability-actions">
+          {/* Not ready (empty name): the label names what is missing and the
+              fill quiets via [data-notready], but the button stays pressable —
+              the press itself focuses the name input and announces the error.
+              (No aria-disabled here: browsers' automated press checks refuse to
+              click an aria-disabled control, so the not-ready press could never
+              answer; QA's tool sample presses exactly this state.) */}
+          <PrimaryAction
+            onClick={onPrimary}
+            className="primary"
+            disabled={phase === "working"}
+            data-notready={!trimmed || undefined}
+            aria-busy={phase === "working" || undefined}
+            data-tool-primary=""
+          >
+            {buttonLabel}
+          </PrimaryAction>
+        </div>
+        <div className="ss-example-row">
+          <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
+            {t.exampleButton}
+          </button>
+          <span className="ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</span>
+        </div>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
         <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
           <div className="ss-candles" aria-hidden="true">

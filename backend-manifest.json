@@ -1,0 +1,47 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "description": "Liveness: the Worker answers its own health check with { ok: true }.",
+      "samples": [],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "description": "Stores a visitor's contact message in D1 (shipsite_contact_messages); GET/HEAD redirect to /contact/. Errors: 400 invalid_json, 400 invalid_email, 400 empty_message, 405 method_not_allowed, 429 rate_limited, 500 storage_failed.",
+      "samples": [
+        {
+          "name": "valid message",
+          "request": {
+            "method": "POST",
+            "body": { "name": "Ada", "email": "ada@example.com", "message": "Hello from the backend smoke." }
+          }
+        }
+      ],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "description": "Cookieless aggregate event counts from the page kit (shipsite_events); GET/HEAD redirect to /. Refuses store-side names (checkout_started, purchase, refund, checkout_completed) with 400. Errors: 400 invalid_json, 400 invalid_name, 400 worker_only_event, 405 method_not_allowed, 429 rate_limited, 500 storage_failed.",
+      "samples": [
+        {
+          "name": "page event",
+          "request": {
+            "method": "POST",
+            "body": { "name": "task_complete", "path": "/", "props": { "tool": "song-maker" } }
+          }
+        }
+      ],
+      "responseKeys": ["ok"]
+    }
+  ]
+}

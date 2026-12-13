@@ -143,6 +143,17 @@
   gap: 18px;
 }
 
+/* Not-ready primary: same shape and hue, quieter fill, label naming what
+   it waits for — and still pressable: the press itself focuses the name
+   input and announces the error, so the not-ready state answers. */
+.ss-primary[data-notready] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ss-primary[data-notready]:hover {
+  opacity: 0.65;
+}
+
 /* Select keeps the design's own caret (no browser chrome,
    no data-URL arrow): a wrapper triangle drawn in CSS. */
 .ss-select-wrap {
@@ -590,4 +601,48 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+}
+
+/* Example control: a quiet text action with its licence line (P47/P53).
+   Sits under the primary action, above the result zone; it never competes
+   with the primary path — underlined text, no fill, no border. */
+.ss-example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.ss-example {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #8e143e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ss-example:hover {
+  color: #6e0f30;
+}
+
+.ss-example:active {
+  color: #5a0c27;
+}
+
+.ss-example:focus-visible {
+  outline: 2px solid #8e143e;
+  outline-offset: 2px;
+}
+
+.ss-example-credit {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #6b5a50;
 }
