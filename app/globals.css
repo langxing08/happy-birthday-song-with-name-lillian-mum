@@ -283,9 +283,10 @@
   color: var(--accent);
 }
 
-/* Lyric sheet: all five verses, visible on arrival — the page's answer before
-   any press. While the song plays, the verse the candles have reached is the
-   one being sung: it reads in full text colour, the rest keep a quiet tone. */
+/* Lyric sheet: the song's verse, visible on arrival — the page's answer
+   before any press. While the song plays, the line the candles have reached
+   is the one being sung: it reads in full text colour, the rest keep a
+   quiet tone. */
 .ss-lyric-sheet {
   display: grid;
   gap: 12px;
@@ -303,10 +304,10 @@
 .ss-verse span {
   display: block;
 }
-.ss-lyric-sheet[data-playing] .ss-verse {
+.ss-lyric-sheet[data-playing] .ss-verse span {
   color: var(--text-muted);
 }
-.ss-lyric-sheet[data-playing] .ss-verse[data-active] {
+.ss-lyric-sheet[data-playing] .ss-verse span[data-active] {
   color: var(--text);
 }
 .ss-result-empty,
@@ -497,6 +498,11 @@
 .ss-doc-back {
   margin: 0;
   padding: 10px 0 34px;
+}
+/* The home's own last-updated line: the same muted style, centred under the
+   hero (frame.css puts children of main on the feature line already). */
+.ss-home-updated {
+  text-align: center;
 }
 .ss-doc-back a {
   display: inline-block;

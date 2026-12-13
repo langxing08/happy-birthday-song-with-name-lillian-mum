@@ -45,7 +45,7 @@
         },
         {
           "title": "Play it, then download or share",
-          "body": "Press play: the tune synthesises instantly and the candles light one per verse as it plays. Save the song as a WAV file named after the person, or press Share to use your device's share sheet — where there is none, the page copies a link that reopens the tool with the name already typed."
+          "body": "Press play: the tune synthesises instantly and the candles light line by line as it plays. Save the song as a WAV file named after the person, or press Share to use your device's share sheet — where there is none, the page copies a link that reopens the tool with the name already typed."
         }
       ]
     },
@@ -62,7 +62,7 @@
     },
     {
       "question": "What is the difference between the classic and the funny style?",
-      "answer": "Classic is the traditional Happy Birthday to You melody, played at its usual pace on a warm tone. Funny plays the same tune about thirty percent faster, pitched up, on a brighter square-wave tone with a wobble — a sillier take for kids or friends who enjoy a joke."
+      "answer": "Classic plays the tune at its usual pace on a warm tone. Funny is the same tune about thirty percent faster, pitched up, on a brighter square-wave tone with a wobble — a sillier take for kids or friends who enjoy a joke."
     },
     {
       "question": "How do I send the song to someone?",
@@ -75,6 +75,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-12-14",
     "@graph": [
       {
         "@type": "SoftwareApplication",

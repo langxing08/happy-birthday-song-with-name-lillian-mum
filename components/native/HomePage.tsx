@@ -48,7 +48,7 @@ function CandlesFigure() {
           );
         })}
       </svg>
-      <figcaption>Five candles for five verses — the song plays, the flames light.</figcaption>
+      <figcaption>Five candles — the song plays, the flames light one by one.</figcaption>
     </figure>
   );
 }
@@ -56,6 +56,10 @@ function CandlesFigure() {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const closingCta = content.ctas[0];
+  // The strategy commits to showing when the page was last checked and
+  // refreshed: the date the content was last reviewed, from the page's own
+  // schema, reads next to the tool.
+  const updated = (content as { schema?: { dateModified?: string } }).schema?.dateModified;
 
   // Sections render in the content array's order; the closing block (the one
   // with neither items nor steps) moves after the FAQ so the page ends back
@@ -107,6 +111,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
           <SongMaker uiStrings={t} initialName="Lillian" initialStyle="classic" />
         </HeroTool>
+        {updated ? (
+          <p className="ss-doc-updated ss-home-updated">
+            {t.legalUpdated} <time dateTime={updated}>{updated}</time>
+          </p>
+        ) : null}
         {before}
         {faq.length ? (
           <Section id="faq" title={t.faqTitle}>

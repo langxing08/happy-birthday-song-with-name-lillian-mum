@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
 
 type SongStyle = "classic" | "funny";
 type Note = readonly [frequency: number, beats: number];
@@ -275,8 +276,6 @@ const songFileStem = (name: string) => {
   return stem || "song";
 };
 
-const VERSES = [0, 1, 2, 3, 4];
-
 export default function SongMaker({
   uiStrings: t,
   initialName = "Lillian",
@@ -497,11 +496,12 @@ export default function SongMaker({
   // the page's answer on arrival): it falls back to the tool's default name,
   // the same initial value the one-line preview starts from.
   const sheetName = trimmed || initialName;
-  // Karaoke: while the song plays (or sits paused mid-song), the verse the
-  // candles have reached is the verse being sung — one candle per verse, so
-  // the highlight advances on the same thresholds the candles light by.
+  // Karaoke: while the song plays (or sits paused mid-song), the line the
+  // candles have reached is the line being sung — candles one to four light
+  // on the line's start, the fifth 60% into the last line, so the highlight
+  // advances on the same thresholds the candles light by.
   const singing = Boolean(song) && (phase === "playing" || phase === "paused");
-  const activeVerse = singing ? Math.min(Math.max(candlesLit - 1, 0), 4) : null;
+  const activeLine = singing ? Math.min(Math.max(candlesLit - 1, 0), 3) : null;
   // An empty name is the tool's error state before any press: the button reads
   // not ready and the song region names what it waits for, so the state is
   // error the moment the name is gone, with or without a press.
@@ -620,16 +620,14 @@ export default function SongMaker({
             className="ss-lyric-sheet"
             data-playing={singing ? "" : undefined}
           >
-            {VERSES.map((verse) => (
-              <p className="ss-verse" key={verse} data-active={activeVerse === verse ? "" : undefined}>
-                <span>{t.lyricSheetLine}</span>
-                <span>{t.lyricSheetLine}</span>
-                <span>
-                  {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
-                </span>
-                <span>{t.lyricSheetLine}</span>
-              </p>
-            ))}
+            <p className="ss-verse">
+              <span data-active={activeLine === 0 ? "" : undefined}>{t.lyricSheetLine}</span>
+              <span data-active={activeLine === 1 ? "" : undefined}>{t.lyricSheetLine}</span>
+              <span data-active={activeLine === 2 ? "" : undefined}>
+                {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
+              </span>
+              <span data-active={activeLine === 3 ? "" : undefined}>{t.lyricSheetLine}</span>
+            </p>
           </div>
           <p className="ss-note">{t.lyricSheetCaption}</p>
           {statusLine}
@@ -652,7 +650,12 @@ export default function SongMaker({
                 </span>
               </div>
               <div className="ss-actions">
-                <a className="ss-secondary" href={song.url} download={`happy-birthday-${songFileStem(song.name)}.wav`}>
+                <a
+                  className="ss-secondary"
+                  href={song.url}
+                  download={`happy-birthday-${songFileStem(song.name)}.wav`}
+                  onClick={() => track("export", { format: "wav" })}
+                >
                   {t.download}
                 </a>
                 <button type="button" className="ss-secondary" onClick={share}>
