@@ -1,6 +1,6 @@
 {
   "title": "Happy Birthday Song with Name – Free Generator",
-  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Share it or download the WAV right away — no app, no sign-up — and the full five-verse MP3 download is a one-time $3.99.",
   "brandName": "Happy Birthday Song with Name",
   "domain": "happy-birthday-song-with-name-lillian-mum.shipsite-preview.dev",
   "language": "en",
@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Happy Birthday Song with Name – Free Generator",
-      "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+      "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Share it or download the WAV right away — no app, no sign-up — and the full five-verse MP3 download is a one-time $3.99.",
       "index": true,
       "canonical": "/",
       "navLabel": "Song Maker",
@@ -250,7 +250,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "The birthday song now sings any name.",
-      "lede": "Type a name or title and hear a free birthday song singing it — play, download or share in seconds."
+      "lede": "Type a name or title and hear a free birthday song singing it — play and share in seconds, and unlock the full MP3 download for $3.99."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -510,7 +510,7 @@
       ],
       "output": {
         "label": "Your birthday song",
-        "description": "The tune plays in the card with the name sung in the lyric line 'Happy birthday dear {name}'; the visitor can play/stop, download the audio as a WAV file, or share it — all free, no account."
+        "description": "The tune plays in the card with the name sung in the lyric line 'Happy birthday dear {name}'; the visitor can play/stop, share it, and download the audio as a WAV file free — the full five-verse MP3 download is a one-time $3.99 unlock paid at the hosted checkout."
       },
       "acceptance": [
         {

@@ -17,6 +17,8 @@ type Note = readonly [frequency: number, beats: number];
 
 type BuiltSong = {
   url: string;
+  /** The rendered audio itself — the paid MP3 export encodes this. */
+  buffer: AudioBuffer;
   duration: number;
   /** The moment each of the five candles lights, in seconds. */
   thresholds: number[];
@@ -28,6 +30,9 @@ type BuiltSong = {
 
 type Phase = "idle" | "working" | "playing" | "paused" | "ended";
 type ErrorCode = "name_required" | "render";
+/** The paid tier (offer decision B): listening and the WAV stay free; the
+ * full five-verse MP3 is a one-time $3.99 unlock paid at Waffo's checkout. */
+type PayState = "checking" | "unavailable" | "locked" | "paid";
 
 /** The melody: "Happy Birthday" in G major (the classic arrangement the comp drew), four lines. */
 const L1: Note[] = [[587.33, 0.75], [587.33, 0.25], [659.25, 1], [587.33, 1], [783.99, 1], [739.99, 2]];
@@ -162,7 +167,7 @@ function bufferToWav(buffer: AudioBuffer): Blob {
 }
 
 /** Render the whole song offline and hand back its WAV and its timeline. */
-async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong> {
+async function renderSong(rawName: string, style: SongStyle, verseCount = 1): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
   const beat = style === "classic" ? 0.5 : 0.5 / 1.3;
@@ -171,7 +176,13 @@ async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong>
     NAME_PITCHES[Math.min(index, NAME_PITCHES.length - 1)],
     index === syls.length - 1 ? 2 : 1,
   ]);
-  const score = [...L1, ...L2, ...L3_HEAD, ...nameNotes, ...L4];
+  const verse: Note[] = [...L1, ...L2, ...L3_HEAD, ...nameNotes, ...L4];
+  const verseStart: number[] = [];
+  const score: Note[] = [];
+  for (let v = 0; v < verseCount; v += 1) {
+    verseStart.push(score.length);
+    score.push(...verse);
+  }
   const line2At = L1.length;
   const line3At = L1.length + L2.length;
   const line4At = line3At + L3_HEAD.length + nameNotes.length;
@@ -250,14 +261,18 @@ async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong>
   const line3Start = times[line3At];
   return {
     url: URL.createObjectURL(bufferToWav(buffer)),
+    buffer,
     duration,
-    thresholds: [
-      times[0],
-      times[line2At],
-      line3Start,
-      times[line4At],
-      line3Start + (duration - line3Start) * 0.6,
-    ],
+    thresholds:
+      verseCount === 1
+        ? [
+            times[0],
+            times[line2At],
+            line3Start,
+            times[line4At],
+            line3Start + (duration - line3Start) * 0.6,
+          ]
+        : verseStart.map((start) => times[start]),
     speechAt: line3Start,
     name: rawName.trim().slice(0, 40),
     style,
@@ -294,11 +309,19 @@ export default function SongMaker({
   const [error, setError] = useState<ErrorCode | null>(null);
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [pay, setPay] = useState<PayState>("checking");
+  const [checkoutReturned, setCheckoutReturned] = useState(false);
+  const [mp3State, setMp3State] = useState<"idle" | "working" | "error">("idle");
+  const [restoreOpen, setRestoreOpen] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreEmail, setRestoreEmail] = useState("");
+  const [restoreNote, setRestoreNote] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<string | null>(null);
   const speechFired = useRef(false);
+  const mp3BufferRef = useRef<{ name: string; style: SongStyle; buffer: AudioBuffer } | null>(null);
 
   const trimmed = name.trim();
   const stale = Boolean(song) && (song?.name !== trimmed || song?.style !== style);
@@ -312,6 +335,35 @@ export default function SongMaker({
     if (sharedStyle === "classic" || sharedStyle === "funny") setStyle(sharedStyle);
   }, []);
 
+  // The paid MP3 unlock: ask the Worker whether checkout is on and whether
+  // this browser's buyer cookie has already paid (the checkout return hop
+  // lands back here with ?checkout=success).
+  useEffect(() => {
+    let cancelled = false;
+    const fromCheckout = new URLSearchParams(window.location.search).get("checkout") === "success";
+    fetch("/api/pay/plan", { credentials: "same-origin" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((plan: { keysBound?: boolean; paid?: boolean } | null) => {
+        if (cancelled) return;
+        if (!plan || !plan.keysBound) setPay("unavailable");
+        else if (plan.paid) setPay("paid");
+        else setPay("locked");
+        if (fromCheckout && plan?.paid) {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("checkout");
+          window.history.replaceState({}, "", url.pathname + url.search);
+        } else if (fromCheckout) {
+          setCheckoutReturned(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setPay("unavailable");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   useEffect(
     () => () => {
       try {
@@ -323,6 +375,57 @@ export default function SongMaker({
     },
     [],
   );
+
+  const downloadMp3 = async () => {
+    if (!song || pay !== "paid") return;
+    setMp3State("working");
+    try {
+      const cached = mp3BufferRef.current;
+      const buffer =
+        cached && cached.name === song.name && cached.style === style
+          ? cached.buffer
+          : (await renderSong(song.name, style, VERSES.length)).buffer;
+      mp3BufferRef.current = { name: song.name, style, buffer };
+      const { encodeWavToMp3 } = await import("../../lib/mp3-encode");
+      const blob = await encodeWavToMp3(buffer);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `happy-birthday-${songFileStem(song.name)}.mp3`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setMp3State("idle");
+    } catch {
+      setMp3State("error");
+    }
+  };
+
+  const restorePurchase = async () => {
+    if (!restoreEmail.trim() || restoring) return;
+    setRestoring(true);
+    setRestoreNote(null);
+    try {
+      const response = await fetch("/api/pay/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email: restoreEmail.trim() }),
+      });
+      const data = (await response.json().catch(() => null)) as { paid?: boolean } | null;
+      if (response.ok && data?.paid) {
+        setPay("paid");
+        setRestoreNote(t.restoreOk);
+      } else if (response.status === 404) {
+        setRestoreNote(t.restoreNotFound);
+      } else {
+        setRestoreNote(t.restoreError);
+      }
+    } catch {
+      setRestoreNote(t.restoreError);
+    } finally {
+      setRestoring(false);
+    }
+  };
 
   const speakLine = (who: string) => {
     try {
@@ -624,11 +727,48 @@ export default function SongMaker({
                 <a className="ss-secondary" href={song.url} download={`happy-birthday-${songFileStem(song.name)}.wav`}>
                   {t.download}
                 </a>
+                {pay === "paid" ? (
+                  <button type="button" className="ss-secondary" onClick={() => void downloadMp3()} disabled={mp3State === "working"}>
+                    {mp3State === "working" ? t.payWorking : t.downloadFull}
+                  </button>
+                ) : null}
+                {pay === "locked" ? (
+                  <a className="ss-secondary ss-unlock" href="/api/pay/checkout?plan=full-mp3">
+                    {t.payUnlock}
+                  </a>
+                ) : null}
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
               <p className="ss-note">{t.fileVoiceNote}</p>
+              {pay === "locked" && checkoutReturned ? <p className="ss-note">{t.payPending}</p> : null}
+              {pay === "unavailable" ? <p className="ss-note">{t.payUnavailable}</p> : null}
+              {mp3State === "error" ? <p className="ss-note">{t.payEncodeError}</p> : null}
+              {pay === "locked" ? (
+                <div className="ss-restore">
+                  {restoreNote ? <p className="ss-note">{restoreNote}</p> : null}
+                  {restoreOpen ? (
+                    <span className="ss-restore-row">
+                      <input
+                        className="ss-field"
+                        type="email"
+                        aria-label={t.restoreEmailLabel}
+                        placeholder={t.restoreEmailPlaceholder}
+                        value={restoreEmail}
+                        onChange={(event) => setRestoreEmail(event.target.value)}
+                      />
+                      <button type="button" className="ss-secondary" onClick={() => void restorePurchase()} disabled={restoring}>
+                        {restoring ? t.restoreWorking : t.restoreSend}
+                      </button>
+                    </span>
+                  ) : (
+                    <button type="button" className="ss-link" onClick={() => setRestoreOpen(true)}>
+                      {t.restoreOpen}
+                    </button>
+                  )}
+                </div>
+              ) : null}
             </>
           ) : null}
           <audio

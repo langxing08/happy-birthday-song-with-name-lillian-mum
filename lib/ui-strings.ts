@@ -65,6 +65,22 @@ const primary = {
   legalUpdated: "Last updated",
   faqTitle: "Questions people ask",
   backToTool: "Make a birthday song now",
+  // The paid MP3 unlock (offer decision B: free listening, paid MP3 download).
+  payUnlock: "Unlock full MP3 download — $3.99",
+  payNote: "Listening is free as often as you like. The full five-verse MP3 download — the whole sheet above — is a one-time $3.99. No account, no subscription.",
+  payPending: "Thanks — your payment is being confirmed. If the download has not unlocked in a minute, restore it below with the email you paid with.",
+  payUnavailable: "The MP3 checkout is not connected yet — listening and the WAV download stay free.",
+  downloadFull: "Download full MP3 (5 verses)",
+  payWorking: "Encoding your MP3…",
+  payEncodeError: "The MP3 could not be encoded — press the button to try again.",
+  restoreOpen: "Already bought the MP3? Restore your download",
+  restoreEmailLabel: "Your email",
+  restoreEmailPlaceholder: "you@example.com",
+  restoreSend: "Restore",
+  restoreWorking: "Restoring…",
+  restoreOk: "Purchase restored — your full MP3 download is ready.",
+  restoreNotFound: "No purchase found for that email. Check the address you paid with.",
+  restoreError: "Restore failed — try again in a minute.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

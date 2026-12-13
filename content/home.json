@@ -1,8 +1,8 @@
 {
   "title": "Happy Birthday Song with Name – Free Generator",
-  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
+  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Share it or download the WAV right away — no app, no sign-up — and the full five-verse MP3 download is a one-time $3.99.",
   "h1": "Happy Birthday Song With Name",
-  "heroText": "Type a name, pick a style, and the page builds a happy birthday song with the name sung right into it. Everything happens in your browser: nothing you type is sent anywhere, there is no app to install, no sign-up, and no cost. When it sounds right, save the audio file or share it straight from the page.",
+  "heroText": "Type a name, pick a style, and the page builds a happy birthday song with the name sung right into it. Everything happens in your browser: nothing you type is sent anywhere, there is no app to install, no sign-up, and listening is free. When it sounds right, share it straight from the page — and if you want the whole five-verse song saved as a file, the full MP3 download is a one-time $3.99.",
   "ctas": [
     {
       "label": "Sing a name now",
@@ -70,7 +70,7 @@
     },
     {
       "question": "Is this an AI birthday song with real vocals?",
-      "answer": "No. A full song with AI vocals, like the subscriptions [Suno](https://suno.com/pricing) sells, takes minutes and credits (as of December 2026). This tool synthesises the melody in your browser; while it plays, the name line is sung by your browser's built-in voice, and the downloaded WAV carries the song's own synthesized singing voice. That is why every song is free and finished in seconds."
+      "answer": "No. A full song with AI vocals, like the subscriptions [Suno](https://suno.com/pricing) sells, takes minutes and credits (as of December 2026). This tool synthesises the melody in your browser; while it plays, the name line is sung by your browser's built-in voice, and the downloaded WAV carries the song's own synthesized singing voice. That is why listening is free and finished in seconds; the full five-verse MP3 download is the one paid extra, a one-time $3.99."
     }
   ],
   "schema": {
@@ -86,7 +86,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Type any name and hear a free happy birthday song with the name sung in it, then download or share it from the page."
+        "description": "Type any name and hear a free happy birthday song with the name sung in it, then share it or unlock the full MP3 download."
       },
       {
         "@type": "FAQPage",
@@ -120,7 +120,7 @@
             "name": "Is this an AI birthday song with real vocals?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A full song with AI vocals, like the subscriptions Suno sells, takes minutes and credits. This tool synthesises the melody in your browser and sings the name with your device's built-in voice, which is why every song is free and finished in seconds."
+              "text": "No. A full song with AI vocals, like the subscriptions Suno sells, takes minutes and credits. This tool synthesises the melody in your browser and sings the name with your device's built-in voice, which is why listening is free and finished in seconds."
             }
           }
         ]
