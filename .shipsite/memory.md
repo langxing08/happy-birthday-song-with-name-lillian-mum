@@ -18,7 +18,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-13 · Pay/song backend is written but NOT live: backend/pay.mjs + backend/waffo.mjs + backend/song.mjs + migrations/0003_pay.sql exist, but worker.mjs has no /api/pay/* or /api/song routes, backend-manifest.json does not decla — why: backend-behavior-smoke flagged /api/pay/status 503 mode_missing, /api/pay/return 500, /api/pay/plan wrong shape, /api/pay/webhook 503; the handlers must answer their contract samples 2xx/{paid,plans} even unbound, and the smoke cannot see them until they are d (from run_fd2769ad-864)
 
 ## Lessons
 - 2026-12-13 · 生日歌站：主按钮的未就绪态用 label + data-notready（CSS 变淡）表达，绝不加 aria-disabled="true"——QA/Playwright 把 aria-disabled 当作不可点击，工具验收样例 empty-name-error 需要按下未就绪按钮并看到报错，加了就按不下去（t17-t18 实测：click "element is not enabled"）。原生 disabled 只在 worki — why: t14 给 SongMaker 加了 aria-disabled 未就绪态后，build check 的 tool-sample 按钮按压被 Playwright 拒绝（"not visible or not enabled when pressed"）；去掉 aria-disabled 改用 data-notready + 保留按压（按压即聚焦名字框并报错）后通过。 (from run_8f5fc05f-e27)
