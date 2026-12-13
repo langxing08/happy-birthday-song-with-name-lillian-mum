@@ -154,7 +154,7 @@
 /* The song maker's inside ----------------------------------- */
 .ss-song {
   display: grid;
-  gap: 18px;
+  gap: var(--space-2xs-xs);
 }
 
 /* Not-ready primary: same shape and hue, quieter fill, label naming what
@@ -200,25 +200,25 @@
 .ss-result-zone {
   background: #fff8ef;
   border-radius: var(--radius-small);
-  padding: 22px;
+  padding: var(--space-s);
   display: grid;
-  gap: 14px;
+  gap: var(--space-2xs);
 }
 .ss-candles {
   display: flex;
   justify-content: center;
   align-items: flex-end;
   gap: 22px;
-  padding: 6px 0 2px;
+  padding: 2px 0 0;
 }
 .ss-candle {
   display: grid;
   justify-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 .ss-flame {
-  width: 16px;
-  height: 22px;
+  width: 15px;
+  height: 18px;
   border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
   background: var(--flame);
   transform: scale(0.3) translateY(5px);
@@ -243,13 +243,13 @@
 }
 .ss-wick {
   width: 2px;
-  height: 6px;
+  height: 5px;
   background: #5a4632;
   border-radius: 1px;
 }
 .ss-stick {
-  width: 13px;
-  height: 54px;
+  width: 12px;
+  height: 46px;
   border-radius: 6px;
   background: #fff3e2;
   border: 2px solid var(--control-line);
@@ -274,7 +274,7 @@
 .ss-lyric {
   font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
   font-weight: 700;
-  font-size: clamp(24px, 3.2vw, 30px);
+  font-size: clamp(22px, 2.9vw, 27px);
   line-height: 1.25;
   text-align: center;
   margin: 0;
@@ -289,7 +289,7 @@
    quiet tone. */
 .ss-lyric-sheet {
   display: grid;
-  gap: 12px;
+  gap: var(--space-2xs);
   text-align: center;
 }
 .ss-verse {
@@ -297,7 +297,7 @@
   font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
   font-weight: 700;
   font-size: 17px;
-  line-height: 1.45;
+  line-height: 1.35;
   color: var(--text);
   transition: color 0.4s var(--ease);
 }
@@ -337,7 +337,7 @@
   min-width: 0;
   appearance: none;
   -webkit-appearance: none;
-  height: 36px;
+  height: 32px;
   background: transparent;
   cursor: pointer;
 }
@@ -349,9 +349,9 @@
 }
 .ss-seek-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  margin-top: -8px;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--control-line);
