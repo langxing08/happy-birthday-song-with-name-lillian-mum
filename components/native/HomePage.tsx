@@ -53,7 +53,7 @@ function CandlesFigure() {
   );
 }
 
-export default function HomePage({ content, config, route }: NativeRouteProps) {
+export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const closingCta = content.ctas[0];
 
@@ -102,7 +102,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader route={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
           <SongMaker uiStrings={t} initialName="Lillian" initialStyle="classic" />
@@ -115,7 +115,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         ) : null}
         {closingNode}
       </main>
-      <SiteFooter route={route.path} />
+      <SiteFooter config={config} />
     </>
   );
 }

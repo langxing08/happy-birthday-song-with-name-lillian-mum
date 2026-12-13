@@ -1,11 +1,14 @@
+"use client";
+
 // The site's shared chrome: the header and footer every page renders.
 // Look is this site's (ivory paper, rose accent, the candle mark); the
 // geometry is the layout kit's (components/Layout.tsx Header/Footer),
 // which also mounts the site's event watcher on every page.
 
+import { usePathname } from "next/navigation";
 import { Brand, Footer as KitFooter, Header as KitHeader } from "../Layout";
-import siteConfig from "../../lib/site-config.json";
 import { uiStringsFor } from "../../lib/ui-strings";
+import type { SiteConfig } from "../../lib/site-config";
 
 /** The brand mark: one candle, drawn in the site's palette. */
 export function CandleMark() {
@@ -25,10 +28,16 @@ export function CandleMark() {
   );
 }
 
-/** The header row: the brand, the tool link, Contact; the kit folds both into its phone drawer. */
-export function SiteHeader({ route }: { route: string }) {
-  const t = uiStringsFor(siteConfig.language);
-  const contactRoute = siteConfig.routes.find((candidate) => candidate.path === "/contact/");
+const normalizePath = (path: string) => {
+  const trimmed = path.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+};
+
+/** The header row: the brand and the config's nav; the kit folds both into its phone drawer. */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const t = uiStringsFor(config.language);
+  const active = normalizePath(pathname ?? currentPath ?? "/");
   return (
     <>
       <a className="ss-skip" href="#main">
@@ -36,20 +45,31 @@ export function SiteHeader({ route }: { route: string }) {
       </a>
       <KitHeader
         brand={
-          <Brand name={siteConfig.brandName} logo={<CandleMark />} href="/">
+          <Brand
+            name={config.brandName}
+            href="/"
+            logo={
+              config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={34} />
+              ) : (
+                <CandleMark />
+              )
+            }
+          >
             {/* Brand carries its own link home */}
           </Brand>
         }
         links={
           <>
-            {siteConfig.nav.map((item) => (
-              <a key={item.href} href={item.href} aria-current={route === item.href ? "page" : undefined}>
+            {config.nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={normalizePath(item.href) === active ? "page" : undefined}
+              >
                 {item.label}
               </a>
             ))}
-            <a href="/contact/" aria-current={route === "/contact/" ? "page" : undefined}>
-              {contactRoute?.navLabel || "Contact"}
-            </a>
           </>
         }
         menuLabel={t.mainNavLabel}
@@ -59,27 +79,28 @@ export function SiteHeader({ route }: { route: string }) {
 }
 
 /** The footer: the config's link groups, the note and the small print. */
-export function SiteFooter({ route }: { route: string }) {
-  const t = uiStringsFor(siteConfig.language);
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const pathname = usePathname();
+  const active = normalizePath(pathname ?? "/");
   return (
     <KitFooter
       smallprint={
         <>
-          <p>{siteConfig.footerNote}</p>
+          <p>{config.footerNote}</p>
           <p>
-            © {new Date().getFullYear()} {siteConfig.brandName}. ·{" "}
+            © {new Date().getFullYear()} {config.brandName}. ·{" "}
             <a href="https://shipsite.ai">Made with ShipSite</a>
           </p>
         </>
       }
     >
-      {siteConfig.footerGroups.map((group) => (
+      {(config.footerGroups ?? []).map((group) => (
         <section key={group.title} className="ss-footer-col">
           <h3>{group.title}</h3>
           <ul className="ss-footer-links">
             {group.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} aria-current={route === link.href ? "page" : undefined}>
+                <a href={link.href} aria-current={normalizePath(link.href) === active ? "page" : undefined}>
                   {link.label}
                 </a>
               </li>

@@ -5,6 +5,7 @@
 
 import { inline, Section } from "../Layout";
 import ContactForm from "./ContactForm";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -18,6 +19,8 @@ export default function ContactPage({ content, config }: { content: PageContent;
   const doc = content as unknown as ContactContent;
   const sections = doc.sections ?? [];
   return (
+    <>
+    <SiteHeader config={config} />
     <main id="main">
       <Section id="opening" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText || undefined} />
       <div className="ss-contact-grid">
@@ -46,5 +49,7 @@ export default function ContactPage({ content, config }: { content: PageContent;
         </article>
       </div>
     </main>
+    <SiteFooter config={config} />
+    </>
   );
 }
