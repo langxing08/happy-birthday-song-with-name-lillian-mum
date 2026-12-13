@@ -268,6 +268,33 @@
 .ss-lyric-name {
   color: var(--accent);
 }
+
+/* Lyric sheet: all five verses, visible on arrival — the page's answer before
+   any press. While the song plays, the verse the candles have reached is the
+   one being sung: it reads in full text colour, the rest keep a quiet tone. */
+.ss-lyric-sheet {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+.ss-verse {
+  margin: 0;
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  transition: color 0.4s var(--ease);
+}
+.ss-verse span {
+  display: block;
+}
+.ss-lyric-sheet[data-playing] .ss-verse {
+  color: var(--text-muted);
+}
+.ss-lyric-sheet[data-playing] .ss-verse[data-active] {
+  color: var(--text);
+}
 .ss-result-empty,
 .ss-note {
   color: var(--text-muted);

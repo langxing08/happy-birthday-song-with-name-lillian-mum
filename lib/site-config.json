@@ -648,5 +648,8 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner — not affiliated with any song app or AI music service. Songs are made on your own device; nothing you type is uploaded."
+  "footerNote": "An independent site run by its owner — not affiliated with any song app or AI music service. Songs are made on your own device; nothing you type is uploaded.",
+  "analyticsTags": {
+    "ga4": "G-P74FFHC4LL"
+  }
 }

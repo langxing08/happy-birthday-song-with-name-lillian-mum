@@ -34,6 +34,8 @@ const primary = {
   resultTitle: "Your birthday song",
   resultEmpty: "Press play and the song builds right here, with the name sung in it.",
   lyricLead: "Happy birthday dear",
+  lyricSheetLine: "Happy birthday to you",
+  lyricSheetCaption: "Sung with the name you typed — everything stays on your device.",
   errorNameRequired: "Type a name first — the song sings the name you give it.",
   errorRender: "The browser could not build the audio. Press play to try again.",
   seek: "Seek through the song",

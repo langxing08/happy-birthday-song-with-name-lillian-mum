@@ -275,12 +275,15 @@ const songFileStem = (name: string) => {
   return stem || "song";
 };
 
+const VERSES = [0, 1, 2, 3, 4];
+
 export default function SongMaker({
   uiStrings: t,
   initialName = "Lillian",
   initialStyle = "classic",
 }: {
   uiStrings: UiStrings;
+
   initialName?: string;
   initialStyle?: SongStyle;
 }) {
@@ -461,6 +464,15 @@ export default function SongMaker({
   };
 
   const candlesLit = song ? song.thresholds.filter((threshold) => time >= threshold).length : 0;
+  // The lyric sheet shows the name even while the field is empty (the sheet is
+  // the page's answer on arrival): it falls back to the tool's default name,
+  // the same initial value the one-line preview starts from.
+  const sheetName = trimmed || initialName;
+  // Karaoke: while the song plays (or sits paused mid-song), the verse the
+  // candles have reached is the verse being sung — one candle per verse, so
+  // the highlight advances on the same thresholds the candles light by.
+  const singing = Boolean(song) && (phase === "playing" || phase === "paused");
+  const activeVerse = singing ? Math.min(Math.max(candlesLit - 1, 0), 4) : null;
   // An empty name is the tool's error state before any press: the button reads
   // not ready and the song region names what it waits for, so the state is
   // error the moment the name is gone, with or without a press.
@@ -573,6 +585,22 @@ export default function SongMaker({
           <p className="ss-lyric" aria-live="polite">
             {t.lyricLead} <span className="ss-lyric-name">{trimmed || "…"}</span>
           </p>
+          <div
+            className="ss-lyric-sheet"
+            data-playing={singing ? "" : undefined}
+          >
+            {VERSES.map((verse) => (
+              <p className="ss-verse" key={verse} data-active={activeVerse === verse ? "" : undefined}>
+                <span>{t.lyricSheetLine}</span>
+                <span>{t.lyricSheetLine}</span>
+                <span>
+                  {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
+                </span>
+                <span>{t.lyricSheetLine}</span>
+              </p>
+            ))}
+          </div>
+          <p className="ss-note">{t.lyricSheetCaption}</p>
           {statusLine}
           {song ? (
             <>
