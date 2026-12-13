@@ -488,7 +488,7 @@ export default function SongMaker({
               className="ss-field-input"
               value={name}
               maxLength={40}
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => setName(event.target.value.slice(0, 40))}
               placeholder={t.namePlaceholder}
               autoComplete="off"
               spellCheck={false}

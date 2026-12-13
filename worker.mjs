@@ -20,6 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleContact } from "./backend/contact.mjs";
+import { handleEvents } from "./backend/events.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -164,6 +165,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The contact form's API (backend contract: POST /api/_site/contact).
     if (new URL(request.url).pathname === "/api/_site/contact") return handleContact(request, env);
+    // The page kit's telemetry (aggregate funnel events into D1
+    // shipsite_events). POST only; a visitor who opens it lands on the site.
+    if (new URL(request.url).pathname === "/api/_site/events") return handleEvents(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
