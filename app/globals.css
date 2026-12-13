@@ -117,11 +117,25 @@
   font-size: 14px;
 }
 
-/* The tool card: ivory with the rose rim the brand hangs on -- */
+/* The tool card: ivory with the rose rim the brand hangs on. No hairline
+   outline: the card separates by tone (its own ivory ground) and scale
+   (the rose rim); thin rules stay only for tables and form fields. */
 .ss-tool {
   background: var(--surface);
+  border: 0;
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
+}
+
+/* Same taste rule for the FAQ: the kit's hairline rules above and between
+   the items are gone — the questions separate by space and the summary's
+   weight, not by lines. */
+.ss-faq {
+  border-block-start: 0;
+}
+:where(.ss-faq-item, main details:not([class], .ss-tool details)) {
+  border-block-start: 0;
+  border-block-end: 0;
 }
 .ss-hero-tool .ss-tool {
   animation: ss-settle 0.5s var(--ease) both;
@@ -631,13 +645,14 @@
   }
 }
 
-/* Example control: a quiet text action with its licence line (P47/P53).
-   Sits under the primary action, above the result zone; it never competes
-   with the primary path — underlined text, no fill, no border. */
+/* Example control: a text action with its licence line (P47/P53). Sits
+   under the primary action, above the result zone — underlined text, no
+   fill, no border, but a full 44px touch target so it lands easily on a
+   phone. */
 .ss-example-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 4px 14px;
 }
@@ -646,10 +661,10 @@
   appearance: none;
   background: none;
   border: none;
-  padding: 6px 4px;
-  min-height: 32px;
+  padding: 10px 8px;
+  min-height: 44px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #8e143e;
   text-decoration: underline;
   text-underline-offset: 3px;

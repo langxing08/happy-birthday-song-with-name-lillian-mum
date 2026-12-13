@@ -303,13 +303,42 @@ export default function SongMaker({
   const trimmed = name.trim();
   const stale = Boolean(song) && (song?.name !== trimmed || song?.style !== style);
 
-  // A shared link (?name=…&style=…) opens the tool with the name set.
+  // A shared link (?name=…&style=…) opens the tool with the name set — and
+  // the answer is computed from the visible defaults on load: the song is
+  // rendered silently (no playback) so the first screen already holds a
+  // finished result — lyric sheet, seek, download — before any press. The
+  // primary action stays a play control; editing the name or style marks
+  // that answer stale and the next press rebuilds it.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sharedName = params.get("name");
     const sharedStyle = params.get("style");
     if (sharedName) setName(sharedName.slice(0, 40));
     if (sharedStyle === "classic" || sharedStyle === "funny") setStyle(sharedStyle);
+    const startName = (sharedName ?? initialName).slice(0, 40).trim();
+    const startStyle: SongStyle =
+      sharedStyle === "classic" || sharedStyle === "funny" ? sharedStyle : initialStyle;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const built = await renderSong(startName, startStyle);
+        if (cancelled) {
+          URL.revokeObjectURL(built.url);
+          return;
+        }
+        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+        urlRef.current = built.url;
+        const audio = audioRef.current;
+        if (audio) audio.src = built.url;
+        speechFired.current = false;
+        setSong(built);
+      } catch {
+        /* no Web Audio in this browser: the press still renders on demand */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(
@@ -494,7 +523,9 @@ export default function SongMaker({
           ? "paused"
           : phase === "ended"
             ? "result"
-            : "idle";
+            : song
+              ? "result"
+              : "idle";
   const buttonLabel = nameMissing
     ? t.playNotReady
     : phase === "playing"
