@@ -154,12 +154,27 @@
       "copyContractRef": "copy:033a85096eedff0fae5df7ad753f551fa0cd05dbc1352c236f34910b9e61ea7a",
       "verdict": "not_applicable",
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/funny-birthday-song/",
+      "contentKey": "funny-birthday-song",
+      "role": "guide",
+      "title": "Funny Birthday Song – Make One Free with Any Name",
+      "description": "What makes a birthday song funny, joke ideas for friends, siblings and coworkers, and a free tool to generate a funny birthday song with any name.",
+      "index": true,
+      "navLabel": "Funny Birthday Song",
+      "lastModified": "2026-12-13",
+      "canonical": "/funny-birthday-song/"
     }
   ],
   "nav": [
     {
       "label": "Song Maker",
       "href": "/"
+    },
+    {
+      "label": "Funny Birthday Song",
+      "href": "/funny-birthday-song/"
     }
   ],
   "navGroups": [],
@@ -618,6 +633,10 @@
         {
           "label": "Song Maker",
           "href": "/"
+        },
+        {
+          "label": "Funny Birthday Song",
+          "href": "/funny-birthday-song/"
         }
       ]
     },

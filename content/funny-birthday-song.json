@@ -1,0 +1,92 @@
+{
+  "title": "Funny Birthday Song – Make One Free with Any Name",
+  "description": "What makes a birthday song funny, joke ideas for friends, siblings and coworkers, and a free tool to generate a funny birthday song with any name.",
+  "h1": "Funny Birthday Song: How to Write One (and Generate It Free)",
+  "heroText": "A plain happy birthday is polite; a funny one gets remembered. If the birthday person enjoys a laugh, a song that teases them — gently, with their name sung right in it — lands better than the standard verse ever will. This page shows you what makes a birthday song funny, gives you jokes to steal by recipient, and ends with a free generator that sings any name for you.",
+  "ctas": [
+    {
+      "label": "Make a Funny Birthday Song",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-it-funny",
+      "title": "What Makes a Birthday Song Funny",
+      "body": "Three techniques do almost all the work. Each one keeps the classic melody intact — the humour comes from the words, not a new tune.",
+      "items": [
+        {
+          "title": "Silly rhymes",
+          "body": "Force a rhyme the melody doesn't expect. Instead of \"Happy birthday to you\", try \"Happy birthday, old friend / your quizzes I'll never suspend\" — anything that rhymes with the name or the line before it and gets a groan is doing its job."
+        },
+        {
+          "title": "A playful roast",
+          "body": "Sing a gentle jab where the compliment usually goes: \"Happy birthday, dear Sam / you still can't parallel park, ma'am\". The safest roasts target habits and quirks the person jokes about themselves."
+        },
+        {
+          "title": "An inside joke",
+          "body": "One reference only your group understands — the camping trip that went wrong, the abandoned gym membership — sung in an otherwise normal verse. It tells the person the song was made for them, not for anyone with their name."
+        }
+      ]
+    },
+    {
+      "id": "ideas-by-recipient",
+      "title": "Funny Birthday Song Ideas by Recipient",
+      "body": "Match the material to who's listening. Whatever the recipient, keep every roast affectionate — tease the habits, never the insecurities.",
+      "items": [
+        {
+          "title": "Friends",
+          "body": "Tease their age or their habits: another candle, another year of being \"the responsible one\" while arriving last to everything, another birthday spent promising to call more."
+        },
+        {
+          "title": "Siblings",
+          "body": "You hold the best material there is: childhood embarrassments. The school play, the haunted-house incident, the phase they'd rather forget — sung sweetly, in public, with cake present."
+        },
+        {
+          "title": "Coworkers",
+          "body": "Keep it office-safe: their legendary coffee order, the reply-all incident, the meeting that could've been a message, the years of service framed like a retirement speech."
+        }
+      ]
+    },
+    {
+      "id": "make-it-personal",
+      "title": "How to Make It Personal",
+      "body": "A funny song works because it could only be about one person. Three moves get you there.",
+      "items": [
+        {
+          "title": "Work the name into the rhyme",
+          "body": "Build a line that ends on the name or rhymes with it — \"no truth to the rumour that Kate is late\". Even a clunky rhyme beats a generic \"dear friend\"."
+        },
+        {
+          "title": "Add one or two specific jokes",
+          "body": "Pick your best material and stop. One or two sharp, specific jokes beat five vague ones — the song is still \"Happy Birthday\", not a roast special."
+        },
+        {
+          "title": "Keep the classic melody underneath",
+          "body": "Sing your new words to the tune everyone knows. Familiar melody plus unfamiliar words is the joke; a new tune just makes it hard to join in."
+        }
+      ]
+    },
+    {
+      "id": "make-it-free",
+      "title": "Make One Free in Seconds",
+      "body": "You don't need to write the whole song yourself. The generator on our homepage turns your name into a sung birthday song right in your browser — no install, no sign-up. Enter any name, hear it sung in seconds, then download the audio or share it straight with the birthday person. Drop your funniest custom verse under the melody yourself, and you have a personalised joke with a professional chorus."
+    },
+    {
+      "id": "etiquette",
+      "title": "A Quick Word on Etiquette",
+      "body": "Match the jokes to the room. What kills at a friend's kitchen party can fall flat sung over office cake — keep workplace songs gentle, save the childhood stories for family, and always make it clear the teasing comes from affection. If the person laughs loudest at their own roast, you wrote it right."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I generate a song for a name the tool has never heard of?",
+      "answer": "Yes — the generator works with any name you type, including unusual spellings and nicknames."
+    },
+    {
+      "question": "Do I need an app or an account to use it?",
+      "answer": "No. It runs in your browser: enter a name, listen in seconds, then download or share — nothing to install and no sign-up."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-13 · Before writing any code, present the plan in chat and wait for the owner's explicit confirmation this turn. Do not queue or start implementation until they say go. — owner's words: "先不着急写代码，先跟我沟通方案" — why: The owner twice asked to approve the plan before implementation starts; work must not be queued ahead of that confirmation. (from dijiang:turn_2fdfed66a5924a999b1f)
 
 ## Never do
 _(none yet)_

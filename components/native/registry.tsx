@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import FunnyBirthdaySongPage from "./FunnyBirthdaySongPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -24,6 +25,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/funny-birthday-song/": FunnyBirthdaySongPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };
