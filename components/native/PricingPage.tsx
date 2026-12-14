@@ -38,12 +38,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // The site launches free first: the tool runs entirely in the visitor's
-  // browser, no account and nothing to buy today. The paid cards stay as
-  // real, priced plans with a "Coming soon" note instead of a checkout
-  // control — no /api/pay/checkout link is rendered while payments are off.
-  const checkout = (_planId: string, _label: string): ReactNode => (
-    <span className="ss-note ss-plan-coming-soon">Coming soon</span>
+  // Every paid plan carries its own checkout link straight to that tier's
+  // hosted checkout — pro, pro-annual and pack alike; each card is one
+  // tier with one price, so one link per card buys it. The same place
+  // also hands a paying visitor the billing portal, where they manage or
+  // cancel the subscription.
+  const checkout = (planId: string, label: string): ReactNode => (
+    <a
+      className="ss-primary"
+      href={`/api/pay/checkout?plan=${planId}`}
+      data-shipsite-checkout=""
+      data-product={planId}
+    >
+      {label}
+    </a>
   );
 
   const body: ReactNode[] = [];
@@ -89,6 +97,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               action={checkout("pro-annual", t.planYearlyAction)}
             />
           </Plans>
+          <p className="ss-note ss-billing-portal">
+            Already paying?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your plan</a>{" "}
+            in the billing portal — cancelling stops the next charge and keeps your credits to the end of the period.
+          </p>
         </Section>,
       );
       return;
