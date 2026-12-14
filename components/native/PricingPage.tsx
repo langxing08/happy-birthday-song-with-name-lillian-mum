@@ -38,23 +38,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // The contract's entry offer — the pack ($3.99, credits that never
-  // expire) — is the first paid card and its button goes straight to the
-  // pack's checkout; Pro (the highlighted tier) is the featured comparison
-  // beside it. The kit's .ss-primary styles an anchor as the same solid
-  // button, and .ss-plan-checkout spreads it across the card.
-  const checkout = (planId: string, label: string): ReactNode => (
-    <a
-      className="ss-primary ss-plan-checkout"
-      href={`/api/pay/checkout?plan=${planId}`}
-      data-shipsite-checkout=""
-      data-product={planId}
-      data-shipsite-cta=""
-      data-shipsite-moment="page"
-      data-shipsite-offer={planId}
-    >
-      {label}
-    </a>
+  // The site launches free first: the tool runs entirely in the visitor's
+  // browser, no account and nothing to buy today. The paid cards stay as
+  // real, priced plans with a "Coming soon" note instead of a checkout
+  // control — no /api/pay/checkout link is rendered while payments are off.
+  const checkout = (_planId: string, _label: string): ReactNode => (
+    <span className="ss-note ss-plan-coming-soon">Coming soon</span>
   );
 
   const body: ReactNode[] = [];
