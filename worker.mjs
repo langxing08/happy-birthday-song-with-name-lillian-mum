@@ -22,7 +22,7 @@
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
-import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payStatus } from "./backend/pay.mjs";
+import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus } from "./backend/pay.mjs";
 import { generateLyrics, generateHistory } from "./backend/generate.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -192,6 +192,7 @@ export default {
     if (pathname === "/api/pay/return") return payReturn(request, env);
     if (pathname === "/api/pay/webhook") return payWebhook(request, env);
     if (pathname === "/api/pay/portal") return payPortal(request, env);
+    if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
     if (pathname === "/api/generate/lyrics") return generateLyrics(request, env);
     if (pathname === "/api/generate/history") return generateHistory(request, env);

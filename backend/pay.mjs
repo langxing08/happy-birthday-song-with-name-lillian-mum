@@ -490,6 +490,49 @@ export async function payPortal(request, env) {
   }
 }
 
+// POST /api/pay/restore — put a purchase made on another device or as a
+// guest back onto the signed-in account. The caller must be signed in: the
+// match runs server-side against a verified Google identity — either the
+// account identity the checkout carried or the buyer email Waffo reported
+// on the paid order. Only webhook-marked active orders count, and nothing
+// is granted from a return URL (payReturn only names a buyer cookie).
+export async function payRestore(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const session = await sessionAccount(request, env).catch(() => null);
+  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!env.DB) return json({ error: "payment_not_connected" }, 503);
+  const identity = `acct:${session.account_id}`;
+  let orders = null;
+  try {
+    orders = await env.DB.prepare(
+      "SELECT id, tier_id, metadata FROM shipsite_orders WHERE status = 'active' AND (LOWER(email) = LOWER(?) OR metadata LIKE ?) ORDER BY updated_at DESC LIMIT 20"
+    )
+      .bind(session.email || "", `%"buyer_identity":"${identity}"%`)
+      .all();
+  } catch {
+    return json({ ok: true, restored: [] });
+  }
+  const restored = [];
+  for (const order of orders?.results || []) {
+    // entitlement()'s own mapping: an unknown tier id is the legacy unlock.
+    const tierId = TIERS[order.tier_id] ? order.tier_id : UNLOCK_TIER;
+    let meta = null;
+    try { meta = order.metadata ? JSON.parse(order.metadata) : null; } catch {}
+    if (!meta || meta.buyer_identity !== identity) {
+      // A guest purchase under the same verified email: adopt it onto the
+      // account, so the grant and the customer portal follow the identity.
+      try {
+        await env.DB.prepare("UPDATE shipsite_orders SET metadata = ?, updated_at = ? WHERE id = ?")
+          .bind(JSON.stringify({ ...(meta || {}), buyer_identity: identity }), new Date().toISOString(), order.id)
+          .run();
+      } catch { /* the email match itself still grants below */ }
+    }
+    await grantToBuyer(env, order.id, tierId);
+    if (!restored.includes(tierId)) restored.push(tierId);
+  }
+  return json({ ok: true, restored });
+}
+
 // POST /api/pay/webhook — Waffo posts purchase/refund events here, signed
 // with the X-Waffo-Signature header (t=…,v1=…). Verified events are applied
 // once (event ids kept in shipsite_applied_events); anything unverifiable

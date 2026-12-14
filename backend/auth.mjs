@@ -48,6 +48,14 @@ function sessionCookie(value, maxAge) {
   return `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
 
+const HINT_COOKIE = "shipsite_session_hint";
+
+// Readable marker so the page's account area knows a session may exist and
+// asks /api/auth/me; ss_session itself stays HttpOnly.
+function hintCookie(maxAge) {
+  return `${HINT_COOKIE}=1; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+}
+
 async function hmacHex(text, secret) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text));
@@ -73,7 +81,7 @@ export async function authConfig(request, env) {
 export async function authStart(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const back = keptPath(url.searchParams.get("from") || url.searchParams.get("return") || "/", origin) || "/";
+  const back = keptPath(url.searchParams.get("from") || url.searchParams.get("return") || url.searchParams.get("returnTo") || "/", origin) || "/";
   if (!googleReady(env)) {
     if (isBrowserNavigation(request)) {
       const target = new URL(back, origin);
@@ -159,9 +167,9 @@ export async function authCallback(request, env) {
   if (browser) {
     const target = new URL(back, url.origin);
     target.searchParams.set("signed_in", "1");
-    return new Response(null, { status: 302, headers: { location: target.toString(), "set-cookie": sessionCookie(sessionId, SESSION_MAX_AGE) } });
+    return new Response(null, { status: 302, headers: { location: target.toString(), "set-cookie": [sessionCookie(sessionId, SESSION_MAX_AGE), hintCookie(SESSION_MAX_AGE)] } });
   }
-  return json({ account_id: String(claims.sub), email: String(claims.email) }, 200, { "set-cookie": sessionCookie(sessionId, SESSION_MAX_AGE) });
+  return json({ account_id: String(claims.sub), email: String(claims.email) }, 200, { "set-cookie": [sessionCookie(sessionId, SESSION_MAX_AGE), hintCookie(SESSION_MAX_AGE)] });
 }
 
 // The caller's session row from the ss_session cookie, or null. Shared with
@@ -185,11 +193,24 @@ export async function authMe(request, env) {
   try {
     session = await sessionAccount(request, env);
   } catch {
-    // A database hiccup must not 500 a status check: signed_out is the honest answer.
+    // A database hiccup must not 500 a status check: signed-out is the honest answer.
     session = null;
   }
-  if (!isBrowserNavigation(request)) return json({ error: "auth_required" }, 401);
-  return json({ signed_in: session ? true : false, email: session?.email ?? null });
+  if (!session) {
+    // 401 however the caller asks: the account area clears its readable hint
+    // cookie on it instead of re-asking on every later page load.
+    return json({ error: "auth_required", signed_in: false, email: null }, 401);
+  }
+  // The tier of the caller's newest active paid order, so the header shows the
+  // real plan (the same server-side match /api/pay/restore grants by).
+  let plan = "free";
+  try {
+    const row = await env.DB.prepare("SELECT tier_id FROM shipsite_orders WHERE status = 'active' AND (LOWER(email) = LOWER(?) OR metadata LIKE ?) ORDER BY updated_at DESC LIMIT 1")
+      .bind(session.email || "", `%"buyer_identity":"acct:${String(session.account_id)}"%`)
+      .first();
+    if (row?.tier_id) plan = String(row.tier_id);
+  } catch { /* the session itself still answers */ }
+  return json({ signedIn: true, user: { email: session.email, name: null, picture: null }, plan, subscription: plan !== "free" });
 }
 
 // POST /api/auth/logout — ends the session.
@@ -200,5 +221,11 @@ export async function authLogout(request, env) {
       await env.DB.prepare("DELETE FROM sessions WHERE session_id = ?").bind(sessionId).run();
     } catch { /* the cookie is cleared either way */ }
   }
-  return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
+  const clear = [sessionCookie("", 0), hintCookie(0)];
+  // A browser navigation (a form post or link, no fetch marker) goes home
+  // instead of leaving a raw {"ok":true} page on screen; a fetch keeps JSON.
+  if (isBrowserNavigation(request)) {
+    return new Response(null, { status: 303, headers: { location: new URL("/", new URL(request.url).origin).toString(), "set-cookie": clear } });
+  }
+  return json({ ok: true }, 200, { "set-cookie": clear });
 }

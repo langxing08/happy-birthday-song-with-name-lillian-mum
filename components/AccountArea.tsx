@@ -117,6 +117,11 @@ export type AccountAreaLabels = {
   upgrade: string;
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
+  /** A guest's way back to a purchase: shown signed out beside Sign in, and in the menu signed in. */
+  restore: string;
+  restoring: string;
+  restored: (tiers: string) => string;
+  noPurchase: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
 };
@@ -124,6 +129,8 @@ export type AccountAreaLabels = {
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
+  restore: "Restore purchase", restoring: "Restoring…",
+  restored: (tiers) => `Purchase restored: ${tiers}`, noPurchase: "No purchase found for this account.",
 };
 
 export type AccountAreaProps = {
@@ -148,6 +155,8 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
+  restoreLink: { display: "inline-flex", alignItems: "center", padding: "4px 2px", color: "var(--text-muted, inherit)", font: "inherit", fontSize: "0.875rem", textDecoration: "underline", cursor: "pointer", whiteSpace: "nowrap" },
+  restoreNote: { margin: 0, maxWidth: "260px", fontSize: "0.8125rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
 };
 
 /** The name a signed-in visitor is shown by: their name, else their email before the @. */
@@ -189,15 +198,43 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
+  // Restore a purchase made as a guest: the Worker matches the verified
+  // Google identity (or its email) to the webhook-marked paid order
+  // server-side — nothing is ever granted from a return URL.
+  const [restoreNote, setRestoreNote] = useState("");
+  const autoRestored = useRef(false);
+  const runRestore = useCallback(async () => {
+    setRestoreNote(words.restoring);
+    try {
+      const response = await fetch("/api/pay/restore", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch", accept: "application/json" } });
+      const body = await response.json().catch(() => null);
+      const tiers = Array.isArray(body?.restored) ? body.restored.filter((t): t is string => typeof t === "string").join(", ") : "";
+      setRestoreNote(response.ok && tiers ? words.restored(tiers) : words.noPurchase);
+    } catch {
+      setRestoreNote(words.noPurchase);
+    }
+  }, [words]);
+  useEffect(() => {
+    if (account.status !== "signed-in" || autoRestored.current) return;
+    if (!new URLSearchParams(window.location.search).get("restore")) return;
+    // The sign-in came back with ?restore=1 (Restore purchase was pressed
+    // signed out): ask the server once for this account's entitlements.
+    autoRestored.current = true;
+    void runRestore();
+  }, [account.status, runRestore]);
+
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
-      </div>
-    );
+        ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+        : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+      {/* A guest sale is restored from any page, Google ready or not: the link
+          leads to the verified-identity sign-in and back with ?restore=1. */}
+      <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here.includes("restore=") ? here : `${here}${here.includes("?") ? "&" : "?"}restore=1`)}`} data-shipsite-restore-purchase="true" style={look.restoreLink}>{words.restore}</a>
+    </div>
+  );
   }
 
   const { user, plan, subscription } = account;
@@ -208,6 +245,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      <button type="button" data-shipsite-restore-purchase="true" onClick={() => void runRestore()} style={look.item}>{words.restore}</button>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
@@ -215,6 +253,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
+        {restoreNote ? <span role="status" style={look.restoreNote}>{restoreNote}</span> : null}
         {items}
       </div>
     );
@@ -225,6 +264,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>
       </button>
+      {restoreNote ? <span role="status" style={look.restoreNote}>{restoreNote}</span> : null}
       {open ? <div id={menuId} style={look.menu}>{items}</div> : null}
     </div>
   );
