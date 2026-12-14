@@ -808,8 +808,8 @@
     "privacyNote": "Everything runs in the visitor's browser with Web Audio and the browser speech engine; nothing the visitor types is sent to any server."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "1e3ef4737b5c3a86a6f066ef7615d9d83751c5c86e75fd0c65f917e650d1dbab",

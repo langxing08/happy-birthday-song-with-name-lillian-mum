@@ -21,6 +21,9 @@
 // observable.
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
+import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
+import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payStatus } from "./backend/pay.mjs";
+import { renderCreate, renderGet, renderAudio } from "./backend/renders.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -175,6 +178,26 @@ export default {
     // The page kit's telemetry (aggregate funnel events into D1
     // shipsite_events). POST only; a visitor who opens it lands on the site.
     if (new URL(request.url).pathname === "/api/_site/events") return handleEvents(request, env);
+    // Accounts (Google sign-in) and the paid tiers' routes, the backend
+    // contract's surface. Each handler answers its own honest error while
+    // the owner's keys or database are not there yet.
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/auth/config") return authConfig(request, env);
+    if (pathname === "/api/auth/google/start") return authStart(request, env);
+    if (pathname === "/api/auth/google/callback") return authCallback(request, env);
+    if (pathname === "/api/auth/me") return authMe(request, env);
+    if (pathname === "/api/auth/logout") return authLogout(request, env);
+    if (pathname === "/api/pay/plan") return payPlan(request, env);
+    if (pathname === "/api/pay/checkout") return payCheckout(request, env);
+    if (pathname === "/api/pay/return") return payReturn(request, env);
+    if (pathname === "/api/pay/webhook") return payWebhook(request, env);
+    if (pathname === "/api/pay/portal") return payPortal(request, env);
+    if (pathname === "/api/pay/status") return payStatus(request, env);
+    if (pathname === "/api/renders") return renderCreate(request, env);
+    const renderMatch = pathname.match(/^\/api\/renders\/([A-Za-z0-9_-]+)(\/audio)?$/);
+    if (renderMatch) {
+      return renderMatch[2] ? renderAudio(request, env, renderMatch[1]) : renderGet(request, env, renderMatch[1]);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

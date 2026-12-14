@@ -1,8 +1,8 @@
 "use client";
 
 // The site's shared chrome: the header and footer every page renders.
-// Look is this site's (ivory paper, rose accent, the candle mark); the
-// geometry is the layout kit's (components/Layout.tsx Header/Footer),
+// Look is this site's (deep berry ground, candle-gold accent, the candle
+// mark); the geometry is the layout kit's (components/Layout.tsx Header/Footer),
 // which also mounts the site's event watcher on every page.
 
 import { usePathname } from "next/navigation";
@@ -16,14 +16,14 @@ export function CandleMark() {
     <svg width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden="true">
       <path
         d="M15 1.5C18.6 6.2 21.2 9.4 21.2 13a6.2 6.2 0 0 1-12.4 0c0-3.6 2.6-6.8 6.2-11.5Z"
-        fill="var(--flame, #e8a013)"
+        fill="var(--flame, #ffb347)"
       />
       <path
         d="M15 8.8c1.7 2.3 2.7 3.8 2.7 5.6a2.7 2.7 0 1 1-5.4 0c0-1.8 1-3.3 2.7-5.6Z"
-        fill="var(--flame-core, #ffd9a8)"
+        fill="var(--flame-core, #ffe29a)"
       />
-      <rect x="9" y="21.5" width="12" height="11" rx="3.5" fill="var(--surface, #ffffff)" stroke="var(--control-line, #8a6f5f)" strokeWidth="2" />
-      <rect x="11.4" y="25" width="7.2" height="2.8" rx="1.4" fill="var(--accent, #c2255c)" opacity="0.85" />
+      <rect x="9" y="21.5" width="12" height="11" rx="3.5" fill="var(--text, #fff2ec)" stroke="var(--control-line, #c99bb1)" strokeWidth="2" />
+      <rect x="11.4" y="25" width="7.2" height="2.8" rx="1.4" fill="var(--secondary, #ff5c8a)" opacity="0.85" />
     </svg>
   );
 }

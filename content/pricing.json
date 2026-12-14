@@ -57,6 +57,7 @@
               "Where the song is made",
               "Your device",
               "Our studio",
+              "Our studio",
               "Our studio"
             ],
             "status": "working"
@@ -65,6 +66,7 @@
             "cells": [
               "Voice",
               "Your browser's voice",
+              "Studio-quality sung voice",
               "Studio-quality sung voice",
               "Studio-quality sung voice"
             ],
@@ -75,7 +77,8 @@
               "Price",
               "$0",
               "$7.99/mo ($3.49 first month)",
-              "$79.99/yr ($6.67/mo)"
+              "$79.99/yr ($6.67/mo)",
+              "$7.99 once"
             ],
             "status": "working"
           },
@@ -84,7 +87,8 @@
               "Studio renders",
               "None included",
               "12 a month",
-              "12 a month"
+              "12 a month",
+              "5 in total"
             ],
             "status": "working"
           },
@@ -93,7 +97,8 @@
               "Renders expire",
               "–",
               "Monthly reset",
-              "Yearly reset"
+              "Yearly reset",
+              "Never"
             ],
             "status": "working"
           }

@@ -1,77 +1,95 @@
-// /funny-birthday-song/ — the funny-birthday-song guide. Pure content in the
-// site's chrome: the same header, footer, Section/Points/Faq kit and palette
-// as the rest of the site. It renders its approved copy as written and hands
-// the reader to the generator on the homepage, which already sings any name.
+// /funny-birthday-song/ — the funny variant's own page. Same tool, same
+// skeleton as home (shared language), but the song card arrives preset to
+// the Funny style with a funny-suiting example name, so a visitor who came
+// for the joke hears it one press earlier. Copy verbatim from
+// content/funny-birthday-song.json; sections render in the content's order
+// and the page ends back at the tool.
 
-import { Faq, inline, Points, Section } from "../Layout";
+import type { ReactNode } from "react";
+import { Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import type { PageContent } from "../../lib/content";
-import type { SiteConfig } from "../../lib/site-config";
+import type { NativeRouteProps } from "./registry";
+import SongMaker from "./SongMaker";
+import { CandlesFigure } from "./CandlesFigure";
 
-type GuideItem = { title?: string; body?: string };
-type GuideSection = { id: string; title?: string; body?: string; items?: GuideItem[] };
-type GuideCta = { label?: string; href?: string; primary?: boolean };
-type GuideContent = {
-  title?: string;
-  h1?: string;
-  heroText?: string;
-  ctas?: GuideCta[];
-  sections?: GuideSection[];
-  faq?: { question?: string; answer?: string }[];
-};
-
-export default function FunnyBirthdaySongPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+export default function FunnyBirthdaySongPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const doc = content as unknown as GuideContent;
-  const primaryCta = (doc.ctas ?? []).find((cta) => cta.primary) ?? (doc.ctas ?? [])[0];
+  const ctas = content.ctas ?? [];
+  const updated = (content as { schema?: { dateModified?: string } }).schema?.dateModified;
+  const faq = content.faq ?? [];
+
+  // Sections render in the content array's order. Steps become the numbered
+  // steps, items become points with the candle figure beside them, the faq
+  // section carries the page's FAQ items, and the remaining (last) section
+  // is the closing band with the content's own call-to-action links.
+  const body: ReactNode[] = [];
+  let closingNode: ReactNode = null;
+  content.sections.forEach((section) => {
+    if (section.steps) {
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <ol className="ss-steps">
+            {section.steps.map((step, index) => (
+              <li key={step.title}>
+                <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{inline(step.body)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>,
+      );
+      return;
+    }
+    if (section.items) {
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<CandlesFigure />}>
+          <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+        </Section>,
+      );
+      return;
+    }
+    if (section.id === "faq") {
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {faq.length ? <Faq items={faq} /> : null}
+        </Section>,
+      );
+      return;
+    }
+    closingNode = (
+      <Section key={section.id} id={section.id} className="ss-closing" band title={section.title} lead={section.body}>
+        <div className="ss-closing-action">
+          {ctas.map((cta) => (
+            <a
+              key={cta.href}
+              className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+              href={cta.href}
+            >
+              {cta.label}
+            </a>
+          ))}
+        </div>
+      </Section>
+    );
+  });
+
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <article className="ss-doc">
-          <Section
-            id="opening"
-            title={doc.h1 ?? doc.title}
-            level={1}
-            lead={doc.heroText || undefined}
-          >
-            {primaryCta?.label ? (
-              <p className="ss-doc-cta">
-                <a className="ss-button" href={primaryCta.href ?? "/"}>
-                  {primaryCta.label}
-                </a>
-              </p>
-            ) : null}
-          </Section>
-          {(doc.sections ?? []).map((section) => (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.items?.length ? (
-                <Points
-                  items={section.items.map((item, index) => ({
-                    key: item.title ?? String(index),
-                    title: item.title,
-                    text: item.body ? inline(item.body) : undefined,
-                  }))}
-                />
-              ) : null}
-            </Section>
-          ))}
-          {doc.faq?.length ? (
-            <Section id="faq" title={t.faqTitle}>
-              <Faq
-                items={doc.faq.map((entry, index) => ({
-                  key: entry.question ?? String(index),
-                  question: entry.question,
-                  answer: entry.answer ? inline(entry.answer) : undefined,
-                }))}
-              />
-            </Section>
-          ) : null}
-          <p className="ss-doc-back">
-            <a href="/">{t.backToTool}</a>
+        <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
+          <SongMaker uiStrings={t} initialName="Uncle Ray" initialStyle="funny" />
+        </HeroTool>
+        {updated ? (
+          <p className="ss-doc-updated ss-home-updated">
+            {t.legalUpdated} <time dateTime={updated}>{updated}</time>
           </p>
-        </article>
+        ) : null}
+        <article>{body}{closingNode}</article>
       </main>
       <SiteFooter config={config} />
     </>

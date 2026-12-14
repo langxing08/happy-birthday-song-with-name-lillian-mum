@@ -3,7 +3,7 @@
 // D1 for the owner's Studio inbox, with a per-IP burst limit. No email, no
 // captcha, no third party.
 
-const RATE_WINDOW_MINUTES = 10;
+const RATE_WINDOW_MINUTES = 60;
 const RATE_MAX_PER_WINDOW = 5;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

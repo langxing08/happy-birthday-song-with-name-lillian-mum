@@ -12,8 +12,12 @@ import type { ChangeEvent, ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
+import { LimitCard, OfferCard } from "../Paywall";
 
 type SongStyle = "classic" | "funny";
+type LanguageCode = "en" | "es" | "fr" | "de" | "hi" | "zh";
+const LANGUAGES: readonly LanguageCode[] = ["en", "es", "fr", "de", "hi", "zh"];
+const LANG_TAGS: Record<LanguageCode, string> = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", hi: "hi-IN", zh: "zh-CN" };
 type Note = readonly [frequency: number, beats: number];
 
 type BuiltSong = {
@@ -25,6 +29,11 @@ type BuiltSong = {
   speechAt: number;
   name: string;
   style: SongStyle;
+  language: LanguageCode;
+  /** The rendered PCM, kept for the MP3 encode on download. Studio songs
+   * arrive already encoded and carry none. */
+  buffer?: AudioBuffer;
+  source?: "browser" | "studio";
 };
 
 type Phase = "idle" | "working" | "playing" | "paused" | "ended";
@@ -42,7 +51,7 @@ type Syl = { vowel: "a" | "e" | "i" | "o" | "u" };
 
 /** Split a name into sung syllables (vowel groups; at most six notes). */
 function syllabify(raw: string): Syl[] {
-  const lower = raw.toLowerCase().replace(/[^a-z\s'-]/g, " ");
+  const lower = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s'-]/g, " ");
   const out: Syl[] = [];
   const re = /[bcdfghjklmnpqrstvwxz]*[aeiouy]+/g;
   let match: RegExpExecArray | null;
@@ -51,7 +60,17 @@ function syllabify(raw: string): Syl[] {
     out.push({ vowel: vowel as Syl["vowel"] });
     if (out.length >= 6) break;
   }
-  if (!out.length) out.push({ vowel: "a" });
+  if (!out.length) {
+    // No latin syllables (a name in Hindi or Chinese script): map the first
+    // characters to vowels deterministically, so the name still sings with
+    // more than one note instead of one flat vowel.
+    const vowels: Syl["vowel"][] = ["a", "e", "i", "o", "u"];
+    raw.trim().slice(0, 6).split("").forEach((char, index) => {
+      const code = char.codePointAt(0) ?? index;
+      out.push({ vowel: vowels[(code + index) % 5] as Syl["vowel"] });
+    });
+    if (!out.length) out.push({ vowel: "a" });
+  }
   return out;
 }
 
@@ -162,8 +181,34 @@ function bufferToWav(buffer: AudioBuffer): Blob {
   return new Blob([view.buffer], { type: "audio/wav" });
 }
 
+/** Encode the rendered song as a real MP3 (128 kbps mono) — the download a
+ * visitor takes away is an MP3 file (the owner's product decision and the
+ * pricing contract's free entitlement). The encoder is small and loads only
+ * when a visitor first asks for MP3, so it costs nothing before that. */
+async function bufferToMp3(buffer: AudioBuffer): Promise<Blob> {
+  type LameEncoder = { encodeBuffer(samples: Int16Array): Int8Array; flush(): Int8Array };
+  type LameModule = { Mp3Encoder: new (channels: number, sampleRate: number, kbps: number) => LameEncoder };
+  const lame = (await import("@breezystack/lamejs")) as unknown as LameModule;
+  const encoder = new lame.Mp3Encoder(1, buffer.sampleRate, 128);
+  const channel = buffer.getChannelData(0);
+  const blockSize = 1152;
+  const chunks: Uint8Array[] = [];
+  for (let offset = 0; offset < channel.length; offset += blockSize) {
+    const size = Math.min(blockSize, channel.length - offset);
+    const pcm = new Int16Array(size);
+    for (let i = 0; i < size; i += 1) {
+      pcm[i] = Math.max(-32768, Math.min(32767, Math.round(channel[offset + i]! * 32767)));
+    }
+    const encoded = encoder.encodeBuffer(pcm);
+    if (encoded.length) chunks.push(new Uint8Array(encoded.buffer, encoded.byteOffset, encoded.byteLength));
+  }
+  const tail = encoder.flush();
+  if (tail.length) chunks.push(new Uint8Array(tail.buffer, tail.byteOffset, tail.byteLength));
+  return new Blob(chunks as BlobPart[], { type: "audio/mpeg" });
+}
+
 /** Render the whole song offline and hand back its WAV and its timeline. */
-async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong> {
+async function renderSong(rawName: string, style: SongStyle, language: LanguageCode): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
   const beat = style === "classic" ? 0.5 : 0.5 / 1.3;
@@ -262,6 +307,9 @@ async function renderSong(rawName: string, style: SongStyle): Promise<BuiltSong>
     speechAt: line3Start,
     name: rawName.trim().slice(0, 40),
     style,
+    language,
+    buffer,
+    source: "browser",
   };
 }
 
@@ -280,19 +328,26 @@ export default function SongMaker({
   uiStrings: t,
   initialName = "Lillian",
   initialStyle = "classic",
+  initialLanguage = "en",
 }: {
   uiStrings: UiStrings;
 
   initialName?: string;
   initialStyle?: SongStyle;
+  initialLanguage?: LanguageCode;
 }) {
   const [name, setName] = useState(initialName);
   const [style, setStyle] = useState<SongStyle>(initialStyle);
+  const [language, setLanguage] = useState<LanguageCode>(initialLanguage);
   const [song, setSong] = useState<BuiltSong | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<ErrorCode | null>(null);
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [mp3Phase, setMp3Phase] = useState<"idle" | "working" | "error">("idle");
+  const [plan, setPlan] = useState<{ tier: string } | null>(null);
+  const [rendersLeft, setRendersLeft] = useState<number | null>(null);
+  const [studioPhase, setStudioPhase] = useState<"idle" | "working" | "limit" | "error" | "notConnected">("idle");
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -312,15 +367,19 @@ export default function SongMaker({
     const params = new URLSearchParams(window.location.search);
     const sharedName = params.get("name");
     const sharedStyle = params.get("style");
+    const sharedLang = params.get("lang");
+    const startLanguage: LanguageCode =
+      sharedLang && (LANGUAGES as readonly string[]).includes(sharedLang) ? (sharedLang as LanguageCode) : initialLanguage;
     if (sharedName) setName(sharedName.slice(0, 40));
     if (sharedStyle === "classic" || sharedStyle === "funny") setStyle(sharedStyle);
+    if (startLanguage !== initialLanguage) setLanguage(startLanguage);
     const startName = (sharedName ?? initialName).slice(0, 40).trim();
     const startStyle: SongStyle =
       sharedStyle === "classic" || sharedStyle === "funny" ? sharedStyle : initialStyle;
     let cancelled = false;
     void (async () => {
       try {
-        const built = await renderSong(startName, startStyle);
+        const built = await renderSong(startName, startStyle, startLanguage);
         if (cancelled) {
           URL.revokeObjectURL(built.url);
           return;
@@ -352,11 +411,39 @@ export default function SongMaker({
     [],
   );
 
-  const speakLine = (who: string) => {
+  // The buyer's plan (free for an anonymous visitor): the probe is safe for
+  // probes and costs one cached GET. It decides whether the tool shows the
+  // studio-render control (a paid entitlement) or the Pro offer card.
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { tier?: unknown } | null) => {
+        if (!live || !data || typeof data.tier !== "string") return;
+        setPlan({ tier: data.tier });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const speakLine = (who: string, code: LanguageCode) => {
     try {
       const synth = window.speechSynthesis;
       if (!synth || synth.speaking) return;
-      const line = new SpeechSynthesisUtterance(`Happy birthday dear ${who}. Happy birthday to you.`);
+      const template =
+        code === "en" ? t.voiceLineEn
+        : code === "es" ? t.voiceLineEs
+        : code === "fr" ? t.voiceLineFr
+        : code === "de" ? t.voiceLineDe
+        : code === "hi" ? t.voiceLineHi
+        : t.voiceLineZh;
+      const line = new SpeechSynthesisUtterance(template.replace("{name}", who));
+      const tag = LANG_TAGS[code];
+      line.lang = tag;
+      const voice = synth.getVoices().find((candidate) => candidate.lang.toLowerCase().startsWith(tag.slice(0, 2)));
+      if (voice) line.voice = voice;
       line.rate = 1;
       line.pitch = 1.05;
       synth.speak(line);
@@ -369,7 +456,7 @@ export default function SongMaker({
     setPhase("working");
     setError(null);
     try {
-      const built = await renderSong(trimmed, style);
+      const built = await renderSong(trimmed, style, language);
       const audio = audioRef.current;
       if (!audio) throw new Error("no-audio-element");
       if (urlRef.current && urlRef.current !== built.url) URL.revokeObjectURL(urlRef.current);
@@ -427,7 +514,7 @@ export default function SongMaker({
       audio.currentTime <= song.speechAt + 1.2
     ) {
       speechFired.current = true;
-      speakLine(song.name);
+      speakLine(song.name, song.language);
     }
   };
 
@@ -447,6 +534,11 @@ export default function SongMaker({
   const onStyleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     if (value === "classic" || value === "funny") setStyle(value);
+  };
+
+  const onLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value;
+    if ((LANGUAGES as readonly string[]).includes(value)) setLanguage(value as LanguageCode);
   };
 
   /** The example control (marked data-shipsite-example): loads the sample
@@ -472,7 +564,7 @@ export default function SongMaker({
 
   const share = async () => {
     const who = song?.name ?? trimmed;
-    const link = `${window.location.origin}/?name=${encodeURIComponent(who || "")}&style=${style}`;
+    const link = `${window.location.origin}/?name=${encodeURIComponent(who || "")}&style=${style}&lang=${language}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: document.title, text: `A happy birthday song for ${who} — make your own:`, url: link });
@@ -488,6 +580,143 @@ export default function SongMaker({
       } catch {
         /* the visitor can copy from the address bar */
       }
+    }
+  };
+
+  // The offers the paywall moments sell (the pricing contract's entry offer
+  // and the 5-pack the contract names at the quota moment).
+  const proOffer = {
+    id: "pro-intro",
+    tierId: "pro",
+    button: t.offerButton,
+    terms: t.offerTerms,
+    href: "/api/pay/checkout?plan=pro",
+  };
+  const packOffer = {
+    id: "pack-5",
+    tierId: "pack-5",
+    button: t.quotaButton,
+    terms: null,
+    href: "/api/pay/checkout?plan=pack-5",
+  };
+
+  // The free download a visitor takes away is a real MP3 (the owner's product
+  // decision and the free tier's stated entitlement): encode the rendered
+  // song on first press, then hand the file to the browser. The WAV stays
+  // alongside for DAWs and lossless edits.
+  const downloadMp3 = async () => {
+    if (!song) return;
+    setMp3Phase("working");
+    try {
+      if (!song.buffer) throw new Error("no-buffer");
+      const blob = await bufferToMp3(song.buffer);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${songFileStem(song.name)}.mp3`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 15000);
+      track("export", { format: "mp3" });
+      setMp3Phase("idle");
+    } catch {
+      setMp3Phase("error");
+      window.setTimeout(() => setMp3Phase("idle"), 4000);
+    }
+  };
+
+  // The paid lane: a studio-voice render of the current name, style and
+  // language, for a signed-in Pro or 5-pack buyer. The server answers 503
+  // while its voice key is missing (the not-connected state), 403 at the
+  // month's quota (the limit card), and otherwise queues a render the client
+  // polls until the MP3 lands and takes the player's place.
+  const paidOnce = useRef(false);
+  const startStudioRender = async () => {
+    if (!trimmed) {
+      setError("name_required");
+      inputRef.current?.focus();
+      return;
+    }
+    setError(null);
+    setStudioPhase("working");
+    if (!paidOnce.current) {
+      paidOnce.current = true;
+      track("first_paid_use", { tool: "song-maker", tier: plan?.tier ?? "" });
+    }
+    track("task_start", { tool: "song-maker", lane: "studio" });
+    try {
+      const res = await fetch("/api/renders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: trimmed, style, language, max_seconds: 60 }),
+      });
+      if (res.status === 503) {
+        setStudioPhase("notConnected");
+        return;
+      }
+      if (res.status === 403) {
+        setStudioPhase("limit");
+        return;
+      }
+      if (!res.ok) {
+        setStudioPhase("error");
+        return;
+      }
+      const created = (await res.json()) as { render_id?: unknown; renders_remaining?: unknown };
+      if (typeof created.render_id !== "string") {
+        setStudioPhase("error");
+        return;
+      }
+      if (typeof created.renders_remaining === "number") setRendersLeft(created.renders_remaining);
+      const deadline = Date.now() + 150000;
+      while (Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+        const poll = await fetch(`/api/renders/${encodeURIComponent(created.render_id)}`);
+        if (!poll.ok) {
+          setStudioPhase("error");
+          return;
+        }
+        const state = (await poll.json()) as { status?: unknown; audio_url?: unknown };
+        if (state.status === "done" && typeof state.audio_url === "string") {
+          const audio = audioRef.current;
+          if (!audio) {
+            setStudioPhase("error");
+            return;
+          }
+          try {
+            window.speechSynthesis?.cancel();
+          } catch {
+            /* nothing speaking */
+          }
+          audio.pause();
+          audio.src = state.audio_url;
+          audio.currentTime = 0;
+          speechFired.current = true;
+          setSong({
+            url: state.audio_url,
+            duration: 0,
+            thresholds: [],
+            speechAt: 0,
+            name: trimmed,
+            style,
+            language,
+            source: "studio",
+          });
+          await audio.play().catch(() => {});
+          setPhase("playing");
+          setStudioPhase("idle");
+          track("task_complete", { tool: "song-maker", lane: "studio" });
+          return;
+        }
+        if (state.status === "failed") {
+          setStudioPhase("error");
+          return;
+        }
+      }
+      setStudioPhase("error");
+    } catch {
+      setStudioPhase("error");
     }
   };
 
@@ -546,7 +775,13 @@ export default function SongMaker({
 
   return (
     <ToolFrame id="song-maker" label={t.resultTitle} state={rootState} error={error === "render" ? "render" : nameMissing ? "name_required" : undefined}>
-      <div className="ss-song" data-capability="song-maker" data-operation="make-song">
+      <div
+        className="ss-song"
+        data-capability="birthday-song-maker"
+        data-operation="make-song"
+        data-shipsite-plan={plan ? plan.tier : undefined}
+        data-shipsite-remaining={rendersLeft !== null ? String(rendersLeft) : undefined}
+      >
         <Fields>
           <Field label={t.fieldName} htmlFor="song-name">
             <input
@@ -574,6 +809,17 @@ export default function SongMaker({
               <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
                 <option value="classic">{t.styleClassic}</option>
                 <option value="funny">{t.styleFunny}</option>
+              </select>
+            </span>
+          </Field>
+          <Field label={t.fieldLanguage} htmlFor="song-language">
+            <span className="ss-select-wrap">
+              <select id="song-language" data-tool-input="language" className="ss-field-select" value={language} onChange={onLanguageChange}>
+                {LANGUAGES.map((code) => (
+                  <option key={code} value={code}>
+                    {code === "en" ? t.langEn : code === "es" ? t.langEs : code === "fr" ? t.langFr : code === "de" ? t.langDe : code === "hi" ? t.langHi : t.langZh}
+                  </option>
+                ))}
               </select>
             </span>
           </Field>
@@ -650,18 +896,77 @@ export default function SongMaker({
                 </span>
               </div>
               <div className="ss-actions">
-                <a
-                  className="ss-secondary"
-                  href={song.url}
-                  download={`happy-birthday-${songFileStem(song.name)}.wav`}
-                  onClick={() => track("export", { format: "wav" })}
-                >
-                  {t.download}
-                </a>
+                {song.source === "studio" ? (
+                  <a
+                    className="ss-secondary"
+                    href={song.url}
+                    download={`happy-birthday-${songFileStem(song.name)}.mp3`}
+                    onClick={() => track("export", { format: "mp3", source: "studio" })}
+                  >
+                    {t.downloadMp3}
+                  </a>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="ss-secondary"
+                      onClick={downloadMp3}
+                      aria-busy={mp3Phase === "working" || undefined}
+                    >
+                      {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
+                    </button>
+                    <a
+                      className="ss-secondary"
+                      href={song.url}
+                      download={`happy-birthday-${songFileStem(song.name)}.wav`}
+                      onClick={() => track("export", { format: "wav" })}
+                    >
+                      {t.download}
+                    </a>
+                  </>
+                )}
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
+              {plan !== null && plan.tier !== "free" ? (
+                <div className="ss-studio" data-state={studioPhase}>
+                  <button
+                    type="button"
+                    className="ss-secondary"
+                    onClick={startStudioRender}
+                    disabled={studioPhase === "working"}
+                    aria-busy={studioPhase === "working" || undefined}
+                  >
+                    {studioPhase === "working" ? t.studioWorking : t.studioButton}
+                  </button>
+                  {rendersLeft !== null ? (
+                    <span className="ss-note">{t.studioLeft.replace("{n}", String(rendersLeft))}</span>
+                  ) : null}
+                  {studioPhase === "notConnected" ? (
+                    <p className="ss-note" role="status">{t.studioNotConnected}</p>
+                  ) : null}
+                  {studioPhase === "error" ? <p className="ss-error" role="alert">{t.studioError}</p> : null}
+                  {studioPhase === "limit" ? (
+                    <LimitCard
+                      offer={packOffer}
+                      title={t.quotaTitle}
+                      limit={{ free: 0, paid: 5, unit: "studio songs" }}
+                      freeLabel={t.quotaFreeLabel}
+                      paidLabel={t.quotaPaidLabel}
+                      workaround={t.quotaWorkaround}
+                    />
+                  ) : null}
+                </div>
+              ) : song && (plan === null || plan.tier === "free") ? (
+                <OfferCard
+                  moment="result"
+                  offer={proOffer}
+                  title={t.offerTitle}
+                  bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+                  workaround={t.offerWorkaround}
+                />
+              ) : null}
               <p className="ss-note">{t.fileVoiceNote}</p>
             </>
           ) : null}
@@ -683,6 +988,20 @@ export default function SongMaker({
               } catch {
                 /* nothing speaking */
               }
+            }}
+            onLoadedMetadata={() => {
+              const audio = audioRef.current;
+              if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+              setSong((current) => {
+                if (!current || current.source !== "studio" || current.duration > 0) return current;
+                const total = audio.duration;
+                return {
+                  ...current,
+                  duration: total,
+                  speechAt: total * 0.5,
+                  thresholds: [total * 0.02, total * 0.27, total * 0.5, total * 0.77, total * 0.92],
+                };
+              });
             }}
             onTimeUpdate={onTimeUpdate}
           />

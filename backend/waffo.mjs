@@ -85,17 +85,42 @@ export async function waffoPost(env, path, payload) {
 // This site's one store (its id is the WAFFO_STORE_ID var), never the first
 // store the account lists.
 export const STORE_QUERY = {
+  // Waffo's GraphQL has no Store.products field (live probe 2026-12: "Cannot
+  // query field \"products\" on type \"Store\"") — the catalog is the two
+  // top-level listings, both filtered by this store's id.
   query:
-    "query Store($id: ID!) { store(id: $id) { id name slug storeWebhooks { id url testMode } products { id status metadata } } }",
+    "query StoreCatalog($storeId: String!) { subscriptionProducts(storeId: $storeId) { id status metadata } onetimeProducts(storeId: $storeId) { id status metadata } }",
 };
 
 // Find this site's product for a tier: tagged shipsite_project_id (this
 // project) and shipsite_tier_id (the tier), never another site's product.
-export function pickProduct(storeData, projectId, tierId) {
-  const products = storeData?.data?.store?.products ?? [];
-  const match = products.find(
-    (p) =>
-      p?.metadata?.shipsite_project_id === projectId && p?.metadata?.shipsite_tier_id === tierId
-  );
+// Waffo stores metadata as a JSON string — parse before matching.
+function metaOf(p) {
+  let meta = p?.metadata;
+  if (typeof meta === "string") {
+    try {
+      meta = JSON.parse(meta);
+    } catch {
+      meta = {};
+    }
+  }
+  return meta ?? {};
+}
+
+export function pickProduct(catalog, projectId, tierId) {
+  // Accepts either shape: the top-level listings ({ subscriptionProducts,
+  // onetimeProducts }) or a legacy { data: { store: { products } } }.
+  const products = [
+    ...(Array.isArray(catalog?.subscriptionProducts) ? catalog.subscriptionProducts : []),
+    ...(Array.isArray(catalog?.onetimeProducts) ? catalog.onetimeProducts : []),
+    ...(Array.isArray(catalog?.data?.store?.products) ? catalog.data.store.products : []),
+  ];
+  const match = products
+    .filter((p) => String(p?.status ?? "").toLowerCase() === "active")
+    .concat(products.filter((p) => String(p?.status ?? "").toLowerCase() !== "active"))
+    .find(
+      (p) =>
+        metaOf(p)?.shipsite_project_id === projectId && metaOf(p)?.shipsite_tier_id === tierId
+    );
   return match ? match.id : null;
 }

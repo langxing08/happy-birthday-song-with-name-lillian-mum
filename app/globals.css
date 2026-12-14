@@ -3,27 +3,28 @@
 
 /* ============================================================
    Happy Birthday Song with Name — the site's own look.
-   Warm ivory paper from the candle world: one rose accent,
-   gold flames, ivory cards. Geometry (container, spacing,
+   Deep berry from the candle world: ivory type, one candle-gold
+   accent, party-pink secondary. Geometry (container, spacing,
    type scale, control sizes) stays the layout kit's; this
    sheet carries the palette and the site's own parts.
    ============================================================ */
 
 :root {
-  --background: #fff7ee;
-  --surface: #ffffff;
-  --surface-alt: #ffe9d6;
-  --text: #2a1a22;
-  --text-muted: #6e5a62;
-  --accent: #c2255c;
-  --accent-deep: #a81b4e;
-  --accent-press: #8e143e;
-  --accent-soft: #f9e0e9;
-  --on-accent: #ffffff;
-  --control-line: #8a6f5f;
-  --line: #f0d9c4;
-  --flame: #e8a013;
-  --flame-core: #ffd9a8;
+  --background: #45102F;
+  --surface: #57183C;
+  --surface-alt: #621F44;
+  --text: #FFF2EC;
+  --text-muted: #EFC5B7;
+  --accent: #FFB347;
+  --accent-deep: #FFC25E;
+  --accent-press: #F09A2B;
+  --accent-soft: #6B2B4D;
+  --on-accent: #45102F;
+  --secondary: #FF5C8A;
+  --control-line: #C99BB1;
+  --line: #7A3357;
+  --flame: #FFB347;
+  --flame-core: #FFE29A;
   --radius: 14px;
   --radius-small: 10px;
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
@@ -61,7 +62,7 @@
 }
 .ss-header .ss-brand {
   color: var(--text);
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 17px;
   line-height: 1.15;
@@ -92,7 +93,7 @@
   background: var(--surface);
 }
 .ss-footer .ss-footer-col h3 {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 16px;
   color: var(--text);
@@ -168,6 +169,32 @@
   opacity: 0.65;
 }
 
+/* Fields share one family — a deeper well fill and a control-line edge,
+   so the name box and both selects read as operable controls, not text.
+   Hover answers with both fill and edge moving (not a 1px tone alone). */
+.ss-field-input,
+.ss-field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-small);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.ss-field-input:hover,
+.ss-field-select:hover {
+  border-color: var(--text-muted);
+  background: #4A1334;
+}
+.ss-field-select { cursor: pointer; }
+.ss-field-input[aria-invalid="true"] { border-color: var(--secondary); }
+
 /* Select keeps the design's own caret (no browser chrome,
    no data-URL arrow): a wrapper triangle drawn in CSS. */
 .ss-select-wrap {
@@ -198,7 +225,7 @@
    the strongest thing in the tool; its parts separate by tone and
    space, never by hairlines. */
 .ss-result-zone {
-  background: #fff8ef;
+  background: #4A1334;
   border-radius: var(--radius-small);
   padding: var(--space-s);
   display: grid;
@@ -244,7 +271,7 @@
 .ss-wick {
   width: 2px;
   height: 5px;
-  background: #5a4632;
+  background: var(--control-line);
   border-radius: 1px;
 }
 .ss-stick {
@@ -272,7 +299,7 @@
 }
 
 .ss-lyric {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: clamp(22px, 2.9vw, 27px);
   line-height: 1.25;
@@ -294,7 +321,7 @@
 }
 .ss-verse {
   margin: 0;
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 17px;
   line-height: 1.35;
@@ -319,7 +346,7 @@
   margin: 0;
 }
 .ss-error {
-  color: var(--accent-deep);
+  color: var(--secondary);
   font-weight: 700;
   font-size: 15px;
   text-align: center;
@@ -426,14 +453,14 @@
   align-items: start;
 }
 .ss-step-num {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 20px;
   line-height: 1.3;
   color: var(--accent);
 }
 .ss-steps h3 {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 18px;
   margin: 0 0 4px;
@@ -533,7 +560,7 @@
   gap: 12px;
 }
 .ss-contact-card h2 {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 21px;
   line-height: 1.25;
@@ -601,7 +628,7 @@
   gap: 32px;
 }
 .ss-contact-topic h2 {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 22px;
   line-height: 1.3;
@@ -625,7 +652,7 @@
   padding: 14px 16px;
 }
 .ss-contact-points h3 {
-  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 16px;
   line-height: 1.35;
@@ -671,27 +698,47 @@
   min-height: 44px;
   font: inherit;
   font-size: 0.95rem;
-  color: #8e143e;
+  color: #ffd9c9;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .ss-example:hover {
-  color: #6e0f30;
+  color: #ffe7da;
 }
 
 .ss-example:active {
-  color: #5a0c27;
+  color: #ffb347;
 }
 
 .ss-example:focus-visible {
-  outline: 2px solid #8e143e;
+  outline: 2px solid #ffd9c9;
   outline-offset: 2px;
 }
 
 .ss-example-credit {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #6b5a50;
+  color: var(--text-muted, #efc5b7);
+}
+
+/* Reading measure: no paragraph runs wider than ~78 characters wherever
+   the frame does not already cap it (contact topics keep their 62ch). */
+main section p,
+main article p {
+  max-width: 78ch;
+}
+
+/* Plan cards separate by tone, not by outline or ring: the kit draws a
+   1px line and the featured card a gold ring; on this ground both read
+   as clutter, so both go and the featured card takes one lighter fill. */
+.ss-plan {
+  border-color: transparent;
+}
+
+.ss-plan[data-featured] {
+  border-color: transparent;
+  box-shadow: none;
+  background: #611d43;
 }
