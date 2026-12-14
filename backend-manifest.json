@@ -42,6 +42,90 @@
         }
       ],
       "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "implementation": "handler",
+      "description": "Payment status on Waffo: { keysBound, mode, project, products, songApi }. mode is test or live by the Worker's SHIPSITE_ENVIRONMENT; keysBound says this Worker holds the keys it charges with; products maps tier ids to Waffo product ids (null when keys are unbound or the store lookup fails); songApi says the real-sung MP3 route (POST /api/song) is wired. Never 5xx: keys unbound answers 200 with keysBound false.",
+      "samples": [
+        {
+          "name": "status",
+          "request": { "method": "GET" }
+        }
+      ],
+      "responseKeys": ["keysBound", "mode", "project", "products", "songApi"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "description": "The caller's plan from the ss_buyer cookie and every tier's limits: { paid, plans, plan, limits, used } (plus status when ?session_id= is given). The site's numbers, listed per tier under plans. Never 5xx.",
+      "samples": [
+        {
+          "name": "plan",
+          "request": { "method": "GET" }
+        }
+      ],
+      "responseKeys": ["paid", "plans", "plan", "limits", "used"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "implementation": "handler",
+      "description": "?plan=full-mp3 — a browser navigation goes to Waffo's hosted checkout (302) and returns to GET /api/pay/return; a script caller gets 400 browser_required; an unknown plan 404; keys unbound or no product the browser is sent back to where it pressed buy with ?checkout=unavailable. Never 5xx.",
+      "samples": [
+        {
+          "name": "checkout",
+          "request": { "method": "GET", "query": { "plan": "full-mp3" } }
+        }
+      ],
+      "responseKeys": ["error"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler",
+      "description": "The buyer lands here from Waffo's checkout: the order is named with an ss_buyer cookie (guest checkout) and the browser is sent back to the page it bought from with ?checkout=success|failed|pending. Never 5xx.",
+      "samples": [
+        {
+          "name": "return",
+          "request": { "method": "GET", "query": { "order": "ord_x" } }
+        }
+      ],
+      "responseKeys": ["error"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "description": "Waffo's purchase/refund events, verified with the X-Waffo-Signature header; applied once (event ids in shipsite_applied_events), grants recorded in shipsite_orders, purchase/refund counted in shipsite_events. A signature with no verify material on this Worker is unverifiable: 200 { ok, accepted, applied:false } and nothing granted; a bad signature 400 invalid_signature. Always 200 on applied or duplicate.",
+      "samples": [
+        {
+          "name": "event",
+          "request": {
+            "method": "POST",
+            "body": { "id": "evt_smoke", "type": "payment.succeeded", "order_id": "ord_smoke" }
+          }
+        }
+      ],
+      "responseKeys": ["ok", "accepted"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/song",
+      "implementation": "handler",
+      "description": "Real sung-song generation through the configured music API (MUSIC_API_BASE_URL + FAL_KEY). Without them: 503 { error: \"api_key_missing\" } and the page keeps its free browser preview — never fake audio. Errors: 400 invalid_json, 400 missing_name, 405 method_not_allowed, 502 upstream_unreachable, 502 upstream_error.",
+      "samples": [
+        {
+          "name": "song request",
+          "request": {
+            "method": "POST",
+            "body": { "name": "Mateo", "style": "classic" }
+          }
+        }
+      ],
+      "responseKeys": ["error"]
     }
   ]
 }

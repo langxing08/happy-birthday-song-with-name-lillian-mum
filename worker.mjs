@@ -21,6 +21,8 @@
 // observable.
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
+import { payStatus, payPlan, payCheckout, payReturn, payWebhook } from "./backend/pay.mjs";
+import { handleSong } from "./backend/song.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -175,6 +177,17 @@ export default {
     // The page kit's telemetry (aggregate funnel events into D1
     // shipsite_events). POST only; a visitor who opens it lands on the site.
     if (new URL(request.url).pathname === "/api/_site/events") return handleEvents(request, env);
+    // The $3.99 full-MP3 unlock (offer B) on Waffo, and the real-sung MP3
+    // lane through the site's configured music API. Each handler answers its
+    // contract sample even when its keys are unbound — never a 5xx on the
+    // contract path.
+    const apiPath = new URL(request.url).pathname;
+    if (apiPath === "/api/pay/status") return payStatus(request, env);
+    if (apiPath === "/api/pay/plan") return payPlan(request, env);
+    if (apiPath === "/api/pay/checkout") return payCheckout(request, env);
+    if (apiPath === "/api/pay/return") return payReturn(request, env);
+    if (apiPath === "/api/pay/webhook") return payWebhook(request, env);
+    if (apiPath === "/api/song") return handleSong(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

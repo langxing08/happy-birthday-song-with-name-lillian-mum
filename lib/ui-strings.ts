@@ -50,6 +50,21 @@ const primary = {
   // Example control (the sample a visitor can load and play)
   exampleButton: "Try an example: Mateo",
   exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
+  // Real-sung MP3 lane and unlock (offer B: free preview, paid full MP3).
+  // Shown only when the Worker's music API is wired; without it the free
+  // browser preview is the whole experience.
+  sungTitle: "A real sung version",
+  sungLead: "This preview is built right in your browser. For $3.99 the full song is really sung with a human voice, and the MP3 download is yours.",
+  sungMake: "Make my real-sung MP3",
+  sungWorking: "Singing it now… this takes about a minute. Keep this tab open.",
+  sungError: "The real-sung version is not available right now. Your free preview above still works.",
+  sungDownload: "Download the MP3",
+  unlockButton: "Unlock the real-sung MP3 download for $3.99",
+  unlockedTitle: "Unlocked",
+  unlockedNote: "Your unlock is confirmed. Make your real-sung MP3 below, then download it.",
+  checkoutSuccess: "Thank you — your unlock is confirmed.",
+  checkoutUnavailable: "Checkout is not set up yet. The free preview stays yours.",
+  checkoutCanceled: "Checkout was canceled. Nothing was charged.",
   // Contact form
   contactFormTitle: "Send a message",
   contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
