@@ -97,6 +97,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://site.example/#app",
         "name": "Happy Birthday Song with Name",
+        "dateModified": "2026-12-14",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "offers": {

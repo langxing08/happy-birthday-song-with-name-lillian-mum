@@ -16,8 +16,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const ctas = content.ctas ?? [];
   // The strategy commits to showing when the page was last checked and
   // refreshed: the date the content was last reviewed, from the page's own
-  // schema, reads next to the tool.
-  const updated = (content as { schema?: { dateModified?: string } }).schema?.dateModified;
+  // schema (top level, or the graph's main entity), reads next to the tool.
+  const schema = (content as {
+    schema?: { dateModified?: string; "@graph"?: Array<{ "@type"?: string | string[]; dateModified?: string }> };
+  }).schema;
+  const updated = schema?.dateModified
+    ?? schema?.["@graph"]?.find((node) => (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).includes("SoftwareApplication"))?.dateModified;
   const faq = content.faq ?? [];
 
   // Sections render in the content array's order. Steps become the numbered
