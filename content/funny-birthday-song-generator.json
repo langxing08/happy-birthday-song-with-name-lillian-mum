@@ -1,0 +1,144 @@
+{
+  "title": "Funny Birthday Song Generator – Free, Sings Any Name",
+  "description": "A free funny birthday song generator that sings any name: silly twists on the tune everyone knows, made in your browser, downloadable as an MP3 in seconds.",
+  "h1": "Funny Birthday Song Generator",
+  "heroText": "This funny birthday song generator takes the tune everyone knows and sings it slightly wrong on purpose — sped up, swung, with your name dragged out in the middle. It is free, needs no sign-up, and makes the whole song on your device, so the result is ready before your friend can ask \"wait, what did you just send me?\". Download the MP3 and let the group chat judge it.",
+  "ctas": [
+    {
+      "label": "Generate a funny song",
+      "href": "/funny-birthday-song-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse funny ideas",
+      "href": "/funny-birthday-song/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the funny version works",
+      "body": "Same four lines, same melody, one big difference: delivery. Here is what the funny preset changes and how to get the best result.",
+      "steps": [
+        {
+          "title": "Type the birthday person's name",
+          "body": "Short names hit hardest — \"Sam\" gets a full drawn-out \"Saaam\" in the middle line. Long names work too; the song simply takes longer to get to the joke."
+        },
+        {
+          "title": "Choose the funny style",
+          "body": "This page opens with the style already set to funny: a faster tempo and a swung rhythm instead of the straight, polite classic. One tap back on the homepage switches to classic if the room calls for it."
+        },
+        {
+          "title": "Play it out loud",
+          "body": "The whole song is generated on your device, so it plays instantly and nothing is uploaded. Play it once for yourself first — the joke is in the timing."
+        },
+        {
+          "title": "Send it",
+          "body": "Download the MP3 and send it with zero explanation. If you want written lines to post alongside it, the [funny birthday songs](/funny-birthday-song/) page keeps a list of verse ideas by recipient."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What the funny version sounds like",
+      "body": "The funny preset does not change the words — it changes how they are sung, which is where most of the laugh lives.",
+      "items": [
+        {
+          "title": "The speed-up",
+          "body": "Classic crawls politely. Funny takes the same melody noticeably faster, so \"happy birthday to you\" arrives twice before anyone expects it, and the name in the middle gets stretched over twice the notes."
+        },
+        {
+          "title": "The swing",
+          "body": "Instead of even, march-like beats, the funny rhythm swings: long-short, long-short. It is the difference between a hymn and a cartoon theme, with identical words."
+        },
+        {
+          "title": "The name spotlight",
+          "body": "\"Dear [name]\" is sung as its own mini-performance — the pause before it, the slide into it, the cheerful rush out of it. Family names, job titles and nicknames all land, and the wrongness is the point."
+        },
+        {
+          "title": "Free name libraries keep it polite",
+          "body": "The long-running free site 1happybirthday.com has its own [funny birthday lyrics page](https://1happybirthday.com/funny-birthday-lyrics.php) of joke verses to read (read 14 Dec 2026); this tool's funny preset puts the joke into the performance itself, and it is free with no cap. Paid per-song AI sites offer a similar \"make it funny\" option [Birthday Song With Name](https://play.google.com/store/apps/details?id=com.birthday.songmaker&hl=en) for a per-song fee (read 14 Dec 2026)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Funny generator questions",
+      "body": "What people ask right after hearing their first funny version."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the funny version free too?",
+      "answer": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. Only the cloud-made songs on the [pricing page](/pricing/) are paid."
+    },
+    {
+      "question": "Does the funny version use different words?",
+      "answer": "No. The lyrics stay the same four lines everyone knows; the funny preset changes tempo and rhythm so the delivery carries the joke. That is also why it stays singable by anyone who knows the tune."
+    },
+    {
+      "question": "Can I use it for a coworker or my boss?",
+      "answer": "Yes, and it is a safe office joke: the words are the standard verse, so the tease comes entirely from the silly delivery. Type a title like \"The Birthday Boss\" and let the swung melody do the roasting."
+    },
+    {
+      "question": "Can I download the funny song?",
+      "answer": "Yes, as an MP3, straight from the page. The file is generated on your device, so you can send it anywhere — chats, stories, or as a ringtone you will regret in a week."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/funny-birthday-song-generator/#app",
+        "name": "Funny Birthday Song Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/funny-birthday-song-generator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the funny version free too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. Only the cloud-made songs are paid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the funny version use different words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The lyrics stay the same four lines everyone knows; the funny preset changes tempo and rhythm so the delivery carries the joke."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for a coworker or my boss?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — the words are the standard verse, so the tease comes entirely from the silly delivery. Type a title like The Birthday Boss and let the swung melody do the roasting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download the funny song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as an MP3, straight from the page. The file is generated on your device, so you can send it anywhere."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,48 +1,34 @@
 {
-  "title": "Privacy Policy – Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles your name, your songs and your data: the free tool runs on your device and nothing is uploaded.",
+  "title": "Privacy Policy | Happy Birthday Song with Name",
+  "description": "How Happy Birthday Song with Name handles the name you type: the free song is made on your device and not uploaded; a paid cloud generation sends your input to the server.",
   "h1": "Privacy Policy",
-  "heroText": "Happy Birthday Song with Name is built so you can make a birthday song without giving anything away. This page explains what the site collects, what it never sees, and how to reach the owner.",
+  "heroText": "This policy explains what the birthday song with name tool handles and keeps. It is short because the free tool keeps almost nothing.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-free-tool-sends",
-      "title": "What the free tool sends",
-      "body": "Nothing. The free personalized birthday song is made on your own device: the tune is synthesised in your browser and your typed name is read aloud by your browser's own speech engine. The name you type and the song it produces are never uploaded to any server."
+      "id": "the-free-song",
+      "title": "The free song stays on your device",
+      "body": "The free version builds the melody and sings the name you typed entirely in your browser. Nothing about it is uploaded: no name, no recording of the result, no mp3 download you save. If you close the page, the song is gone unless you downloaded it yourself."
     },
     {
-      "id": "what-a-paid-cloud-render-sends",
-      "title": "What a paid cloud render sends",
-      "body": "If you buy a plan that includes cloud renders, each render sends the name or title you typed to this site's server so a stronger sung result can be made for you. Only the text you entered is sent. The server keeps render inputs only as long as needed to make and hand over your file."
+      "id": "cloud-generations",
+      "title": "Paid cloud generations",
+      "body": "A cloud generation is different: to make the song on a stronger cloud model, your typed name, the style you chose, and the account email you paid with are sent to this site's server and to the model provider that renders it. Your input is used to produce your personalized birthday song and is not sold or shared for advertising. Ask through the contact page to have stored inputs deleted."
     },
     {
-      "id": "contact-form",
-      "title": "Contact form",
-      "body": "The message form on the contact page goes straight to the site's owner, who runs it alone. Your message and the return address you type are kept so your question can be answered, and for nothing else."
+      "id": "analytics-and-payments",
+      "title": "Analytics and payments",
+      "body": "The site measures pages and tool use with privacy-respecting analytics so the owner knows which styles people pick; these measurements are not linked to the name you typed. Payments run through Stripe; the site never sees your card number. If a generation fails, the request details shown in your account are used to make it right under the [refund policy](/refund/)."
     },
     {
-      "id": "analytics-and-cookies",
-      "title": "Analytics and cookies",
-      "body": "The site uses small analytics tools to see which pages are used and which break. Details of what is stored, and how to switch it off, are on the [Cookie Policy](/cookies/) page."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can use the whole free tool with no account, because there is no account. To ask about data you sent in a message or a cloud render, write through the [contact page](/contact/) and say what you sent and when."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask what is kept about you and ask for it to be deleted. Every request goes through the message form on the contact page, and deletion requests are actioned within a reasonable time. Cookie use is described separately in the cookie notice, and the [terms of use](/terms/) cover the rules for using the songs."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Happy Birthday Song with Name"
-    }
+    "name": "Privacy Policy | Happy Birthday Song with Name"
   }
 }

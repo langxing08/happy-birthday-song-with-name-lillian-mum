@@ -1,38 +1,34 @@
 {
-  "title": "Refund Policy – Happy Birthday Song with Name",
-  "description": "How billing, cancelling and refunds work on Happy Birthday Song with Name, and how to request a refund through the contact page.",
+  "title": "Refund Policy | Happy Birthday Song with Name",
+  "description": "Refunds at Happy Birthday Song with Name: cancel a plan anytime and keep it to the end of the period; a failed cloud generation is refunded or re-credited when reported.",
   "h1": "Refund Policy",
-  "heroText": "Purchases on Happy Birthday Song with Name are processed by Waffo. This page explains what you are charged, how cancelling works, and how to ask for a refund.",
+  "heroText": "Songs are made on the spot, so refunds here follow one rule: if a paid generation does not deliver, you do not pay for it.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-you-can-buy",
-      "title": "What you can buy",
-      "body": "Pro costs $7.99 a month for 12 cloud renders a month, with a first month at $3.49 for new customers, then $7.99/mo. Pro yearly costs $79.99 a year with the same 12 cloud renders a month. 5 Studio Songs costs $7.99 once, for 5 cloud renders that never expire."
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "You can cancel a plan at any time through your account or by writing through the contact page. Cancellation stops the next charge, and you keep your monthly cloud generations until the end of the period you already paid for."
     },
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "You can cancel a subscription any time through the [contact page](/contact/) or your payment provider's receipt. Cancelling stops the next charge; you keep your access, and any monthly cloud renders still unused, to the end of the paid period. Credits in a 5 Studio Songs pack never expire."
+      "id": "failed-generations",
+      "title": "Failed generations",
+      "body": "If a cloud generation fails, or a charge is duplicated or made in error, report it through the message form with the date and the amount. Confirmed cases are refunded or re-credited, whichever you prefer."
     },
     {
-      "id": "requesting-a-refund",
-      "title": "Requesting a refund",
-      "body": "If a purchase went wrong, write through the [contact page](/contact/) and include the email address you paid with, the date of the charge and what went wrong. Refund requests are read by the site's owner and handled honestly, case by case. A cloud render you used is still a render, so refunds are not given for plans already consumed in normal use; a charge made in error or a render that failed on the site's side is refunded."
+      "id": "credit-packs",
+      "title": "One-time credit packs",
+      "body": "A credit pack is charged once and its credits never expire, so there is no subscription to cancel and nothing runs out at month's end. Because the credits stay usable indefinitely, packs are refundable only under the failed-generation rule above."
     },
     {
-      "id": "disputes",
-      "title": "Disputes",
-      "body": "Please write before opening a card dispute: a message gets a faster answer than a dispute does, and it keeps your purchase history in one place."
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Every refund request goes through the contact page form so it reaches the owner directly. Include the email you paid with, the date, and what went wrong; billing messages are answered first. The [terms of use](/terms/) and the [privacy policy](/privacy/) cover the rest of how the site works."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Happy Birthday Song with Name"
-    }
+    "name": "Refund Policy | Happy Birthday Song with Name"
   }
 }

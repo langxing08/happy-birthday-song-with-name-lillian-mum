@@ -1,156 +1,198 @@
 {
-  "title": "Pricing – Free vs Pro | Happy Birthday Song with Name",
-  "description": "The browser birthday song generator is free. Pro adds studio-quality cloud renders with a real sung voice — monthly, yearly or a one-time pack, with a cheaper first month for new customers.",
-  "h1": "Pricing",
-  "heroText": "Every song you make in the browser is free and stays free. The plans below buy the one thing your device cannot do: a studio-quality cloud render with a real sung voice. Pick a plan only when a polished file matters.",
+  "title": "Pricing – Free Generator & AI Personalized Song",
+  "description": "The browser song generator is free. Plans buy cloud-made AI personalized birthday songs: Pro at $7 a month or $70 a year, or a $3.99 credit pack that never expires.",
+  "h1": "Pricing: free songs, paid cloud AI",
+  "heroText": "The browser birthday song — classic or funny, any name — is free for everyone and stays free. The plans below exist for one thing only: songs made in the cloud by a stronger model, for visitors who want more than their own device can produce. Buy only if you want that.",
   "ctas": [
     {
-      "label": "Back to the free tool",
+      "label": "Use the free generator",
       "href": "/",
-      "primary": false
+      "primary": true
     },
     {
-      "label": "Questions first? Contact us",
-      "href": "/contact/",
-      "primary": false
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get the yearly plan",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "",
+      "body": "One free tool, one subscription, one one-time pack. Every paid tier buys the same thing — cloud generations — and differs only in how much, for how long, and at what price.",
       "items": [
         {
-          "title": "Free",
-          "body": "The full browser tool: MP3 downloads, no sign-up, no watermark. Songs are made on your device, so there is no account and nothing to keep track of."
+          "title": "Free — the browser song",
+          "body": "$0. The classic and funny browser songs, any name, play and download, no sign-up, no daily cap. 0 cloud generations — the free tool runs entirely on your device, so there is nothing to run out of."
         },
         {
           "title": "Pro",
-          "body": "A studio-quality cloud render that sings the name with a real sung voice, 12 renders a month. Your first month costs less as a new customer, at the price shown. Cancel anytime."
+          "body": "$7 a month. 500 cloud generations a month made by a stronger cloud model, billed monthly, cancel anytime."
         },
         {
-          "title": "Pro yearly",
-          "body": "The same studio renders, 12 a month, on one yearly bill at the price shown. Works out to less per month than paying monthly."
+          "title": "Pro (yearly)",
+          "body": "$5.83 a month, save 17% — billed $70 yearly. The same 500 cloud generations a month as monthly Pro, paid once a year."
         },
         {
-          "title": "5 Studio Songs",
-          "body": "A one-time pack: 5 studio-quality renders, charged once at the price shown. The songs never expire, so you can spread them over a year of birthdays."
+          "title": "Credit pack",
+          "body": "$3.99 billed once for 120 cloud generations that never expire — no monthly reset to race. The cheapest way to buy exactly enough for a birthday season."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "How the plans differ",
-      "body": "One table, the only rows that change between plans.",
+      "title": "What differs between the plans",
+      "body": "",
       "table": {
-        "caption": "Free browser songs versus paid studio renders",
+        "caption": "The three paid ways to buy cloud generations, side by side",
         "columns": [
           "Free",
           "Pro",
-          "Pro yearly",
-          "5 Studio Songs"
+          "Pro (yearly)",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "Where the song is made",
-              "Your device",
-              "Our studio",
-              "Our studio",
-              "Our studio"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Voice",
-              "Your browser's voice",
-              "Studio-quality sung voice",
-              "Studio-quality sung voice",
-              "Studio-quality sung voice"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
               "Price",
               "$0",
-              "Monthly, cheaper first month",
-              "One yearly bill",
-              "One-time price"
+              "$7 a month",
+              "$70 a year"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "Studio renders",
-              "None included",
-              "12 a month",
-              "12 a month",
-              "5 in total"
+              "Cloud generations",
+              "0",
+              "500 a month",
+              "500 a month"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-generations",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "Renders expire",
-              "–",
-              "Monthly reset",
-              "Yearly reset",
-              "Never"
+              "Credits roll over?",
+              "—",
+              "No, reset each month",
+              "No, reset each month"
             ],
-            "status": "working"
+            "status": "working",
+            "recordKey": "cmp-expiry",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Billing",
+              "None",
+              "Monthly",
+              "Yearly, save 17%"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Try it now",
+              "Regular singers",
+              "A full year of birthdays"
+            ],
+            "status": "working",
+            "recordKey": "cmp-bestfor",
+            "observedAt": "2026-12-14"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, in plain terms."
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout · Cancel anytime. Cloud generations are processed on the site's server when you buy them; the free browser song needs none of this."
     }
   ],
   "faq": [
     {
-      "question": "What is a studio render?",
-      "answer": "A paid render happens on our server with a studio-quality sung voice instead of the voice your browser has. You get a polished file of the same song with the same name in it. Free songs keep working exactly as before; the render is an extra, never a replacement."
+      "question": "How do the cloud generations work?",
+      "answer": "Each cloud generation makes one song with the stronger model on the server instead of your device. Pro gives 500 a month; the credit pack gives 120 that never expire. Unused monthly credits do not roll over — they reset at the start of each billing cycle."
+    },
+    {
+      "question": "What happens when I run out of credits?",
+      "answer": "The tool tells you plainly and points you to a bigger plan, the credit pack, or the free browser song — which always still works, because it runs on your device. Nothing is charged without you choosing it."
     },
     {
       "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime, from your account. You keep your studio renders until the end of the period you have paid for, and nothing bills after that. Your free browser songs are unaffected; nothing bills there."
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your credits until the end of the period you already paid for. With the credit pack there is nothing to cancel — a one-time purchase never renews."
     },
     {
-      "question": "What is the refund policy?",
-      "answer": "If a studio render fails or disappoints you, write through the contact page with the date and amount of the charge, and we refund it or re-render it. The full terms are on the refund policy page."
+      "question": "Do you offer refunds?",
+      "answer": "The [refund policy](/refund/) sets out the terms for each plan. If a cloud song fails to deliver what the plan promised, contact us through the [contact page](/contact/) and it will be made right."
     },
     {
-      "question": "Do the 5 Studio Songs expire?",
-      "answer": "No. The pack is a one-time purchase of 5 renders with no expiry date, so unused songs simply wait for the next birthday on your calendar."
-    },
-    {
-      "question": "Is the free version limited?",
-      "answer": "The free tool has no count, no timer and no sign-up, because it runs on your device rather than our server. Its voice is your browser's speech voice, which sounds plainer than the studio render; that difference is the whole reason the paid plans exist."
+      "question": "Is checkout secure?",
+      "answer": "Payments run through Stripe's hosted checkout; the site never sees or stores your card details. Prices are in US dollars."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Happy Birthday Song with Name – plans",
-        "description": "Free browser birthday song generator with optional studio-quality cloud renders.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Happy Birthday Song with Name"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "0",
-          "highPrice": "79.99",
-          "offerCount": "4"
-        }
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app-pricing",
+        "name": "Happy Birthday Song with Name",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "70",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Credit pack",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          }
+        ]
       }
     ]
   }

@@ -1,101 +1,216 @@
 {
-  "title": "Funny Birthday Song with Name – Free, No Sign-Up, Instant",
-  "description": "Turn the happy birthday song into a funny birthday song with name sung in it. Free, instant, made on your device. Play, download the MP3 or share it.",
-  "h1": "Funny Birthday Song with Name",
-  "heroText": "The same happy birthday song, with a silly twist and the name sung right in it. This funny birthday song with name generator is already set to funny: type the name, press play, and hear it in seconds. Made on your own device, no sign-up, and the MP3 download is free.",
+  "title": "Funny Birthday Songs – Examples & Ideas for Any Name",
+  "description": "Funny birthday song ideas for any name: verse twists for mom, dad, bosses and best friends, plus how to make the browser generator sing them in a silly style.",
+  "h1": "Funny Birthday Songs for Any Name",
+  "heroText": "A funny birthday song works because everyone already knows the words — the joke lands the moment the delivery goes wrong. This page collects funny angles for the people you actually buy cake for, and shows how to get each one sung by the free [funny birthday song generator](/funny-birthday-song-generator/) in under a minute.",
   "ctas": [
     {
-      "label": "Try the classic style",
-      "href": "/",
-      "primary": false
+      "label": "Generate a funny song",
+      "href": "/funny-birthday-song-generator/",
+      "primary": true
     },
     {
-      "label": "What Pro adds",
-      "href": "/pricing/",
+      "label": "Back to the classic song",
+      "href": "/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "styles",
-      "title": "Two styles, one switch",
-      "body": "Pick the mood that fits the person. Both sing the name you type; only the delivery changes.",
-      "items": [
+      "id": "ideas-by-recipient",
+      "title": "Funny angles by recipient",
+      "body": "The verse stays the same; the comedy comes from who it is sung to and how. One angle per person is enough.",
+      "table": {
+        "caption": "Funny birthday song angles that work for the usual recipients",
+        "columns": [
+          "Recipient",
+          "The angle",
+          "Example line to type"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mom",
+              "Sing it to her like a sleepy kid dragged out of bed",
+              "Type \"Mom, it's your day\""
+            ],
+            "status": "working",
+            "recordKey": "idea-mom",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Dad",
+              "Overly formal announcement style",
+              "Type \"Sir Dad of the Couch\""
+            ],
+            "status": "working",
+            "recordKey": "idea-dad",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Best friend",
+              "Full name, middle name included, maximum drama",
+              "Type their full three-name title"
+            ],
+            "status": "working",
+            "recordKey": "idea-friend",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Coworker",
+              "Job title instead of the name",
+              "Type \"Employee of the Month, allegedly\""
+            ],
+            "status": "working",
+            "recordKey": "idea-coworker",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Boss",
+              "Too much respect, sung too seriously",
+              "Type \"Supreme Leader of the Office\""
+            ],
+            "status": "working",
+            "recordKey": "idea-boss",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Kids",
+              "Speed it up and let them sing along",
+              "Type the birthday kid's nickname"
+            ],
+            "status": "working",
+            "recordKey": "idea-kids",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "how-to-make-one",
+      "title": "Make one in four steps",
+      "body": "The generator on this site turns any of these angles into a sung MP3 on your device, free.",
+      "steps": [
         {
-          "title": "Classic",
-          "body": "The happy birthday song as everyone knows it, sung straight through with the name in the third line. Right for grandparents, colleagues and anyone who likes tradition."
+          "title": "Pick the angle",
+          "body": "Choose the one line above that matches the person and the room. Office jokes stay gentle; family jokes can go weird."
         },
         {
-          "title": "Funny",
-          "body": "The funny birthday song: the same tune pushed to a playful tempo with a goofier voice on the name, built for a laugh at the cake. Best for friends, siblings and anyone who grins at their own nickname."
+          "title": "Type the title",
+          "body": "Open the [funny generator](/funny-birthday-song-generator/) and type the title exactly as you want it sung — spelling it the way it sounds keeps the pronunciation right."
         },
         {
-          "title": "Why it lands",
-          "body": "The melody is the most recognised song in the English language, so the joke registers the second it starts ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
+          "title": "Keep the style on funny",
+          "body": "The generator's funny preset swings the rhythm and speeds up the tune, so even a straight verse sounds like a joke."
+        },
+        {
+          "title": "Send it at the right moment",
+          "body": "Download the MP3 and send it right before the cake, not a week early. The funny version is also safe to play out loud: the words are the standard verse everyone knows."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How to make one",
-      "body": "Three steps, no quiz, no account, and the funny birthday song with name is ready before the kettle boils.",
-      "steps": [
+      "id": "write-your-own",
+      "title": "Write your own verse",
+      "body": "If a spoken joke should be part of the gift, write one extra line before the last \"happy birthday to you\" and sing that part yourself over the generator's melody.",
+      "items": [
         {
-          "title": "Type their name",
-          "body": "Any name or title works, from Emma to Uncle Bob to a nickname only your group uses."
+          "title": "Keep the meter",
+          "body": "The tune needs lines of about six syllables. \"You're older than the wifi\" fits; \"You have aged remarkably since last December\" does not."
         },
         {
-          "title": "Keep Funny selected",
-          "body": "This page opens with the funny style already chosen, so there is nothing left to set."
+          "title": "Roast the age, not the person",
+          "body": "Numbers, grey hairs and naps are fair game; the things they are insecure about are not. The room should laugh with them, and the song should be sendable in the family group chat."
         },
         {
-          "title": "Play and share",
-          "body": "Listen, laugh, then download the MP3 or share it straight to the chat. It is a free birthday song, made on your device."
+          "title": "Or skip writing entirely",
+          "body": "That is what the generator is for — a free funny happy birthday song with any name sung in it, made in your browser, ready in seconds. The verse above is the classic one; the delivery is the comedy."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Funny birthday song questions",
-      "body": "Short answers to what people ask before pressing play."
-    },
-    {
-      "id": "make-one",
-      "title": "Make one now",
-      "body": "The tool is right at the top of this page."
+      "body": "Short answers before you send one."
     }
   ],
   "faq": [
     {
-      "question": "What makes the funny version funny?",
-      "answer": "The tune stays the happy birthday song everyone recognises, but the delivery turns playful: a quicker tempo and a sillier voice on the name, so it sounds like a slightly chaotic party performance rather than a serious rendition. The name is still sung clearly, which is the part the birthday person actually waits for."
+      "question": "What makes a birthday song funny?",
+      "answer": "Contrast. The tune is solemn and familiar, so any wobble — a swung rhythm, a stretched name, an absurd title — reads as a joke instantly. The words can stay exactly the standard verse."
     },
     {
-      "question": "Can I use any name or nickname?",
-      "answer": "Yes. Short names, long names, unusual spellings and nicknames all work, because the browser speaks whatever you type. If a longer name sounds rushed in the line, a shortened form or the nickname they actually answer to usually sings better."
+      "question": "Is it rude to send a funny birthday song at work?",
+      "answer": "Not if the joke is in the delivery, not the words. A title like \"Employee of the Month, allegedly\" sung in a silly style teases gently; inside jokes about someone's actual flaws do not."
     },
     {
-      "question": "Is the funny birthday song free to download?",
-      "answer": "Yes, the MP3 is free and made on your device, so you can download and share it however you like. The paid option on this site is different: a studio-quality cloud render with a sung voice, for people who want a polished file to send. That is described on the pricing page."
+      "question": "Are the funny lyrics copyrighted?",
+      "answer": "The original verse — happy birthday to you — is [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), so singing, sharing and personalising it is free. Joke verses you write yourself belong to you too."
     },
     {
-      "question": "Do other generators make you fill a long form first?",
-      "answer": "Some do. birthdaysongwithname.com, the best-known paid site for this, walks visitors through nine configuration steps and charges per song before you hear the result (read 14 Dec 2026). Here the song plays first, free, before anything is asked of you."
+      "question": "Where can I hear a funny version right now?",
+      "answer": "On this site: open the [funny birthday song generator](/funny-birthday-song-generator/), type a name, and it plays instantly in your browser, free, with the style already set to funny."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Funny Birthday Song with Name",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+        "@type": "Article",
+        "@id": "https://site.example/funny-birthday-song/#article",
+        "headline": "Funny Birthday Songs – Examples & Ideas for Any Name",
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/funny-birthday-song/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes a birthday song funny?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contrast. The tune is solemn and familiar, so any wobble — a swung rhythm, a stretched name, an absurd title — reads as a joke instantly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it rude to send a funny birthday song at work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not if the joke is in the delivery, not the words. A silly-style title teases gently; inside jokes about someone's actual flaws do not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the funny lyrics copyrighted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The original verse — happy birthday to you — is public domain in the United States since 2016, so singing, sharing and personalising it is free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I hear a funny version right now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the funny birthday song generator on this site, type a name, and it plays instantly in your browser, free."
+            }
+          }
+        ]
       }
     ]
   }

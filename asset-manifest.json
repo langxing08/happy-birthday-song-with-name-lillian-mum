@@ -1,10 +1,16 @@
 {
   "available": [
-    "/images/entities/where-the-song-is-made.svg",
-    "/images/entities/voice.svg",
-    "/images/entities/price.svg",
-    "/images/entities/studio-renders.svg",
-    "/images/entities/renders-expire.svg"
+    "/images/entities/idea-mom.svg",
+    "/images/entities/idea-dad.svg",
+    "/images/entities/idea-friend.svg",
+    "/images/entities/idea-coworker.svg",
+    "/images/entities/idea-boss.svg",
+    "/images/entities/idea-kids.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-generations.svg",
+    "/images/entities/cmp-expiry.svg",
+    "/images/entities/cmp-billing.svg",
+    "/images/entities/cmp-bestfor.svg"
   ],
   "missing": []
 }

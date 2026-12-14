@@ -1,66 +1,53 @@
 {
-  "title": "Contact Happy Birthday Song with Name",
-  "description": "Questions about a song, a paid render or your data? Write to the owner of Happy Birthday Song with Name through the form on this page.",
+  "title": "Contact | Happy Birthday Song with Name",
+  "description": "Reach Happy Birthday Song with Name through the message form: a song result that looks wrong, a feature idea, a billing question or a privacy request.",
   "h1": "Contact Happy Birthday Song with Name",
-  "heroText": "This site is run by its owner, and the form below goes straight to them. Tell us what you need and include the details listed under the form so we can actually help.",
+  "heroText": "Write us through the message form on this page. Whether your birthday song with name sounds wrong, a billing question came up on a paid plan, or you want a feature added, this form reaches the person who runs the site.",
   "ctas": [
     {
-      "label": "Back to the free tool",
-      "href": "/",
-      "primary": false
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Most messages fall into one of these, and each has a detail that makes it answerable in one reply.",
+      "body": "Each kind of message is useful, and each one is easiest to answer with a few details.",
       "items": [
         {
           "title": "A song that sounds wrong",
-          "body": "Tell us the exact name you typed, the style you picked, and what you expected to hear instead."
+          "body": "Tell us the name you typed, the style you picked (classic or funny), and what you expected to hear instead. The free birthday song with name is made on your own device, so we replay it with your exact input to find the problem."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Include the approximate date and amount of the charge so it can be matched to your order."
+          "title": "A feature or melody idea",
+          "body": "Suggest anything: a new style, a different melody twist, more languages, or a longer personalized birthday song. Ideas go straight to the plan for the generator."
         },
         {
-          "title": "A missing feature or suggestion",
-          "body": "Say what you tried to do and where you got stuck; specific requests get built first."
+          "title": "A billing or plan question",
+          "body": "Say the plan you bought or the pack you want, and what looks unclear. For the refund rules themselves, the [refund policy](/refund/) has them first."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Free songs are never stored. For anything paid, name the email the purchase was made with."
+          "title": "A privacy request",
+          "body": "Ask for the deletion of anything a cloud generation stored. See the [privacy policy](/privacy/) for what is and is not kept, then include the name you generated with."
         }
       ]
     },
     {
-      "id": "limits",
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "The site is an independent site run by its owner, so the form is read by the same person who builds the birthday song tool. Most messages get a reply within a few days; billing messages first, feature ideas when they reach the plan."
+    },
+    {
+      "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "Three honest boundaries, so you do not wait on a reply that cannot come.",
-      "items": [
-        {
-          "title": "Songs made by email",
-          "body": "We cannot generate or email a song for you; the tool on the home page is the only way songs are made, and it takes seconds."
-        },
-        {
-          "title": "Legal advice",
-          "body": "We can point you to the song's public-domain history but cannot advise on your specific use of it."
-        },
-        {
-          "title": "Other websites",
-          "body": "Bugs and billing on other birthday song sites belong with those sites; we can only answer for this one."
-        }
-      ]
+      "body": "A few things sit outside this form, said once here: we cannot recover a song file you made on your own device and did not download, we cannot speak for other birthday song apps or websites, and we cannot settle rights disputes over songs you did not make here. For anything about how the tool itself works, the [funny birthday song generator](/funny-birthday-song-generator/) and the [pricing page](/pricing/) answer most questions."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Happy Birthday Song with Name",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Happy Birthday Song with Name"
-    }
+    "@type": "ContactPage",
+    "name": "Contact | Happy Birthday Song with Name"
   }
 }
