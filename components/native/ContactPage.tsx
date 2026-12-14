@@ -12,7 +12,13 @@ import type { SiteConfig } from "../../lib/site-config";
 
 type TopicItem = { title?: string; body?: string };
 type TopicSection = { id: string; title?: string; body?: string; items?: TopicItem[] };
-type ContactContent = { title?: string; h1?: string; heroText?: string; sections?: TopicSection[] };
+type ContactContent = {
+  title?: string;
+  h1?: string;
+  heroText?: string;
+  sections?: TopicSection[];
+  schema?: { dateModified?: string };
+};
 
 export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
@@ -22,7 +28,14 @@ export default function ContactPage({ content, config }: { content: PageContent;
     <>
     <SiteHeader config={config} />
     <main id="main">
-      <Section id="opening" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText || undefined} />
+      <Section id="opening" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText || undefined}>
+        {doc.schema?.dateModified ? (
+          <p className="ss-doc-updated">
+            {t.legalUpdated}{" "}
+            <time dateTime={doc.schema.dateModified}>{doc.schema.dateModified}</time>
+          </p>
+        ) : null}
+      </Section>
       <div className="ss-contact-grid">
         <div className="ss-contact-card">
           <h2>{t.contactFormTitle}</h2>
