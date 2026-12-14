@@ -83,7 +83,13 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
   });
 
   if (duo.length) {
-    body.unshift(<div className="ss-duo" key="ss-duo">{duo}</div>);
+    // The kit's own container: the two-up row reads from the same content
+    // edge as every section, header and footer on the page.
+    body.unshift(
+      <div className="ss-container" key="ss-duo">
+        <div className="ss-duo">{duo}</div>
+      </div>,
+    );
   }
 
   return (

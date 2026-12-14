@@ -8,30 +8,6 @@
       "label": "Use the free generator",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Start Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get the yearly plan",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy the credit pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -76,55 +52,45 @@
               "Price",
               "$0",
               "$7 a month",
-              "$70 a year"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-14"
+              "$70 a year",
+              "$3.99 once"
+            ]
           },
           {
             "cells": [
               "Cloud generations",
               "0",
               "500 a month",
-              "500 a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-generations",
-            "observedAt": "2026-12-14"
+              "500 a month",
+              "120, never expire"
+            ]
           },
           {
             "cells": [
               "Credits roll over?",
               "—",
               "No, reset each month",
-              "No, reset each month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-expiry",
-            "observedAt": "2026-12-14"
+              "No, reset each month",
+              "Yes, never expire"
+            ]
           },
           {
             "cells": [
               "Billing",
               "None",
               "Monthly",
-              "Yearly, save 17%"
-            ],
-            "status": "working",
-            "recordKey": "cmp-billing",
-            "observedAt": "2026-12-14"
+              "Yearly, save 17%",
+              "One-time"
+            ]
           },
           {
             "cells": [
               "Best for",
               "Try it now",
               "Regular singers",
-              "A full year of birthdays"
-            ],
-            "status": "working",
-            "recordKey": "cmp-bestfor",
-            "observedAt": "2026-12-14"
+              "A full year of birthdays",
+              "One birthday season"
+            ]
           }
         ],
         "lastCheckedAt": "2026-12-14"
@@ -133,7 +99,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout · Cancel anytime. Cloud generations are processed on the site's server when you buy them; the free browser song needs none of this."
+      "body": "Checkout is hosted and secure: payments run through Waffo's checkout page and the site never sees or stores your card details. Cloud generations are processed on the site's server; the free browser song needs none of this. Prices are in US dollars."
     }
   ],
   "faq": [
@@ -155,7 +121,7 @@
     },
     {
       "question": "Is checkout secure?",
-      "answer": "Payments run through Stripe's hosted checkout; the site never sees or stores your card details. Prices are in US dollars."
+      "answer": "Yes. Payments run through Waffo's hosted checkout: you pay on Waffo's own page and the site never sees or stores your card details. Prices are in US dollars, and the [refund policy](/refund/) covers every plan."
     }
   ],
   "schema": {

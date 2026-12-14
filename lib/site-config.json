@@ -217,7 +217,7 @@
     "path": "/cookies/",
     "contentKey": "cookies",
     "title": "Cookie Notice | Happy Birthday Song with Name",
-    "description": "Which cookies Happy Birthday Song with Name uses: the few the site needs to work, anonymous analytics, and the cookies Stripe sets at checkout.",
+    "description": "Which cookies Happy Birthday Song with Name uses: the few the site needs to work, anonymous analytics, and the cookies Waffo's checkout sets at payment.",
     "index": false,
     "canonical": "/cookies/",
     "navLabel": "Cookies",
@@ -971,9 +971,7 @@
     "privacyNote": "The tune is synthesised with Web Audio and the name is sung by the browser's own speech engine (SpeechSynthesis, ev_026); the name never leaves the visitor's device. The paid cloud lane is a separate"
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."],"requiresAuth":false,"requiresBilling":true},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c2b379675089ffbf2df228f368a5e1f53ec51ec98c8bbdf4248ff926f10bbae4",
   "assetPlan": [

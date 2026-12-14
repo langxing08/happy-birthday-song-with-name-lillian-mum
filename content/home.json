@@ -19,23 +19,23 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three inputs, one song. Here is exactly what happens between the page loading and the MP3 landing on your phone.",
+      "body": "Type a name, pick a style, press play. Here is exactly what happens between the page loading and the MP3 landing on your phone.",
       "steps": [
         {
           "title": "Type the name",
-          "body": "Any name, nickname or title works: \"Emma\", \"Uncle Raj\", \"Grandma 80\". The longer the name, the more the song stretches to fit it — \"Dear Alexandrina\" gets its own full line."
+          "body": "Any name, nickname or title works: \"Emma\", \"Uncle Raj\", \"Grandma 80\". The longer the name, the more the song stretches to fit it — \"Dear Alexandrina\" gets its own full line. The lyric sheet under the player spells your name exactly as you typed it, so you can check the spelling before you send anything."
         },
         {
           "title": "Pick classic or funny",
-          "body": "Classic is the tune everyone knows, sung straight. Funny speeds it up and swings it, so the same four lines land like a joke."
+          "body": "Classic is the tune everyone knows, sung straight. Funny speeds it up and swings it, so the same four lines land like a joke. A third menu sets the voice language — English, Spanish, French, German, Hindi or Chinese — so the birthday line sings in the language the party speaks."
         },
         {
           "title": "Play it",
-          "body": "The melody is built note by note on your device and the name is sung by your device's own voice, so it starts instantly and works offline once the page has loaded."
+          "body": "The melody is built note by note on your device and the name is sung by your device's own voice, so it starts instantly and works offline once the page has loaded. Pause from the same button and drag the seek bar back to hear the name line again."
         },
         {
           "title": "Download and send",
-          "body": "Save the MP3 and drop it in a chat, a story or an email. For a verse with more bite, the [funny birthday song ideas](/funny-birthday-song/) page has lines written for moms, bosses and best friends."
+          "body": "Save the song as an MP3 and drop it in a chat, a story or an email — there is a WAV download too if you want to trim it in an editor, and a share button that copies the page's link. For a verse with more bite, the [funny birthday song ideas](/funny-birthday-song/) page has lines written for moms, bosses and best friends."
         }
       ]
     },
@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "The lyrics",
-          "body": "Happy birthday to you, happy birthday to you, happy birthday dear [name], happy birthday to you. The tool sings these exact words, with the name you typed in the third line, in the classic order."
+          "body": "Happy birthday to you, happy birthday to you, happy birthday dear [name], happy birthday to you. The tool sings these exact words, with the name you typed in the third line, in the classic order — and the lyric sheet on the page shows all four lines with your name in place before you press play."
         },
         {
           "title": "Free to sing, free to sell",
@@ -67,11 +67,11 @@
   "faq": [
     {
       "question": "Is it really free to use?",
-      "answer": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans only buy cloud-made songs with a stronger model on the server; the browser song on this page stays free. [See the plans](/pricing/)."
+      "answer": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free. [See the plans](/pricing/)."
     },
     {
       "question": "Can I download the song as an MP3?",
-      "answer": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app. The file is made on your device and is yours to keep."
+      "answer": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app, and a second button saves a WAV for editing. Both files are made on your device and are yours to keep."
     },
     {
       "question": "Will it sing any name?",
@@ -83,11 +83,11 @@
     },
     {
       "question": "Who is the voice?",
-      "answer": "Your device's built-in speech voice sings the name over the melody the page generates. Nothing is recorded or uploaded — the free song never leaves your phone or computer unless you send it yourself."
+      "answer": "Your device's built-in speech voice sings the name over the melody the page generates, in the language you pick from the voice menu. Nothing is recorded or uploaded — the free song never leaves your phone or computer unless you send it yourself."
     },
     {
       "question": "What about my privacy?",
-      "answer": "The free song is made entirely on your device, so your name is not uploaded anywhere. The cloud-made songs on the paid plans do send your input to the site's server to process it; the [privacy policy](/privacy/) explains both."
+      "answer": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet. The [privacy policy](/privacy/) explains both."
     }
   ],
   "schema": {
@@ -114,7 +114,7 @@
             "name": "Is it really free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans only buy cloud-made songs with a stronger model on the server."
+              "text": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free."
             }
           },
           {
@@ -122,7 +122,7 @@
             "name": "Can I download the song as an MP3?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app. The file is made on your device and is yours to keep."
+              "text": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app, and a second button saves a WAV for editing. Both files are made on your device and are yours to keep."
             }
           },
           {
@@ -154,7 +154,7 @@
             "name": "What about my privacy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free song is made entirely on your device, so your name is not uploaded anywhere. The cloud-made songs on the paid plans do send your input to the site's server to process it."
+              "text": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet."
             }
           }
         ]

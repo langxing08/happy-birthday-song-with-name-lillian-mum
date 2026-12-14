@@ -18,7 +18,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans and credits",
-      "body": "Paid plans bill through Stripe at the prices shown on the pricing page. Subscriptions renew until cancelled; credits in a one-time pack never expire. Because generations are delivered on the spot, the refund terms on the refund policy page are the ones that apply, not a general right of withdrawal."
+      "body": "Paid plans bill through Waffo's hosted checkout at the prices shown on the pricing page. Subscriptions renew until cancelled; credits in a one-time pack never expire. Because generations are delivered on the spot, the refund terms on the refund policy page are the ones that apply, not a general right of withdrawal."
     },
     {
       "id": "no-affiliation",

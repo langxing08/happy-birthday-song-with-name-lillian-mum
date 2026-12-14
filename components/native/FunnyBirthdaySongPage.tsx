@@ -1,66 +1,148 @@
-// /funny-birthday-song/ — the funny variant's own page. Same tool, same
-// skeleton as home (shared language), but the song card arrives preset to
-// the Funny style with a funny-suiting example name, so a visitor who came
-// for the joke hears it one press earlier. Copy verbatim from
-// content/funny-birthday-song.json; sections render in the content's order
-// and the page ends back at the tool.
+// /funny-birthday-song/ — the funny variant's guide. The plan draws it as an
+// editorial page: verse ideas by recipient in a record table, how to make one
+// as numbered steps, verses to write your own, then the FAQ. The guide never
+// embeds the whole tool again — the sticky aside beside the table is the one
+// way into the funny generator, and the page closes on that same action.
+// Copy verbatim from content/funny-birthday-song.json, sections in array
+// order; the record table states its checked date once, beside itself.
 
 import type { ReactNode } from "react";
-import { Faq, HeroTool, inline, Points, Section } from "../Layout";
+import { Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { imageDerivatives } from "../../lib/images";
 import type { NativeRouteProps } from "./registry";
-import SongMaker from "./SongMaker";
-import { CandlesFigure } from "./CandlesFigure";
+
+type GuideTable = {
+  caption?: string;
+  columns?: string[];
+  headers?: string[];
+  lastCheckedAt?: string;
+  rows?: unknown[];
+};
+
+type GuideSection = {
+  id?: string;
+  title?: string;
+  body?: string;
+  steps?: { title: string; body?: string }[];
+  items?: { title?: string; body?: string }[];
+  table?: GuideTable;
+};
 
 export default function FunnyBirthdaySongPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
-  const updated = (content as { schema?: { dateModified?: string } }).schema?.dateModified;
   const faq = content.faq ?? [];
+  const sections = (content.sections ?? []) as GuideSection[];
+  const primary = ctas.find((cta) => cta.primary) ?? ctas[0];
+  const updated = (content as { schema?: { dateModified?: string } }).schema?.dateModified;
 
-  // Sections render in the content array's order. Steps become the numbered
-  // steps, items become points with the candle figure beside them, the faq
-  // section carries the page's FAQ items, and the remaining (last) section
-  // is the closing band with the content's own call-to-action links.
+  // The table copy may carry either arrays or named records; the internal
+  // bookkeeping keys (recordKey, observedAt) never render as cells.
+  const cells = (row: unknown, headers: string[]): string[] => {
+    if (Array.isArray(row)) return row.map((cell) => String(cell ?? ""));
+    const record = row as Record<string, unknown>;
+    // The draft's records carry their visible text in "cells"; the other
+    // keys (recordKey, status, observedAt) are internal bookkeeping.
+    if (Array.isArray(record.cells)) {
+      return (record.cells as unknown[]).map((cell) => String(cell ?? ""));
+    }
+    let values = headers.map((header) => record[header]);
+    if (values.some((value) => value === undefined || value === null)) {
+      values = Object.entries(record)
+        .filter(([key]) => key !== "recordKey" && key !== "observedAt" && key !== "status" && key !== "cells")
+        .map(([, value]) => value);
+    }
+    return values.map((value) => String(value ?? ""));
+  };
+
+  const tableNode = (section: GuideSection): ReactNode => {
+    const table = section.table as GuideTable;
+    const columns = table.columns ?? table.headers ?? [];
+    const rows = table.rows ?? [];
+    const headerRow =
+      columns.length > 0
+        ? columns
+        : rows.length && !Array.isArray(rows[0])
+          ? Object.keys(rows[0] as Record<string, unknown>).filter(
+              (key) => key !== "recordKey" && key !== "observedAt" && key !== "status" && key !== "cells",
+            )
+          : [];
+    const checked =
+      table.lastCheckedAt ??
+      (rows.length && !Array.isArray(rows[0])
+        ? ((rows[0] as Record<string, unknown>).observedAt as string | undefined)
+        : undefined);
+    return (
+      <Section id={section.id} title={section.title} lead={section.body}>
+        <figure className="ss-figure ss-table-figure">
+          <div className="ss-scroll">
+            <table>
+              {table.caption ? <caption>{table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {headerRow.map((header) => (
+                    <th key={header} scope="col">{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {cells(row, headerRow).map((cell, cellIndex) =>
+                      cellIndex === 0 ? (
+                        <th key={cellIndex} scope="row">{cell}</th>
+                      ) : (
+                        <td key={cellIndex}>{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {checked ? (
+            <figcaption className="ss-table-note">
+              {t.tableChecked} <time dateTime={checked}>{checked}</time>
+            </figcaption>
+          ) : null}
+        </figure>
+      </Section>
+    );
+  };
+
+  // Sections render in the content array's order; the record-table section
+  // sits in the guide grid with the sticky way-in beside it.
   const body: ReactNode[] = [];
-  let closingNode: ReactNode = null;
-  content.sections.forEach((section) => {
+  sections.forEach((section, index) => {
+    const key = section.id ?? `section-${index}`;
+    if (section.table) {
+      body.push(
+        <div key={key} className="ss-guide-grid">
+          <article className="ss-guide-main">{tableNode(section)}</article>
+          <aside className="ss-guide-aside">
+            <div className="ss-aside-card">
+              <h2>{t.guideAsideTitle}</h2>
+              <p>{t.guideAsideBody}</p>
+              {primary ? (
+                <a className="ss-primary" href={primary.href}>{primary.label}</a>
+              ) : null}
+            </div>
+          </aside>
+        </div>,
+      );
+      return;
+    }
     if (section.steps) {
       body.push(
-        <Section
-          key={section.id}
-          id={section.id}
-          title={section.title}
-          lead={section.body}
-          aside={
-            <figure className="ss-figure">
-              <picture>
-                {(imageDerivatives("/images/singalong-candles.png")?.sources ?? []).map((source) => (
-                  <source key={source.type} type={source.type} srcSet={source.srcSet} />
-                ))}
-                <img
-                  src="/images/singalong-candles.png"
-                  width={900}
-                  height={500}
-                  loading="lazy"
-                  alt="A candle-lit singalong sheet, drawn in the site's berry and candle-gold illustration style"
-                />
-              </picture>
-              <figcaption>
-                The singalong sheet, candle-lit — drawn for this site; reuse it freely with credit.
-              </figcaption>
-            </figure>
-          }
-        >
+        <Section key={key} id={section.id} title={section.title} lead={section.body}>
           <ol className="ss-steps">
-            {section.steps.map((step, index) => (
+            {section.steps.map((step, stepIndex) => (
               <li key={step.title}>
-                <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
+                <span className="ss-step-num" aria-hidden="true">{stepIndex + 1}</span>
                 <div>
                   <h3>{step.title}</h3>
-                  <p>{inline(step.body)}</p>
+                  <p>{inline(step.body ?? "")}</p>
                 </div>
               </li>
             ))}
@@ -71,34 +153,16 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
     }
     if (section.items) {
       body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<CandlesFigure />}>
-          <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+        <Section key={key} id={section.id} title={section.title} lead={section.body}>
+          <Points items={section.items.map((item) => ({ title: item.title, text: item.body ?? "" }))} />
         </Section>,
       );
       return;
     }
-    if (section.id === "faq") {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          {faq.length ? <Faq items={faq} /> : null}
-        </Section>,
-      );
-      return;
-    }
-    closingNode = (
-      <Section key={section.id} id={section.id} className="ss-closing" band title={section.title} lead={section.body}>
-        <div className="ss-closing-action">
-          {ctas.map((cta) => (
-            <a
-              key={cta.href}
-              className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-              href={cta.href}
-            >
-              {cta.label}
-            </a>
-          ))}
-        </div>
-      </Section>
+    body.push(
+      <Section key={key} id={section.id} title={section.title} lead={section.body}>
+        {section.id === "faq" && faq.length ? <Faq items={faq} /> : null}
+      </Section>,
     );
   });
 
@@ -106,15 +170,30 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
-          <SongMaker uiStrings={t} initialName="Uncle Ray" initialStyle="funny" />
-        </HeroTool>
-        {updated ? (
-          <p className="ss-doc-updated ss-home-updated">
-            {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-          </p>
+        <Section id="opening" title={content.h1 ?? content.title} level={1} lead={content.heroText}>
+          {ctas.length ? (
+            <div className="ss-cta-row">
+              {ctas.map((cta) => (
+                <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-quiet-link"} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+          {updated ? (
+            <p className="ss-doc-updated">
+              {t.legalUpdated} <time dateTime={updated}>{updated}</time>
+            </p>
+          ) : null}
+        </Section>
+        <article>{body}</article>
+        {primary ? (
+          <Section id="get-yours" className="ss-closing" band>
+            <div className="ss-guide-closing">
+              <a className="ss-primary" href={primary.href}>{primary.label}</a>
+            </div>
+          </Section>
         ) : null}
-        <article>{body}{closingNode}</article>
       </main>
       <SiteFooter config={config} />
     </>

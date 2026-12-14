@@ -14,6 +14,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
 import { LimitCard, OfferCard } from "../Paywall";
 
+
 type SongStyle = "classic" | "funny";
 type LanguageCode = "en" | "es" | "fr" | "de" | "hi" | "zh";
 const LANGUAGES: readonly LanguageCode[] = ["en", "es", "fr", "de", "hi", "zh"];
@@ -593,24 +594,14 @@ export default function SongMaker({
     }
   };
 
-  // The offers the paywall moments sell: the pricing contract's entry offer —
-  // the pack ($3.99 one-time, 120 AI lyric credits that never expire) leads
-  // every paywall moment; Pro ($7/mo) appears beside it as the comparison
-  // only, never as the primary button at a paywall moment.
-  const packOffer = {
-    id: "pack",
-    tierId: "pack",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pack",
-  };
-  const packTopUpOffer = {
-    id: "pack-topup",
-    tierId: "pack",
-    button: t.quotaButton,
-    terms: null,
-    href: "/api/pay/checkout?plan=pack",
-  };
+  // The pricing contract's paywall moments. The entry offer is the pack
+  // ($3.99 one-time, 120 AI lyric credits that never expire): the OfferCard
+  // stands under a free visitor's finished song (the result moment), and
+  // the LimitCard answers a buyer who has spent their credits (the limit
+  // moment, inside the control that met the limit). Pro stays the
+  // comparison on the pricing page, never a second button here.
+  const packOffer = { id: "pack", tierId: "pack", button: t.offerButton, terms: t.offerTerms, href: "/api/pay/checkout?plan=pack" };
+  const packTopUpOffer = { id: "pack-topup", tierId: "pack", button: t.quotaButton, terms: t.offerTerms, href: "/api/pay/checkout?plan=pack" };
 
   // The free download a visitor takes away is a real MP3 (the owner's product
   // decision and the free tier's stated entitlement): encode the rendered
@@ -926,6 +917,13 @@ export default function SongMaker({
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
+              {plan === null || plan.tier === "free" ? (
+                <OfferCard
+                  offer={packOffer}
+                  title={t.offerTitle}
+                  bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+                />
+              ) : null}
               {plan !== null && plan.tier !== "free" ? (
                 <div className="ss-studio" data-state={aiPhase}>
                   <button
@@ -951,21 +949,13 @@ export default function SongMaker({
                     <LimitCard
                       offer={packTopUpOffer}
                       title={t.quotaTitle}
-                      limit={{ free: 0, paid: 120, unit: "AI lyric credits" }}
+                      limit={{ free: creditsLeft ?? 0, paid: 120, unit: "AI lyrics" }}
                       freeLabel={t.quotaFreeLabel}
                       paidLabel={t.quotaPaidLabel}
                       workaround={t.quotaWorkaround}
                     />
                   ) : null}
                 </div>
-              ) : song && (plan === null || plan.tier === "free") ? (
-                <OfferCard
-                  moment="result"
-                  offer={packOffer}
-                  title={t.offerTitle}
-                  bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
-                  workaround={t.offerWorkaround}
-                />
               ) : null}
               <p className="ss-note">{t.fileVoiceNote}</p>
             </>

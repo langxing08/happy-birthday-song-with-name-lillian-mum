@@ -1,8 +1,10 @@
 // /pricing/ — the four plans and the one honest comparison. The visitor
 // deciding whether to pay lands on prices first: every card shows its real
-// number (Pro $7 a month, the yearly plan $5.83/mo against $70 billed once
-// a year, the pack's one-time $3.99), and every paid card's button goes
-// straight to that plan's own checkout. Copy verbatim from
+// number from the pricing contract (the free tool $0, the pack $3.99 once —
+// the cheapest way in, Pro $7 a month featured as the contract's highlighted
+// tier, the yearly plan $5.83/mo against $70 billed once a year), and every
+// paid card carries its own checkout link straight to that plan's hosted
+// checkout — never a detour through another page. Copy verbatim from
 // content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
@@ -20,6 +22,7 @@ type PricingSection = {
     caption?: string;
     columns: string[];
     rows: { cells: string[] }[];
+    lastCheckedAt?: string;
   };
 };
 
@@ -35,18 +38,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // Every paid plan's action is its own checkout link — the click is that
-  // link, so the browser leaves for the plan's checkout at once, tagged for
-  // the selling funnel. The free plan needs no checkout.
-  const checkoutAction = (tier: string, label: string) => (
+  // The contract's entry offer — the pack ($3.99, credits that never
+  // expire) — is the first paid card and its button goes straight to the
+  // pack's checkout; Pro (the highlighted tier) is the featured comparison
+  // beside it. The kit's .ss-primary styles an anchor as the same solid
+  // button, and .ss-plan-checkout spreads it across the card.
+  const checkout = (planId: string, label: string): ReactNode => (
     <a
       className="ss-primary ss-plan-checkout"
-      href={`/api/pay/checkout?plan=${tier}`}
-      data-shipsite-checkout
-      data-product={tier}
-      data-shipsite-cta
+      href={`/api/pay/checkout?plan=${planId}`}
+      data-shipsite-checkout=""
+      data-product={planId}
+      data-shipsite-cta=""
       data-shipsite-moment="page"
-      data-shipsite-offer={tier}
+      data-shipsite-offer={planId}
     >
       {label}
     </a>
@@ -68,6 +73,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               action={<a className="ss-quiet-link" href="/">{t.planFreeAction}</a>}
             />
             <PlanCard
+              name={items[3]?.title ?? "Credit pack"}
+              price="$3.99"
+              period="once"
+              terms={t.planPackTerms}
+              features={items[3] ? [items[3].body] : undefined}
+              action={checkout("pack", t.planPackAction)}
+            />
+            <PlanCard
               name={items[1]?.title ?? "Pro"}
               price="$7"
               period="per month"
@@ -75,7 +88,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               features={items[1] ? [items[1].body] : undefined}
               featured
               billing="month"
-              action={checkoutAction("pro", t.planProAction)}
+              action={checkout("pro", t.planProAction)}
             />
             <PlanCard
               name={items[2]?.title ?? "Pro yearly"}
@@ -84,15 +97,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               terms={t.planYearlyTerms}
               features={items[2] ? [items[2].body] : undefined}
               billing="year"
-              action={checkoutAction("pro-annual", t.planYearlyAction)}
-            />
-            <PlanCard
-              name={items[3]?.title ?? "Credit pack"}
-              price="$3.99"
-              period="once"
-              terms={t.planPackTerms}
-              features={items[3] ? [items[3].body] : undefined}
-              action={checkoutAction("pack", t.planPackAction)}
+              action={checkout("pro-annual", t.planYearlyAction)}
             />
           </Plans>
         </Section>,
@@ -126,6 +131,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </tbody>
             </table>
           </div>
+          {table.lastCheckedAt ? (
+            <p className="ss-note">
+              Prices checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+            </p>
+          ) : null}
         </Section>,
       );
       return;
@@ -151,9 +161,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <Section id="about" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText}>
             {doc.ctas?.length ? (
               <p className="ss-inline-ctas">
-                {doc.ctas.map((cta) => (
-                  <a key={cta.href} className="ss-quiet-link" href={cta.href}>{cta.label}</a>
-                ))}
+                {doc.ctas.map((cta) =>
+                  cta.primary ? (
+                    <a key={cta.href} className="ss-primary" href={cta.href}>{cta.label}</a>
+                  ) : (
+                    <a key={cta.href} className="ss-quiet-link" href={cta.href}>{cta.label}</a>
+                  ),
+                )}
               </p>
             ) : null}
           </Section>

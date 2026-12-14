@@ -18,7 +18,7 @@
     {
       "id": "analytics-and-payments",
       "title": "Analytics and payments",
-      "body": "The site measures pages and tool use with privacy-respecting analytics so the owner knows which styles people pick; these measurements are not linked to the name you typed. Payments run through Stripe; the site never sees your card number. If a generation fails, the request details shown in your account are used to make it right under the [refund policy](/refund/)."
+      "body": "The site measures pages and tool use with privacy-respecting analytics so the owner knows which styles people pick; these measurements are not linked to the name you typed. Payments run through Waffo's hosted checkout; the site never sees your card number. If a paid generation fails, the details you send through the [contact page](/contact/) are used to make it right under the [refund policy](/refund/)."
     },
     {
       "id": "your-rights",

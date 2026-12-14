@@ -27,15 +27,15 @@
         },
         {
           "title": "Choose the funny style",
-          "body": "This page opens with the style already set to funny: a faster tempo and a swung rhythm instead of the straight, polite classic. One tap back on the homepage switches to classic if the room calls for it."
+          "body": "This page opens with the style already set to funny: a faster tempo and a swung rhythm instead of the straight, polite classic. The style menu on the card switches back to classic any time the room calls for it."
         },
         {
           "title": "Play it out loud",
-          "body": "The whole song is generated on your device, so it plays instantly and nothing is uploaded. Play it once for yourself first — the joke is in the timing."
+          "body": "The whole song is generated on your device, so it plays instantly and nothing is uploaded. Pause from the same button and drag the seek bar back to the name line — the joke is in the timing, so play it once for yourself first."
         },
         {
           "title": "Send it",
-          "body": "Download the MP3 and send it with zero explanation. If you want written lines to post alongside it, the [funny birthday songs](/funny-birthday-song/) page keeps a list of verse ideas by recipient."
+          "body": "Download the MP3 (or a WAV for editing) and send it with zero explanation, or press share to copy the page's link. If you want written lines to post alongside it, the [funny birthday songs](/funny-birthday-song/) page keeps a list of verse ideas by recipient."
         }
       ]
     },
@@ -71,7 +71,7 @@
   "faq": [
     {
       "question": "Is the funny version free too?",
-      "answer": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. Only the cloud-made songs on the [pricing page](/pricing/) are paid."
+      "answer": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. The paid extras (AI-written verses) aren't open yet, so nothing on this page asks you to pay. [See the plans](/pricing/)."
     },
     {
       "question": "Does the funny version use different words?",
@@ -83,7 +83,7 @@
     },
     {
       "question": "Can I download the funny song?",
-      "answer": "Yes, as an MP3, straight from the page. The file is generated on your device, so you can send it anywhere — chats, stories, or as a ringtone you will regret in a week."
+      "answer": "Yes, as an MP3, straight from the page — there is a WAV download too if you want to edit it. The file is generated on your device, so you can send it anywhere — chats, stories, or as a ringtone you will regret in a week."
     }
   ],
   "schema": {
@@ -110,7 +110,7 @@
             "name": "Is the funny version free too?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. Only the cloud-made songs are paid."
+              "text": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. The paid extras (AI-written verses) aren't open yet, so nothing on this page asks you to pay."
             }
           },
           {
@@ -134,7 +134,7 @@
             "name": "Can I download the funny song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, as an MP3, straight from the page. The file is generated on your device, so you can send it anywhere."
+              "text": "Yes, as an MP3, straight from the page — there is a WAV download too if you want to edit it. The file is generated on your device, so you can send it anywhere."
             }
           }
         ]

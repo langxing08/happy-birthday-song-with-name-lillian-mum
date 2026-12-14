@@ -26,7 +26,7 @@
    (and the kit's muted small print follows it); on the red ground text
    inherits the ivory ink, and the kit's muted falls back to it. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
-.ss-var-card, .ss-band, .ss-contact-points li {
+.ss-var-card, .ss-band, .ss-contact-points li, .ss-aside-card {
   color: var(--text);
   --text-muted: var(--ink-muted);
 }
@@ -806,6 +806,16 @@ main article p {
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 }
 
+/* Free-first launch: paid plans carry an honest coming-soon marker instead
+   of a buy control; muted, so the free plan's action stays the strongest
+   thing in its card. */
+.ss-plan-soon {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* /funny-birthday-song-generator/: the variant's steps and its example
    cards share one row on a desktop (the comp's drawing) and stack on a
    phone; the cards separate by a tone step, not by an outline. */
@@ -845,4 +855,78 @@ main article p {
   color: var(--text-muted);
   font-size: 15px;
   line-height: 1.55;
+}
+
+/* /funny-birthday-song/ — the guide's grid, sticky aside card, record-table
+   note and closing action. Same edges, spacing and radius as the rest. */
+.ss-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.ss-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.ss-guide-aside {
+  position: sticky;
+  top: 96px;
+}
+
+.ss-aside-card {
+  background: var(--surface, #FFF6F1);
+  color: var(--text, #35121f);
+  border-radius: var(--radius, 18px);
+  padding: 24px;
+}
+
+.ss-aside-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.ss-aside-card p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ss-table-figure {
+  margin: 24px 0 0;
+}
+
+.ss-table-figure table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 10px;
+  color: var(--on-accent);
+}
+
+.ss-table-note {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.ss-guide-closing {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .ss-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-guide-aside {
+    position: static;
+  }
 }

@@ -63,6 +63,10 @@ const primary = {
   contactRateLimited: "Too many messages from this connection right now — try again in a few minutes.",
   // Legal pages
   legalUpdated: "Last updated",
+  tableChecked: "Angles checked",
+  guideAsideTitle: "Ready to hear yours?",
+  guideAsideBody:
+    "Pick a line from the table, type it into the funny generator, and hear it sung in your browser — free, no sign-up.",
   faqTitle: "Questions people ask",
   backToTool: "Make a birthday song now",
   // Voice language — the browser voice that speaks the name line
