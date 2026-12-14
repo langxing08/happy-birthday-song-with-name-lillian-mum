@@ -1,44 +1,66 @@
 {
-  "title": "Contact Us",
-  "description": "Contact the owner of the free birthday song with name generator through the message form on this page. Every message is read.",
-  "h1": "Contact Us",
-  "heroText": "",
-  "ctas": [],
+  "title": "Contact Happy Birthday Song with Name",
+  "description": "Questions about a song, a paid render or your data? Write to the owner of Happy Birthday Song with Name through the form on this page.",
+  "h1": "Contact Happy Birthday Song with Name",
+  "heroText": "This site is run by its owner, and the form below goes straight to them. Tell us what you need and include the details listed under the form so we can actually help.",
+  "ctas": [
+    {
+      "label": "Back to the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "This site is run by its owner, who reads every message sent through the form on this page.",
+      "body": "Most messages fall into one of these, and each has a detail that makes it answerable in one reply.",
       "items": [
         {
           "title": "A song that sounds wrong",
-          "body": "If a name comes out mangled or the melody misfires, say the exact name you typed, the style you picked, and how you expected it to sound."
+          "body": "Tell us the exact name you typed, the style you picked, and what you expected to hear instead."
         },
         {
-          "title": "A missing feature or an idea",
-          "body": "A style you wish existed, a sharing option, or anything else that would make the song better to give."
+          "title": "A paid plan or billing question",
+          "body": "Include the approximate date and amount of the charge so it can be matched to your order."
         },
         {
-          "title": "A privacy request",
-          "body": "Ask what the site keeps, or ask for anything you sent to be deleted."
+          "title": "A missing feature or suggestion",
+          "body": "Say what you tried to do and where you got stuck; specific requests get built first."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Free songs are never stored. For anything paid, name the email the purchase was made with."
         }
       ]
     },
     {
-      "id": "write-usefully",
-      "title": "How to write a useful message",
-      "body": "Include the name you entered, the style you chose, and what happened on your screen. A description of the result you expected turns a vague report into one that can be fixed."
-    },
-    {
-      "id": "cannot-help",
-      "title": "What this site cannot help with",
-      "body": "The tool makes one short browser-generated song, so requests for full songs with real sung vocals, commercial or licensed music production, or text for greeting cards are outside what this site offers. The site is independent and not affiliated with any app or brand named on it."
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "Three honest boundaries, so you do not wait on a reply that cannot come.",
+      "items": [
+        {
+          "title": "Songs made by email",
+          "body": "We cannot generate or email a song for you; the tool on the home page is the only way songs are made, and it takes seconds."
+        },
+        {
+          "title": "Legal advice",
+          "body": "We can point you to the song's public-domain history but cannot advise on your specific use of it."
+        },
+        {
+          "title": "Other websites",
+          "body": "Bugs and billing on other birthday song sites belong with those sites; we can only answer for this one."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Us",
-    "dateModified": "2026-12-13"
+    "name": "Contact Happy Birthday Song with Name",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name"
+    }
   }
 }

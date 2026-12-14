@@ -1,60 +1,43 @@
 {
-  "title": "Terms of Service — Happy Birthday Song with Name",
-  "description": "Terms of Service for Happy Birthday Song with Name: data practices, commitments, and how to reach the operator.",
-  "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for Happy Birthday Song with Name. Practices change only after this page is updated.",
+  "title": "Terms of Use – Happy Birthday Song with Name",
+  "description": "Simple terms for using Happy Birthday Song with Name: what the tool does, what you may do with the songs you make, and what the site does not promise.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of Happy Birthday Song with Name. They are written to be read, not to trap you.",
   "ctas": [],
   "sections": [
     {
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "This site is an independent site, run by its owner, that makes a personalized birthday song in your browser: you type a name, pick a style, and the Happy Birthday tune is played with the name sung in it. A [paid plan](/pricing/) adds cloud-rendered songs on top of the free tool."
+    },
+    {
+      "id": "how-you-may-use-the-songs",
+      "title": "How you may use the songs",
+      "body": "Songs you make are for you and your own greetings: play them at a party, send them to family and friends. Happy Birthday is a traditional song, but this site is not affiliated with any music label, and the site does not grant rights over recordings of other artists."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+      "title": "Acceptable use",
+      "body": "Use the tool for real greetings, not to harass or impersonate anyone. Do not enter names in a way meant to bully a person, and do not try to break, overload or automate abuse of the site."
     },
     {
-      "id": "warranty-boundary",
-      "title": "Warranty Boundary",
-      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site is offered as it is. It works hard to make every song play, but the owner cannot promise it is uninterrupted or error-free, and nothing on the site is legal or professional advice."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "terms",
-      "title": "Terms",
-      "body": "By using Happy Birthday Song with Name you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
-    },
-    {
-      "id": "your-content",
-      "title": "Your Content",
-      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
-    },
-    {
-      "id": "intellectual-property",
-      "title": "Intellectual Property",
-      "body": "The site's text, design, code and images belong to the operator of Happy Birthday Song with Name or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "Changes To These Terms",
-      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+      "id": "changes",
+      "title": "Changes",
+      "body": "The tool, the plans and these terms can change as the site grows. Material changes are noted on this page. Questions about any of it go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-13"
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name"
+    }
   }
 }

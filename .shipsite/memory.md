@@ -18,6 +18,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-14 · 生日歌站：设计阶段 render_draft 会因 owner_browser_unavailable 失败（站长未开 Cloudflare 浏览器渲染），草稿只能靠 self_check_draft 与 check_design 验证 — why: 2026-12-14 本 run 实测：render_draft 返回 cloud_browser_held，无任何渲染出图；后续 run 不要重复尝试渲染浪费时间 (from run_d9edc8a4-bce-design)
 - 2026-12-13 · Pay/song backend is written but NOT live: backend/pay.mjs + backend/waffo.mjs + backend/song.mjs + migrations/0003_pay.sql exist, but worker.mjs has no /api/pay/* or /api/song routes, backend-manifest.json does not decla — why: backend-behavior-smoke flagged /api/pay/status 503 mode_missing, /api/pay/return 500, /api/pay/plan wrong shape, /api/pay/webhook 503; the handlers must answer their contract samples 2xx/{paid,plans} even unbound, and the smoke cannot see them until they are d (from run_fd2769ad-864)
 
 ## Lessons

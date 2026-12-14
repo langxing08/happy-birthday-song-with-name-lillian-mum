@@ -1,130 +1,120 @@
 {
-  "title": "Happy Birthday Song with Name – Free Generator",
-  "description": "Type any name and instantly hear a free happy birthday song with the name sung in it. Download or share it right away — no app, no sign-up, no cost.",
-  "h1": "Happy Birthday Song With Name",
-  "heroText": "Type a name, pick a style, and the page builds a happy birthday song with the name sung right into it. Everything happens in your browser: nothing you type is sent anywhere, there is no app to install, no sign-up, and no cost. When it sounds right, save the audio file or share it straight from the page.",
+  "title": "Happy Birthday Song with Name – Free & Instant in Your Browser",
+  "description": "Type a name and hear a free happy birthday song that sings it, made instantly on your device. Play it, download the MP3 or share it. No sign-up.",
+  "h1": "Happy Birthday Song with Name",
+  "heroText": "Type a name and press play. Your free birthday song is made right on your device in seconds, sings the name you typed, and you can download it as an MP3 or share it straight away. No sign-up, nothing to pay, and the name you type never leaves your device.",
   "ctas": [
     {
-      "label": "Sing a name now",
-      "href": "/",
+      "label": "Make a funny version",
+      "href": "/funny-birthday-song/",
       "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "intro",
-      "title": "A personalized birthday song for any name",
-      "body": "Most name-song sites can only play a name they recorded in advance, so less common names come back empty. This generator builds the Happy Birthday tune in your browser and sings whatever name you type inside it — the on-screen lyric line spells the name before you press play, and a song for any spelling is finished in seconds.",
-      "items": [
-        {
-          "title": "Any spelling, any title",
-          "body": "Type up to 40 characters: unusual spellings, nicknames, or a title like Mum, Dad or Grandpa Joe. The tool sings up to six syllables of the name on its own note line, so long names still fit the melody."
-        },
-        {
-          "title": "Made for gifting",
-          "body": "Send it to anyone on your list: a birthday song for mom, one for the kids, a friend abroad, or a colleague's desk on the morning itself."
-        },
-        {
-          "title": "No list to search through",
-          "body": "Older sites such as [1happybirthday.com](https://1happybirthday.com/) build one recorded page per name, tens of thousands of them. Here there is nothing to find — the song is made the moment you type."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three short steps, and the whole job stays on your device.",
+      "body": "From a typed name to a finished song takes under a minute, and every step happens in your browser.",
+      "items": [
+        {
+          "title": "Why it can be free",
+          "body": "The melody behind the song was first published in 1893, and the happy birthday song has been in the public domain since a 2016 court ruling. Nobody collects a fee for you singing it, so neither do we ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
+        }
+      ],
       "steps": [
         {
           "title": "Type the name",
-          "body": "Enter any name or title — Lillian, Mum, Uncle Ray. The lyric line confirms exactly what will be sung."
+          "body": "Enter the birthday person's name or title, like Emma, Dad or Captain. Nicknames work too."
         },
         {
-          "title": "Pick the style",
-          "body": "Classic is the traditional Happy Birthday to You melody at its usual pace. Funny is the same tune pitched up and speeded up on a brighter, wobblier tone — the version that gets a laugh before the singing starts."
+          "title": "Pick a style",
+          "body": "Keep the classic happy birthday song, or switch to the funny version that gives it a silly twist."
         },
         {
-          "title": "Play it, then download or share",
-          "body": "Press play: the tune synthesises instantly and the candles light line by line as it plays. Save the song as a WAV file named after the person, or press Share to use your device's share sheet — where there is none, the page copies a link that reopens the tool with the name already typed."
+          "title": "Play, download, share",
+          "body": "Listen straight away, save the song as an MP3, or send it to whoever is celebrating. The birthday song download is free and carries no watermark."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Make someone's song",
-      "body": "The tool at the top of this page is ready. Want the version that gets a laugh first? Our guide to the [funny birthday song](/funny-birthday-song/) shows how to write one and generate it free."
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "A happy birthday song with name works for anyone you would sing to, near or far.",
+      "items": [
+        {
+          "title": "A birthday song for friend",
+          "body": "Send one to the group chat the night before and let everyone hear their name in it."
+        },
+        {
+          "title": "Family far away",
+          "body": "A song that says their name lands warmer than a forwarded greeting when you cannot be at the table."
+        },
+        {
+          "title": "Parties and cakes",
+          "body": "Play it while the candles are lit instead of singing the same verse out of tune."
+        },
+        {
+          "title": "Last-minute saves",
+          "body": "Birthday is today, gift is not bought yet. A song takes seconds and costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions the tool page itself does not answer, answered in one place."
     }
   ],
   "faq": [
     {
-      "question": "Will it sing an unusual spelling of a name?",
-      "answer": "Yes, and trying costs nothing. The browser's voice reads the name the way it is written, so Lillian and Lilianne both come out close; the saved file sings the name's vowels on their own notes, up to six syllables. Test two or three spellings and keep the one that sounds most like the person."
+      "question": "Is the happy birthday song really free here?",
+      "answer": "Yes. The song is made on your own device with your browser, so it costs us nothing to run and we ask nothing for it. There is no sign-up, no daily limit and no watermark on the download. The only paid option is an optional studio-quality cloud render, which you can read about on the pricing page."
     },
     {
-      "question": "What is the difference between the classic and the funny style?",
-      "answer": "Classic plays the tune at its usual pace on a warm tone. Funny is the same tune about thirty percent faster, pitched up, on a brighter square-wave tone with a wobble — a sillier take for kids or friends who enjoy a joke."
+      "question": "Do you keep the name I type?",
+      "answer": "No. The free song is generated entirely in your browser, so the name you type is not uploaded to any server and is not stored anywhere. Close the tab and nothing remains. Only if you later buy a paid studio render does your input travel to our server, and it is used just for that request."
     },
     {
-      "question": "How do I send the song to someone?",
-      "answer": "Download the song from the page — it saves as a WAV file named after the person, ready to attach to any message. Or press Share: where your device has a share sheet the song goes straight into one, and otherwise the page copies a link that reopens this tool with the name already typed."
+      "question": "Where does the birthday song download go?",
+      "answer": "The MP3 saves to the downloads folder your browser uses, the same place any file you download lands on your phone or computer. From there you can send it in a message, attach it to an email, or drop it into a group chat like any other audio file."
     },
     {
-      "question": "Is this an AI birthday song with real vocals?",
-      "answer": "No. A full song with AI vocals, like the subscriptions [Suno](https://suno.com/pricing) sells, takes minutes and credits (as of December 2026). This tool synthesises the melody in your browser; while it plays, the name line is sung by your browser's built-in voice, and the downloaded WAV carries the song's own synthesized singing voice. That is why every song is free and finished in seconds."
+      "question": "Is this birthday song copyrighted?",
+      "answer": "No. The melody was first published in 1893, and in 2016 Warner Chappell's copyright claim was settled and the song was declared public domain in the United States. You can sing it, share it and post your version anywhere without asking anyone."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The tool runs in any modern browser with sound turned on, on a phone, tablet or computer. Nothing to install, and it works the same on all three."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "dateModified": "2026-12-14",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Happy Birthday Song with Name",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Happy Birthday Song with Name",
+        "url": "https://site.example/"
+      },
       {
         "@type": "SoftwareApplication",
         "name": "Happy Birthday Song with Name",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
+        "operatingSystem": "Any modern web browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "description": "Type any name and hear a free happy birthday song with the name sung in it, then download or share it from the page."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Will it sing an unusual spelling of a name?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Usually, yes. Your browser's speech engine reads the name the way it is written, so phonetic spellings such as Lillian or Lilianne both come out close. Because a try is instant, test two or three spellings and keep the one that sounds most like the person."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the difference between the classic and the funny style?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The classic style is the traditional Happy Birthday to You melody with the name sung into it, and it suits anyone. The funny style is a sillier take on the same tune, aimed at a birthday song for kids or for friends who enjoy a joke."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I send the song to someone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Download the audio file from the page and attach it to any message, or use the share option where your device offers one. The file is yours to send, so the song lands directly in the birthday person's inbox."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this an AI birthday song with real vocals?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A full song with AI vocals, like the subscriptions Suno sells, takes minutes and credits. This tool synthesises the melody in your browser and sings the name with your device's built-in voice, which is why every song is free and finished in seconds."
-            }
-          }
-        ]
+        }
       }
     ]
   }

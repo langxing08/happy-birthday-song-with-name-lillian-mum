@@ -1,0 +1,38 @@
+{
+  "title": "Cookie Policy – Happy Birthday Song with Name",
+  "description": "What Happy Birthday Song with Name stores in your browser, why, and how to control it. No advertising trackers, no cross-site profiles.",
+  "h1": "Cookie Policy",
+  "heroText": "This page lists what Happy Birthday Song with Name stores in your browser, why each thing is stored, and how to clear or block it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored in your browser",
+      "body": "Essential preferences: small entries so the site can remember choices you made, such as the name field or the style you last picked, so a repeat visit starts where you left off. These stay on your device."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "The site runs privacy-respecting analytics to count page views and spot errors. This sets a cookie and records pages visited, but it does not build advertising profiles and does not follow you to other sites."
+    },
+    {
+      "id": "no-ad-trackers",
+      "title": "No advertising trackers",
+      "body": "The site runs no advertising networks, so there are no retargeting pixels or cross-site ad cookies to opt out of."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies and site data in your browser settings at any time; the free tool keeps working, it simply forgets your saved choices. Questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name"
+    }
+  }
+}

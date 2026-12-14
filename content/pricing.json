@@ -1,0 +1,152 @@
+{
+  "title": "Pricing – Free vs Pro | Happy Birthday Song with Name",
+  "description": "The browser birthday song generator is free. Pro adds studio-quality cloud renders: $7.99/month, $3.49 first month, $79.99/year, or 5 songs for $7.99 once.",
+  "h1": "Pricing",
+  "heroText": "Every song you make in the browser is free and stays free. The plans below buy the one thing your device cannot do: a studio-quality cloud render with a real sung voice. Pick a plan only when a polished file matters.",
+  "ctas": [
+    {
+      "label": "Back to the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Questions first? Contact us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "The full browser tool: make as many songs as you like, MP3 downloads, no sign-up, no watermark. Songs are made on your device, so it never runs out."
+        },
+        {
+          "title": "Pro",
+          "body": "A studio-quality cloud render that sings the name with a real sung voice, 12 renders a month. $3.49 for your first month for new customers, then $7.99 a month. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "The same studio renders, 12 a month, billed $79.99 once a year. Works out to $6.67 a month, save 16% against paying monthly."
+        },
+        {
+          "title": "5 Studio Songs",
+          "body": "A one-time pack: 5 studio-quality renders for $7.99, charged once. The songs never expire, so you can spread them over a year of birthdays."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "How the plans differ",
+      "body": "One table, the only rows that change between plans.",
+      "table": {
+        "caption": "Free browser songs versus paid studio renders",
+        "columns": [
+          "Free",
+          "Pro",
+          "Pro yearly",
+          "5 Studio Songs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where the song is made",
+              "Your device",
+              "Our studio",
+              "Our studio"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Voice",
+              "Your browser's voice",
+              "Studio-quality sung voice",
+              "Studio-quality sung voice"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$7.99/mo ($3.49 first month)",
+              "$79.99/yr ($6.67/mo)"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Studio renders",
+              "None included",
+              "12 a month",
+              "12 a month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Renders expire",
+              "–",
+              "Monthly reset",
+              "Yearly reset"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, in plain terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a studio render?",
+      "answer": "A paid render happens on our server with a studio-quality sung voice instead of the voice your browser has. You get a polished file of the same song with the same name in it. Free songs keep working exactly as before; the render is an extra, never a replacement."
+    },
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime, from your account. You keep your studio renders until the end of the period you have paid for, and nothing bills after that. Your free browser songs are unaffected; nothing bills there."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "If a studio render fails or disappoints you, write through the contact page with the date and amount of the charge, and we refund it or re-render it. The full terms are on the refund policy page."
+    },
+    {
+      "question": "Do the 5 Studio Songs expire?",
+      "answer": "No. The pack is a one-time purchase of 5 renders with no expiry date, so unused songs simply wait for the next birthday on your calendar."
+    },
+    {
+      "question": "Is the free version limited?",
+      "answer": "The free tool has no count, no timer and no sign-up, because it runs on your device rather than our server. Its voice is your browser's speech voice, which sounds plainer than the studio render; that difference is the whole reason the paid plans exist."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Happy Birthday Song with Name – plans",
+        "description": "Free browser birthday song generator with optional studio-quality cloud renders.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Happy Birthday Song with Name"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "0",
+          "highPrice": "79.99",
+          "offerCount": "4"
+        }
+      }
+    ]
+  }
+}

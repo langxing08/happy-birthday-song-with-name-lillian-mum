@@ -1,4 +1,10 @@
 {
-  "available": [],
+  "available": [
+    "/images/entities/where-the-song-is-made.svg",
+    "/images/entities/voice.svg",
+    "/images/entities/price.svg",
+    "/images/entities/studio-renders.svg",
+    "/images/entities/renders-expire.svg"
+  ],
   "missing": []
 }
