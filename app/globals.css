@@ -384,6 +384,29 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+/* The real-sung MP3 lane (paid path). Its separator is a color step, not a
+   hairline, per the visual recipe. */
+.ss-sung {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: var(--radius-small);
+  background: var(--surface-alt);
+}
+.ss-sung h3 {
+  margin: 0;
+}
+.ss-sung p {
+  margin: 0;
+  max-width: 48ch;
+}
+.ss-audio {
+  width: 100%;
+  max-width: 460px;
+}
 .ss-closing-action {
   display: flex;
   justify-content: center;
