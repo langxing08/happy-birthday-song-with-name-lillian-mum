@@ -276,36 +276,6 @@ const songFileStem = (name: string) => {
   return stem || "song";
 };
 
-/** What /api/pay/status tells the page about the paid path. */
-type PayStatus = { keysBound: boolean; mode: string; songApi: boolean };
-
-/** Pull the sung MP3's URL out of whatever the song route returned: any
- * https link that ends in an audio extension, or whose key names audio —
- * at any nesting depth, so a provider reshape never breaks the lane. */
-function findAudioUrl(value: unknown, depth = 0): string | null {
-  if (depth > 6 || value == null) return null;
-  if (typeof value === "string") {
-    return /^https:\/\//.test(value) && /\.(mp3|wav|m4a|ogg)([?#]|$)/i.test(value) ? value : null;
-  }
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const found = findAudioUrl(item, depth + 1);
-      if (found) return found;
-    }
-    return null;
-  }
-  if (typeof value === "object") {
-    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-      if (typeof item === "string" && /^https:\/\//.test(item) && /audio|mp3|url|output|download|file|result/i.test(key)) {
-        return item;
-      }
-      const found = findAudioUrl(item, depth + 1);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
 export default function SongMaker({
   uiStrings: t,
   initialName = "Lillian",
@@ -323,14 +293,6 @@ export default function SongMaker({
   const [error, setError] = useState<ErrorCode | null>(null);
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
-  // The real-sung MP3 lane (the paid path). The Worker's /api/pay/status is
-  // probed once on load; until it says the song key is bound this whole lane
-  // stays unrendered, so the free preview remains the whole experience.
-  const [payStatus, setPayStatus] = useState<PayStatus | null>(null);
-  const [paid, setPaid] = useState(false);
-  const [realPhase, setRealPhase] = useState<"idle" | "working" | "ready" | "error">("idle");
-  const [realUrl, setRealUrl] = useState<string | null>(null);
-  const [checkoutNote, setCheckoutNote] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -376,49 +338,6 @@ export default function SongMaker({
     return () => {
       cancelled = true;
     };
-  }, []);
-
-  // One quiet probe on load: is the paid path live? A failure or an unbound
-  // song key leaves the free experience exactly as it is — nothing blocks,
-  // no fake audio. A return from checkout (?checkout=…) resolves the unlock
-  // by reading the buyer's paid state from /api/pay/plan.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const checkout = params.get("checkout");
-    if (checkout === "success") {
-      void (async () => {
-        try {
-          const plan = await fetch("/api/pay/plan");
-          if (plan.ok) {
-            const data = await plan.json();
-            if (data?.paid) {
-              setPaid(true);
-              track("unlock_complete", { plan: "full-mp3" });
-            }
-          }
-        } catch {
-          /* stays unpaid; the lane keeps its unlock control */
-        }
-      })();
-    } else if (checkout === "unavailable") {
-      setCheckoutNote(t.checkoutUnavailable);
-    } else if (checkout === "canceled") {
-      setCheckoutNote(t.checkoutCanceled);
-    }
-    void (async () => {
-      try {
-        const status = await fetch("/api/pay/status");
-        if (!status.ok) return;
-        const data = await status.json();
-        setPayStatus({
-          keysBound: Boolean(data?.keysBound),
-          mode: String(data?.mode ?? ""),
-          songApi: Boolean(data?.songApi),
-        });
-      } catch {
-        /* the free preview does not need it */
-      }
-    })();
   }, []);
 
   useEffect(
@@ -570,36 +489,6 @@ export default function SongMaker({
         /* the visitor can copy from the address bar */
       }
     }
-  };
-
-  const makeRealSong = async () => {
-    if (realPhase === "working") return;
-    if (!trimmed) {
-      setError("name_required");
-      inputRef.current?.focus();
-      return;
-    }
-    setRealPhase("working");
-    try {
-      const response = await fetch("/api/song", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: trimmed, style }),
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      const data = await response.json();
-      const url = findAudioUrl(data);
-      if (!url) throw new Error("no-audio-url");
-      setRealUrl(url);
-      setRealPhase("ready");
-    } catch {
-      setRealPhase("error");
-    }
-  };
-
-  const goCheckout = () => {
-    track("unlock_click", { plan: "full-mp3" });
-    window.location.href = "/api/pay/checkout?plan=full-mp3";
   };
 
   const candlesLit = song ? song.thresholds.filter((threshold) => time >= threshold).length : 0;
@@ -774,45 +663,6 @@ export default function SongMaker({
                 </button>
               </div>
               <p className="ss-note">{t.fileVoiceNote}</p>
-              {checkoutNote ? <p className="ss-note">{checkoutNote}</p> : null}
-              {payStatus?.songApi ? (
-                <div className="ss-sung" data-state={realPhase}>
-                  <h3>{t.sungTitle}</h3>
-                  <p>{paid ? t.unlockedNote : t.sungLead}</p>
-                  {realUrl ? (
-                    <audio className="ss-audio" controls preload="auto" src={realUrl} />
-                  ) : null}
-                  {realPhase === "working" ? <p className="ss-note">{t.sungWorking}</p> : null}
-                  {realPhase === "error" ? (
-                    <p className="ss-note" role="alert">
-                      {t.sungError}
-                    </p>
-                  ) : null}
-                  {paid && realUrl ? (
-                    <a
-                      className="ss-secondary"
-                      href={realUrl}
-                      download={`happy-birthday-${songFileStem(song.name)}.mp3`}
-                      onClick={() => track("export", { format: "mp3" })}
-                    >
-                      {t.sungDownload}
-                    </a>
-                  ) : realUrl && !paid ? (
-                    <button type="button" className="ss-secondary" onClick={goCheckout}>
-                      {t.unlockButton}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="ss-secondary"
-                      disabled={realPhase === "working"}
-                      onClick={() => void makeRealSong()}
-                    >
-                      {t.sungMake}
-                    </button>
-                  )}
-                </div>
-              ) : null}
             </>
           ) : null}
           <audio
