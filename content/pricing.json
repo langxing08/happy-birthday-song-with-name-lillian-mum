@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Free vs Pro | Happy Birthday Song with Name",
-  "description": "The browser birthday song generator is free. Pro adds studio-quality cloud renders: $7.99/month, $3.49 first month, $79.99/year, or 5 songs for $7.99 once.",
+  "description": "The browser birthday song generator is free. Pro adds studio-quality cloud renders with a real sung voice — monthly, yearly or a one-time pack, with a cheaper first month for new customers.",
   "h1": "Pricing",
   "heroText": "Every song you make in the browser is free and stays free. The plans below buy the one thing your device cannot do: a studio-quality cloud render with a real sung voice. Pick a plan only when a polished file matters.",
   "ctas": [
@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "Free",
-          "body": "The full browser tool: make as many songs as you like, MP3 downloads, no sign-up, no watermark. Songs are made on your device, so it never runs out."
+          "body": "The full browser tool: MP3 downloads, no sign-up, no watermark. Songs are made on your device, so there is no account and nothing to keep track of."
         },
         {
           "title": "Pro",
-          "body": "A studio-quality cloud render that sings the name with a real sung voice, 12 renders a month. $3.49 for your first month for new customers, then $7.99 a month. Cancel anytime."
+          "body": "A studio-quality cloud render that sings the name with a real sung voice, 12 renders a month. Your first month costs less as a new customer, at the price shown. Cancel anytime."
         },
         {
           "title": "Pro yearly",
-          "body": "The same studio renders, 12 a month, billed $79.99 once a year. Works out to $6.67 a month, save 16% against paying monthly."
+          "body": "The same studio renders, 12 a month, on one yearly bill at the price shown. Works out to less per month than paying monthly."
         },
         {
           "title": "5 Studio Songs",
-          "body": "A one-time pack: 5 studio-quality renders for $7.99, charged once. The songs never expire, so you can spread them over a year of birthdays."
+          "body": "A one-time pack: 5 studio-quality renders, charged once at the price shown. The songs never expire, so you can spread them over a year of birthdays."
         }
       ]
     },
@@ -76,9 +76,9 @@
             "cells": [
               "Price",
               "$0",
-              "$7.99/mo ($3.49 first month)",
-              "$79.99/yr ($6.67/mo)",
-              "$7.99 once"
+              "Monthly, cheaper first month",
+              "One yearly bill",
+              "One-time price"
             ],
             "status": "working"
           },

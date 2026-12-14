@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { imageDerivatives } from "../../lib/images";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
 import { CandlesFigure } from "./CandlesFigure";
@@ -28,7 +29,31 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
   content.sections.forEach((section) => {
     if (section.steps) {
       body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+        <Section
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          lead={section.body}
+          aside={
+            <figure className="ss-figure">
+              <picture>
+                {(imageDerivatives("/images/singalong-candles.png")?.sources ?? []).map((source) => (
+                  <source key={source.type} type={source.type} srcSet={source.srcSet} />
+                ))}
+                <img
+                  src="/images/singalong-candles.png"
+                  width={900}
+                  height={500}
+                  loading="lazy"
+                  alt="A candle-lit singalong sheet, drawn in the site's berry and candle-gold illustration style"
+                />
+              </picture>
+              <figcaption>
+                The singalong sheet, candle-lit — drawn for this site; reuse it freely with credit.
+              </figcaption>
+            </figure>
+          }
+        >
           <ol className="ss-steps">
             {section.steps.map((step, index) => (
               <li key={step.title}>

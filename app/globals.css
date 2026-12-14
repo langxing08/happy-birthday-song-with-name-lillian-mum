@@ -742,3 +742,11 @@ main article p {
   box-shadow: none;
   background: #611d43;
 }
+
+/* Pricing cards are read, not glanced: the kit's auto-fit grid squeezes
+   four cards onto one row and each feature line wraps at ~16 characters.
+   A wider column floor lays the plans out two by two, so every feature
+   line keeps a 45–90 character measure. */
+.ss-pricing .ss-plans {
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}

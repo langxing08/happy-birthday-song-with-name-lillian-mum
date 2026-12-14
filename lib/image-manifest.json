@@ -1,1 +1,18 @@
-{}
+{
+  "/images/singalong-candles.png": {
+    "width": 900,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/singalong-candles.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/singalong-candles.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

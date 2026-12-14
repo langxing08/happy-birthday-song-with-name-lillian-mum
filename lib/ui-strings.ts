@@ -107,7 +107,7 @@ const primary = {
   planFreeAction: "Make a free song",
   planFreeTerms: "No account, no card, nothing to cancel.",
   planProAction: "Get Pro — $3.49 first month",
-  planProTerms: "Then $7.99/mo. Cancel anytime.",
+  planProTerms: "Cancel anytime.",
   planProWas: "after your first month",
   planYearlyAction: "Get Pro yearly",
   planYearlyTerms: "Billed $79.99 a year — save 16% against monthly.",
