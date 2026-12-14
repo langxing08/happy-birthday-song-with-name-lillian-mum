@@ -12,7 +12,7 @@ import type { ChangeEvent, ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
-import { LimitCard, OfferCard } from "../Paywall";
+import { BottomSheet, LimitCard, OfferCard } from "../Paywall";
 
 
 type SongStyle = "classic" | "funny";
@@ -600,7 +600,7 @@ export default function SongMaker({
   // the LimitCard answers a buyer who has spent their credits (the limit
   // moment, inside the control that met the limit). Pro stays the
   // comparison on the pricing page, never a second button here.
-  const packOffer = { id: "pack", tierId: "pack", button: t.offerButton, terms: t.offerTerms, href: "/api/pay/checkout?plan=pack" };
+  const packOffer = { id: "pack", tierId: "pack", button: t.offerButton, terms: null, href: "/api/pay/checkout?plan=pack" };
   const packTopUpOffer = { id: "pack-topup", tierId: "pack", button: t.quotaButton, terms: t.offerTerms, href: "/api/pay/checkout?plan=pack" };
 
   // The free download a visitor takes away is a real MP3 (the owner's product
@@ -638,6 +638,15 @@ export default function SongMaker({
   // when the buyer's credits are spent (the limit card), and 401/403 when
   // the entitlement can't be read or has no allowance (also the limit card).
   const paidOnce = useRef(false);
+  // The entry offer's sheet: open whenever a result exists (the BottomSheet
+  // decides inline vs sheet itself — phone with room shows the sheet once a
+  // session, never covering the play button); a dismissed sheet stays away
+  // for the song it was dismissed on and returns inline on the next result.
+  const [offerSheetOpen, setOfferSheetOpen] = useState(true);
+  const primaryRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (song) setOfferSheetOpen(true);
+  }, [song]);
   const startAiLyrics = async () => {
     if (!trimmed) {
       setError("name_required");
@@ -794,7 +803,7 @@ export default function SongMaker({
             </span>
           </Field>
         </Fields>
-        <div className="capability-actions">
+        <div className="capability-actions" ref={primaryRef}>
           {/* Not ready (empty name): the label names what is missing and the
               fill quiets via [data-notready], but the button stays pressable —
               the press itself focuses the name input and announces the error.
@@ -918,11 +927,19 @@ export default function SongMaker({
                 </button>
               </div>
               {plan === null || plan.tier === "free" ? (
-                <OfferCard
-                  offer={packOffer}
-                  title={t.offerTitle}
-                  bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
-                />
+                <BottomSheet
+                  moment="result"
+                  open={!!song && offerSheetOpen}
+                  onClose={() => setOfferSheetOpen(false)}
+                  notNowLabel={t.offerNotNow}
+                  keepClear={primaryRef}
+                >
+                  <OfferCard
+                    offer={packOffer}
+                    title={t.offerTitle}
+                    bullets={[t.offerBullet1, t.offerBullet2]}
+                  />
+                </BottomSheet>
               ) : null}
               {plan !== null && plan.tier !== "free" ? (
                 <div className="ss-studio" data-state={aiPhase}>

@@ -97,11 +97,11 @@ const primary = {
   aiDone: "New verses written — press play and sing along.",
   // Offer — the result paywall moment, the pricing contract's entry offer
   offerTitle: "Make every verse about them",
-  offerBullet1: "120 AI-written lyric sheets, personalised to any name and spelling",
-  offerBullet2: "Credits never expire — one payment covers the whole family",
-  offerBullet3: "One $3.99 payment, no subscription, nothing to cancel",
-  offerButton: "Get 120 AI lyrics — $3.99",
+  offerBullet1: "120 cloud generations that never expire",
+  offerBullet2: "Pay once, nothing to renew",
+  offerButton: "Get Credit pack — $3.99 once",
   offerTerms: "One-time payment. Credits never expire.",
+  offerNotNow: "Not now",
   offerWorkaround: "The free song on this page is yours to keep either way.",
   // Quota limit — a buyer who has spent their pack's 120 credits
   quotaTitle: "You've spent the 120 AI lyrics in your pack",

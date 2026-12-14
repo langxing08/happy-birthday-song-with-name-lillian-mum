@@ -378,6 +378,13 @@ export async function payCheckout(request, env) {
       await env.DB.prepare("UPDATE shipsite_orders SET provider_session_id = ?, updated_at = ? WHERE id = ?")
         .bind(created?.data?.sessionId || created?.data?.data?.createCheckoutSession?.id || created?.data?.data?.checkoutSession?.id || orderId, new Date().toISOString(), orderId)
         .run();
+      // The funnel's store-side step: the hosted session exists, the buyer is
+      // on their way to it (the page-side cta_click fired from the offer card).
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, 'checkout_started', '/', ?, ?, '')"
+      )
+        .bind("cs_" + orderId, JSON.stringify({ plan_id: tierId, provider: "waffo" }), new Date().toISOString())
+        .run();
       return Response.redirect(hosted, 302);
     }
     const target = new URL(back, request.url);
