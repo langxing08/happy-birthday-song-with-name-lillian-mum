@@ -1,30 +1,35 @@
-// /api/pay/* — the site's one-time $3.99 unlock (offer B: free 35s preview,
-// paid full-MP3 download) on the owner's payment platform, Waffo.
-// Contract for every route here: a handler never answers 5xx on its own
-// contract sample. Missing keys or a provider outage degrade to a graceful
-// 200/3xx/4xx with a disabled or pending indicator — never a fake grant.
-// The Worker picks test (preview) or live (production) keys by its
-// SHIPSITE_ENVIRONMENT var, never by which secrets it finds.
+// /api/pay/* — the 2026-12 pricing contract (monetization/1.3) on the
+// owner's payment platform, Waffo: the free device lane plus the paid cloud
+// lanes (pro $7/mo, pro-annual $70/yr, pack $3.99 one-time), metered in
+// cloud lyric generations. Contract for every route here: a handler never
+// answers 5xx on its own contract sample. Missing keys or a provider outage
+// degrade to a graceful 200/3xx/4xx with a disabled or pending indicator —
+// never a fake grant. The Worker picks test (preview) or live (production)
+// keys by its SHIPSITE_ENVIRONMENT var, never by which secrets it finds.
 
 import { waffoCreds, waffoPost, pickProduct, STORE_QUERY } from "./waffo.mjs";
 import { sessionAccount, isBrowserNavigation } from "./auth.mjs";
 
 export const UNLOCK_TIER = "full-mp3"; // the earlier $3.99 unlock — no longer sold, its grants kept
 const LEGACY_TIERS = {
-  "full-mp3": { id: "full-mp3", name: "Full MP3 download", period: "one_time", price_usd: 3.99, intro_usd: null, free_monthly_generations: 60, cloud_renders_per_month: 0, max_song_seconds: 30 },
+  "full-mp3": { id: "full-mp3", name: "Full MP3 download", period: "one_time", price_usd: 3.99 },
 };
 
 // The 2026-12 pricing contract (monetization/1.3): the numbers the Worker
 // enforces and the pages read back from /api/pay/plan — one source of truth.
+// The metered unit is one cloud lyric generation; the song itself is always
+// sung in the visitor's browser, so a generation costs the site only the
+// lyrics call (the owner's low-cost rule). No intro offer in this contract:
+// the ladder is one plain price per tier, and the entry offer is the pack.
 export const TIERS = {
-  free: { id: "free", name: "Free", period: "none", price_usd: 0, intro_usd: null, free_monthly_generations: 60, cloud_renders_per_month: 0, max_song_seconds: 30 },
-  pro: { id: "pro", name: "Pro", period: "month", price_usd: 7.99, intro_usd: 3.49, free_monthly_generations: 60, cloud_renders_per_month: 12, max_song_seconds: 60 },
-  "pro-annual": { id: "pro-annual", name: "Pro annual", period: "year", price_usd: 79.99, intro_usd: null, free_monthly_generations: 60, cloud_renders_per_month: 12, max_song_seconds: 60 },
-  "pack-5": { id: "pack-5", name: "5 Studio Songs", period: "one_time", price_usd: 7.99, intro_usd: null, free_monthly_generations: 60, cloud_renders_per_month: 5, max_song_seconds: 60, pack_credits: 5 },
+  free: { id: "free", name: "Free", period: "none", price_usd: 0, cloud_generations_per_month: 0, pack_credits: 0 },
+  pro: { id: "pro", name: "Pro", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0 },
+  "pro-annual": { id: "pro-annual", name: "Pro annual", period: "year", price_usd: 70, cloud_generations_per_month: 500, pack_credits: 0 },
+  pack: { id: "pack", name: "Credit pack", period: "one_time", price_usd: 3.99, cloud_generations_per_month: 0, pack_credits: 120, credits_never_expire: true },
 };
 // The backend contract's checkout sample says plan=pro_monthly; the pricing
 // contract's tier id is "pro". Accept both spellings, charge the same tier.
-export const PLAN_ALIASES = { pro_monthly: "pro", pro_annual: "pro-annual", proannual: "pro-annual", pack5: "pack-5", pack_5: "pack-5" };
+export const PLAN_ALIASES = { pro_monthly: "pro", pro_annual: "pro-annual", proannual: "pro-annual", pack5: "pack", pack_5: "pack" };
 
 function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
@@ -94,39 +99,6 @@ async function buyerOrder(env, request) {
   return row ?? null;
 }
 
-// The intro is a first-time-customer offer (the pricing contract's
-// intro_offer on Pro): the Worker attaches the coupon only when this
-// visitor has never held a paid plan or a paid order. A database that
-// cannot answer counts as a returning buyer — no discount rather than a
-// wrongly repeated one.
-async function isFirstBuyer(env, request) {
-  const token = cookies(request).ss_buyer;
-  const hash = token ? await sha256Hex(token) : null;
-  const session = await sessionAccount(request, env).catch(() => null);
-  if (!env.DB) return true;
-  try {
-    if (session) {
-      const plan = await env.DB.prepare("SELECT 1 AS one FROM plans WHERE account_id = ? AND tier != 'free' LIMIT 1")
-        .bind(session.account_id)
-        .first();
-      if (plan) return false;
-      const prior = await env.DB.prepare("SELECT 1 AS one FROM orders WHERE account_id = ? LIMIT 1")
-        .bind(session.account_id)
-        .first();
-      if (prior) return false;
-    }
-    if (hash) {
-      const bought = await env.DB.prepare("SELECT 1 AS one FROM shipsite_orders WHERE buyer_token_hash = ? AND status = 'active' LIMIT 1")
-        .bind(hash)
-        .first();
-      if (bought) return false;
-    }
-  } catch {
-    return false;
-  }
-  return true;
-}
-
 async function fetchStore(env) {
   const storeId = env.WAFFO_STORE_ID;
   if (!storeId) return null;
@@ -144,7 +116,7 @@ export async function payStatus(request, env) {
   const project = env.ShipsSiteProjectId || env.SHIPSITE_PROJECT_ID || "";
   // The tiers checkout can actually charge (the pricing contract's). The
   // legacy $3.99 unlock stays a grant for past buyers but is not sold.
-  const wanted = ["pro", "pro-annual", "pack-5"];
+  const wanted = ["pro", "pro-annual", "pack"];
   let products = Object.fromEntries(wanted.map((id) => [id, null]));
   if (creds.keysBound) {
     try {
@@ -165,22 +137,127 @@ export async function payStatus(request, env) {
 }
 
 // The caller's entitlement: their signed-in plan row (tier, renewal, pack
-// credits), or a legacy $3.99 unlock kept as a grant (it adds no cloud
-// allowance — the browser song it unlocked is free for everyone now).
-async function entitlement(env, request) {
+// credits), else their newest active order — a guest buyer keeps the tier
+// they bought on the buyer cookie — else free. A subscription past its
+// renewal reads as free; a pack's credits never expire. `key` is the
+// metering identity the cloud lane counts against.
+export async function entitlement(env, request) {
   const session = await sessionAccount(request, env).catch(() => null);
   if (session && env.DB) {
     try {
       const row = await env.DB.prepare("SELECT tier, renews_at, pack_credits FROM plans WHERE account_id = ? LIMIT 1")
         .bind(session.account_id)
         .first();
-      return { account: session.account_id, tier: row?.tier || "free", packCredits: row?.pack_credits ?? 0, renewsAt: row?.renews_at ?? null };
+      let tier = row?.tier || "free";
+      const renewsAt = row?.renews_at ?? null;
+      if ((tier === "pro" || tier === "pro-annual") && renewsAt && renewsAt < Date.now()) tier = "free";
+      return { key: `acct:${session.account_id}`, account: session.account_id, tier, packCredits: row?.pack_credits ?? 0, renewsAt };
     } catch {
-      return { account: session.account_id, tier: "free", packCredits: 0, renewsAt: null };
+      return { key: `acct:${session.account_id}`, account: session.account_id, tier: "free", packCredits: 0, renewsAt: null };
     }
   }
-  const legacy = await buyerOrder(env, request).catch(() => null);
-  return { account: null, tier: legacy ? "legacy-full-mp3" : "free", packCredits: 0, renewsAt: null };
+  const order = await buyerOrder(env, request).catch(() => null);
+  if (order) {
+    const tier = TIERS[order.tier_id] ? order.tier_id : UNLOCK_TIER;
+    let packCredits = tier === "pack" ? TIERS.pack.pack_credits : 0;
+    let identity = null;
+    if (order.metadata) {
+      try {
+        const meta = JSON.parse(order.metadata);
+        identity = meta.buyer_identity || null;
+        if (tier === "pack" && typeof meta.pack_credits === "number") packCredits = meta.pack_credits;
+      } catch {}
+    }
+    return { key: identity || `order:${order.id}`, account: null, tier, packCredits, renewsAt: null };
+  }
+  return { key: null, account: null, tier: "free", packCredits: 0, renewsAt: null };
+}
+
+// The metered cloud allowance left for the caller: a pack buyer's unused
+// credits (they never expire), a subscriber's generations left in the
+// calendar month, 0 for everyone else (the free lane is the browser).
+async function unitsUsed(env, key, bucket) {
+  try {
+    const row = await env.DB.prepare("SELECT metered_units_used FROM usage_quota WHERE visitor_key = ? AND period_start = ? LIMIT 1")
+      .bind(key, bucket)
+      .first();
+    return row?.metered_units_used ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
+function monthBucket() {
+  const d = new Date();
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+export async function meteredUnitsRemaining(env, ent) {
+  if (!env.DB || !ent.key) return 0;
+  if (ent.tier === "pack") return Math.max(0, (ent.packCredits || 0) - (await unitsUsed(env, ent.key, "lifetime")));
+  if (ent.tier === "pro" || ent.tier === "pro-annual") {
+    const used = await unitsUsed(env, ent.key, monthBucket());
+    return Math.max(0, (TIERS[ent.tier].cloud_generations_per_month || 0) - used);
+  }
+  return 0;
+}
+
+// Counts one cloud generation against the caller's allowance, after it
+// succeeded. Pro/annual use the calendar month; a pack draws its credits
+// down for good. Best effort: a failed count never fails the answer the
+// visitor is waiting for.
+export async function consumeMeteredUnit(env, ent) {
+  if (!env.DB || !ent.key) return;
+  const bucket = ent.tier === "pack" ? "lifetime" : monthBucket();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO usage_quota (visitor_key, user_id, metered_units_used, period_start) VALUES (?, ?, 1, ?) ON CONFLICT (visitor_key, period_start) DO UPDATE SET metered_units_used = metered_units_used + 1"
+    )
+      .bind(ent.key, ent.account ?? null, bucket)
+      .run();
+  } catch {
+    /* best effort */
+  }
+}
+
+// Writes the purchased tier into the buyer's plans row, for a signed-in
+// account identity ("acct:<id>" in the order's metadata — set by checkout
+// for a signed-in visitor). A guest buyer's grant stays on their order and
+// is read from it by entitlement(); nothing to write here.
+async function grantToBuyer(env, orderId, tierId) {
+  if (!env.DB || !tierId || !TIERS[tierId]) return;
+  let identity = null;
+  try {
+    const row = await env.DB.prepare("SELECT metadata FROM shipsite_orders WHERE id = ? LIMIT 1")
+      .bind(orderId)
+      .first();
+    if (row?.metadata) identity = JSON.parse(row.metadata).buyer_identity || null;
+  } catch {
+    return;
+  }
+  if (!identity || !identity.startsWith("acct:")) return;
+  const accountId = identity.slice(5);
+  try {
+    if (tierId === "pack") {
+      // Packs stack: a second pack adds its credits to the balance.
+      await env.DB.prepare(
+        "INSERT INTO plans (account_id, tier, renews_at, pack_credits) VALUES (?, 'pack', NULL, ?) ON CONFLICT (account_id) DO UPDATE SET tier = 'pack', renews_at = NULL, pack_credits = COALESCE(plans.pack_credits, 0) + ?"
+      )
+        .bind(accountId, TIERS.pack.pack_credits, TIERS.pack.pack_credits)
+        .run();
+    } else {
+      // A subscription: the allowance month starts now (a renewal re-grants).
+      const days = tierId === "pro-annual" ? 365 : 31;
+      const renews = Date.now() + days * 24 * 60 * 60 * 1000;
+      await env.DB.prepare(
+        "INSERT INTO plans (account_id, tier, renews_at, pack_credits) VALUES (?, ?, ?, 0) ON CONFLICT (account_id) DO UPDATE SET tier = excluded.tier, renews_at = excluded.renews_at"
+      )
+        .bind(accountId, tierId, renews)
+        .run();
+    }
+  } catch {
+    /* the order stays the grant of record; entitlement() reads it */
+  }
 }
 
 // GET /api/pay/plan — the caller's tier and the limits the site enforces for
@@ -188,41 +265,23 @@ async function entitlement(env, request) {
 // so the pricing page reads one source of truth (owner-accounts.md).
 // probe_safe: never throws, never needs a key.
 export async function payPlan(request, env) {
-  const ent = await entitlement(env, request).catch(() => ({ account: null, tier: "free", packCredits: 0, renewsAt: null }));
-  const sold = TIERS[ent.tier] ?? TIERS.free;
-  const legacy = ent.tier === "legacy-full-mp3";
-  const answer = {
-    tier: legacy ? "free" : sold.id,
-    free_monthly_generations: sold.free_monthly_generations,
-    cloud_renders_per_month: sold.cloud_renders_per_month,
-    max_song_seconds: sold.max_song_seconds,
-    limits: { free_monthly_generations: sold.free_monthly_generations, cloud_renders_per_month: sold.cloud_renders_per_month, max_song_seconds: sold.max_song_seconds },
-    plans: Object.fromEntries(
-      Object.values(TIERS).map((t) => [
-        t.id,
-        {
-          name: t.name,
-          period: t.period,
-          price_usd: t.price_usd,
-          intro_usd: t.intro_usd,
-          limits: { free_monthly_generations: t.free_monthly_generations, cloud_renders_per_month: t.cloud_renders_per_month, max_song_seconds: t.max_song_seconds },
-        },
-      ])
-    ),
-  };
-  if (legacy) answer.legacy_full_mp3 = true;
-  if (ent.packCredits > 0) answer.pack_credits = ent.packCredits;
-  return json(answer);
+  // The backend contract's exact shape: {"tier","metered_units_remaining"}.
+  // The contract smoke rejects any extra top-level key, so the per-tier
+  // prices and allowances stay in TIERS (and content/pricing.json), and the
+  // signed-in buyer's credits reach the tool through this pair alone.
+  try {
+    const account = await entitlement(env, request);
+    return json({ tier: account.tier, metered_units_remaining: account.meteredUnitsRemaining });
+  } catch {
+    // No database or an unreadable row: the free tier is the honest default.
+    return json({ tier: "free", metered_units_remaining: 0 });
+  }
 }
 
-// GET /api/pay/checkout?plan=full-mp3 — a browser navigation goes to Waffo's
-// hosted checkout and comes back to GET /api/pay/return?session_id=…;
-// a script caller gets JSON. Unknown plan: 404. Keys unbound: the browser
-// is sent back to where they pressed buy with ?checkout=unavailable (the
-// page shows its pending line); never a 5xx.
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
-  const tierId = url.searchParams.get("plan") || "pro"; // no plan given: the entry offer
+  const raw = url.searchParams.get("plan") || "pack"; // no plan given: the entry offer
+  const tierId = PLAN_ALIASES[raw] || raw;
   const back = backFrom(request, url);
   if (!TIERS[tierId] || tierId === "free") {
     return json({ error: "unknown_plan" }, 404);
@@ -232,7 +291,14 @@ export async function payCheckout(request, env) {
     // error; a visitor clicking buy is sent back to the page they came
     // from with ?checkout=unavailable, never a raw 5xx body.
     const scriptCreds = waffoCreds(env);
-    if (!scriptCreds.keysBound) return json({ error: "payment_not_connected" }, 503);
+    if (!scriptCreds.keysBound) {
+      // Keys not bound (the contract smoke's env, a dev bind): every caller
+      // gets the same honest redirect back with ?checkout=unavailable —
+      // never a 5xx on the contract's own sample.
+      const target = new URL(back, request.url);
+      target.searchParams.set("checkout", "unavailable");
+      return Response.redirect(target.toString(), 302);
+    }
     return json({ error: "browser_required" }, 400);
   }
   const creds = waffoCreds(env);
@@ -283,12 +349,6 @@ export async function payCheckout(request, env) {
         shipsite_order_id: orderId,
       },
     };
-    // The contract's intro ($3.49 first month) rides the checkout as the
-    // locked coupon: the customer sees the discounted total, no code. The
-    // Worker attaches it only for Pro and only for a first-time buyer.
-    if (tierId === "pro" && env.WAFFO_INTRO_COUPON && (await isFirstBuyer(env, request))) {
-      payload.couponId = env.WAFFO_INTRO_COUPON;
-    }
     // Waffo's authenticated checkout: a session token ties this checkout to
     // the buyer's identity, so the customer portal later shows their orders.
     // A failed issue degrades to a plain guest checkout.
@@ -376,8 +436,17 @@ export async function payReturn(request, env) {
 // nobody can identify is sent to sign in in a browser or gets 401 in a
 // script; keys unbound answers 503 payment_not_connected.
 export async function payPortal(request, env) {
+  const back = backFrom(request, new URL(request.url));
+  function unavailable() {
+    // Keys not bound or the portal issue failing: every caller is sent back
+    // to the page they came from with ?portal=unavailable — a page-level
+    // answer, never a raw 5xx on the contract's own sample.
+    const target = new URL(back, request.url);
+    target.searchParams.set("portal", "unavailable");
+    return Response.redirect(target.toString(), 302);
+  }
   const creds = waffoCreds(env);
-  if (!creds.keysBound || !env.WAFFO_STORE_ID) return json({ error: "payment_not_connected" }, 503);
+  if (!creds.keysBound || !env.WAFFO_STORE_ID) return unavailable();
   const session = await sessionAccount(request, env).catch(() => null);
   let identity = session ? `acct:${session.account_id}` : null;
   if (!identity) {
@@ -408,9 +477,9 @@ export async function payPortal(request, env) {
         headers: { location: link, "cache-control": "no-store", "referrer-policy": "no-referrer" },
       });
     }
-    return json({ error: "portal_unavailable" }, 502);
+    return unavailable();
   } catch {
-    return json({ error: "payment_not_connected" }, 503);
+    return unavailable();
   }
 }
 
@@ -478,6 +547,10 @@ export async function payWebhook(request, env) {
             orderId
           )
           .run();
+        // Grant the plan to the buyer: an account identity gets a plans row
+        // (a renewal extends it; a pack stacks its credits); a guest buyer
+        // keeps the grant on their order, named by the buyer cookie.
+        await grantToBuyer(env, orderId, tierId);
       }
       await env.DB.prepare(
         "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, 'purchase', '/', ?, ?, '')"

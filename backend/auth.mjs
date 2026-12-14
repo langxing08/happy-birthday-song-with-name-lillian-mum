@@ -181,8 +181,15 @@ export async function sessionAccount(request, env) {
 
 // GET /api/auth/me — {"account_id", "email"} (nulls when signed out).
 export async function authMe(request, env) {
-  const session = await sessionAccount(request, env);
-  return json({ account_id: session?.account_id ?? null, email: session?.email ?? null });
+  let session = null;
+  try {
+    session = await sessionAccount(request, env);
+  } catch {
+    // A database hiccup must not 500 a status check: signed_out is the honest answer.
+    session = null;
+  }
+  if (!isBrowserNavigation(request)) return json({ error: "auth_required" }, 401);
+  return json({ signed_in: session ? true : false, email: session?.email ?? null });
 }
 
 // POST /api/auth/logout — ends the session.

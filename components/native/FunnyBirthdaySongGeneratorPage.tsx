@@ -1,0 +1,102 @@
+// /funny-birthday-song-generator/: the home's real song card, preset to the
+// Funny style (the comp's drawing), with the variant's own copy — the steps
+// and the example cards side by side on a desktop, then the questions and the
+// way back to the card. Copy comes verbatim from
+// content/funny-birthday-song-generator.json.
+
+import type { ReactNode } from "react";
+import { Faq, HeroTool, inline, Section } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import SongMaker from "./SongMaker";
+
+export default function FunnyBirthdaySongGeneratorPage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const ctas = content.ctas ?? [];
+  const faq = content.faq ?? [];
+
+  const body: ReactNode[] = [];
+  const duo: ReactNode[] = [];
+  let closingNode: ReactNode = null;
+
+  content.sections.forEach((section) => {
+    // The variant's steps and its example cards share one row (the drawing).
+    if (section.id === "how-it-works" || section.id === "examples") {
+      if (section.steps) {
+        duo.push(
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <ol className="ss-steps">
+              {section.steps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{inline(step.body)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>,
+        );
+      } else if (section.items) {
+        duo.push(
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <div className="ss-var-grid">
+              {section.items.map((item) => (
+                <article key={item.title} className="ss-var-card">
+                  <h3>{item.title}</h3>
+                  <p>{inline(item.body)}</p>
+                </article>
+              ))}
+            </div>
+          </Section>,
+        );
+      }
+      return;
+    }
+    if (section.id === "faq") {
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {faq.length ? <Faq items={faq} /> : null}
+        </Section>,
+      );
+      return;
+    }
+    // The last section is the closing band. Its one action says the tool's own
+    // verb and lands on this page's tool, not on a page reload.
+    closingNode = (
+      <Section key={section.id} id={section.id} className="ss-closing" band title={section.title} lead={section.body}>
+        <div className="ss-closing-action">
+          {ctas.map((cta) => (
+            <a
+              key={cta.href}
+              className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+              href={cta.href === "/funny-birthday-song-generator/" ? "#song-maker" : cta.href}
+            >
+              {cta.label}
+            </a>
+          ))}
+        </div>
+      </Section>
+    );
+  });
+
+  if (duo.length) {
+    body.unshift(<div className="ss-duo" key="ss-duo">{duo}</div>);
+  }
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
+          <SongMaker uiStrings={t} initialName="Uncle Ray" initialStyle="funny" />
+        </HeroTool>
+        {body}
+        {closingNode}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

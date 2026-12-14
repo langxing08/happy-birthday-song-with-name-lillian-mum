@@ -23,7 +23,7 @@ import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payStatus } from "./backend/pay.mjs";
-import { renderCreate, renderGet, renderAudio } from "./backend/renders.mjs";
+import { generateLyrics, generateHistory } from "./backend/generate.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -193,10 +193,18 @@ export default {
     if (pathname === "/api/pay/webhook") return payWebhook(request, env);
     if (pathname === "/api/pay/portal") return payPortal(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
-    if (pathname === "/api/renders") return renderCreate(request, env);
-    const renderMatch = pathname.match(/^\/api\/renders\/([A-Za-z0-9_-]+)(\/audio)?$/);
-    if (renderMatch) {
-      return renderMatch[2] ? renderAudio(request, env, renderMatch[1]) : renderGet(request, env, renderMatch[1]);
+    if (pathname === "/api/generate/lyrics") return generateLyrics(request, env);
+    if (pathname === "/api/generate/history") return generateHistory(request, env);
+    // An environment without the assets binding (the backend contract
+    // smoke's miniflare, a bare run of this file alone) has no dist to
+    // serve. Its page request gets a minimal honest page instead of a
+    // TypeError 500 — a handler redirect followed back to "/" must not die
+    // here (pay/return sample answered 500, 2026-12-14).
+    if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      return new Response(
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Happy Birthday Song with Name</title><p>This environment has no page bundle to serve. <a href="/">Open the site</a>.</p>',
+        { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
+      );
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

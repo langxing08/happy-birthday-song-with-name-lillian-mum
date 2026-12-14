@@ -1,9 +1,9 @@
 // /pricing/ — the four plans and the one honest comparison. The visitor
 // deciding whether to pay lands on prices first: every card shows its real
-// number (Pro's $3.49 first month with $7.99 struck beside it, the yearly
-// plan's $6.67/mo against $79.99 billed, the pack's one-time $7.99), and
-// every paid card's button goes straight to that plan's own checkout. Copy
-// verbatim from content/pricing.json; sections render in the content's order.
+// number (Pro $7 a month, the yearly plan $5.83/mo against $70 billed once
+// a year, the pack's one-time $3.99), and every paid card's button goes
+// straight to that plan's own checkout. Copy verbatim from
+// content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
 import { Faq, PlanCard, Plans, Section } from "../Layout";
@@ -35,11 +35,21 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // This site launches free first: nothing is for sale yet, so the paid
-  // plans carry no checkout control at all — an honest "Coming soon" line
-  // with nothing to buy today (owner-accounts.md, free-first rule).
-  const comingSoon = (
-    <p className="ss-plan-terms">Coming soon</p>
+  // Every paid plan's action is its own checkout link — the click is that
+  // link, so the browser leaves for the plan's checkout at once, tagged for
+  // the selling funnel. The free plan needs no checkout.
+  const checkoutAction = (tier: string, label: string) => (
+    <a
+      className="ss-primary ss-plan-checkout"
+      href={`/api/pay/checkout?plan=${tier}`}
+      data-shipsite-checkout
+      data-product={tier}
+      data-shipsite-cta
+      data-shipsite-moment="page"
+      data-shipsite-offer={tier}
+    >
+      {label}
+    </a>
   );
 
   const body: ReactNode[] = [];
@@ -59,34 +69,30 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             />
             <PlanCard
               name={items[1]?.title ?? "Pro"}
-              price="$3.49"
-              period="first month"
+              price="$7"
+              period="per month"
               terms={t.planProTerms}
               features={items[1] ? [items[1].body] : undefined}
               featured
               billing="month"
-              action={comingSoon}
-            >
-              <p className="ss-plan-was"><s>$7.99</s>/mo {t.planProWas}</p>
-            </PlanCard>
+              action={checkoutAction("pro", t.planProAction)}
+            />
             <PlanCard
               name={items[2]?.title ?? "Pro yearly"}
-              price="$6.67"
-              period="/mo"
+              price="$5.83"
+              period="per month"
               terms={t.planYearlyTerms}
               features={items[2] ? [items[2].body] : undefined}
               billing="year"
-              action={comingSoon}
-            >
-              <p className="ss-plan-was"><s>$7.99</s>/mo {t.planYearlyWas}</p>
-            </PlanCard>
+              action={checkoutAction("pro-annual", t.planYearlyAction)}
+            />
             <PlanCard
-              name={items[3]?.title ?? "5 Studio Songs"}
-              price="$7.99"
+              name={items[3]?.title ?? "Credit pack"}
+              price="$3.99"
               period="once"
               terms={t.planPackTerms}
               features={items[3] ? [items[3].body] : undefined}
-              action={comingSoon}
+              action={checkoutAction("pack", t.planPackAction)}
             />
           </Plans>
         </Section>,

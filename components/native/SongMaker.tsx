@@ -346,8 +346,11 @@ export default function SongMaker({
   const [copied, setCopied] = useState(false);
   const [mp3Phase, setMp3Phase] = useState<"idle" | "working" | "error">("idle");
   const [plan, setPlan] = useState<{ tier: string } | null>(null);
-  const [rendersLeft, setRendersLeft] = useState<number | null>(null);
-  const [studioPhase, setStudioPhase] = useState<"idle" | "working" | "limit" | "error" | "notConnected">("idle");
+  const [creditsLeft, setCreditsLeft] = useState<number | null>(null);
+  const [aiPhase, setAiPhase] = useState<"idle" | "working" | "limit" | "error" | "notConnected">("idle");
+  // AI-written verses (the paid lane), held with the name they were written
+  // for: another name in the field falls back to the in-browser verse.
+  const [aiSheet, setAiSheet] = useState<{ name: string; lines: string[] } | null>(null);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -413,14 +416,21 @@ export default function SongMaker({
 
   // The buyer's plan (free for an anonymous visitor): the probe is safe for
   // probes and costs one cached GET. It decides whether the tool shows the
-  // studio-render control (a paid entitlement) or the Pro offer card.
+  // AI-lyrics control (a paid entitlement) or the pack offer card.
   useEffect(() => {
     let live = true;
     fetch("/api/pay/plan", { headers: { accept: "application/json" } })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { tier?: unknown } | null) => {
+      .then((data: { tier?: unknown; metered_units_remaining?: unknown; pack_credits_left?: unknown } | null) => {
         if (!live || !data || typeof data.tier !== "string") return;
+        const remaining =
+          typeof data.metered_units_remaining === "number"
+            ? data.metered_units_remaining
+            : typeof data.pack_credits_left === "number"
+              ? data.pack_credits_left
+              : null;
         setPlan({ tier: data.tier });
+        setCreditsLeft(remaining);
       })
       .catch(() => {});
     return () => {
@@ -583,21 +593,23 @@ export default function SongMaker({
     }
   };
 
-  // The offers the paywall moments sell (the pricing contract's entry offer
-  // and the 5-pack the contract names at the quota moment).
-  const proOffer = {
-    id: "pro-intro",
-    tierId: "pro",
+  // The offers the paywall moments sell: the pricing contract's entry offer —
+  // the pack ($3.99 one-time, 120 AI lyric credits that never expire) leads
+  // every paywall moment; Pro ($7/mo) appears beside it as the comparison
+  // only, never as the primary button at a paywall moment.
+  const packOffer = {
+    id: "pack",
+    tierId: "pack",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
+    href: "/api/pay/checkout?plan=pack",
   };
-  const packOffer = {
-    id: "pack-5",
-    tierId: "pack-5",
+  const packTopUpOffer = {
+    id: "pack-topup",
+    tierId: "pack",
     button: t.quotaButton,
     terms: null,
-    href: "/api/pay/checkout?plan=pack-5",
+    href: "/api/pay/checkout?plan=pack",
   };
 
   // The free download a visitor takes away is a real MP3 (the owner's product
@@ -626,97 +638,64 @@ export default function SongMaker({
     }
   };
 
-  // The paid lane: a studio-voice render of the current name, style and
-  // language, for a signed-in Pro or 5-pack buyer. The server answers 503
-  // while its voice key is missing (the not-connected state), 403 at the
-  // month's quota (the limit card), and otherwise queues a render the client
-  // polls until the MP3 lands and takes the player's place.
+  // The paid lane: AI-written verses for the current name, style and
+  // language — one metered cloud call (the contract's pack credits or Pro's
+  // monthly allowance). The song itself never changes: the same melody
+  // plays, the sheet below shows the personal verse, line three still the
+  // sung name line, so the karaoke highlight stays in sync. The server
+  // answers 503 while its AI key is missing (the not-connected state), 402
+  // when the buyer's credits are spent (the limit card), and 401/403 when
+  // the entitlement can't be read or has no allowance (also the limit card).
   const paidOnce = useRef(false);
-  const startStudioRender = async () => {
+  const startAiLyrics = async () => {
     if (!trimmed) {
       setError("name_required");
       inputRef.current?.focus();
       return;
     }
     setError(null);
-    setStudioPhase("working");
+    setAiPhase("working");
     if (!paidOnce.current) {
       paidOnce.current = true;
       track("first_paid_use", { tool: "song-maker", tier: plan?.tier ?? "" });
     }
-    track("task_start", { tool: "song-maker", lane: "studio" });
+    track("task_start", { tool: "song-maker", lane: "ai-lyrics" });
     try {
-      const res = await fetch("/api/renders", {
+      const res = await fetch("/api/generate/lyrics", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: trimmed, style, language, max_seconds: 60 }),
+        body: JSON.stringify({ name: trimmed, occasion: "birthday", style }),
       });
       if (res.status === 503) {
-        setStudioPhase("notConnected");
+        setAiPhase("notConnected");
         return;
       }
-      if (res.status === 403) {
-        setStudioPhase("limit");
+      if (res.status === 401 || res.status === 402 || res.status === 403) {
+        setAiPhase("limit");
         return;
       }
       if (!res.ok) {
-        setStudioPhase("error");
+        setAiPhase("error");
         return;
       }
-      const created = (await res.json()) as { render_id?: unknown; renders_remaining?: unknown };
-      if (typeof created.render_id !== "string") {
-        setStudioPhase("error");
+      const made = (await res.json()) as { lyrics?: unknown; credits_left?: unknown };
+      const lines =
+        typeof made.lyrics === "string"
+          ? made.lyrics
+              .split(/\r?\n/)
+              .map((line) => line.trim())
+              .filter(Boolean)
+          : [];
+      if (lines.length !== 4) {
+        setAiPhase("error");
         return;
       }
-      if (typeof created.renders_remaining === "number") setRendersLeft(created.renders_remaining);
-      const deadline = Date.now() + 150000;
-      while (Date.now() < deadline) {
-        await new Promise((resolve) => setTimeout(resolve, 2500));
-        const poll = await fetch(`/api/renders/${encodeURIComponent(created.render_id)}`);
-        if (!poll.ok) {
-          setStudioPhase("error");
-          return;
-        }
-        const state = (await poll.json()) as { status?: unknown; audio_url?: unknown };
-        if (state.status === "done" && typeof state.audio_url === "string") {
-          const audio = audioRef.current;
-          if (!audio) {
-            setStudioPhase("error");
-            return;
-          }
-          try {
-            window.speechSynthesis?.cancel();
-          } catch {
-            /* nothing speaking */
-          }
-          audio.pause();
-          audio.src = state.audio_url;
-          audio.currentTime = 0;
-          speechFired.current = true;
-          setSong({
-            url: state.audio_url,
-            duration: 0,
-            thresholds: [],
-            speechAt: 0,
-            name: trimmed,
-            style,
-            language,
-            source: "studio",
-          });
-          await audio.play().catch(() => {});
-          setPhase("playing");
-          setStudioPhase("idle");
-          track("task_complete", { tool: "song-maker", lane: "studio" });
-          return;
-        }
-        if (state.status === "failed") {
-          setStudioPhase("error");
-          return;
-        }
-      }
-      setStudioPhase("error");
+      setAiSheet({ name: trimmed, lines });
+      if (typeof made.credits_left === "number") setCreditsLeft(made.credits_left);
+      setAiPhase("idle");
+      track("task_complete", { tool: "song-maker", lane: "ai-lyrics" });
     } catch {
-      setStudioPhase("error");
+      setAiPhase("error");
     }
   };
 
@@ -780,7 +759,7 @@ export default function SongMaker({
         data-capability="birthday-song-maker"
         data-operation="make-song"
         data-shipsite-plan={plan ? plan.tier : undefined}
-        data-shipsite-remaining={rendersLeft !== null ? String(rendersLeft) : undefined}
+        data-shipsite-remaining={creditsLeft !== null ? String(creditsLeft) : undefined}
       >
         <Fields>
           <Field label={t.fieldName} htmlFor="song-name">
@@ -867,12 +846,30 @@ export default function SongMaker({
             data-playing={singing ? "" : undefined}
           >
             <p className="ss-verse">
-              <span data-active={activeLine === 0 ? "" : undefined}>{t.lyricSheetLine}</span>
-              <span data-active={activeLine === 1 ? "" : undefined}>{t.lyricSheetLine}</span>
-              <span data-active={activeLine === 2 ? "" : undefined}>
-                {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
-              </span>
-              <span data-active={activeLine === 3 ? "" : undefined}>{t.lyricSheetLine}</span>
+              {aiSheet && aiSheet.name === sheetName ? (
+                // The buyer's AI-written verse: line three stays the sung
+                // name line, so the karaoke highlight keeps its meaning.
+                aiSheet.lines.map((line, index) => (
+                  <span key={`${index}-${line.length}`} data-active={activeLine === index ? "" : undefined}>
+                    {index === 2 ? (
+                      <>
+                        {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </span>
+                ))
+              ) : (
+                <>
+                  <span data-active={activeLine === 0 ? "" : undefined}>{t.lyricSheetLine}</span>
+                  <span data-active={activeLine === 1 ? "" : undefined}>{t.lyricSheetLine}</span>
+                  <span data-active={activeLine === 2 ? "" : undefined}>
+                    {t.lyricLead} <span className="ss-lyric-name">{sheetName}</span>
+                  </span>
+                  <span data-active={activeLine === 3 ? "" : undefined}>{t.lyricSheetLine}</span>
+                </>
+              )}
             </p>
           </div>
           <p className="ss-note">{t.lyricSheetCaption}</p>
@@ -930,28 +927,31 @@ export default function SongMaker({
                 </button>
               </div>
               {plan !== null && plan.tier !== "free" ? (
-                <div className="ss-studio" data-state={studioPhase}>
+                <div className="ss-studio" data-state={aiPhase}>
                   <button
                     type="button"
                     className="ss-secondary"
-                    onClick={startStudioRender}
-                    disabled={studioPhase === "working"}
-                    aria-busy={studioPhase === "working" || undefined}
+                    onClick={startAiLyrics}
+                    disabled={aiPhase === "working"}
+                    aria-busy={aiPhase === "working" || undefined}
                   >
-                    {studioPhase === "working" ? t.studioWorking : t.studioButton}
+                    {aiPhase === "working" ? t.aiWorking : t.aiButton}
                   </button>
-                  {rendersLeft !== null ? (
-                    <span className="ss-note">{t.studioLeft.replace("{n}", String(rendersLeft))}</span>
+                  {creditsLeft !== null ? (
+                    <span className="ss-note">{t.aiLeft.replace("{n}", String(creditsLeft))}</span>
                   ) : null}
-                  {studioPhase === "notConnected" ? (
-                    <p className="ss-note" role="status">{t.studioNotConnected}</p>
+                  {aiPhase === "notConnected" ? (
+                    <p className="ss-note" role="status">{t.aiNotConnected}</p>
                   ) : null}
-                  {studioPhase === "error" ? <p className="ss-error" role="alert">{t.studioError}</p> : null}
-                  {studioPhase === "limit" ? (
+                  {aiPhase === "error" ? <p className="ss-error" role="alert">{t.aiError}</p> : null}
+                  {aiSheet && aiSheet.name === sheetName ? (
+                    <p className="ss-note" role="status">{t.aiDone}</p>
+                  ) : null}
+                  {aiPhase === "limit" ? (
                     <LimitCard
-                      offer={packOffer}
+                      offer={packTopUpOffer}
                       title={t.quotaTitle}
-                      limit={{ free: 0, paid: 5, unit: "studio songs" }}
+                      limit={{ free: 0, paid: 120, unit: "AI lyric credits" }}
                       freeLabel={t.quotaFreeLabel}
                       paidLabel={t.quotaPaidLabel}
                       workaround={t.quotaWorkaround}
@@ -961,7 +961,7 @@ export default function SongMaker({
               ) : song && (plan === null || plan.tier === "free") ? (
                 <OfferCard
                   moment="result"
-                  offer={proOffer}
+                  offer={packOffer}
                   title={t.offerTitle}
                   bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
                   workaround={t.offerWorkaround}

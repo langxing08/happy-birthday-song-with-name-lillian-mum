@@ -44,7 +44,6 @@ NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview
 SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
 SHIPSITE_ENVIRONMENT = "preview"
 WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
-WAFFO_INTRO_COUPON = "CPN_140TdReEfqS9gGdHvZ6UDA"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -73,7 +72,6 @@ NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview
 SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
 SHIPSITE_ENVIRONMENT = "production"
 WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
-WAFFO_INTRO_COUPON = "CPN_6Fhzl0Ng7zQRQLmBfl50Ys"
 
 [[env.production.d1_databases]]
 binding = "DB"

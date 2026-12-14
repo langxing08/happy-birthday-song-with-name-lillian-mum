@@ -25,7 +25,7 @@ export function CandlesFigure() {
           const topY = baseY - candle.h;
           return (
             <g key={candle.x}>
-              <rect x={candle.x - 14} y={topY} width={28} height={candle.h} rx={9} fill="var(--text)" stroke="var(--control-line)" strokeWidth={3} />
+              <rect x={candle.x - 14} y={topY} width={28} height={candle.h} rx={9} fill="var(--on-accent)" stroke="var(--control-line)" strokeWidth={3} />
               <rect x={candle.x - 11} y={topY + 12} width={22} height={10} rx={3} fill="var(--accent)" opacity={0.85} />
               <line x1={candle.x} y1={topY - 8} x2={candle.x} y2={topY - 1} stroke="var(--background)" strokeWidth={2.5} />
               <path

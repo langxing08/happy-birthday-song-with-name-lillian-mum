@@ -24,6 +24,11 @@
       "id": "your-rights",
       "title": "Your rights",
       "body": "You can ask what is kept about you and ask for it to be deleted. Every request goes through the message form on the contact page, and deletion requests are actioned within a reasonable time. Cookie use is described separately in the cookie notice, and the [terms of use](/terms/) cover the rules for using the songs."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

@@ -1,7 +1,7 @@
 {
   "contract": "shipsite.backend-manifest.v1",
   "backendMode": "WORKER_REQUIRED",
-  "authEnabled": false,
+  "authEnabled": true,
   "routes": [
     {
       "method": "GET",
@@ -10,6 +10,116 @@
       "description": "Liveness: the Worker answers its own health check with { ok: true }.",
       "samples": [],
       "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "implementation": "handler",
+      "description": "Sign-in availability for the page: { sign_in_ready } — true once GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET are on the Worker, false (and the page keeps its no-account flow) before.",
+      "samples": [{ "request": { "query": {} }, "response": { "sign_in_ready": false } }],
+      "responseKeys": ["sign_in_ready"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/start",
+      "implementation": "handler",
+      "description": "Starts Google sign-in: a browser gets a 302 to Google's consent page (or to /?sign_in=google_auth_not_configured while the keys are missing), a script gets 409 { error: 'google_auth_not_configured' } in the same case.",
+      "samples": [{ "request": { "query": {} }, "response": { "redirect": "https://accounts.google.com/o/oauth2/v2/auth" } }],
+      "responseKeys": ["redirect"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "implementation": "handler",
+      "description": "Google's redirect target: exchanges the code, writes the session in D1 (users, sessions), and 302s back to the tool.",
+      "samples": [{ "request": { "query": { "code": "x" } }, "response": { "redirect": "/" } }],
+      "responseKeys": ["redirect"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler",
+      "description": "Read-only who-am-i for the buyer cookie: { signed_in, email }. Probe-safe.",
+      "samples": [{ "request": { "query": {} }, "response": { "signed_in": true, "email": "buyer@example.com" } }],
+      "responseKeys": ["signed_in", "email"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler",
+      "description": "Clears the session (D1 row + cookie) and answers { ok: true }.",
+      "samples": [{ "request": { "method": "POST", "body": {} }, "response": { "ok": true } }],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "implementation": "handler",
+      "description": "Creates the plan's Waffo checkout and 302s to the hosted page (free tier answers 302 to the tool; Waffo keys missing answers 503 payment_not_connected). The purchase is granted by the webhook after verified payment.",
+      "samples": [{ "request": { "query": { "plan": "pro" } }, "response": { "redirect": "https://pancake.waffo.ai/store/…" } }],
+      "responseKeys": ["redirect"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler",
+      "description": "The checkout's return target: 302 back to the tool with the order reference; grants come from the webhook, never from this GET.",
+      "samples": [{ "request": { "query": { "order": "o_1" } }, "response": { "redirect": "/pricing/?paid=o_1" } }],
+      "responseKeys": ["redirect"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "description": "Waffo's webhook: verifies the signature (401 bad_signature otherwise), then records the order and grants the plan in D1. Errors: 400 invalid_json, 401 bad_signature, 405 method_not_allowed, 500 storage_failed.",
+      "samples": [{ "request": { "method": "POST", "body": { "event": "paid", "order": "o_1" } }, "response": { "ok": true } }],
+      "responseKeys": ["ok"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "description": "Read-only entitlement for the buyer cookie: { tier, metered_units_remaining } (free for any visitor, 0 cloud lyric credits on the free tier). Probe-safe.",
+      "samples": [{ "request": { "query": {} }, "response": { "tier": "free", "metered_units_remaining": 0 } }],
+      "responseKeys": ["tier", "metered_units_remaining"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/portal",
+      "implementation": "handler",
+      "description": "Opens the buyer's Waffo billing portal (302); a signed-in buyer without a subscription gets the tool back; keys missing answers 503 payment_not_connected.",
+      "samples": [{ "request": { "query": {} }, "response": { "redirect": "https://pancake.waffo.ai/store/…/portal" } }],
+      "responseKeys": ["redirect"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "implementation": "handler",
+      "description": "Diagnostics for the owner: { keysBound, mode, project, products } — the mode read from the key checkout charges with, products the ids checkout charges with.",
+      "samples": [{ "request": { "query": {} }, "response": { "keysBound": true, "mode": "test", "project": "…", "products": {} } }],
+      "responseKeys": ["keysBound", "mode", "project", "products"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/generate/lyrics",
+      "implementation": "handler",
+      "description": "The paid lane: AI-written personal verse for a signed-in buyer (POST { name, occasion, style } → { id, lyrics, credits_left }). Checks the buyer's metered allowance first (402 no_credits), rate-limits to 6/min (429), answers 503 gemini_not_connected while GEMINI_API_KEY is missing, 502 upstream_failed if Gemini fails, 400 invalid_name for an unusable name. The free song never touches this route.",
+      "samples": [
+        {
+          "name": "personal verse",
+          "request": { "method": "POST", "body": { "name": "Lillian", "occasion": "30th birthday", "style": "funny" } },
+          "response": { "id": "g_1", "lyrics": "…\nHappy birthday dear Lillian\n…", "credits_left": 119 }
+        }
+      ],
+      "responseKeys": ["id", "lyrics", "credits_left"]
+    },
+    {
+      "method": "GET",
+      "path": "/api/generate/history",
+      "implementation": "handler",
+      "description": "Read-only history of the signed-in buyer's generated verses ({ items }); 401 auth_required for a visitor without a buyer cookie. Probe-safe.",
+      "samples": [{ "request": { "query": {} }, "response": { "items": [] } }],
+      "responseKeys": ["items"]
     },
     {
       "method": "POST",

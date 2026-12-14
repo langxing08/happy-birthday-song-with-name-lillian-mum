@@ -13,7 +13,7 @@ export function MessageSketch() {
         aria-label="A sketch of a useful contact message: a subject, an address to reply to, what happened and what would help"
       >
         {/* the message sheet */}
-        <rect x="150" y="24" width="260" height="180" rx="12" fill="var(--background)" stroke="var(--control-line)" strokeWidth="3" />
+        <rect x="150" y="24" width="260" height="180" rx="12" fill="var(--surface-alt)" stroke="var(--control-line)" strokeWidth="3" />
         {/* fold of an envelope at the top of the sheet */}
         <path d="M150 52 L280 108 L410 52" fill="none" stroke="var(--control-line)" strokeWidth="3" />
         {/* line 1: subject */}
