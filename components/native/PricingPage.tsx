@@ -35,20 +35,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // A paid plan's own checkout anchor: the click is the link, the browser
-  // leaves for the hosted checkout at once, and the funnel marks ride along.
-  const checkoutLink = (plan: string, label: string) => (
-    <a
-      className="ss-primary"
-      href={`/api/pay/checkout?plan=${plan}`}
-      data-shipsite-checkout
-      data-product={plan}
-      data-shipsite-cta
-      data-shipsite-moment="page"
-      data-shipsite-offer={plan}
-    >
-      {label}
-    </a>
+  // This site launches free first: nothing is for sale yet, so the paid
+  // plans carry no checkout control at all — an honest "Coming soon" line
+  // with nothing to buy today (owner-accounts.md, free-first rule).
+  const comingSoon = (
+    <p className="ss-plan-terms">Coming soon</p>
   );
 
   const body: ReactNode[] = [];
@@ -74,7 +65,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               features={items[1] ? [items[1].body] : undefined}
               featured
               billing="month"
-              action={checkoutLink("pro", t.planProAction)}
+              action={comingSoon}
             >
               <p className="ss-plan-was"><s>$7.99</s>/mo {t.planProWas}</p>
             </PlanCard>
@@ -85,7 +76,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               terms={t.planYearlyTerms}
               features={items[2] ? [items[2].body] : undefined}
               billing="year"
-              action={checkoutLink("pro-annual", t.planYearlyAction)}
+              action={comingSoon}
             >
               <p className="ss-plan-was"><s>$7.99</s>/mo {t.planYearlyWas}</p>
             </PlanCard>
@@ -95,7 +86,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               period="once"
               terms={t.planPackTerms}
               features={items[3] ? [items[3].body] : undefined}
-              action={checkoutLink("pack-5", t.planPackAction)}
+              action={comingSoon}
             />
           </Plans>
         </Section>,
