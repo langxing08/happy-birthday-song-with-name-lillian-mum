@@ -2,12 +2,17 @@
   "title": "Happy Birthday Song with Name – Free & Instant in Your Browser",
   "description": "Type a name and hear a happy birthday song that sings it back — free, no sign-up, right in your browser. Download it as an MP3 and send it in seconds.",
   "h1": "Happy Birthday Song with Name",
-  "heroText": "Type any name, pick classic or funny, and this happy birthday song maker sings \"Happy birthday to you, dear [name]\" right in your browser. No app, no sign-up, and nothing is uploaded — the tune and the voice are made on your own device, so the song is ready the moment the page loads. Press play to hear it, then download the MP3 and send it to the birthday person.",
+  "heroText": "Type any name, pick classic or funny, and this happy birthday song maker sings \"Happy birthday to you, dear [name]\" right in your browser — no app, no sign-up, nothing uploaded. Press play to hear it, then download the MP3 and send it to the birthday person.",
   "ctas": [
+    {
+      "label": "Play a birthday song",
+      "href": "#song-maker",
+      "primary": true
+    },
     {
       "label": "Try the funny generator",
       "href": "/funny-birthday-song-generator/",
-      "primary": true
+      "primary": false
     },
     {
       "label": "See plans",
@@ -62,12 +67,17 @@
       "id": "faq",
       "title": "Frequently asked questions",
       "body": "The things people check before sending a song to someone they love."
+    },
+    {
+      "id": "ready",
+      "title": "Ready to sing?",
+      "body": "Type the birthday person's name and press play — the song is ready before the candles are lit."
     }
   ],
   "faq": [
     {
       "question": "Is it really free to use?",
-      "answer": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free. [See the plans](/pricing/)."
+      "answer": "Yes. The song is made on your own device, so playing it and downloading the MP3 cost nothing and there is no sign-up. If you want more, the paid Credit pack ($3.99 once) adds AI-written verses on top. [See the plans](/pricing/)."
     },
     {
       "question": "Can I download the song as an MP3?",
@@ -87,7 +97,7 @@
     },
     {
       "question": "What about my privacy?",
-      "answer": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet. The [privacy policy](/privacy/) explains both."
+      "answer": "The free song is made entirely on your device, so your name is not uploaded anywhere. Only the paid Credit pack's AI-written verses reach the site's server, and only when you buy one. The [privacy policy](/privacy/) explains both."
     }
   ],
   "schema": {
@@ -115,7 +125,7 @@
             "name": "Is it really free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free."
+              "text": "Yes. The song is made on your own device, so playing it and downloading the MP3 cost nothing and there is no sign-up. If you want more, the paid Credit pack ($3.99 once) adds AI-written verses on top."
             }
           },
           {
@@ -155,7 +165,7 @@
             "name": "What about my privacy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet."
+              "text": "The free song is made entirely on your device, so your name is not uploaded anywhere. Only the paid Credit pack's AI-written verses reach the site's server, and only when you buy one."
             }
           }
         ]

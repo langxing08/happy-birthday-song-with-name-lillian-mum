@@ -463,11 +463,15 @@ export default function SongMaker({
     }
   };
 
-  const rebuildAndPlay = async () => {
+  const rebuildAndPlay = async (
+    who?: string,
+    which?: Parameters<typeof renderSong>[1],
+    lang?: Parameters<typeof renderSong>[2],
+  ) => {
     setPhase("working");
     setError(null);
     try {
-      const built = await renderSong(trimmed, style, language);
+      const built = await renderSong(who ?? trimmed, which ?? style, lang ?? language);
       const audio = audioRef.current;
       if (!audio) throw new Error("no-audio-element");
       if (urlRef.current && urlRef.current !== built.url) URL.revokeObjectURL(urlRef.current);
@@ -571,6 +575,15 @@ export default function SongMaker({
     setName(EXAMPLE_NAME);
     setError(null);
     if (style !== "classic") setStyle("classic");
+  };
+
+  // The instant-play example: one prominent click loads the Mateo example and
+  // starts playing it straight away (the owner's funnel priority 1). The
+  // explicit overrides sidestep the async state updates onExample just
+  // scheduled, so the build uses Mateo/classic on the very first press.
+  const playExample = () => {
+    onExample();
+    void rebuildAndPlay(EXAMPLE_NAME, "classic", language);
   };
 
   const share = async () => {
@@ -761,6 +774,13 @@ export default function SongMaker({
         data-shipsite-plan={plan ? plan.tier : undefined}
         data-shipsite-remaining={creditsLeft !== null ? String(creditsLeft) : undefined}
       >
+        <div className="ss-example-hero">
+          <button type="button" className="ss-example-play" data-shipsite-example="" onClick={playExample}>
+            <span className="ss-example-glyph" aria-hidden="true">▶</span>
+            {t.exampleButton}
+          </button>
+          <span className="ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</span>
+        </div>
         <Fields>
           <Field label={t.fieldName} htmlFor="song-name">
             <input
@@ -780,10 +800,12 @@ export default function SongMaker({
               required
               aria-required="true"
               aria-invalid={nameMissing || error === "name_required" ? true : undefined}
-              aria-describedby={nameMissing || error === "name_required" ? "song-name-error" : undefined}
+              aria-describedby={nameMissing || error === "name_required" ? "song-name-error" : "song-name-help"}
             />
+            <p className="ss-helper" id="song-name-help">{t.inputHelper}</p>
           </Field>
-          <Field label={t.fieldStyle} htmlFor="song-style">
+          <div className="ss-opts-row">
+            <Field label={t.fieldStyle} htmlFor="song-style">
             <span className="ss-select-wrap">
               <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
                 <option value="classic">{t.styleClassic}</option>
@@ -802,6 +824,7 @@ export default function SongMaker({
               </select>
             </span>
           </Field>
+          </div>
         </Fields>
         <div className="capability-actions" ref={primaryRef}>
           {/* Not ready (empty name): the label names what is missing and the
@@ -820,12 +843,6 @@ export default function SongMaker({
           >
             {buttonLabel}
           </PrimaryAction>
-        </div>
-        <div className="ss-example-row">
-          <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
-            {t.exampleButton}
-          </button>
-          <span className="ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</span>
         </div>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
         <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
@@ -925,6 +942,18 @@ export default function SongMaker({
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
                 </button>
+              </div>
+              <div className="ss-funnel">
+                <p>{t.funnelLine}</p>
+                <a
+                  className="ss-funnel-cta"
+                  href="/api/pay/checkout?plan=pack"
+                  data-shipsite-checkout=""
+                  data-product="pack"
+                >
+                  {t.offerButton}
+                </a>
+                <a className="ss-funnel-lyrics" href="/happy-birthday-song-lyrics-with-name/">{t.funnelLyrics}</a>
               </div>
               {plan === null || plan.tier === "free" ? (
                 <BottomSheet

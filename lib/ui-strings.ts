@@ -48,8 +48,13 @@ const primary = {
   rebuild: "Name or style changed — press play to rebuild.",
   songRegion: "Birthday song player",
   // Example control (the sample a visitor can load and play)
-  exampleButton: "Try an example: Mateo",
+  exampleButton: "Hear an example",
   exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
+  // Instant-play onboarding: the helper under the name input, and the inline
+  // free-preview → paid funnel row that follows a finished preview
+  inputHelper: "Type any name, press play",
+  funnelLine: "Like it? Download the full MP3 — $3.99.",
+  funnelLyrics: "Free lyrics first",
   // Contact form
   contactFormTitle: "Send a message",
   contactFormLead: "Write to the site's owner. A reply goes to the email you give.",

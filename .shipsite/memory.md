@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-15 · 站长自购自配 fal.ai 密钥；期间不要催、不要重复提醒，不阻塞其他工作推进 — owner's words: "fal.ai 的 API 我晚点自己购买和配置，你们不用等我，期间不要催、不要重复提醒。" (from dijiang:turn_30a1e17b605a481ab699)
 - 2026-12-13 · intent — owner's words: "精益画布，面向的用户不对，主要面向欧美市场，当然了也要做多语言，但是国内/华语不是主要目标用户，国内付费意愿不够；收款使用waffo；尽量使用低成本的方案，不然成本扛不住，可以考虑接入fal.ai 但不是必须。重新优化精益画布；还是先不要改代码，在讨论好方案之前改代码没有任何意义，只会浪费token和时间" (from dijiang:turn_0083134cf6974489857a)
 - 2026-12-13 · Before writing any code, present the plan in chat and wait for the owner's explicit confirmation this turn. Do not queue or start implementation until they say go. — owner's words: "先不着急写代码，先跟我沟通方案" — why: The owner twice asked to approve the plan before implementation starts; work must not be queued ahead of that confirmation. (from dijiang:turn_2fdfed66a5924a999b1f)
 
@@ -15,7 +16,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
 
 ## Open issues
 - 2026-12-14 · 生日歌站：设计阶段 render_draft 会因 owner_browser_unavailable 失败（站长未开 Cloudflare 浏览器渲染），草稿只能靠 self_check_draft 与 check_design 验证 — why: 2026-12-14 本 run 实测：render_draft 返回 cloud_browser_held，无任何渲染出图；后续 run 不要重复尝试渲染浪费时间 (from run_d9edc8a4-bce-design)

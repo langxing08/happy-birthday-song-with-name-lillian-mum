@@ -2,7 +2,7 @@
   "title": "Funny Birthday Song Generator – Free, Sings Any Name",
   "description": "A free funny birthday song generator that sings any name: silly twists on the tune everyone knows, made in your browser, downloadable as an MP3 in seconds.",
   "h1": "Funny Birthday Song Generator",
-  "heroText": "This funny birthday song generator takes the tune everyone knows and sings it slightly wrong on purpose — sped up, swung, with your name dragged out in the middle. It is free, needs no sign-up, and makes the whole song on your device, so the result is ready before your friend can ask \"wait, what did you just send me?\". Download the MP3 and let the group chat judge it.",
+  "heroText": "This funny birthday song generator takes the tune everyone knows and sings it slightly wrong on purpose — sped up, swung, with your name dragged out in the middle. Pick a style, type the name, press play — the whole song is made free on your device, no sign-up, and the MP3 download lets the group chat judge it.",
   "ctas": [
     {
       "label": "Generate a funny song",
@@ -71,7 +71,7 @@
   "faq": [
     {
       "question": "Is the funny version free too?",
-      "answer": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. The paid extras (AI-written verses) aren't open yet, so nothing on this page asks you to pay. [See the plans](/pricing/)."
+      "answer": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up. If you want more, the paid Credit pack ($3.99 once) adds AI-written verses on top. [See the plans](/pricing/)."
     },
     {
       "question": "Does the funny version use different words?",
@@ -110,7 +110,7 @@
             "name": "Is the funny version free too?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up and no daily cap. The paid extras (AI-written verses) aren't open yet, so nothing on this page asks you to pay."
+              "text": "Yes — the funny style is a preset of the same free browser tool, made on your device with no sign-up. If you want more, the paid Credit pack ($3.99 once) adds AI-written verses on top."
             }
           },
           {

@@ -930,3 +930,120 @@ main article p {
     position: static;
   }
 }
+
+/* ==== UX overhaul pass: desktop reading rhythm, step cards, tool onboarding ==== */
+
+/* One measure for reading text: about 65 characters a line. */
+@media (min-width: 900px) {
+  main section p,
+  main article p,
+  main section li,
+  main article li {
+    max-width: 66ch;
+  }
+  /* Step cards: the how-it-works items scan as a two-column grid. */
+  ol.ss-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  ol.ss-steps > li {
+    background: var(--surface-alt);
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-small);
+    padding: var(--space-s-m, var(--space-s));
+    color: var(--text);
+    --text-muted: var(--ink-muted);
+  }
+  /* Tighter, single-token desktop section rhythm; the updated line must not
+     open a 2x gap before the section under it. */
+  main {
+    --ss-section: var(--space-l-xl);
+  }
+  main > .ss-home-updated {
+    margin-block: 0;
+  }
+  main > .ss-home-updated + .ss-section {
+    padding-block-start: 0;
+  }
+  /* The result zone's pale ground stops competing with the play buttons. */
+  .ss-result-zone {
+    background: color-mix(in srgb, var(--surface-alt) 45%, transparent);
+  }
+}
+
+/* Style and language share one compact row; the name input carries its own
+   helper line. */
+.ss-opts-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .ss-opts-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ss-helper {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* The one-click example: a large, clearly labelled button above the fields. */
+.ss-example-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: var(--space-s-m, var(--space-s));
+  text-align: center;
+}
+.ss-example-play {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 56px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.ss-example-play:hover {
+  background: var(--accent-deep);
+}
+.ss-example-play:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+}
+.ss-example-credit {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  max-width: 66ch;
+}
+
+/* After a preview: the paid step sits inline, next to the free lyrics. */
+.ss-funnel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-start: var(--space-s, 1rem);
+  padding-block-start: var(--space-s, 1rem);
+  border-block-start: 1px solid var(--control-line);
+}
+.ss-funnel p {
+  margin: 0;
+  font-weight: 600;
+}
+.ss-funnel-cta {
+  font-weight: 700;
+}
+.ss-funnel-lyrics {
+  color: var(--text-muted);
+}
