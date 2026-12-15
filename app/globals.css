@@ -65,6 +65,16 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
   top: 14px;
 }
 
+/* Reading measure + wraps ------------------------------------ */
+/* The owner's text-wall fix: on wide screens section prose and step lists
+   read at a 65ch measure (full-width lines run past 90 characters a line),
+   and titles and paragraphs break between phrases. */
+@media (min-width: 900px) {
+  main .ss-section :where(p, li) { max-width: 65ch; }
+}
+h1, h2, h3, .ss-lead { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+
 /* Chrome ---------------------------------------------------- */
 .ss-header {
   background: var(--surface);
@@ -494,7 +504,8 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
   border: 0;
 }
 
-/* Steps ------------------------------------------------------ */
+/* Steps — the owner's carding: each step is its own card, two across on
+   wide screens, one rhythm on every page that uses the steps. */
 .ss-steps {
   list-style: none;
   margin: 0;
@@ -507,6 +518,15 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
   grid-template-columns: 34px 1fr;
   gap: 14px;
   align-items: start;
+  padding: 18px 20px;
+  background: var(--surface);
+  color: var(--text);
+  --text-muted: var(--ink-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (min-width: 900px) {
+  .ss-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .ss-step-num {
   font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
@@ -523,6 +543,20 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
 .ss-steps p {
   margin: 0;
   color: var(--text-muted);
+}
+
+/* The "More options" fold (the owner's control simplification) */
+.ss-more-toggle {
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent-deep);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Figure ----------------------------------------------------- */

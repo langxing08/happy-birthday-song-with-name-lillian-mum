@@ -5,6 +5,22 @@
   "routes": [
     {
       "method": "GET",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "Sung-vocal availability for the page's honest labelling: { configured: true } once FAL_KEY and FAL_URL (the singing endpoint base) are bound on the Worker as secrets, { configured: false, reason: 'vocal_not_configured' } before.",
+      "samples": [{ "request": { "query": {} }, "response": { "configured": false, "reason": "vocal_not_configured" } }],
+      "responseKeys": ["configured", "reason"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "The sung-vocal lane: renders a real sung birthday song with the ACE-Step model (fal-ai/ace-step) at the FAL_URL base from { name, style, language, voice } — the visitor's name woven into every lyric line, duration clamped to 45-60s. Requires FAL_KEY and FAL_URL bound as Worker secrets; without either the route answers 200 { configured: false, reason: 'vocal_not_configured' } and the page keeps its labelled synth fallback (synthesized music + speech, not sung vocals). Upstream trouble is 502 { error: 'vocal_upstream_failed' }.",
+      "samples": [{ "request": { "query": {}, "body": { "name": "Lillian", "style": "classic", "language": "en", "voice": "female" } }, "response": { "configured": false, "reason": "vocal_not_configured" } }],
+      "responseKeys": ["configured", "reason", "url", "format", "duration", "lyrics", "tags"]
+    },
+    {
+      "method": "GET",
       "path": "/api/health",
       "implementation": "handler",
       "description": "Liveness: the Worker answers its own health check with { ok: true }.",
