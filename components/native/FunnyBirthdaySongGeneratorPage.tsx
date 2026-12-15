@@ -77,6 +77,9 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
               {cta.label}
             </a>
           ))}
+          <a className="ss-quiet-link" href="/happy-birthday-song-lyrics-with-name/">
+            Full lyrics with any name
+          </a>
         </div>
       </Section>
     );
