@@ -65,11 +65,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     </p>
   );
   const entryFeature = (
-    <>
+    // One wrapper so the feature li's 2-column checkmark grid (1.25em + 1fr)
+    // gets a single item: unwrapped, the anchor auto-placed into the
+    // 1.25em column and squeezed to a few characters a line.
+    <span>
       Entry offer first:{" "}
       <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout="" data-product="pack">Get Credit pack — $3.99 once</a>{" "}
       — 120 cloud generations that never expire.
-    </>
+    </span>
   );
 
   const body: ReactNode[] = [];
