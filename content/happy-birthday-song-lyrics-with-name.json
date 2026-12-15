@@ -95,15 +95,15 @@
           "body": "The tool sings the song with the name in it right in the browser, so you can check the pronunciation before you send anything."
         },
         {
-          "title": "Upgrade to the MP3 when you want it",
-          "body": "The full downloadable MP3 is unlocked with a one-time purchase of $3.99 — the free lyrics and preview stay free either way."
+          "title": "Take the MP3 with you — free",
+          "body": "The full MP3 download is free on the home page: the finished song is yours to keep, no account and no payment. What is paid is the AI-written verse — the entry offer is the Credit pack, $3.99 once for 120 cloud generations that never expire."
         }
       ]
     },
     {
       "id": "copyright",
       "title": "Can you use these lyrics with any name?",
-      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the downloadable personalized MP3."
+      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the AI-written verse — the Credit pack, $3.99 once for 120 cloud generations that never expire. The MP3 download itself is free."
     }
   ],
   "faq": [
@@ -121,11 +121,11 @@
     },
     {
       "question": "How do I get the full MP3?",
-      "answer": "From the home page: a one-time purchase unlocks the downloadable file, and the price is shown clearly before you pay anything. There is no subscription and nothing recurring."
+      "answer": "From the home page, free: the MP3 download button appears with your song — no purchase, no account, nothing recurring. The paid step is different: it is the AI-written verse, whose entry offer is the Credit pack — $3.99 once for 120 cloud generations that never expire."
     },
     {
       "question": "Is there a limit on how many names I can try?",
-      "answer": "No fixed limit is published — free lyric generation and previews need no account, so you can test several spellings and choruses before choosing one. The only paid step is the full MP3 download at $3.99."
+      "answer": "No fixed limit is published — free lyric generation, previews and the MP3 download need no account, so you can test several spellings and choruses before choosing one. The only paid step is the AI-written verse: the Credit pack — $3.99 once for 120 cloud generations that never expire, or Pro at $7 a month for 500."
     }
   ]
 }

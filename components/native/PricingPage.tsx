@@ -54,12 +54,34 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     </a>
   );
 
+  // The pricing contract's entry offer, led before every paid button: the
+  // Credit pack is the cheapest way in ($3.99 once, 120 cloud generations
+  // that never expire), so a visitor reaches it before the Pro buttons.
+  const entryLead = (
+    <p className="ss-note ss-entry-offer">
+      The entry offer, first:{" "}
+      <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout="" data-product="pack">Get Credit pack — $3.99 once</a>{" "}
+      — 120 cloud generations that never expire. Start there if a season is all you need; go Pro when you want 500 a month.
+    </p>
+  );
+  const entryFeature = (
+    // One wrapper so the feature li's 2-column checkmark grid (1.25em + 1fr)
+    // gets a single item: unwrapped, the anchor auto-placed into the
+    // 1.25em column and squeezed to a few characters a line.
+    <span>
+      Entry offer first:{" "}
+      <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout="" data-product="pack">Get Credit pack — $3.99 once</a>{" "}
+      — 120 cloud generations that never expire.
+    </span>
+  );
+
   const body: ReactNode[] = [];
   sections.forEach((section) => {
     if (section.id === "plans") {
       const items = section.items ?? [];
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {entryLead}
           <Plans>
             <PlanCard
               name={items[0]?.title ?? "Free"}
@@ -82,7 +104,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               price="$7"
               period="per month"
               terms={t.planProTerms}
-              features={items[1] ? [items[1].body] : undefined}
+              features={[entryFeature, ...(items[1] ? [items[1].body] : [])]}
               featured
               billing="month"
               action={checkout("pro", t.planProAction)}
@@ -92,7 +114,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               price="$5.83"
               period="per month"
               terms={t.planYearlyTerms}
-              features={items[2] ? [items[2].body] : undefined}
+              features={[entryFeature, ...(items[2] ? [items[2].body] : [])]}
               billing="year"
               action={checkout("pro-annual", t.planYearlyAction)}
             />

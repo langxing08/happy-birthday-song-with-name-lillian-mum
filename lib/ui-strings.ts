@@ -105,7 +105,7 @@ const primary = {
   offerWorkaround: "The free song on this page is yours to keep either way.",
   // Quota limit — a buyer who has spent their pack's 120 credits
   quotaTitle: "You've spent the 120 AI lyrics in your pack",
-  quotaButton: "Add 120 AI lyrics — $3.99",
+  quotaButton: "Add 120 AI lyrics — $3.99 once",
   quotaFreeLabel: "Credits left",
   quotaPaidLabel: "With a new pack",
   quotaWorkaround: "The in-browser lyrics still work any time — your song is unchanged.",
@@ -116,7 +116,7 @@ const primary = {
   planProTerms: "500 AI lyric generations a month. Cancel anytime.",
   planYearlyAction: "Get Pro yearly — $70 a year",
   planYearlyTerms: "Billed $70 a year — save $14 against monthly.",
-  planPackAction: "Buy 120 AI lyrics — $3.99",
+  planPackAction: "Get Credit pack — $3.99 once",
   planPackTerms: "One-time payment. Credits never expire.",
 } satisfies Record<string, string>;
 
