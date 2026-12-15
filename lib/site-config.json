@@ -268,12 +268,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/happy-birthday-song-lyrics-with-name/",
+      "contentKey": "happy-birthday-song-lyrics-with-name",
+      "role": "guide",
+      "title": "Happy Birthday Song with Name Lyrics – Free & Full",
+      "description": "Get the full happy birthday song with name lyrics free, plus verse templates for mom, partner, friends and coworkers. Type a name and hear it sung instantly.",
+      "index": true,
+      "navLabel": "Lyrics with Name",
+      "lastModified": "2026-12-15",
+      "canonical": "/happy-birthday-song-lyrics-with-name/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Lyrics with Name",
+      "href": "/happy-birthday-song-lyrics-with-name/"
     },
     {
       "label": "Pricing",
@@ -287,6 +302,10 @@
         {
           "label": "Funny Generator",
           "href": "/funny-birthday-song-generator/"
+        },
+        {
+          "label": "Lyrics with Name",
+          "href": "/happy-birthday-song-lyrics-with-name/"
         },
         {
           "label": "Funny Ideas",
@@ -1212,6 +1231,10 @@
         {
           "label": "Funny Birthday Song Generator",
           "href": "/funny-birthday-song-generator/"
+        },
+        {
+          "label": "Lyrics with Name",
+          "href": "/happy-birthday-song-lyrics-with-name/"
         },
         {
           "label": "Funny Ideas",
