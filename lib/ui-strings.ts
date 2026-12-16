@@ -48,7 +48,9 @@ const primary = {
   rebuild: "Name or style changed — press play to rebuild.",
   songRegion: "Birthday song player",
   // Example control (the sample a visitor can load and play)
-  exampleButton: "Try an example: Mateo",
+  exampleButton: "▶ Listen to an example",
+  // The one helper line under the name input (the tool's whole instruction).
+  toolHelper: "Type a name, press play.",
   // The settings most visitors leave alone (style, singing language) fold behind this label.
   moreOptions: "More options",
   // Pricing columns: each column lists the sizes it sells as visible rows
@@ -111,7 +113,10 @@ const primary = {
   aiNotConnected: "AI lyrics aren't connected yet — your in-browser song still works.",
   aiError: "The AI lyrics didn't come back — your in-browser lyrics are still here.",
   aiDone: "New verses written — press play and sing along.",
-  // Offer — the result paywall moment, the pricing contract's entry offer
+  // Offer — the result paywall moment, the pricing contract's entry offer.
+  // After a preview finishes the inline card under the player leads with the
+  // full MP3 (the entry offer's price, straight from the pricing contract).
+  fullOfferTitle: "Liked it? Download the full MP3 — $3.99",
   offerTitle: "Make every verse about them",
   offerBullet1: "120 cloud generations that never expire",
   offerBullet2: "Pay once, nothing to renew",
@@ -119,6 +124,11 @@ const primary = {
   offerTerms: "One-time payment. Credits never expire.",
   offerNotNow: "Not now",
   offerWorkaround: "The free song on this page is yours to keep either way.",
+  // The sung-vocal lane. While the singing model's key is not bound, the
+  // player says honestly what it is; when it is bound the tool switches to
+  // the sung result on its own — no owner-facing change later.
+  vocalSynthNote: "Synth preview — synthesized music with a spoken name line, not sung vocals. Sung vocals switch on automatically once singing is connected.",
+  vocalWorking: "Generating your sung song…",
   // Quota limit — a buyer who has spent their pack's 120 credits
   quotaTitle: "You've spent the 120 AI lyrics in your pack",
   quotaButton: "Add 120 AI lyrics — $3.99 once",

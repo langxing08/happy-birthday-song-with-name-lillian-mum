@@ -357,6 +357,8 @@ export default function SongMaker({
   const inputRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<string | null>(null);
   const speechFired = useRef(false);
+  // True while the loaded song is the cloud-sung vocal (no spoken overlay).
+  const vocalRun = useRef(false);
 
   const trimmed = name.trim();
   const stale = Boolean(song) && (song?.name !== trimmed || song?.style !== style);
@@ -463,12 +465,83 @@ export default function SongMaker({
     }
   };
 
-  const rebuildAndPlay = async () => {
+  // The sung-vocal probe: one cached GET on mount. When the owner's singing
+  // key is bound the tool plays the sung version; without it the honest
+  // synth note shows and the in-browser synth serves every press.
+  const [vocalConfigured, setVocalConfigured] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/vocal", { headers: { accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean } | null) => {
+        if (live) setVocalConfigured(Boolean(data?.configured));
+      })
+      .catch(() => {
+        if (live) setVocalConfigured(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const rebuildAndPlay = async (who = trimmed, which = style) => {
     userRendered.current = true;
     setPhase("working");
     setError(null);
+    // The sung-vocal lane: when a singing-model key is bound, the song comes
+    // from the cloud as a finished sung MP3 with its lyric-line fractions,
+    // and the same player, karaoke sheet and downloads serve it. Without the
+    // key this branch never runs — the in-browser synth below plays instead,
+    // honestly labelled as a synth preview.
+    if (vocalConfigured) {
+      try {
+        const res = await fetch("/api/vocal", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ name: who, style: which, language }),
+        });
+        if (!res.ok) throw new Error("vocal-failed");
+        const made = (await res.json()) as {
+          configured?: boolean;
+          url?: string;
+          duration?: number;
+          lineFractions?: number[];
+        };
+        if (!made?.configured || !made.url) throw new Error("vocal-failed");
+        const fractions =
+          Array.isArray(made.lineFractions) && made.lineFractions.length >= 5
+            ? made.lineFractions.slice(0, 5)
+            : [0.02, 0.27, 0.5, 0.77, 0.92];
+        const duration = typeof made.duration === "number" && made.duration > 0 ? made.duration : 0;
+        const audio = audioRef.current;
+        if (!audio) throw new Error("no-audio-element");
+        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+        urlRef.current = null;
+        vocalRun.current = true;
+        audio.src = made.url;
+        // The vocal sings the name itself; the browser never speaks over it.
+        speechFired.current = true;
+        setSong({
+          url: made.url,
+          duration,
+          name: who,
+          style: which,
+          language,
+          source: "studio",
+          speechAt: duration * fractions[2],
+          thresholds: fractions.map((fraction) => fraction * duration),
+        });
+        await audio.play();
+        setPhase("playing");
+        track("task_complete", { tool: "song-maker", lane: "vocal" });
+        return;
+      } catch {
+        // Fall through to the in-browser synth so the press always answers.
+      }
+    }
+    vocalRun.current = false;
     try {
-      const built = await renderSong(trimmed, style, language);
+      const built = await renderSong(who, which, language);
       const audio = audioRef.current;
       if (!audio) throw new Error("no-audio-element");
       if (urlRef.current && urlRef.current !== built.url) URL.revokeObjectURL(urlRef.current);
@@ -522,6 +595,7 @@ export default function SongMaker({
     setTime(audio.currentTime);
     if (
       !speechFired.current &&
+      !vocalRun.current &&
       audio.currentTime >= song.speechAt - 0.05 &&
       audio.currentTime <= song.speechAt + 1.2
     ) {
@@ -572,6 +646,9 @@ export default function SongMaker({
     setName(EXAMPLE_NAME);
     setError(null);
     if (style !== "classic") setStyle("classic");
+    // One press, one song: the example plays straight away (P53 — the
+    // control restarts the flow with the sample every time, even after a run).
+    void rebuildAndPlay(EXAMPLE_NAME, "classic");
   };
 
   const share = async () => {
@@ -627,6 +704,34 @@ export default function SongMaker({
     } catch {
       setMp3Phase("error");
       window.setTimeout(() => setMp3Phase("idle"), 4000);
+    }
+  };
+
+  // The studio (vocal or hosted) file lives on another origin, where the
+  // `download` attribute is ignored — fetch it as a blob so the press
+  // saves a file instead of navigating away. If the fetch itself fails,
+  // open the file so the visitor still gets the song.
+  const downloadSung = async () => {
+    if (!song) return;
+    setMp3Phase("working");
+    try {
+      const response = await fetch(song.url);
+      if (!response.ok) throw new Error(String(response.status));
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `happy-birthday-${songFileStem(song.name)}.mp3`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 15000);
+      track("export", { format: "mp3", source: "studio" });
+      setMp3Phase("idle");
+    } catch {
+      setMp3Phase("error");
+      window.setTimeout(() => setMp3Phase("idle"), 4000);
+      window.open(song.url, "_blank", "noopener");
     }
   };
 
@@ -751,7 +856,7 @@ export default function SongMaker({
   ) : nameMissing ? (
     <p className="ss-error" role="alert" id="song-name-error">{t.errorNameRequired}</p>
   ) : phase === "working" ? (
-    <p className="ss-note">{t.working}</p>
+    <p className="ss-note">{vocalConfigured ? t.vocalWorking : t.working}</p>
   ) : !song ? (
     <p className="ss-result-empty">{t.resultEmpty}</p>
   ) : null;
@@ -801,6 +906,14 @@ export default function SongMaker({
         data-shipsite-plan={plan ? plan.tier : undefined}
         data-shipsite-remaining={creditsLeft !== null ? String(creditsLeft) : undefined}
       >
+        {/* The example leads the tool: one large button, press and it sings
+            the sample within seconds. */}
+        <div className="ss-example-row ss-example-lead">
+          <button type="button" className="ss-example ss-example-play" data-shipsite-example="" onClick={onExample}>
+            {t.exampleButton}
+          </button>
+        </div>
+        <div className="ss-controls">
         <Fields>
           <Field label={t.fieldName} htmlFor="song-name">
             <input
@@ -841,12 +954,9 @@ export default function SongMaker({
           >
             {buttonLabel}
           </PrimaryAction>
+          </div>
         </div>
-        <div className="ss-example-row">
-          <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
-            {t.exampleButton}
-          </button>
-        </div>
+        <p className="ss-note ss-helper">{t.toolHelper}</p>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
         <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
           <div className="ss-candles" aria-hidden="true">
@@ -893,6 +1003,12 @@ export default function SongMaker({
             </p>
           </div>
           <p className="ss-note">{t.lyricSheetCaption}</p>
+          {/* Honest labeling while no singing-model key is bound (owner's
+              rule): the note sits beside the player and disappears on its
+              own once the sung lane is live. */}
+          {song && vocalConfigured === false ? (
+            <p className="ss-note" data-vocal-state="synth">{t.vocalSynthNote}</p>
+          ) : null}
           {statusLine}
           {song ? (
             <>
@@ -914,14 +1030,14 @@ export default function SongMaker({
               </div>
               <div className="ss-actions">
                 {song.source === "studio" ? (
-                  <a
+                  <button
+                    type="button"
                     className="ss-secondary"
-                    href={song.url}
-                    download={`happy-birthday-${songFileStem(song.name)}.mp3`}
-                    onClick={() => track("export", { format: "mp3", source: "studio" })}
+                    onClick={downloadSung}
+                    aria-busy={mp3Phase === "working" || undefined}
                   >
-                    {t.downloadMp3}
-                  </a>
+                    {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
+                  </button>
                 ) : (
                   <>
                     <button
@@ -946,6 +1062,14 @@ export default function SongMaker({
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
+              {/* The result moment's entry offer, inline under the player
+                  once the preview finishes (free visitors only; paid tiers
+                  keep the AI-lyrics control instead). */}
+              {(plan === null || plan.tier === "free") && phase === "ended" ? (
+                <div className="ss-offer-inline">
+                  <OfferCard offer={packOffer} title={t.fullOfferTitle} bullets={[t.offerBullet1, t.offerBullet2]} />
+                </div>
+              ) : null}
               {plan === null || plan.tier === "free" ? (
                 <BottomSheet
                   moment="result"
