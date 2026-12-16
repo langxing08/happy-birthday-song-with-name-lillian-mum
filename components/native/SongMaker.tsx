@@ -464,6 +464,7 @@ export default function SongMaker({
   };
 
   const rebuildAndPlay = async () => {
+    userRendered.current = true;
     setPhase("working");
     setError(null);
     try {
@@ -638,14 +639,17 @@ export default function SongMaker({
   // when the buyer's credits are spent (the limit card), and 401/403 when
   // the entitlement can't be read or has no allowance (also the limit card).
   const paidOnce = useRef(false);
-  // The entry offer's sheet: open whenever a result exists (the BottomSheet
-  // decides inline vs sheet itself — phone with room shows the sheet once a
-  // session, never covering the play button); a dismissed sheet stays away
-  // for the song it was dismissed on and returns inline on the next result.
-  const [offerSheetOpen, setOfferSheetOpen] = useState(true);
+  // The entry offer's sheet: open on a result the visitor made, not on the
+  // demo song the tool builds on arrival (the first screen spends its words
+  // on the name, the example and the start). The BottomSheet decides inline
+  // vs sheet itself — phone with room shows the sheet once a session, never
+  // covering the play button; a dismissed sheet stays away for the song it
+  // was dismissed on and returns inline on the next result.
+  const [offerSheetOpen, setOfferSheetOpen] = useState(false);
+  const userRendered = useRef(false);
   const primaryRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    if (song) setOfferSheetOpen(true);
+    if (song && userRendered.current) setOfferSheetOpen(true);
   }, [song]);
   const startAiLyrics = async () => {
     if (!trimmed) {

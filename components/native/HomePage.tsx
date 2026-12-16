@@ -86,7 +86,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
+        <HeroTool title={content.h1} intro={content.heroText}>
           <SongMaker uiStrings={t} initialName="Lillian" initialStyle="classic" />
         </HeroTool>
         {updated ? (
