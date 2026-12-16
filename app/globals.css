@@ -930,3 +930,41 @@ main article p {
     position: static;
   }
 }
+
+/* The tool's "More options" fold: the kit's author rule
+   .ss-tool-part { display: flex } overrides the browser's built-in
+   display:none for a closed <details> (author origin beats UA origin),
+   which left the folded selects visible on the song-maker first screen.
+   Re-hide the body of a closed fold explicitly. */
+details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
+
+/* Pricing plan option rows ---------------------------------------------
+   Each paid column sells its sizes as a vertical list of visible rows
+   (data-shipsite-plan-option); one buy button buys the selected row. */
+.ss-plan-option-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0 1rem;
+}
+.ss-plan-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+.ss-plan-option:hover { border-color: var(--accent); }
+.ss-plan-option:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ss-plan-option input { margin-top: 0.2rem; accent-color: var(--accent); }
+.ss-plan-option-body { display: grid; gap: 0.15rem; }
+.ss-plan-option-name { font-weight: 700; }
+.ss-plan-option-body > span:not(.ss-plan-option-name) {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+.ss-plan-option-price { font-variant-numeric: tabular-nums; }

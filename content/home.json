@@ -5,14 +5,9 @@
   "heroText": "Type any name, pick classic or funny, and this happy birthday song maker sings \"Happy birthday to you, dear [name]\" right in your browser. No app, no sign-up, and nothing is uploaded — the tune and the voice are made on your own device, so the song is ready the moment the page loads. Press play to hear it, then download the MP3 and send it to the birthday person.",
   "ctas": [
     {
-      "label": "Try the funny generator",
-      "href": "/funny-birthday-song-generator/",
+      "label": "Play song",
+      "href": "#song-maker",
       "primary": true
-    },
-    {
-      "label": "See plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
@@ -62,6 +57,11 @@
       "id": "faq",
       "title": "Frequently asked questions",
       "body": "The things people check before sending a song to someone they love."
+    },
+    {
+      "id": "closing",
+      "title": "Make the birthday song now",
+      "body": "Type a name, press play, and the song is ready in seconds — free, in your browser."
     }
   ],
   "faq": [

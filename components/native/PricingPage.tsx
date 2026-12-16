@@ -9,6 +9,7 @@
 
 import type { ReactNode } from "react";
 import { Faq, PlanCard, Plans, Section } from "../Layout";
+import PlanOptionsColumn from "./PlanOptionsColumn";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -38,21 +39,12 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // Every paid plan carries its own checkout link straight to that tier's
-  // hosted checkout — pro, pro-annual and pack alike; each card is one
-  // tier with one price, so one link per card buys it. The same place
-  // also hands a paying visitor the billing portal, where they manage or
-  // cancel the subscription.
-  const checkout = (planId: string, label: string): ReactNode => (
-    <a
-      className="ss-primary"
-      href={`/api/pay/checkout?plan=${planId}`}
-      data-shipsite-checkout=""
-      data-product={planId}
-    >
-      {label}
-    </a>
-  );
+  // The paid tiers are sold in two columns (PlanOptionsColumn below): each
+  // column lists the sizes it sells as visible rows — generations, price and
+  // price per generation on every row — and its one buy button buys the
+  // selected row's tier straight at that tier's hosted checkout. The billing
+  // portal note under the grid stays where a paying visitor manages or
+  // cancels the subscription.
 
   // The pricing contract's entry offer, stated once where the visitor
   // decides with it: before the plan grid, the Credit pack is the cheapest
@@ -83,32 +75,23 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               features={items[0] ? [items[0].body] : undefined}
               action={<a className="ss-quiet-link" href="/">{t.planFreeAction}</a>}
             />
-            <PlanCard
-              name={items[3]?.title ?? "Credit pack"}
-              price="$3.99"
-              period="once"
-              terms={t.planPackTerms}
-              features={items[3] ? [items[3].body] : undefined}
-              action={checkout("pack", t.planPackAction)}
-            />
-            <PlanCard
-              name={items[1]?.title ?? "Pro"}
-              price="$7"
-              period="per month"
-              terms={t.planProTerms}
-              features={items[1] ? [items[1].body] : undefined}
+            <PlanOptionsColumn
+              title={items[1]?.title ?? "Pro"}
+              lead={t.planColSubLead}
               featured
-              billing="month"
-              action={checkout("pro", t.planProAction)}
+              rows={[
+                { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice },
+                { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice },
+              ]}
+              buyLabel={t.planRowBuy}
             />
-            <PlanCard
-              name={items[2]?.title ?? "Pro yearly"}
-              price="$5.83"
-              period="per month"
-              terms={t.planYearlyTerms}
-              features={items[2] ? [items[2].body] : undefined}
-              billing="year"
-              action={checkout("pro-annual", t.planYearlyAction)}
+            <PlanOptionsColumn
+              title={items[3]?.title ?? "Credit pack"}
+              lead={t.planColPackLead}
+              rows={[
+                { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice },
+              ]}
+              buyLabel={t.planRowBuy}
             />
           </Plans>
           <p className="ss-note ss-billing-portal">

@@ -49,6 +49,22 @@ const primary = {
   songRegion: "Birthday song player",
   // Example control (the sample a visitor can load and play)
   exampleButton: "Try an example: Mateo",
+  // The settings most visitors leave alone (style, singing language) fold behind this label.
+  moreOptions: "More options",
+  // Pricing columns: each column lists the sizes it sells as visible rows
+  // (data-shipsite-plan-option), one buy button buys the selected row.
+  planColSubLead: "One plan, two sizes — pick monthly or yearly.",
+  planColPackLead: "One pack, one size — pay once, nothing to renew.",
+  planRowPro: "Pro monthly",
+  planRowProSize: "500 cloud generations a month",
+  planRowProPrice: "$7 a month · $0.014 a generation",
+  planRowYearly: "Pro yearly",
+  planRowYearlySize: "500 cloud generations a month",
+  planRowYearlyPrice: "$70 a year (about $5.83 a month) · $0.0117 a generation",
+  planRowPack: "Credit pack — one-time",
+  planRowPackSize: "120 cloud generations, never expire",
+  planRowPackPrice: "$3.99 once · $0.033 a generation",
+  planRowBuy: "Buy",
   exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
   // Contact form
   contactFormTitle: "Send a message",
@@ -115,7 +131,7 @@ const primary = {
   planProAction: "Get Pro — $7 a month",
   planProTerms: "500 AI lyric generations a month. Cancel anytime.",
   planYearlyAction: "Get Pro yearly — $70 a year",
-  planYearlyTerms: "Billed $70 a year — save $14 against monthly.",
+  planYearlyTerms: "Billed $70 a year — save $14 over the first year against the regular monthly price.",
   planPackAction: "Get Credit pack — $3.99 once",
   planPackTerms: "One-time payment. Credits never expire.",
 } satisfies Record<string, string>;
