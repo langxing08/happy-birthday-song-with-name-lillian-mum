@@ -67,6 +67,29 @@
       ]
     },
     {
+      "id": "how-name-fits",
+      "title": "How Any Name Fits the Melody",
+      "body": "The melody gives a name exactly one slot: the \"Happy birthday dear ___\" line. That slot comfortably holds a name of two to four syllables — which covers most names you will ever sing to.",
+      "items": [
+        {
+          "title": "Short names drop in unchanged",
+          "body": "Maya, Leo, Sam — two or three syllables sit straight in the slot with no editing. Take the sample name out, put yours in, and the line still sings itself."
+        },
+        {
+          "title": "Long names: split or nickname",
+          "body": "A four-syllable name like Elizabeth either splits evenly across the line as \"E-li-za-beth\", or you swap in a nickname — Liz, Beth — so the tune stays intact. The practical rule: count the name's syllables, then sing the name line aloud once; if it sounds natural, it fits."
+        },
+        {
+          "title": "The name line, beat by beat",
+          "body": "Hap-py | birth-day | dear Ma-ya. The melody's one long held note in this line lands on \"birth-\" — its highest point — while \"Ma-\" and \"-ya\" land on the short, stepwise notes right after \"dear\": the same slot every template above uses for its name."
+        },
+        {
+          "title": "Hear it with your name",
+          "body": "[Type your name and hear it sung — free preview](/) — the free tool slots any name into this exact line and plays the song back on the spot."
+        }
+      ]
+    },
+    {
       "id": "personalize",
       "title": "How to personalize the words",
       "body": "Two habits separate a generic rendition from a gift that gets played twice.",
