@@ -66,6 +66,11 @@
       "id": "faq",
       "title": "Funny generator questions",
       "body": "What people ask right after hearing their first funny version."
+    },
+    {
+      "id": "closing",
+      "title": "Make the funny song now",
+      "body": "Type a name, keep the funny preset on, and press generate — the joke is ready in seconds."
     }
   ],
   "faq": [

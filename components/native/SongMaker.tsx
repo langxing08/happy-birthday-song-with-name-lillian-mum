@@ -753,7 +753,43 @@ export default function SongMaker({
   ) : null;
 
   return (
-    <ToolFrame id="song-maker" label={t.resultTitle} state={rootState} error={error === "render" ? "render" : nameMissing ? "name_required" : undefined}>
+    // The style and language selects and the example's licence line are the
+    // settings most visitors leave alone: they fold behind one "More
+    // options" after the tool's content, so the first screen asks for the
+    // name, the example and the start button only.
+    <ToolFrame
+      id="song-maker"
+      label={t.resultTitle}
+      state={rootState}
+      error={error === "render" ? "render" : nameMissing ? "name_required" : undefined}
+      optionsLabel={t.moreOptions}
+      options={
+        <>
+          <Fields>
+            <Field label={t.fieldStyle} htmlFor="song-style">
+              <span className="ss-select-wrap">
+                <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
+                  <option value="classic">{t.styleClassic}</option>
+                  <option value="funny">{t.styleFunny}</option>
+                </select>
+              </span>
+            </Field>
+            <Field label={t.fieldLanguage} htmlFor="song-language">
+              <span className="ss-select-wrap">
+                <select id="song-language" data-tool-input="language" className="ss-field-select" value={language} onChange={onLanguageChange}>
+                  {LANGUAGES.map((code) => (
+                    <option key={code} value={code}>
+                      {code === "en" ? t.langEn : code === "es" ? t.langEs : code === "fr" ? t.langFr : code === "de" ? t.langDe : code === "hi" ? t.langHi : t.langZh}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </Field>
+          </Fields>
+          <p className="ss-note ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</p>
+        </>
+      }
+    >
       <div
         className="ss-song"
         data-capability="birthday-song-maker"
@@ -783,25 +819,6 @@ export default function SongMaker({
               aria-describedby={nameMissing || error === "name_required" ? "song-name-error" : undefined}
             />
           </Field>
-          <Field label={t.fieldStyle} htmlFor="song-style">
-            <span className="ss-select-wrap">
-              <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
-                <option value="classic">{t.styleClassic}</option>
-                <option value="funny">{t.styleFunny}</option>
-              </select>
-            </span>
-          </Field>
-          <Field label={t.fieldLanguage} htmlFor="song-language">
-            <span className="ss-select-wrap">
-              <select id="song-language" data-tool-input="language" className="ss-field-select" value={language} onChange={onLanguageChange}>
-                {LANGUAGES.map((code) => (
-                  <option key={code} value={code}>
-                    {code === "en" ? t.langEn : code === "es" ? t.langEs : code === "fr" ? t.langFr : code === "de" ? t.langDe : code === "hi" ? t.langHi : t.langZh}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </Field>
         </Fields>
         <div className="capability-actions" ref={primaryRef}>
           {/* Not ready (empty name): the label names what is missing and the
@@ -825,7 +842,6 @@ export default function SongMaker({
           <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
             {t.exampleButton}
           </button>
-          <span className="ss-example-credit" data-shipsite-example-credit="">{t.exampleCredit}</span>
         </div>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
         <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
