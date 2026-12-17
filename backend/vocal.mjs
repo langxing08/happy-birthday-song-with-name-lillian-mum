@@ -18,7 +18,7 @@
 //
 // While the owner has not bound FAL_KEY + FAL_BASE_URL every answer stays 200
 // and honest: GET says { configured: false }, POST says { configured: false,
-// reason: "vocal_not_configured" } — never 500, never a nag on the page. When
+// error: "vocal_not_configured" } — never 500, never a nag on the page. When
 // both land, the lane switches on by itself with no frontend change.
 
 const DEFAULT_MODEL = "fal-ai/ace-step";
@@ -82,7 +82,7 @@ export async function vocalGenerate(request, env) {
   const name = String(body?.name ?? "").slice(0, 40).trim();
   if (!name) return json({ error: "name_required" }, 400);
   if (!vocalConfigured(env)) {
-    return json({ configured: false, reason: "vocal_not_configured" });
+    return json({ configured: false, error: "vocal_not_configured" });
   }
   // The paid/finished lane is opt-in on the request; everything else sings on
   // the free preview lane.

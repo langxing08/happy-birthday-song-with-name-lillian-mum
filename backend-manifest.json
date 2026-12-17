@@ -172,7 +172,7 @@
         {
           "name": "key not bound",
           "request": { "method": "POST", "body": { "name": "Lillian" } },
-          "response": { "configured": false, "reason": "vocal_not_configured" }
+          "response": { "configured": false, "error": "vocal_not_configured" }
         }
       ],
       "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions", "error"]
