@@ -20,6 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-5fcdcb43-0bc-happy-birthday.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_5fcdcb43-0bc"
 SHIPSITE_ENVIRONMENT = "production"
 WAFFO_STORE_ID = "STO_0YZmYhmKSsKH1dnmaGfdOC"
 

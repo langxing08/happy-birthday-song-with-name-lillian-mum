@@ -997,7 +997,7 @@
       "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
   "runtimePrivacy": {
     "analytics": "aggregate",
@@ -1278,15 +1278,9 @@
     }
   ],
   "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named here. The free song is made on your own device; nothing you type is uploaded.",
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "attribution": false,
   "contactEmail": "hello@songwithnames.com",
-  "freeFirstLaunch": {
-    "reason": "owner_chose",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-P74FFHC4LL",
     "clarity": "zu8kfgst0k",

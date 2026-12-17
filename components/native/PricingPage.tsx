@@ -3,8 +3,9 @@
 // number from the pricing contract (the free tool $0, the pack $3.99 once —
 // the cheapest way in, Pro $7 a month featured as the contract's highlighted
 // tier, the yearly plan $5.83/mo against $70 billed once a year), and every
-// paid card reads "Coming soon" — the plans are described with their prices,
-// but nothing is sold from the page today: no checkout link, no account.
+// paid column carries its own checkout link (data-shipsite-checkout): the
+// owner sells from the page, so each size's row selects what its buy button
+// charges.
 // Copy verbatim from
 // content/pricing.json; sections render in the content's order.
 
@@ -42,9 +43,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   // The paid tiers are shown in two columns (PlanOptionsColumn below): each
   // column lists the sizes it sells as visible rows — generations, price and
-  // price per generation on every row — and carries a "Coming soon" note
-  // where its buy button used to be. Nothing is sold from the page today,
-  // so the billing-portal note is gone with it.
+  // price per generation on every row — and its buy button buys the selected
+  // row through /api/pay/checkout. The note under each button stays: it says
+  // how far the column's allowance goes, not whether anything is sold.
 
   // The pricing contract's entry offer, named where the visitor decides with
   // it: before the plan grid, the Credit pack is the cheapest way in. The
@@ -55,8 +56,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const entryLead = (
     <p className="ss-note ss-entry-offer">
       The entry offer, first:{" "}
-      <strong>Get Credit pack</strong>. Start there if a season is all you need; go Pro when you want 500 a month.{" "}
-      <span className="ss-plan-soon">{t.planComingSoon}</span>
+      <strong>Get Credit pack</strong>. Start there if a season is all you need; go Pro when you want 500 a month.
     </p>
   );
 
@@ -81,8 +81,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               lead={t.planColSubLead}
               featured
               rows={[
-                { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice },
-                { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice },
+                { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice, action: t.planProAction },
+                { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice, action: t.planYearlyAction },
               ]}
               actionNote={t.planColSubNote}
             />
@@ -90,7 +90,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               title={items[3]?.title ?? "Credit pack"}
               lead={t.planColPackLead}
               rows={[
-                { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice },
+                { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice, action: t.planPackAction },
               ]}
               actionNote={t.planColPackNote}
             />
