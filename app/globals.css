@@ -881,14 +881,6 @@ main article p {
   background: var(--gold);
 }
 
-/* Pricing cards are read, not glanced: the kit's auto-fit grid squeezes
-   four cards onto one row and each feature line wraps at ~16 characters.
-   A wider column floor lays the plans out two by two, so every feature
-   line keeps a 45–90 character measure. */
-.ss-pricing .ss-plans {
-  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
-}
-
 /* Free-first launch: paid plans carry an honest coming-soon marker instead
    of a buy control; muted, so the free plan's action stays the strongest
    thing in its card. */

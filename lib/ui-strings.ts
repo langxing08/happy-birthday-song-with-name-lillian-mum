@@ -67,7 +67,7 @@ const primary = {
   planColSubLead: "One plan, two sizes — pick monthly or yearly.",
   planColPackLead: "One pack, one size — pay once, nothing to renew.",
   planColSubNote: "500 a month is room for about 16 songs a day — a whole classroom of birthdays several times over.",
-  planColPackNote: "At one song a week, a pack still has plays left in its third year — its size and price are in the row above.",
+  planColPackNote: "At one song a week, a pack still has plays left in its third year — its size and price are on this card.",
   planRowPro: "Pro monthly",
   planRowProSize: "500 cloud generations a month",
   planRowProPrice: "$7 a month · 1.4¢ a generation",

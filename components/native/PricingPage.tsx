@@ -1,17 +1,15 @@
-// /pricing/ — the four plans and the one honest comparison. The visitor
-// deciding whether to pay lands on prices first: every card shows its real
-// number from the pricing contract (the free tool $0, the pack $3.99 once —
-// the cheapest way in, Pro $7 a month featured as the contract's highlighted
-// tier, the yearly plan $5.83/mo against $70 billed once a year), and every
-// paid column carries its own checkout link (data-shipsite-checkout): the
-// owner sells from the page, so each size's row selects what its buy button
-// charges.
-// Copy verbatim from
-// content/pricing.json; sections render in the content's order.
+// /pricing/ — the plans and the one honest comparison. The visitor deciding
+// whether to pay lands on prices first: one billing toggle, then the plan
+// cards side by side, each with its real number from the pricing contract
+// as the card's big price (the free tool $0, the pack $3.99 once — the
+// cheapest way in, Pro $7 a month featured as the contract's highlighted
+// tier, the yearly plan $70 billed once a year), and every paid card
+// carries its own checkout link (data-shipsite-checkout): the owner sells
+// from the page, one link per card, charging that card's tier.
+// Copy verbatim from content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
 import { Faq, PlanCard, Plans, Section } from "../Layout";
-import PlanOptionsColumn from "./PlanOptionsColumn";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -41,16 +39,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // The paid tiers are shown in two columns (PlanOptionsColumn below): each
-  // column lists the sizes it sells as visible rows — generations, price and
-  // price per generation on every row — and its buy button buys the selected
-  // row through /api/pay/checkout. The note under each button stays: it says
-  // how far the column's allowance goes, not whether anything is sold.
+  // The plans read the way buyers expect: one billing toggle, then the plan
+  // cards side by side, each card led by its real price — the contract's
+  // number, not a small row inside a column. Monthly and yearly Pro are both
+  // in the HTML; the toggle ( Plans periods ) shows one at a time and the
+  // card's own checkout link (data-shipsite-checkout) charges that card's
+  // tier through /api/pay/checkout.
 
   // The pricing contract's entry offer, named where the visitor decides with
-  // it: before the plan grid, the Credit pack is the cheapest way in. The
-  // lead points at the pack without restating its numbers — the pack's row
-  // in the grid directly below is the one place that states the price
+  // it: under the plan cards, the Credit pack is the cheapest way in. The
+  // lead points at the pack without restating its numbers — the pack's card
+  // in the grid directly above is the one place that states the price
   // ($3.99 once) and the allowance (120 cloud generations that never
   // expire), so the page says the fact once.
   const entryLead = (
@@ -66,8 +65,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       const items = section.items ?? [];
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          {entryLead}
-          <Plans>
+          <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}>
             <PlanCard
               name={items[0]?.title ?? "Free"}
               price="$0"
@@ -76,25 +74,54 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               features={items[0] ? [items[0].body] : undefined}
               action={<a className="ss-quiet-link" href="/">{t.planFreeAction}</a>}
             />
-            <PlanOptionsColumn
-              title={items[1]?.title ?? "Pro"}
-              lead={t.planColSubLead}
+            <PlanCard
+              name={items[1]?.title ?? "Pro"}
+              price="$7"
+              period="a month"
+              terms={t.planProTerms}
+              features={items[1] ? [items[1].body] : undefined}
               featured
-              rows={[
-                { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice, action: t.planProAction },
-                { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice, action: t.planYearlyAction },
-              ]}
-              actionNote={t.planColSubNote}
-            />
-            <PlanOptionsColumn
-              title={items[3]?.title ?? "Credit pack"}
-              lead={t.planColPackLead}
-              rows={[
-                { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice, action: t.planPackAction },
-              ]}
-              actionNote={t.planColPackNote}
-            />
+              billing="month"
+              action={
+                <a className="ss-primary ss-plan-checkout" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="" data-product="pro">
+                  {t.planProAction}
+                </a>
+              }
+            >
+              <p className="ss-note">{t.planColSubNote}</p>
+            </PlanCard>
+            <PlanCard
+              name={items[2]?.title ?? "Pro (yearly)"}
+              price="$70"
+              period="a year"
+              terms={t.planYearlyTerms}
+              features={items[2] ? [items[2].body] : undefined}
+              featured
+              billing="year"
+              action={
+                <a className="ss-primary ss-plan-checkout" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="" data-product="pro-annual">
+                  {t.planYearlyAction}
+                </a>
+              }
+            >
+              <p className="ss-note">{t.planColSubNote}</p>
+            </PlanCard>
+            <PlanCard
+              name={items[3]?.title ?? "Credit pack"}
+              price="$3.99"
+              period="once"
+              terms={t.planPackTerms}
+              features={items[3] ? [items[3].body] : undefined}
+              action={
+                <a className="ss-primary ss-plan-checkout" href="/api/pay/checkout?plan=pack" data-shipsite-checkout="" data-product="pack">
+                  {t.planPackAction}
+                </a>
+              }
+            >
+              <p className="ss-note">{t.planColPackNote}</p>
+            </PlanCard>
           </Plans>
+          {entryLead}
           <p className="ss-note ss-billing-manage">
             Already on a paid plan?{" "}
             <a data-shipsite-billing-portal="true" href="/api/pay/portal">Manage or cancel your plan</a>{" "}
