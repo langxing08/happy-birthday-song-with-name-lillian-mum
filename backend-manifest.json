@@ -2,6 +2,28 @@
   "contract": "shipsite.backend-manifest.v1",
   "backendMode": "WORKER_REQUIRED",
   "authEnabled": true,
+  "secrets": [
+    {
+      "name": "FAL_KEY",
+      "optional": false,
+      "description": "The owner's fal.ai singing API key (server-only). The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses. The site's code never reads it from anywhere but the Worker env."
+    },
+    {
+      "name": "FAL_BASE_URL",
+      "optional": false,
+      "description": "The fal.ai queue base URL (https). The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses."
+    },
+    {
+      "name": "FAL_MODEL",
+      "optional": true,
+      "description": "Optional free-preview singing model id, default fal-ai/ace-step. The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses."
+    },
+    {
+      "name": "FAL_MODEL_PRO",
+      "optional": true,
+      "description": "Optional paid finished-song model id (e.g. fal-ai/minimax-music-2.0). The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses."
+    }
+  ],
   "routes": [
     {
       "method": "GET",

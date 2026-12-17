@@ -5,10 +5,16 @@
 //
 // Configuration (Worker env, both owner-set — the site never ships a host or
 // a key of its own):
-//   FAL_KEY      — the owner's singing API key (secret, owner-added)
-//   FAL_BASE_URL — the generation queue root the owner points at (e.g. their
-//                  singing provider's queue endpoint)
-//   FAL_MODEL    — optional; the singing model id, default fal-ai/ace-step
+//   FAL_KEY        — the owner's singing API key (secret, owner-added, env
+//                    only: never in code, wrangler config, git, logs or
+//                    responses)
+//   FAL_BASE_URL   — the generation queue root the owner points at (e.g. their
+//                    singing provider's queue endpoint)
+//   FAL_MODEL      — optional; the free-preview lane's model id, default
+//                    fal-ai/ace-step
+//   FAL_MODEL_PRO  — optional; the paid finished-song lane's model id (e.g.
+//                    fal-ai/minimax-music-2.0). Without it the paid lane sings
+//                    with the free-preview model, so nothing breaks.
 //
 // While the owner has not bound FAL_KEY + FAL_BASE_URL every answer stays 200
 // and honest: GET says { configured: false }, POST says { configured: false,
@@ -16,6 +22,16 @@
 // both land, the lane switches on by itself with no frontend change.
 
 const DEFAULT_MODEL = "fal-ai/ace-step";
+
+/** Pick the lane's model from the Worker env only: the free preview lane
+ * sings with FAL_MODEL (default fal-ai/ace-step); a paid/finished request
+ * takes FAL_MODEL_PRO when the owner has set one, falling back to the free
+ * lane's model so the flow keeps working before they do. */
+function vocalModelFor(env, lane) {
+  const free = String(env?.FAL_MODEL || "").trim() || DEFAULT_MODEL;
+  if (lane !== "pro") return free;
+  return String(env?.FAL_MODEL_PRO || "").trim() || free;
+}
 
 export function vocalConfigured(env) {
   return Boolean(
@@ -68,9 +84,12 @@ export async function vocalGenerate(request, env) {
   if (!vocalConfigured(env)) {
     return json({ configured: false, reason: "vocal_not_configured" });
   }
+  // The paid/finished lane is opt-in on the request; everything else sings on
+  // the free preview lane.
+  const lane = ["pro", "finished", "paid"].includes(String(body?.lane ?? "").trim()) ? "pro" : "preview";
 
   const base = vocalBaseUrl(env);
-  const model = env.FAL_MODEL || DEFAULT_MODEL;
+  const model = vocalModelFor(env, lane);
   const { lines, text } = vocalLyrics(name);
   const style = body?.style === "funny" ? "funny" : "classic";
   const prompt =
