@@ -59,11 +59,15 @@ const primary = {
   // The settings most visitors leave alone (style, singing language) fold behind this label.
   moreOptions: "More options",
   // Pricing columns: each column lists the sizes it sells as visible rows
-  // (data-shipsite-plan-option). Paid plans are coming soon — nothing to
-  // buy today, so each column carries that note instead of a buy button.
+  // (data-shipsite-plan-option). The "coming soon" fact is said once, in the
+  // entry lead where the visitor decides; each column's action area instead
+  // carries new information about the size it sells — how far an allowance
+  // goes — instead of repeating the sentence.
   planComingSoon: "Coming soon — nothing to buy today.",
   planColSubLead: "One plan, two sizes — pick monthly or yearly.",
   planColPackLead: "One pack, one size — pay once, nothing to renew.",
+  planColSubNote: "500 a month is room for about 16 songs a day — a whole classroom of birthdays several times over.",
+  planColPackNote: "120 credits never expire — at one song a week, a pack still has plays left in its third year.",
   planRowPro: "Pro monthly",
   planRowProSize: "500 cloud generations a month",
   planRowProPrice: "$7 a month · $0.014 a generation",

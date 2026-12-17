@@ -733,9 +733,10 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
   }
 }
 
-/* Example control: the tool's big one-click start (P53) — one press plays
-   the example, at the very top of the tool. A filled pill in the button
-   family, full 48px touch target, with the name chips beside it. */
+/* Example controls: one quiet row beside the inputs (P53 keeps one-click
+   play). The play action stays the row's only solid button, so the example
+   and the name chips are links in a button's shape: underlined text, no
+   fill, no border, a 24px tap target each. */
 .ss-example-row {
   display: flex;
   flex-wrap: wrap;
@@ -746,26 +747,26 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
 
 .ss-example {
   appearance: none;
-  background: var(--accent);
+  background: none;
   border: none;
-  border-radius: 999px;
-  padding: 12px 24px;
-  min-height: 48px;
+  padding: 2px 0;
+  min-height: 24px;
   font: inherit;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--on-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
 }
 
 .ss-example:hover {
-  background: var(--accent-press);
+  text-decoration-color: var(--accent);
 }
 
 .ss-example:active {
-  background: var(--accent-press);
-  color: var(--on-accent);
+  color: var(--accent-press);
 }
 
 .ss-example:focus-visible {
@@ -777,7 +778,7 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 14px;
 }
 
 .ss-chips-label {
@@ -787,20 +788,21 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
 
 .ss-chip {
   appearance: none;
-  background: transparent;
-  border: 1px solid var(--control-line);
-  border-radius: 999px;
-  padding: 5px 14px;
-  min-height: 34px;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  min-height: 24px;
   font: inherit;
   font-size: 0.9rem;
-  color: var(--text);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .ss-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .ss-chip:focus-visible {
@@ -842,12 +844,6 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
 .ss-offer-line {
   margin: 0;
   font-weight: 700;
-}
-
-
-.ss-example:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .ss-example-credit {

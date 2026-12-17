@@ -84,7 +84,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice },
                 { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice },
               ]}
-              comingSoonLabel={t.planComingSoon}
+              actionNote={t.planColSubNote}
             />
             <PlanOptionsColumn
               title={items[3]?.title ?? "Credit pack"}
@@ -92,7 +92,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               rows={[
                 { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice },
               ]}
-              comingSoonLabel={t.planComingSoon}
+              actionNote={t.planColPackNote}
             />
           </Plans>
         </Section>,

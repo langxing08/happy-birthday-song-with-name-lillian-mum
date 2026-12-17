@@ -1,8 +1,10 @@
 "use client";
 
 // One pricing column: the sizes it sells as a vertical list of visible rows.
-// Paid plans are coming soon — nothing is sold from the page today, so the
-// column's action is a "Coming soon" note, not a buy button. Each row carries
+// The "coming soon" fact is said once on the page (in the entry lead), so the
+// column's action is a note with new information about the size it sells —
+// how far its allowance goes — not a buy button and not a repeated sentence.
+// Each row carries
 // data-shipsite-plan-option with the tier id it describes, and shows that
 // size's generations, price and price per generation — so the page's ladder
 // of sizes is readable by a visitor.
@@ -22,13 +24,14 @@ export default function PlanOptionsColumn({
   title,
   lead,
   rows,
-  comingSoonLabel,
+  actionNote,
   featured,
 }: {
   title: string;
   lead?: string;
   rows: PlanOptionRow[];
-  comingSoonLabel: string;
+  /** New information about the size this column sells (not a repeated sentence). */
+  actionNote: string;
   featured?: boolean;
 }) {
   return (
@@ -52,7 +55,7 @@ export default function PlanOptionsColumn({
         ))}
       </div>
       <div className="ss-plan-action">
-        <p className="ss-plan-soon">{comingSoonLabel}</p>
+        <p className="ss-plan-soon">{actionNote}</p>
       </div>
     </article>
   );
