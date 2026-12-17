@@ -15,6 +15,14 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
+  // The strategy commits to showing when the page was last checked and
+  // refreshed: the date the content was last reviewed, from the page's own
+  // schema (top level, or the graph's main entity), reads next to the tool.
+  const schema = (content as {
+    schema?: { dateModified?: string; "@graph"?: Array<{ "@type"?: string | string[]; dateModified?: string }> };
+  }).schema;
+  const updated = schema?.dateModified
+    ?? schema?.["@graph"]?.find((node) => (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).includes("SoftwareApplication"))?.dateModified;
 
   const body: ReactNode[] = [];
   const duo: ReactNode[] = [];
@@ -102,6 +110,11 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
         <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
           <SongMaker uiStrings={t} initialName="Uncle Ray" initialStyle="funny" />
         </HeroTool>
+        {updated ? (
+          <p className="ss-doc-updated ss-home-updated">
+            {t.legalUpdated} <time dateTime={updated}>{updated}</time>
+          </p>
+        ) : null}
         {body}
         {closingNode}
       </main>

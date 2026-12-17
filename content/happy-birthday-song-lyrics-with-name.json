@@ -126,7 +126,7 @@
     {
       "id": "copyright",
       "title": "Can you use these lyrics with any name?",
-      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the AI-written verse — the Credit pack, $3.99 once for 120 cloud generations that never expire. The MP3 download itself is free."
+      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the AI-written verse, priced in the steps above. The MP3 download itself is free."
     }
   ],
   "faq": [
@@ -144,11 +144,11 @@
     },
     {
       "question": "How do I get the full MP3?",
-      "answer": "From the home page, free: the MP3 download button appears with your song — no purchase, no account, nothing recurring. The paid step is different: it is the AI-written verse, whose entry offer is the Credit pack — $3.99 once for 120 cloud generations that never expire."
+      "answer": "From the home page, free: the MP3 download button appears with your song — no purchase, no account, nothing recurring. The one paid step, the AI-written verse and its Credit pack entry offer, is priced in the steps above."
     },
     {
       "question": "Is there a limit on how many names I can try?",
-      "answer": "No fixed limit is published — free lyric generation, previews and the MP3 download need no account, so you can test several spellings and choruses before choosing one. The only paid step is the AI-written verse: the Credit pack — $3.99 once for 120 cloud generations that never expire, or Pro at $7 a month for 500."
+      "answer": "No fixed limit is published — free lyric generation, previews and the MP3 download need no account, so you can test several spellings and choruses before choosing one. The only paid step is the AI-written verse; its Credit pack entry offer and the Pro plan are priced in the steps above."
     }
   ]
 }

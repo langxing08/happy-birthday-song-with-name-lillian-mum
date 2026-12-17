@@ -829,6 +829,7 @@ main .ss-index-list a:where(:hover, [aria-current]) { color: var(--on-accent); }
 
 .ss-prompt {
   margin: 4px 0 0;
+  text-align: left;
 }
 
 /* The follow-up card after the free preview: one line, one action. */
@@ -988,6 +989,14 @@ main article p {
   margin: 10px 0 0;
   color: var(--text-muted);
   font-size: 14px;
+}
+
+/* Narrow screens: the label column holds two-word terms like "Best
+   friend"; give it room so a term never wraps past its words. */
+@media (max-width: 520px) {
+  .ss-table-figure th:first-child {
+    min-width: 8em;
+  }
 }
 
 .ss-guide-closing {

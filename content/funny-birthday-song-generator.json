@@ -104,7 +104,8 @@
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
+        },
+        "dateModified": "2026-12-17"
       },
       {
         "@type": "FAQPage",

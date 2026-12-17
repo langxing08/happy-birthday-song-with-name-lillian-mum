@@ -35,8 +35,7 @@
               "Type \"Mom, it's your day\""
             ],
             "status": "working",
-            "recordKey": "idea-mom",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-mom"
           },
           {
             "cells": [
@@ -45,8 +44,7 @@
               "Type \"Sir Dad of the Couch\""
             ],
             "status": "working",
-            "recordKey": "idea-dad",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-dad"
           },
           {
             "cells": [
@@ -55,8 +53,7 @@
               "Type their full three-name title"
             ],
             "status": "working",
-            "recordKey": "idea-friend",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-friend"
           },
           {
             "cells": [
@@ -65,8 +62,7 @@
               "Type \"Employee of the Month, allegedly\""
             ],
             "status": "working",
-            "recordKey": "idea-coworker",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-coworker"
           },
           {
             "cells": [
@@ -75,8 +71,7 @@
               "Type \"Supreme Leader of the Office\""
             ],
             "status": "working",
-            "recordKey": "idea-boss",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-boss"
           },
           {
             "cells": [
@@ -85,11 +80,9 @@
               "Type the birthday kid's nickname"
             ],
             "status": "working",
-            "recordKey": "idea-kids",
-            "observedAt": "2026-12-14"
+            "recordKey": "idea-kids"
           }
-        ],
-        "lastCheckedAt": "2026-12-14"
+        ]
       }
     },
     {
