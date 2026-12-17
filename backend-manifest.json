@@ -168,7 +168,7 @@
           "response": { "configured": false, "reason": "vocal_not_configured" }
         }
       ],
-      "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions"]
+      "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions", "reason"]
     },
     {
       "method": "POST",
