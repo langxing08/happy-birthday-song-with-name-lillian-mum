@@ -1280,6 +1280,7 @@
   "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named here. The free song is made on your own device; nothing you type is uploaded.",
   "publicSalesAllowed": false,
   "attribution": false,
+  "contactEmail": "hello@songwithnames.com",
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
