@@ -144,6 +144,40 @@
       "responseKeys": ["items"]
     },
     {
+      "method": "GET",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "Honest sung-vocal status for the page's auto-switch: { configured } — true once the owner's FAL_KEY + FAL_BASE_URL are on the Worker, false (and the page keeps its clearly-labelled synth preview) before. Probe-safe.",
+      "samples": [{ "request": { "query": {} }, "response": { "configured": false } }],
+      "responseKeys": ["configured"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "Sung vocal generation via the fal queue API (one submit, request ids kept, bounded poll): POST { name, style, language, lane? } where lane 'pro' sings the paid finished-song model (FAL_MODEL_PRO, e.g. fal-ai/minimax-music-2.0) and everything else the free preview model (FAL_MODEL, default fal-ai/ace-step). The name is sung into lyric line three; lyricLines + lineFractions drive the per-line karaoke sync. Answers 200 { configured: false, reason: 'vocal_not_configured' } while the key is unbound (never 500), 400 name_required for an unusable name, and 200 { error } on a fal failure so the page falls back to the synth lane.",
+      "samples": [
+        {
+          "name": "sung song",
+          "request": { "method": "POST", "body": { "name": "Lillian", "style": "classic", "language": "en" } },
+          "response": {
+            "configured": true,
+            "source": "vocal",
+            "url": "https://…/sung.mp3",
+            "durationSec": 52,
+            "lyricLines": ["Happy birthday to you", "Happy birthday to you", "Happy birthday dear Lillian", "Happy birthday to you", "Happy birthday to you, from all of us"],
+            "lineFractions": [0, 10.4, 20.8, 31.2, 41.6]
+          }
+        },
+        {
+          "name": "key not bound",
+          "request": { "method": "POST", "body": { "name": "Lillian" } },
+          "response": { "configured": false, "reason": "vocal_not_configured" }
+        }
+      ],
+      "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions", "error"]
+    },
+    {
       "method": "POST",
       "path": "/api/_site/contact",
       "implementation": "handler",
