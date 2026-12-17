@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 
 type GuideTable = {
@@ -159,6 +160,16 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
       body.push(
         <Section key={key} id={section.id} title={section.title} lead={section.body}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body ?? "" }))} />
+          {section.items.some((item) => item.title === "Keep the meter") ? (
+            <LandingTable
+              caption={"Does the line fit the tune? Lines of about six syllables do."}
+              columns={["Line to sing", "About six syllables?", "Verdict"]}
+              rows={[
+                ["\u201cYou're older than the wifi\u201d", "Yes", "Fits"],
+                ["\u201cYou have aged remarkably since last December\u201d", "No", "Does not fit"],
+              ]}
+            />
+          ) : null}
         </Section>,
       );
       return;

@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
 import { CandlesFigure } from "./CandlesFigure";
@@ -53,6 +54,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<CandlesFigure />}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+          {section.items.some((item) => item.title.startsWith("One tune")) ? (
+            <LandingTable
+              caption="The four lines — the name takes the third"
+              columns={["Line", "Words"]}
+              rows={[
+                ["1", "Happy birthday to you"],
+                ["2", "Happy birthday to you"],
+                ["3", "Happy birthday dear [name]"],
+                ["4", "Happy birthday to you"],
+              ]}
+            />
+          ) : null}
         </Section>,
       );
       return;

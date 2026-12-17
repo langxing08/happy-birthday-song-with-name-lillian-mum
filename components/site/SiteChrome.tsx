@@ -102,7 +102,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <ul className="ss-footer-links">
             {group.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} aria-current={normalizePath(link.href) === active ? "page" : undefined}>
+                <a
+                  href={link.href}
+                  data-shipsite-billing-portal={link.href === "/api/pay/portal" ? "true" : undefined}
+                  aria-current={normalizePath(link.href) === active ? "page" : undefined}
+                >
                   {link.label}
                 </a>
               </li>

@@ -314,6 +314,33 @@
       ]
     }
   ],
+  "footerGroups": [
+    {
+      "title": "Site",
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "Lyrics with Name", "href": "/happy-birthday-song-lyrics-with-name/" },
+        { "label": "Funny Generator", "href": "/funny-birthday-song-generator/" },
+        { "label": "Funny Ideas", "href": "/funny-birthday-song/" }
+      ]
+    },
+    {
+      "title": "Plans and billing",
+      "links": [
+        { "label": "Pricing", "href": "/pricing/" },
+        { "label": "Manage or cancel your plan", "href": "/api/pay/portal" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy", "href": "/privacy/" },
+        { "label": "Terms", "href": "/terms/" },
+        { "label": "Refund", "href": "/refund/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#c81e4e",

@@ -95,6 +95,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               actionNote={t.planColPackNote}
             />
           </Plans>
+          <p className="ss-note ss-billing-manage">
+            Already on a paid plan?{" "}
+            <a data-shipsite-billing-portal="true" href="/api/pay/portal">Manage or cancel your plan</a>{" "}
+            opens the billing portal: cancelling stops the next charge and keeps your credits to the end of the period you paid for.
+          </p>
         </Section>,
       );
       return;

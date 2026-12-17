@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 
 type GuideSection = {
@@ -46,6 +47,16 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config, r
               </article>
             ))}
           </div>
+          <LandingTable
+            caption="Where the name goes — Verse 1, line by line"
+            columns={["Line", "Words"]}
+            rows={[
+              ["1", "Happy birthday to you,"],
+              ["2", "Happy birthday to you,"],
+              ["3", "Happy birthday dear Maya — the name slot"],
+              ["4", "Happy birthday to you!"],
+            ]}
+          />
         </Section>,
       );
       return;
@@ -54,6 +65,18 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config, r
       body.push(
         <Section key={key} id={section.id} title={section.title} lead={section.body}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body ?? "" }))} />
+          {section.id === "templates-by-recipient" ? (
+            <LandingTable
+              caption="Every template keeps the verse — only the chorus changes"
+              columns={["Recipient", "Name line", "Chorus closes with"]}
+              rows={[
+                ["Mom", "Happy birthday dear Mom,", "The best of them all."],
+                ["A partner", "Happy birthday my love,", "Stay a little while."],
+                ["Friends", "Happy birthday old friend,", "We're glad that you came."],
+                ["Coworkers", "Happy birthday to you, dear colleague,", "The office's jewel."],
+              ]}
+            />
+          ) : null}
         </Section>,
       );
       return;

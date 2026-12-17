@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { Faq, HeroTool, inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
 
@@ -45,6 +46,15 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
                 </li>
               ))}
             </ol>
+            <LandingTable
+              caption="Classic vs funny: the words stay the same — the delivery carries the joke"
+              columns={["What changes", "Classic", "Funny"]}
+              rows={[
+                ["Tempo", "Crawls politely", "Noticeably faster"],
+                ["Rhythm", "Even, march-like beats", "Swings: long-short, long-short"],
+                ["The name", "Straight", "Stretched over twice the notes"],
+              ]}
+            />
           </Section>,
         );
       } else if (section.items) {
