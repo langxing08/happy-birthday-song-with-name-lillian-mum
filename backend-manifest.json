@@ -144,6 +144,33 @@
       "responseKeys": ["items"]
     },
     {
+      "method": "GET",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "Read-only probe for the sung-vocal lane: { configured } — true once FAL_KEY and FAL_BASE_URL are on the Worker, false before, so the page labels the preview honestly (synth preview, not sung vocals) and switches to the sung lane by itself when the key lands. Reads the Worker env only; never touches fal. Probe-safe.",
+      "samples": [{ "request": { "query": {} }, "response": { "configured": false } }],
+      "responseKeys": ["configured"]
+    },
+    {
+      "method": "POST",
+      "path": "/api/vocal",
+      "implementation": "handler",
+      "description": "The sung lane: POST { name, style, language } submits one job to the fal.ai queue (server-side proxy; FAL_KEY is read from the Worker env only — never in code, config, git, logs or responses) and polls the retained request ids (status_url / response_url) to completion — one submit, never re-submitted — then answers the sung song with per-line lyric sync: { configured: true, source: 'vocal', url, durationSec, lyricLines, lineFractions } (the name sung into lyric line three). FAL_KEY unbound answers 200 { configured: false, reason: 'vocal_not_configured' }; a missing name answers 400 name_required; fal refusing with 403 (balance exhausted — a billing matter for the owner, not a wiring bug) comes back as { error: 'vocal_start_failed', status: 403 }; other fal failures answer { error } at 200 so the page falls back to the synth lane. Poll is bounded (~3 min) instead of hanging.",
+      "samples": [
+        {
+          "name": "sung song",
+          "request": { "method": "POST", "body": { "name": "Lillian", "style": "classic", "language": "en" } },
+          "response": { "configured": true, "source": "vocal", "url": "https://…/audio.mp3", "durationSec": 52, "lyricLines": ["Happy birthday to you", "Happy birthday to you", "Happy birthday dear Lillian", "Happy birthday to you", "Happy birthday to you, from all of us"], "lineFractions": [0, 10.4, 20.8, 31.2, 41.6] }
+        },
+        {
+          "name": "key not bound yet",
+          "request": { "method": "POST", "body": { "name": "Lillian", "style": "classic", "language": "en" } },
+          "response": { "configured": false, "reason": "vocal_not_configured" }
+        }
+      ],
+      "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions"]
+    },
+    {
       "method": "POST",
       "path": "/api/_site/contact",
       "implementation": "handler",
