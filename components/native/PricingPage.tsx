@@ -3,8 +3,9 @@
 // number from the pricing contract (the free tool $0, the pack $3.99 once —
 // the cheapest way in, Pro $7 a month featured as the contract's highlighted
 // tier, the yearly plan $5.83/mo against $70 billed once a year), and every
-// paid card carries its own checkout link straight to that plan's hosted
-// checkout — never a detour through another page. Copy verbatim from
+// paid card reads "Coming soon" — the plans are described with their prices,
+// but nothing is sold from the page today: no checkout link, no account.
+// Copy verbatim from
 // content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
@@ -39,12 +40,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // The paid tiers are sold in two columns (PlanOptionsColumn below): each
+  // The paid tiers are shown in two columns (PlanOptionsColumn below): each
   // column lists the sizes it sells as visible rows — generations, price and
-  // price per generation on every row — and its one buy button buys the
-  // selected row's tier straight at that tier's hosted checkout. The billing
-  // portal note under the grid stays where a paying visitor manages or
-  // cancels the subscription.
+  // price per generation on every row — and carries a "Coming soon" note
+  // where its buy button used to be. Nothing is sold from the page today,
+  // so the billing-portal note is gone with it.
 
   // The pricing contract's entry offer, stated once where the visitor
   // decides with it: before the plan grid, the Credit pack is the cheapest
@@ -54,8 +54,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const entryLead = (
     <p className="ss-note ss-entry-offer">
       The entry offer, first:{" "}
-      <a href="/api/pay/checkout?plan=pack" data-shipsite-checkout="" data-product="pack">Get Credit pack — $3.99 once</a>{" "}
-      — 120 cloud generations that never expire. Start there if a season is all you need; go Pro when you want 500 a month.
+      <strong>Get Credit pack — $3.99 once</strong>{" "}
+      — 120 cloud generations that never expire. Start there if a season is all you need; go Pro when you want 500 a month.{" "}
+      <span className="ss-plan-soon">{t.planComingSoon}</span>
     </p>
   );
 
@@ -83,7 +84,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 { id: "pro", name: t.planRowPro, size: t.planRowProSize, price: t.planRowProPrice },
                 { id: "pro-annual", name: t.planRowYearly, size: t.planRowYearlySize, price: t.planRowYearlyPrice },
               ]}
-              buyLabel={t.planRowBuy}
+              comingSoonLabel={t.planComingSoon}
             />
             <PlanOptionsColumn
               title={items[3]?.title ?? "Credit pack"}
@@ -91,14 +92,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               rows={[
                 { id: "pack", name: t.planRowPack, size: t.planRowPackSize, price: t.planRowPackPrice },
               ]}
-              buyLabel={t.planRowBuy}
+              comingSoonLabel={t.planComingSoon}
             />
           </Plans>
-          <p className="ss-note ss-billing-portal">
-            Already paying?{" "}
-            <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your plan</a>{" "}
-            in the billing portal — cancelling stops the next charge and keeps your credits to the end of the period.
-          </p>
         </Section>,
       );
       return;
