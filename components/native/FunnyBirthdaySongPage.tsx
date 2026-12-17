@@ -128,8 +128,8 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
                 <a className="ss-primary" href={primary.href}>{primary.label}</a>
               ) : null}
               <p className="ss-aside-more">
-                Prefer the plain song? Read{" "}
-                <a href="/happy-birthday-song-lyrics-with-name/">the full happy birthday song with name lyrics</a>.
+                Prefer the plain song? Read the full{" "}
+                <a href="/happy-birthday-song-lyrics-with-name/">happy birthday song with name lyrics</a>.
               </p>
             </div>
           </aside>
