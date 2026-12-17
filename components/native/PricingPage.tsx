@@ -46,16 +46,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   // where its buy button used to be. Nothing is sold from the page today,
   // so the billing-portal note is gone with it.
 
-  // The pricing contract's entry offer, stated once where the visitor
-  // decides with it: before the plan grid, the Credit pack is the cheapest
-  // way in ($3.99 once, 120 cloud generations that never expire). The
-  // Pro cards do not repeat the sentence — the plans grid itself already
-  // shows each plan's price and allowance.
+  // The pricing contract's entry offer, named where the visitor decides with
+  // it: before the plan grid, the Credit pack is the cheapest way in. The
+  // lead points at the pack without restating its numbers — the pack's row
+  // in the grid directly below is the one place that states the price
+  // ($3.99 once) and the allowance (120 cloud generations that never
+  // expire), so the page says the fact once.
   const entryLead = (
     <p className="ss-note ss-entry-offer">
       The entry offer, first:{" "}
-      <strong>Get Credit pack — $3.99 once</strong>{" "}
-      — 120 cloud generations that never expire. Start there if a season is all you need; go Pro when you want 500 a month.{" "}
+      <strong>Get Credit pack</strong>. Start there if a season is all you need; go Pro when you want 500 a month.{" "}
       <span className="ss-plan-soon">{t.planComingSoon}</span>
     </p>
   );
