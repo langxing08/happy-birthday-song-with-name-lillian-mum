@@ -7,7 +7,6 @@
 
 import { usePathname } from "next/navigation";
 import { Brand, Footer as KitFooter, Header as KitHeader } from "../Layout";
-import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -74,7 +73,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </>
         }
         menuLabel={t.mainNavLabel}
-        actions={<AccountArea />}
       />
     </>
   );
