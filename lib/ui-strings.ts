@@ -72,7 +72,7 @@ const primary = {
   planRowProSize: "500 cloud generations a month",
   planRowProPrice: "$7 a month · $0.014 a generation",
   planRowYearly: "Pro yearly",
-  planRowYearlySize: "500 cloud generations a month",
+  planRowYearlySize: "The same monthly allowance as Pro monthly",
   planRowYearlyPrice: "$70 a year (about $5.83 a month) · $0.0117 a generation",
   planRowPack: "Credit pack — one-time",
   planRowPackSize: "120 cloud generations, never expire",
