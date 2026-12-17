@@ -1279,6 +1279,7 @@
   ],
   "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named here. The free song is made on your own device; nothing you type is uploaded.",
   "publicSalesAllowed": false,
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
@@ -1286,7 +1287,12 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-P74FFHC4LL"
+    "ga4": "G-P74FFHC4LL",
+    "clarity": "zu8kfgst0k",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "songwithnames.com"
+    }
   },
   "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
