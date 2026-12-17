@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import "./frame.css";
 import "./globals.css";
 
@@ -93,6 +94,7 @@ export default function NotFound() {
           brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={28} height={28} /> : null} />}
           menuLabel={copy.menu}
           links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+          actions={<AccountArea />}
         />
         <main id="main">
           <Section id="not-found" title={copy.heading} level={1} lead={copy.body}>
