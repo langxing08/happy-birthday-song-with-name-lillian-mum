@@ -881,6 +881,14 @@ main article p {
   background: var(--gold);
 }
 
+/* One alignment per plan card: the card's name, price, terms and features
+   read left-aligned, so a note inside the card aligns the same way instead
+   of centring against them (1440px pricing alignment check). The shared
+   .ss-note centring stays for the tool result areas it was written for. */
+.ss-plan .ss-note {
+  text-align: left;
+}
+
 /* Free-first launch: paid plans carry an honest coming-soon marker instead
    of a buy control; muted, so the free plan's action stays the strongest
    thing in its card. */

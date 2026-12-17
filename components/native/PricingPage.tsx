@@ -103,9 +103,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   {t.planYearlyAction}
                 </a>
               }
-            >
-              <p className="ss-note">{t.planColSubNote}</p>
-            </PlanCard>
+            />
             <PlanCard
               name={items[3]?.title ?? "Credit pack"}
               price="$3.99"
