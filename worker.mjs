@@ -24,6 +24,7 @@ import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus } from "./backend/pay.mjs";
 import { generateLyrics, generateHistory } from "./backend/generate.mjs";
+import { vocalStatus, vocalGenerate } from "./backend/vocal.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -196,6 +197,7 @@ export default {
     if (pathname === "/api/pay/status") return payStatus(request, env);
     if (pathname === "/api/generate/lyrics") return generateLyrics(request, env);
     if (pathname === "/api/generate/history") return generateHistory(request, env);
+    if (pathname === "/api/vocal") return request.method === "POST" ? vocalGenerate(request, env) : vocalStatus(request, env);
     // An environment without the assets binding (the backend contract
     // smoke's miniflare, a bare run of this file alone) has no dist to
     // serve. Its page request gets a minimal honest page instead of a
