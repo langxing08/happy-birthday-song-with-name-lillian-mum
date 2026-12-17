@@ -316,28 +316,58 @@
   ],
   "footerGroups": [
     {
-      "title": "Site",
+      "title": "Make a song",
       "links": [
-        { "label": "Home", "href": "/" },
-        { "label": "Lyrics with Name", "href": "/happy-birthday-song-lyrics-with-name/" },
-        { "label": "Funny Generator", "href": "/funny-birthday-song-generator/" },
-        { "label": "Funny Ideas", "href": "/funny-birthday-song/" }
+        {
+          "label": "Happy Birthday Song with Name",
+          "href": "/"
+        },
+        {
+          "label": "Funny Birthday Song Generator",
+          "href": "/funny-birthday-song-generator/"
+        },
+        {
+          "label": "Lyrics with Name",
+          "href": "/happy-birthday-song-lyrics-with-name/"
+        },
+        {
+          "label": "Funny Ideas",
+          "href": "/funny-birthday-song/"
+        }
       ]
     },
     {
-      "title": "Plans and billing",
+      "title": "Plans",
       "links": [
-        { "label": "Pricing", "href": "/pricing/" },
-        { "label": "Manage or cancel your plan", "href": "/api/pay/portal" }
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
       ]
     },
     {
       "title": "Legal",
       "links": [
-        { "label": "Privacy", "href": "/privacy/" },
-        { "label": "Terms", "href": "/terms/" },
-        { "label": "Refund", "href": "/refund/" },
-        { "label": "Contact", "href": "/contact/" }
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
       ]
     }
   ],
@@ -1247,63 +1277,6 @@
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Make a song",
-      "links": [
-        {
-          "label": "Happy Birthday Song with Name",
-          "href": "/"
-        },
-        {
-          "label": "Funny Birthday Song Generator",
-          "href": "/funny-birthday-song-generator/"
-        },
-        {
-          "label": "Lyrics with Name",
-          "href": "/happy-birthday-song-lyrics-with-name/"
-        },
-        {
-          "label": "Funny Ideas",
-          "href": "/funny-birthday-song/"
-        }
-      ]
-    },
-    {
-      "title": "Plans",
-      "links": [
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
-        }
-      ]
-    }
-  ],
   "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named here. The free song is made on your own device; nothing you type is uploaded.",
   "publicSalesAllowed": true,
   "attribution": false,
@@ -1311,6 +1284,7 @@
   "analyticsTags": {
     "ga4": "G-P74FFHC4LL",
     "clarity": "zu8kfgst0k",
+    "gtm": "GTM-WNW4KHDZ",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "songwithnames.com"
