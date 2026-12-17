@@ -143,7 +143,7 @@ const primary = {
   planProAction: "Get Pro — $7 a month",
   planProTerms: "500 AI lyric generations a month. Cancel anytime.",
   planYearlyAction: "Get Pro yearly — $70 a year",
-  planYearlyTerms: "Billed $70 a year — save $14 over the first year against the regular monthly price.",
+  planYearlyTerms: "Billed once a year. Cancel anytime.",
   planPackAction: "Get Credit pack — $3.99 once",
   planPackTerms: "One-time payment. Credits never expire.",
 } satisfies Record<string, string>;
