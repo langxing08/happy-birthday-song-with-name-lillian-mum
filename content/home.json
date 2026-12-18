@@ -1,93 +1,85 @@
 {
-  "title": "Happy Birthday Song with Name – Free & Instant in Your Browser",
-  "description": "Type a name and hear a happy birthday song that sings it back — free, no sign-up, right in your browser. Download it as an MP3 and send it in seconds.",
+  "title": "Happy Birthday Song with Name – Free, Instant, Any Name",
+  "description": "Make a free happy birthday song with name sung in it. Type any name, get a classic or funny birthday song in seconds, right in your browser. Download or share it.",
   "h1": "Happy Birthday Song with Name",
-  "heroText": "Type any name, pick classic or funny, and this happy birthday song maker sings \"Happy birthday to you, dear [name]\" right in your browser. Press play to hear it, then download the MP3 and send it to the birthday person.",
+  "heroText": "Type any name and hear a happy birthday song with name sung in it — free, in seconds, right here on this page. The song is made on your own device: nothing is uploaded and there is no sign-up. Pick the classic tune or the funny version, then play it, download it or share it with the birthday person. [Want a studio-grade vocal instead?](/pricing/)",
   "ctas": [
     {
-      "label": "Play song",
-      "href": "#song-maker",
+      "label": "Make My Song",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Funny version",
+      "href": "/funny-birthday-song-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Type a name, pick a style, press play. Here is exactly what happens between the page loading and the MP3 landing on your phone.",
+      "body": "One name is all the tool needs. The whole thing takes under a minute and works on a phone as well as a computer.",
       "steps": [
         {
           "title": "Type the name",
-          "body": "Any name, nickname or title works: \"Emma\", \"Uncle Raj\", \"Grandma 80\". The longer the name, the more the song stretches to fit it — \"Dear Alexandrina\" gets its own full line. The lyric sheet under the player spells your name exactly as you typed it, so you can check the spelling before you send anything."
+          "body": "Enter the birthday person's name or a title like Dad, Grandma or Captain. The song sings exactly what you type, spelling included."
         },
         {
-          "title": "Pick classic or funny",
-          "body": "Classic is the tune everyone knows, sung straight. Funny speeds it up and swings it, so the same four lines land like a joke — the [funny birthday song generator](/funny-birthday-song-generator/) leans all the way into that style. A third menu sets the voice language — English, Spanish, French, German, Hindi or Chinese — so the birthday line sings in the language the party speaks."
+          "title": "Pick the style",
+          "body": "Classic for the tune everyone knows, funny for a silly twist. The music is built right in your browser, and the audio guide [MDN Web Audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) describes the same technique behind it."
         },
         {
-          "title": "Play it",
-          "body": "The melody is built note by note on your device and the name is sung by your device's own voice, so it starts instantly and works offline once the page has loaded. Pause from the same button and drag the seek bar back to hear the name line again."
-        },
-        {
-          "title": "Download and send",
-          "body": "Save the song as an MP3 and drop it in a chat, a story or an email — there is a WAV download too if you want to trim it in an editor, and a share button that copies the page's link. For a verse with more bite, the [funny birthday song ideas](/funny-birthday-song/) page has lines written for moms, bosses and best friends."
+          "title": "Play, download or share",
+          "body": "Press play to check it, then keep it: download the file or share it straight from the page with whoever is turning a year older."
         }
       ]
     },
     {
-      "id": "the-song",
-      "title": "The song everyone knows",
-      "body": "The words are the four lines every English speaker half knows before they can read:",
+      "id": "why-free",
+      "title": "Free, and why",
+      "body": "This birthday song maker costs nothing because everything happens on your device. No account, no daily limit, no watermark on the result.",
       "items": [
         {
-          "title": "The lyrics",
-          "body": "Happy birthday to you, happy birthday to you, happy birthday dear [name], happy birthday to you. The tool sings these exact words, with the name you typed in the third line, in the classic order — and the lyric sheet on the page shows all four lines with your name in place before you press play. Want the whole verse written out to copy or print? The [happy birthday song with name lyrics](/happy-birthday-song-lyrics-with-name/) page lays out every line with a name already dropped in."
+          "title": "Any name, any spelling",
+          "body": "Short names, long names, nicknames, pet names. If you can type it, the song can sing it."
         },
         {
-          "title": "Free to sing, free to sell",
-          "body": "The melody and these lyrics are public domain in the United States: a court settled the copyright question in 2016, and the song now belongs to everyone ([Wikipedia: Happy Birthday to You](https://en.wikipedia.org/wiki/Happy_Birthday_to_You)). That is one reason a name-personalised version can be made and shared freely — and why nobody needs to clear rights before singing it at an office party."
+          "title": "A free birthday song, honestly",
+          "body": "The free path makes the song on your phone or computer, so there is nothing to pay for and nothing to sign up for. Only the studio-grade vocal is a paid extra."
         },
         {
-          "title": "One tune, endless names",
-          "body": "Because the melody is fixed and short, the only real difference between versions is the name. A tool that sings any name turns one public domain song into a personal gift for whoever is on the cake."
+          "title": "Made for last-minute gifting",
+          "body": "Birthday today? Most visitors arrive, type a name and have a song to send before the candles are lit."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "The things people check before sending a song to someone they love."
-    },
-    {
-      "id": "closing",
-      "title": "Make the birthday song now",
-      "body": "Type a name, press play, and the song is ready in seconds — free, in your browser. Want the exact words? Read the full [happy birthday song with name lyrics](/happy-birthday-song-lyrics-with-name/)."
+      "title": "Questions people ask",
+      "body": "Short answers to the things visitors ask before they press play."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free to use?",
-      "answer": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free. [See the plans](/pricing/)."
+      "question": "What if the name is spelled unusually?",
+      "answer": "Type it exactly as it should be said, letter by letter. The voice reads what you type, so a name like Aoife or Khadijah comes out best when you spell it the way it sounds. If it comes out wrong, try a simpler spelling of the same sound."
     },
     {
-      "question": "Can I download the song as an MP3?",
-      "answer": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app, and a second button saves a WAV for editing. Both files are made on your device and are yours to keep."
+      "question": "Can I send the song to someone?",
+      "answer": "Yes. Download the file and attach it to a text, a chat message or an email, or use the share option on the page. The file is yours to send — many people play it at the party, others send it the moment the day begins."
     },
     {
-      "question": "Will it sing any name?",
-      "answer": "Any name, spelling or title. If your device mispronounces an unusual name, try spelling it the way it sounds — \"Krsztina\" as \"Kristina\" — and the voice will read it right."
+      "question": "Which birthdays is this good for?",
+      "answer": "Any of them: kids' parties, a parent's 60th, a colleague's desk cake, a friend who insists they don't celebrate. Personalized birthday songs land hardest when they arrive with the cake, so generate it on the morning itself."
     },
     {
-      "question": "Does it work on my phone?",
-      "answer": "Yes. Everything runs in the mobile browser, on iPhone and Android, with no install. Once the page has loaded it works offline too, which is handy at a dim restaurant right before the cake arrives."
+      "question": "Is there a paid version of the song?",
+      "answer": "The free song is made on your device with the browser's own voice. If you want a studio-grade vocal singing the name, that is sold separately on the pricing page, one song at a time or in a pack. [See the studio vocal plans.](/pricing/)"
     },
     {
-      "question": "Who is the voice?",
-      "answer": "Your device's built-in speech voice sings the name over the melody the page generates, in the language you pick from the voice menu. Nothing is recorded or uploaded — the free song never leaves your phone or computer unless you send it yourself."
-    },
-    {
-      "question": "What about my privacy?",
-      "answer": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet. The [privacy policy](/privacy/) explains both."
+      "question": "Do you keep the name I type?",
+      "answer": "The free song never leaves your device, so there is nothing to keep. Questions about anything you do send us go through the [contact form](/contact/), and the privacy policy explains what happens to it."
     }
   ],
   "schema": {
@@ -95,76 +87,69 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
         "name": "Happy Birthday Song with Name",
-        "dateModified": "2026-12-14",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
-        "mainEntity": [
+        "operatingSystem": "Web browser",
+        "url": "https://songwithnames.com/",
+        "description": "A free browser tool that makes a happy birthday song with any name sung in it, in a classic or funny style.",
+        "offers": [
           {
-            "@type": "Question",
-            "name": "Is it really free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The song is made on your own device, so it costs nothing to run and there is no sign-up and no daily cap. The paid plans would only add AI-written verses on top, and they aren't open yet — the browser song on this page stays free."
-            }
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
           },
           {
-            "@type": "Question",
-            "name": "Can I download the song as an MP3?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. After the song plays, a download button saves it as an MP3 file you can send in any messaging app, and a second button saves a WAV for editing. Both files are made on your device and are yours to keep."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will it sing any name?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Any name, spelling or title. If your device mispronounces an unusual name, try spelling it the way it sounds and the voice will read it right."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on my phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Everything runs in the mobile browser, on iPhone and Android, with no install. Once the page has loaded it works offline too."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who is the voice?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Your device's built-in speech voice sings the name over the melody the page generates. Nothing is recorded or uploaded."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What about my privacy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The free song is made entirely on your device, so your name is not uploaded anywhere. The paid plans' AI-written verses would send your input to the site's server to write them; that lane isn't open yet."
-            }
+            "@type": "Offer",
+            "name": "AI Vocal Song",
+            "price": "2.99",
+            "priceCurrency": "USD"
           }
         ]
       },
       {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "name": "Happy Birthday Song with Name",
-        "url": "https://site.example/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if the name is spelled unusually?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type it exactly as it should be said, letter by letter, the way it sounds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send the song to someone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Download the file and attach it to a text, a chat message or an email, or use the share option on the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which birthdays is this good for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any of them: kids' parties, a parent's 60th, a colleague's desk cake, a friend who insists they don't celebrate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a paid version of the song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free song is made on your device with the browser's own voice. A studio-grade vocal singing the name is sold separately on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep the name I type?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free song never leaves your device, so there is nothing to keep."
+            }
+          }
+        ]
       }
     ]
   }

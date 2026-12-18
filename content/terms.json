@@ -1,39 +1,51 @@
 {
-  "title": "Terms of Use | Happy Birthday Song with Name",
-  "description": "The rules for using Happy Birthday Song with Name: free use on your device, paid cloud generations, honest use of the songs you make, and no brand affiliation.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover the free birthday song with name tool, the paid plans, and the songs you make with them.",
-  "ctas": [],
+  "title": "Terms of Service – Happy Birthday Song with Name",
+  "description": "The simple terms for using this site: what you may do with your custom birthday song, what we promise, and what we do not.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free tool and any song you buy. The site is an independent site run by its owner and is not affiliated with any song service or rights holder.",
+  "ctas": [
+    {
+      "label": "Ask a question",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "See prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "The site generates a birthday song with english lyrics: it plays the familiar melody in a classic or funny style and sings the name or title you type. The free version runs in your browser. The paid plans add cloud generations made on a stronger cloud model, sold as described on the pricing page."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may use the free tool as often as you like to make a birthday song with names for family and friends. Do not use it to break the law or to harass anyone. The names and lyrics you type are your responsibility."
     },
     {
-      "id": "fair-use",
-      "title": "Fair use of the songs",
-      "body": "The song you generate is yours to enjoy and share with the person you made it for. Do not use the tool to sing abusive, harassing or hateful content at a name, and do not imply the site endorses anything you attach the result to. The birthday song lyrics the tool sings are generated from your input; you are responsible for the words you type into it."
+      "id": "what-you-buy",
+      "title": "What you buy",
+      "body": "A paid studio vocal is a custom birthday song sung with a studio-grade voice. Each purchase is a one-time buy, and the renders it includes never expire. Prices are shown on the pricing page before you pay."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans and credits",
-      "body": "Paid plans bill through Waffo's hosted checkout at the prices shown on the pricing page. Subscriptions renew until cancelled, and you cancel in the billing portal you open from the Manage or cancel your plan link on the pricing page; credits in a one-time pack never expire. Because generations are delivered on the spot, the refund terms on the refund policy page are the ones that apply, not a general right of withdrawal."
+      "id": "what-you-may-do-with-a-song",
+      "title": "What you may do with a song",
+      "body": "Songs you make are for you and the person you made them for: play them at a party, send them in a chat, post them privately. Do not sell them or claim another artist made them."
     },
     {
-      "id": "no-affiliation",
-      "title": "No affiliation",
-      "body": "Happy Birthday Song with Name is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any other song generator, birthday app, or the brands other pages may name for comparison. The tool's speech voice is the one built into your browser."
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site and its tools come as they are. We work to keep the song tool working and the paid renders delivering, but we do not promise the site will never be down or that every result will suit your taste. If a paid render fails to deliver, we refund it."
     },
     {
-      "id": "limits",
-      "title": "Availability and limits",
-      "body": "The free tool depends on your browser's audio and speech features, so results can differ between devices. The site is offered as is, without a promise that every name, device or network produces the same result. If something breaks, the contact page is the way to tell us."
+      "id": "who-runs-this",
+      "title": "Who runs this",
+      "body": "Happy Birthday Song with Name is an independent site run by its owner. We are not affiliated with, endorsed by, or connected to any music label, publisher or other song service named or unnamed on this site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use | Happy Birthday Song with Name"
+    "name": "Terms of Service",
+    "url": "https://songwithnames.com/terms/"
   }
 }

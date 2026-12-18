@@ -1,34 +1,25 @@
 {
-  "title": "Cookie Notice | Happy Birthday Song with Name",
-  "description": "Which cookies Happy Birthday Song with Name uses: the few the site needs to work, anonymous analytics, and the cookies Waffo's checkout sets at payment.",
-  "h1": "Cookie Notice",
-  "heroText": "Here is every kind of cookie this site can set, and what each one does.",
+  "title": "Cookie Policy — Happy Birthday Song with Name",
+  "description": "Cookie Policy for Happy Birthday Song with Name: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Happy Birthday Song with Name. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "The free tool needs none: it runs on your device and sets no cookie to make a birthday song with name. The site sets a small number of cookies only where a feature requires them, such as keeping a signed-in paid session alive."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "analytics",
-      "title": "Analytics cookies",
-      "body": "The site counts visits and tool use with anonymous analytics so the owner can see which styles and pages people choose. These cookies do not record the name you type and are not used to build an advertising profile."
-    },
-    {
-      "id": "payments",
-      "title": "Payment cookies",
-      "body": "When you buy a plan, Waffo sets its own cookies during checkout to process the payment securely. That happens on Waffo's side under Waffo's own terms; this site only receives the confirmation."
-    },
-    {
-      "id": "control",
-      "title": "Your choices",
-      "body": "You can clear or block cookies in your browser at any time; the free song keeps working without them. Questions about this notice go through the contact page, and the [privacy policy](/privacy/) explains the data behind the cookies."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice | Happy Birthday Song with Name"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-18"
   }
 }

@@ -1,16 +1,13 @@
 {
   "available": [
-    "/images/entities/idea-mom.svg",
-    "/images/entities/idea-dad.svg",
-    "/images/entities/idea-friend.svg",
-    "/images/entities/idea-coworker.svg",
-    "/images/entities/idea-boss.svg",
-    "/images/entities/idea-kids.svg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-generations.svg",
-    "/images/entities/cmp-expiry.svg",
-    "/images/entities/cmp-billing.svg",
-    "/images/entities/cmp-bestfor.svg"
+    "/images/party-table-candles.png",
+    "/images/vision-manifest.json",
+    "/images/entities/pricing-price-row.svg",
+    "/images/entities/pricing-voice-row.svg",
+    "/images/entities/pricing-count-row.svg",
+    "/images/entities/pricing-expiry-row.svg",
+    "/images/entities/pricing-where-row.svg",
+    "/images/entities/pricing-signin-row.svg"
   ],
   "missing": []
 }

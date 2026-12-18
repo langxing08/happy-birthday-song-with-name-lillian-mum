@@ -1,39 +1,51 @@
 {
-  "title": "Privacy Policy | Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles the name you type: the free song is made on your device; a paid cloud generation sends your input to the server.",
+  "title": "Privacy Policy – Happy Birthday Song with Name",
+  "description": "How this site handles your name, your happy birthday lyrics and your payments when you make a birthday song with name here.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what the birthday song with name tool handles and keeps. It is short because the free tool keeps almost nothing.",
-  "ctas": [],
+  "heroText": "This page explains what happens to the name and lyrics you type, and to anything you buy. Short version: the free song is made and kept on your own device, and the paid studio vocal sends only the text you typed to our server so it can sing it.",
+  "ctas": [
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-free-song",
-      "title": "The free song stays on your device",
-      "body": "The free version builds the melody and sings the name you typed entirely in your browser. Nothing about it is uploaded: no name, no recording of the result, no mp3 download you save. If you close the page, the song is gone unless you downloaded it yourself."
+      "id": "what-the-free-tool-keeps",
+      "title": "What the free tool keeps",
+      "body": "Nothing. The free birthday song with name is made on your own device, in your browser, and the finished audio file never leaves it. You can delete it whenever you like; we never see it."
     },
     {
-      "id": "cloud-generations",
-      "title": "Paid cloud generations",
-      "body": "A cloud generation is different: to make the song on a stronger cloud model, your typed name, the style you chose, and the account email you paid with are sent to this site's server and to the model provider that renders it. Your input is used to produce your personalized birthday song and is not sold or shared for advertising. Ask through the contact page to have stored inputs deleted."
+      "id": "what-the-paid-render-sends",
+      "title": "What a paid studio vocal sends",
+      "body": "When you buy a studio vocal, the name you typed and the happy birthday lyrics you chose are sent to our server, which passes them to a stronger cloud model to sing them. Any language works, including a birthday song in hindi, because it is just text. We keep the result only long enough to deliver it to you."
     },
     {
-      "id": "analytics-and-payments",
-      "title": "Analytics and payments",
-      "body": "The site measures pages and tool use with privacy-respecting analytics so the owner knows which styles people pick; these measurements are not linked to the name you typed. Payments run through Waffo's hosted checkout; the site never sees your card number. If a paid generation fails, the details you send through the [contact page](/contact/) are used to make it right under the [refund policy](/refund/)."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by our payment provider. We never see or store your card details. Your purchase is linked to the email address you pay with, so we can find your order if you write to us."
     },
     {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "You can ask what is kept about you and ask for it to be deleted. Every request goes through the message form on the contact page, and deletion requests are actioned within a reasonable time. Cookie use is described separately in the cookie notice, and the [terms of use](/terms/) cover the rules for using the songs."
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "The site uses privacy-friendly analytics to count visits and find broken pages. These counts do not identify you. Details are on the cookie policy."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You do not need an account and we do not ask for your email. If you bought a song and want its records deleted, or you have a question about anything here, send us a message through the contact form and tell us the email you paid with."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy | Happy Birthday Song with Name"
+    "name": "Privacy Policy",
+    "url": "https://songwithnames.com/privacy/"
   }
 }

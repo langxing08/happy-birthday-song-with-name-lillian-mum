@@ -1,161 +1,200 @@
 {
-  "title": "Pricing – Personalized Birthday Song Plans & Free Generator",
-  "description": "The browser song generator is free. Plans buy cloud-made AI personalized birthday songs: Pro at $7 a month or $70 a year, or a $3.99 credit pack that never expires.",
-  "h1": "Pricing: free songs, paid cloud AI",
-  "heroText": "The browser birthday song — classic or funny, any name — is free for everyone and stays free. The plans below exist for one thing only: songs made in the cloud by a stronger model, for visitors who want more than their own device can produce. Buy only if you want that.",
+  "title": "Personalized Birthday Song Pricing – Free Song, $2.99 Vocal",
+  "description": "Free personalized birthday song in your browser, or a studio-grade AI vocal singing the name from $2.99 per song. One-time prices, no subscription, songs never expire.",
+  "h1": "Personalized birthday song pricing",
+  "heroText": "Everything here is a one-time buy: the free song for every name, and a studio-grade vocal upgrade when you want the song to sound like a recording. No subscription, no monthly bill.",
   "ctas": [
     {
-      "label": "Use the free generator",
+      "label": "Make a Free Song",
       "href": "/",
-      "primary": true
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One free tool, one subscription, one one-time pack. Every paid tier buys the same thing — cloud generations — and differs only in how much, for how long, and at what price.",
+      "body": "Three ways to get the song, from free to a full vocal pack.",
       "items": [
         {
-          "title": "Free — the browser song",
-          "body": "The classic and funny browser songs, any name, play and download, no sign-up, no daily cap. 0 cloud generations — the free tool runs entirely on your device, so there is nothing to run out of."
+          "title": "Free browser song",
+          "body": "$0. A birthday song with any name, made on your own device in a classic or funny style. No sign-up, no limit, play, download and share from the page."
         },
         {
-          "title": "Pro",
-          "body": "$7 a month. 500 cloud generations a month made by a stronger cloud model, billed monthly, cancel anytime."
+          "title": "AI Vocal Song",
+          "body": "$2.99 once. One cloud studio vocal render of your song: a stronger cloud model sings the name in a studio-grade voice. The song is delivered after your payment is verified."
         },
         {
-          "title": "Pro (yearly)",
-          "body": "$5.83 a month, save 17% — $14 over the first year against the regular monthly price: $7 billed 12 times is $84, while the yearly plan's first year costs $70. The same 500 cloud generations a month as monthly Pro, paid once a year."
-        },
-        {
-          "title": "Credit pack",
-          "body": "$3.99 billed once for 120 cloud generations that never expire — no monthly reset to race. The cheapest way to buy exactly enough for a birthday season."
+          "title": "AI Vocal Pack – 5 Songs",
+          "body": "$9.99 once. Five studio vocal renders for less than the price of four singles — enough for the party, the family chat and the one you forgot until this morning. Renders never expire."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What differs between the plans",
-      "body": "",
+      "title": "What separates the plans",
+      "body": "One row each, so you can pick in a glance.",
       "table": {
-        "caption": "The three paid ways to buy cloud generations, side by side",
+        "caption": "Free vs AI Vocal Song vs AI Vocal Pack",
         "columns": [
-          "Free",
-          "Pro",
-          "Pro (yearly)",
-          "Credit pack"
+          "Free browser song",
+          "AI Vocal Song",
+          "AI Vocal Pack – 5 Songs"
         ],
         "rows": [
           {
             "cells": [
               "Price",
-              "Free",
-              "$7 a month",
-              "$70 a year",
-              "One-time — the price is in the Credit pack row above"
-            ]
+              "$0",
+              "$2.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price-row",
+            "observedAt": "2026-12-18"
           },
           {
             "cells": [
-              "Cloud generations",
-              "0",
-              "500 a month",
-              "500 a month",
-              "The allowance in the Credit pack row above, never expire"
-            ]
+              "Voice",
+              "Your device's own voice",
+              "Studio-grade AI vocal"
+            ],
+            "status": "working",
+            "recordKey": "pricing-voice-row",
+            "observedAt": "2026-12-18"
           },
           {
             "cells": [
-              "Credits roll over?",
-              "—",
-              "No, reset each month",
-              "No, reset each month",
-              "Yes, never expire"
-            ]
+              "Songs",
+              "Any number of names",
+              "1 render"
+            ],
+            "status": "working",
+            "recordKey": "pricing-count-row",
+            "observedAt": "2026-12-18"
           },
           {
             "cells": [
-              "Billing",
+              "Renders expire",
+              "Never",
+              "Never expire"
+            ],
+            "status": "working",
+            "recordKey": "pricing-expiry-row",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "On your device",
+              "On our server after checkout"
+            ],
+            "status": "working",
+            "recordKey": "pricing-where-row",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Sign-in",
               "None",
-              "Monthly",
-              "Yearly, save 17% ($14) vs the regular $7 monthly price",
-              "One-time"
-            ]
-          },
-          {
-            "cells": [
-              "Best for",
-              "Try it now",
-              "Regular singers",
-              "A full year of birthdays",
-              "One birthday season"
-            ]
+              "Comes with buying"
+            ],
+            "status": "working",
+            "recordKey": "pricing-signin-row",
+            "observedAt": "2026-12-18"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-18"
       }
     },
     {
-      "id": "trust",
-      "title": "Trust",
-      "body": "Checkout is hosted and secure: payments run through Waffo's checkout page and the site never sees or stores your card details. Cloud generations are processed on the site's server; the free browser song needs none of this. Prices are in US dollars."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to what buyers ask before checkout."
     }
   ],
   "faq": [
     {
-      "question": "How do the cloud generations work?",
-      "answer": "Each cloud generation makes one song with the stronger model on the server instead of your device. Pro gives 500 a month; the credit pack gives 120 that never expire. Unused monthly credits do not roll over — they reset at the start of each billing cycle."
+      "question": "How do I get my song after paying?",
+      "answer": "Checkout runs first; the finished studio vocal is delivered on the page once your payment is verified. Nothing is sent before the payment clears, and the result appears where you bought it — download it there."
     },
     {
-      "question": "What happens when I run out of credits?",
-      "answer": "The tool tells you plainly and points you to a bigger plan, the credit pack, or the free browser song — which always still works, because it runs on your device. Nothing is charged without you choosing it."
+      "question": "Do the vocal renders expire?",
+      "answer": "No. A render from AI Vocal Song or the 5-song pack stays yours until you use it, whether that is today or before next year's birthdays."
     },
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime. Open the billing portal from the Manage or cancel your plan link on this page: cancelling stops the next charge and keeps your credits until the end of the period you already paid for. With the credit pack there is nothing to cancel — a one-time purchase never renews."
+      "question": "Can I cancel or get a refund?",
+      "answer": "There is no subscription to cancel — every plan is a one-time purchase. If a render fails or you were charged twice, write through the contact page; the [refund policy](/refund/) has the details."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "The [refund policy](/refund/) sets out the terms for each plan. If a cloud song fails to deliver what the plan promised, contact us through the [contact page](/contact/) and it will be made right."
+      "question": "Is this cheaper than a custom song service?",
+      "answer": "Custom-written songs from services like SongVow start at $39 per song ([songvow.com](https://www.songvow.com/songs/birthday), as of 18 Dec 2026). This site sells a vocal upgrade to a song you generate yourself, at a smaller price, and the free browser song stays free either way."
     },
     {
-      "question": "Is checkout secure?",
-      "answer": "Yes. Payments run through Waffo's hosted checkout: you pay on Waffo's own page and the site never sees or stores your card details. Prices are in US dollars, and the [refund policy](/refund/) covers every plan."
+      "question": "Who do I ask if something looks wrong?",
+      "answer": "Use the [contact form](/contact/) and include your name input and what you expected — it makes wrong renders fast to fix."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app-pricing",
-        "name": "Happy Birthday Song with Name",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "offers": [
+        "@type": "Product",
+        "name": "AI Vocal Song",
+        "description": "A studio-grade AI vocal render of a personalized birthday song with any name.",
+        "offers": {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://songwithnames.com/pricing/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "AI Vocal Pack – 5 Songs",
+        "description": "Five studio-grade AI vocal renders of personalized birthday songs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://songwithnames.com/pricing/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
+            "@type": "Question",
+            "name": "How do I get my song after paying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout runs first; the finished studio vocal is delivered on the page once your payment is verified."
+            }
           },
           {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "7",
-            "priceCurrency": "USD"
+            "@type": "Question",
+            "name": "Do the vocal renders expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A render stays yours until you use it."
+            }
           },
           {
-            "@type": "Offer",
-            "name": "Pro (yearly)",
-            "price": "70",
-            "priceCurrency": "USD"
+            "@type": "Question",
+            "name": "Can I cancel or get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no subscription to cancel — every plan is a one-time purchase. Failed renders or double charges are handled through the contact page and the refund policy."
+            }
           },
           {
-            "@type": "Offer",
-            "name": "Credit pack",
-            "price": "3.99",
-            "priceCurrency": "USD"
+            "@type": "Question",
+            "name": "Who do I ask if something looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form and include your name input and what you expected."
+            }
           }
         ]
       }

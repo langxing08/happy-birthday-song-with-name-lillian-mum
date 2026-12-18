@@ -1,34 +1,41 @@
 {
-  "title": "Refund Policy | Happy Birthday Song with Name",
-  "description": "Refunds at Happy Birthday Song with Name: cancel a plan anytime and keep it to the end of the period; a failed cloud generation is refunded or re-credited when reported.",
-  "h1": "Refund Policy",
-  "heroText": "Songs are made on the spot, so refunds here follow one rule: if a paid generation does not deliver, you do not pay for it.",
-  "ctas": [],
+  "title": "Refund & Cancellation – Happy Birthday Song with Name",
+  "description": "How to ask for a refund on a studio vocal song, what happens to unused renders, and when there is nothing to cancel.",
+  "h1": "Refund & Cancellation",
+  "heroText": "Purchases here are one-time buys, so there is no subscription to cancel. If something went wrong with your song, write to us and we will make it right or refund you.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "You can cancel a plan at any time in the billing portal, opened from the Manage or cancel your plan link on the pricing page, or by writing through the contact page. Cancellation stops the next charge, and you keep your monthly cloud generations until the end of the period you already paid for."
+      "id": "nothing-to-cancel",
+      "title": "There is no subscription",
+      "body": "Every purchase on this site is a single payment: a studio vocal song is $2.99 once and the 5-song pack is $9.99 once. There is no plan that renews, so there is nothing to cancel and nothing that charges you again. The free tool needs no account and no payment at all."
     },
     {
-      "id": "failed-generations",
-      "title": "Failed generations",
-      "body": "If a cloud generation fails, or a charge is duplicated or made in error, report it through the message form with the date and the amount. Confirmed cases are refunded or re-credited, whichever you prefer."
+      "id": "how-to-ask-for-a-refund",
+      "title": "How to ask for a refund",
+      "body": "Send a message through the contact form. Include the email address you paid with and what went wrong: the song never arrived, the wrong name was sung, or the audio will not play. We will fix it first where we can; if we cannot, we refund the purchase to the same payment method."
     },
     {
-      "id": "credit-packs",
-      "title": "One-time credit packs",
-      "body": "A credit pack is charged once and its credits never expire, so there is no subscription to cancel and nothing runs out at month's end. Because the credits stay usable indefinitely, packs are refundable only under the failed-generation rule above."
-    },
-    {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Every refund request goes through the contact page form so it reaches the owner directly. Include the email you paid with, the date, and what went wrong; billing messages are answered first. The [terms of use](/terms/) and the [privacy policy](/privacy/) cover the rest of how the site works."
+      "id": "unused-renders",
+      "title": "Unused renders",
+      "body": "Renders included in a purchase never expire, so an unused one is always ready when you need it. If you bought a pack by mistake and have not used any render, tell us within the same message and we will refund it in full."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy | Happy Birthday Song with Name"
+    "name": "Refund & Cancellation",
+    "url": "https://songwithnames.com/refund/"
   }
 }

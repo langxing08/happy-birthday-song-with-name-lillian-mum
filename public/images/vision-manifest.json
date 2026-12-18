@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T07:17:41.085Z",
+  "assets": {
+    "/images/party-table-candles.png": {
+      "path": "/images/party-table-candles.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman leans toward a fruit-topped birthday cake with many lit candles on a restaurant table while a man sits across from her; plates and coffee cups are visible.",
+      "subjectTags": [
+        "birthday",
+        "cake",
+        "candles",
+        "restaurant",
+        "people",
+        "celebration"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-18T07:17:41.085Z",
+      "sourceEtag": "764066e8d7fba22ee25a2c8108076a62"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-18T07:17:41.085Z"
+  }
+}
