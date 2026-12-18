@@ -441,9 +441,12 @@ export default function SongMaker({
   // else flips its label (P50).
   const [exampleLive, setExampleLive] = useState(false);
   // What the last sung-lane attempt answered, so the fallback note stays
-  // honest: with singing not connected the plain synth note stands; a fal
-  // balance or rate-limit failure says so instead of faking a song.
-  const [vocalNotice, setVocalNotice] = useState<"none" | "balance" | "limited" | "degraded">("none");
+  // honest: before any press the note is a neutral invitation; only a real
+  // attempt that fails (or finds singing not connected) shows the synth
+  // explanation instead of faking a song.
+  const [vocalNotice, setVocalNotice] = useState<
+    "none" | "unconfigured" | "balance" | "limited" | "degraded"
+  >("none");
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -572,7 +575,7 @@ export default function SongMaker({
           lineFractions: fractions,
         };
       } else {
-        setVocalNotice(attempt.reason === "unconfigured" ? "none" : attempt.reason);
+        setVocalNotice(attempt.reason);
         built = await renderSong(target, whichStyle, language);
       }
       const audio = audioRef.current;
@@ -606,7 +609,10 @@ export default function SongMaker({
       return;
     }
     setError(null);
-    if (!song || stale) {
+    // The mount-time prebuilt song is the browser synth: any fresh play of a
+    // non-vocal song goes through the sung lane first, so the example name
+    // and a visitor's own name take the same /api/vocal route.
+    if (!song || stale || (song.source !== "vocal" && phase !== "playing" && phase !== "paused")) {
       setExampleLive(false);
       void rebuildAndPlay();
       return;
@@ -765,7 +771,9 @@ export default function SongMaker({
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `${songFileStem(song.name)}.mp3`;
+      // The sung lane's file is WAV (fal returns WAV); the synth render is
+      // encoded MP3 here in the browser.
+      anchor.download = `${songFileStem(song.name)}.${song.source === "vocal" ? "wav" : "mp3"}`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -994,14 +1002,16 @@ export default function SongMaker({
           </div>
           <p className="ss-note">{t.lyricSheetCaption}</p>
           {song && song.source !== "vocal" ? (
-            <p className="ss-note" data-vocal-state="synth">
+            <p className="ss-note" data-vocal-state={vocalNotice === "none" ? "neutral" : "synth"}>
               {vocalNotice === "balance"
                 ? t.vocalBalance
                 : vocalNotice === "limited"
                   ? t.vocalRateLimited
                   : vocalNotice === "degraded"
                     ? t.vocalDegraded
-                    : t.synthFallback}
+                    : vocalNotice === "unconfigured"
+                      ? t.synthFallback
+                      : t.previewNeutral}
             </p>
           ) : null}
           {song && song.source === "vocal" ? (

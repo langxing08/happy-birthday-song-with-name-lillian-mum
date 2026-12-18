@@ -814,7 +814,7 @@
     {
       "id": "browser-birthday-song",
       "title": "Happy Birthday Song with Name",
-      "jtbd": "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+      "jtbd": "Sing a Happy Birthday song with the visitor's typed name through a sung-vocal provider (fal.ai) via the site's server, with a browser-synth fallback when singing is unavailable; play, download or share the result from the page.",
       "inputs": [
         {
           "id": "name",
@@ -932,7 +932,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The name and song never leave the visitor's device; synthesis uses Web Audio (MDN) and the browser's own speech engine."
+      "privacyNote": "The free sung preview sends the typed name to the site's server and its singing provider (fal.ai), which returns the sung audio; nothing is pulled from a pre-recorded library."
     },
     {
       "id": "ai-vocal-render",
@@ -994,7 +994,7 @@
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+      "Sing a Happy Birthday song with the visitor's typed name through a sung-vocal provider (fal.ai) via the site's server, with a browser-synth fallback when singing is unavailable; play, download or share the result from the page.",
       "Render the same song with a studio-grade AI vocal singing the visitor's typed name by sending the name and lyrics text to fal.ai from the site backend with the owner's key, and deliver the finished audio only after payment is verified."
     ],
     "requiresAuth": true,
@@ -1211,7 +1211,7 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named on it. The free song is made on your own device; nothing you type is uploaded. AI vocal songs are $2.99 per song or $9.99 for five, one-time, and are not a subscription.",
+  "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named on it. The free sung preview sends the name you type to this site's server and its singing provider (fal.ai) to be sung; no account is needed. AI vocal songs are $2.99 per song or $9.99 for five, one-time, and are not a subscription.",
   "analyticsTags": {
     "ga4": "G-P74FFHC4LL",
     "clarity": "zu8kfgst0k",

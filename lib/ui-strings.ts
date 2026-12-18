@@ -46,6 +46,10 @@ const primary = {
     "Too many sung previews from this connection right now — try again in a minute.",
   vocalDegraded:
     "The sung preview took too long this time — here's the browser's synth song instead.",
+  // The neutral line before any sung attempt: no synth disclaimer until a
+  // request actually fails or finds singing not connected.
+  previewNeutral:
+    "Press play to hear a real sung preview with the name sung in.",
   // The paid lane after the free sung preview ends: the full sung MP3.
   vocalFullCta: "Get the full sung MP3 — $2.99",
   vocalFullNote: "The free preview sings the first lines; the full song is yours to download and keep.",
@@ -53,13 +57,13 @@ const primary = {
   resultEmpty: "Press play and the song builds right here, with the name sung in it.",
   lyricLead: "Happy birthday dear",
   lyricSheetLine: "Happy birthday to you",
-  lyricSheetCaption: "Sung with the name you typed — the preview is yours to keep.",
+  lyricSheetCaption: "Sung with the name you typed — the free ~20-second preview plays right here on the page.",
   errorNameRequired: "Type a name first — the song sings the name you give it.",
   errorRender: "The browser could not build the audio. Press play to try again.",
   seek: "Seek through the song",
   timeNow: "{position} of {total}",
   downloadFileBase: "happy-birthday",
-  fileVoiceNote: "The saved file is the free preview your browser built; the full sung MP3 is on the checkout page.",
+  fileVoiceNote: "The free sung preview (~20 seconds) plays right here; the downloadable full song is the $2.99 option.",
   share: "Share",
   shareCopied: "Copied — paste the link in a message",
   rebuild: "Name or style changed — press play to rebuild.",
@@ -69,7 +73,7 @@ const primary = {
   // The settings most visitors leave alone (singing language) fold behind this label.
   moreOptions: "More options",
   // Example licence line
-  exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
+  exampleCredit: "Example name from our own test list — pressing it requests a real sung preview the same way your own name does; no sample audio ships with the page.",
   // Contact form
   contactFormTitle: "Send a message",
   contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
