@@ -465,8 +465,16 @@ export default function SongMaker({
       audio.src = built.url;
       speechFired.current = false;
       setSong(built);
-      await audio.play();
+      // Terminal state lands here, the moment generation finishes — not after
+      // playback starts: a slow or never-settling play() must not hold the
+      // surface off success. A refused play still flips the state to error.
       setPhase("playing");
+      try {
+        await audio.play();
+      } catch {
+        setPhase("idle");
+        setError("render");
+      }
     } catch {
       setPhase("idle");
       setError("render");
@@ -729,6 +737,7 @@ export default function SongMaker({
         className="ss-song"
         data-capability="browser-birthday-song"
         data-operation="tool-spec"
+        data-state={rootState}
       >
         <div className="ss-example-row">
           <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
@@ -796,6 +805,7 @@ export default function SongMaker({
             aria-busy={phase === "working" || undefined}
             data-tool-primary=""
             data-jtbd-action=""
+            data-state={rootState}
           >
             {buttonLabel}
           </PrimaryAction>
