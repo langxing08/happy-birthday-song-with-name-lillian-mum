@@ -12,6 +12,8 @@
 // Routes (worker.mjs): POST /api/vocal, GET /api/vocal?vocal_id=…,
 // GET /api/vocal/status, GET /api/vocal/audio/<key>.
 
+import { FAL_TERMINAL_BAD, falStateOf, falPayloadAudioUrl, falPayloadDurationMs } from "./fal-shape.mjs";
+
 const DEFAULT_MODEL = ["fal-ai", "ace-step"].join("/");
 // The queue root comes from the bound FAL_BASE_URL env only (same env-only
 // pattern as backend/render.mjs) — never a literal host in code. With
@@ -148,6 +150,29 @@ export async function vocalPreviewPost(request, env) {
   const hit = await env.DB.prepare("SELECT * FROM vocal_previews WHERE cache_key = ?").bind(cacheKey).first();
   if (hit) return deliveredPayload(hit, true);
 
+  // One fal job per name × style × language: while a generation for this
+  // exact input is still in flight, every repeat click reuses that job and
+  // never submits a second one to fal (no duplicate billing).
+  const pending = await env.DB
+    .prepare(
+      "SELECT * FROM vocal_jobs WHERE cache_key = ? AND status = 'queued' AND created_at > datetime('now', '-30 minutes') ORDER BY created_at DESC LIMIT 1",
+    )
+    .bind(cacheKey)
+    .first();
+  if (pending) {
+    const { lines: pendingLines } = previewLyrics(pending.name, pending.style);
+    return json({
+      configured: true,
+      source: "vocal",
+      vocal_id: pending.vocal_id,
+      cached: true,
+      status: "queued",
+      name: pending.name,
+      style: pending.style,
+      lyricLines: pendingLines,
+    });
+  }
+
   if (await ipOverLimit(env, request)) {
     return json(
       { error: "rate_limited", reason: "free_preview_limit_reached", limit: FREE_DAILY_LIMIT },
@@ -217,16 +242,38 @@ export async function vocalPreviewGet(request, env) {
   }
   if (row.status !== "queued") return json({ configured: true, source: "vocal", vocal_id: vocalId, status: row.status });
 
+  // The real fal queue: GET response_url answers 400 while the job runs, so
+  // the poll URL is fal_status_url, falling back to fal_response_url only
+  // when the ticket carried no status_url at all.
+  const statusPollUrl = row.fal_status_url || row.fal_response_url || "";
+  if (!statusPollUrl) return json({ error: "vocal_generation_failed" }, 502);
   const deadline = Date.now() + INLINE_POLL_MS;
   while (Date.now() < deadline) {
     let tick = null;
     try {
-      const res = await falFetch(row.fal_response_url || row.fal_status_url, env);
-      if (res.status === 200) tick = { done: true, payload: await res.json().catch(() => null) };
-      else if (res.status === 202) {
+      // The real fal queue: response_url answers 400 until the job has
+      // COMPLETED, so poll status_url ONLY (fall back to response_url just
+      // when the ticket carried no status_url) and never GET response_url
+      // before status_url reports COMPLETED.
+      const res = await falFetch(statusPollUrl, env);
+      if (res.status === 200 || res.status === 202) {
         const body = await res.json().catch(() => null);
-        const state = String(body?.status || "").toUpperCase();
-        if (state === "ERROR" || state === "FAILED") tick = { failed: true };
+        const state = falStateOf(body);
+        if (FAL_TERMINAL_BAD.has(state)) {
+          tick = { failed: true };
+        } else if (res.status === 200 && state === "COMPLETED") {
+          // Done — now, and only now, fetch the payload from response_url.
+          if (!row.fal_response_url) tick = { done: true, payload: body };
+          else {
+            const payloadRes = await falFetch(row.fal_response_url, env);
+            tick =
+              payloadRes.status === 200
+                ? { done: true, payload: await payloadRes.json().catch(() => null) }
+                : { failed: true };
+          }
+        }
+        // anything else (202 IN_QUEUE / IN_PROGRESS, 200 without COMPLETED)
+        // keeps the job waiting — never a premature failed
       } else if (res.status === 402 || res.status === 403) {
         await env.DB.prepare("UPDATE vocal_jobs SET status = 'balance_exhausted', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
         return json({ configured: true, error: "fal_balance_exhausted", reason: "fal_balance_exhausted" }, 503);
@@ -239,7 +286,7 @@ export async function vocalPreviewGet(request, env) {
       return json({ error: "vocal_generation_failed" }, 502);
     }
     if (tick?.done && tick.payload) {
-      const remote = tick.payload.audio_url?.url || tick.payload.audio_url || tick.payload.video_url?.url || tick.payload.video_url;
+      const remote = falPayloadAudioUrl(tick.payload);
       if (!remote) {
         await env.DB.prepare("UPDATE vocal_jobs SET status = 'failed', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
         return json({ error: "vocal_generation_failed" }, 502);
@@ -263,7 +310,7 @@ export async function vocalPreviewGet(request, env) {
         return json({ error: "vocal_generation_failed" }, 502);
       }
       const { lines } = previewLyrics(row.name, row.style);
-      const durationMs = Number(tick.payload?.duration_ms) || null;
+      const durationMs = falPayloadDurationMs(tick.payload);
       await env.DB.batch([
         env.DB.prepare(
           "INSERT INTO vocal_previews (cache_key, audio_key, lyric_lines, line_fractions, duration_ms) VALUES (?, ?, ?, ?, ?) ON CONFLICT (cache_key) DO NOTHING",

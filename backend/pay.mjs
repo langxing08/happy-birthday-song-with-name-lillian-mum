@@ -335,6 +335,7 @@ export async function payCheckout(request, env) {
   if (!creds.keysBound) {
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
+    target.searchParams.set("pay_err", "payments_unbound");
     return Response.redirect(target.toString(), 302);
   }
   try {
@@ -343,6 +344,7 @@ export async function payCheckout(request, env) {
     if (!productId || !env.DB) {
       const target = new URL(back, request.url);
       target.searchParams.set("checkout", "unavailable");
+      target.searchParams.set("pay_err", "product_not_found");
       return Response.redirect(target.toString(), 302);
     }
     const orderId = "ord_" + randomToken();
@@ -417,12 +419,19 @@ export async function payCheckout(request, env) {
         .run();
       return Response.redirect(hosted, 302);
     }
+    // Diagnosable bounce: the reason goes in the query string and the Waffo
+    // response body (never keys) goes to the Worker log.
+    const payErr = created.status !== 200 ? "session_create_failed" : "no_checkout_url";
+    console.error(`payCheckout: waffo create-session status=${created.status} pay_err=${payErr}`, JSON.stringify(created?.data ?? null));
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
+    target.searchParams.set("pay_err", payErr);
     return Response.redirect(target.toString(), 302);
-  } catch {
+  } catch (err) {
+    console.error("payCheckout: waffo create-session threw", err?.message || String(err));
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
+    target.searchParams.set("pay_err", "session_create_failed");
     return Response.redirect(target.toString(), 302);
   }
 }

@@ -17,6 +17,7 @@
 
 import { TIERS, entitlement, consumeMeteredUnit, meteredUnitsRemaining } from "./pay.mjs";
 import { isBrowserNavigation } from "./auth.mjs";
+import { FAL_TERMINAL_BAD, falStateOf, falPayloadAudioUrl } from "./fal-shape.mjs";
 
 // The free lane's default model id is public (fal.ai's own model path), but
 // the owner's FAL_MODEL secret happens to be bound to that same public id —
@@ -211,19 +212,33 @@ export async function renderSongPost(request, env) {
 
 /** Pull one fal job to completion: fetch audio bytes and settle the row
  * exactly once (credit charged at delivery, guarded by credit_charged). */
-async function settleRender(env, row, ent) {
-  const statusUrl = row.fal_status_url || row.fal_response_url;
-  if (!statusUrl) return row;
+export async function settleRender(env, row, ent) {
+  const statusPollUrl = row.fal_status_url || row.fal_response_url || "";
+  if (!statusPollUrl) return row;
   const deadline = Date.now() + INLINE_POLL_MS;
   while (Date.now() < deadline) {
     let tick = null;
     try {
-      const res = await falFetch(row.fal_response_url || statusUrl, env);
-      if (res.status === 200) tick = { done: true, payload: await res.json().catch(() => null) };
-      else if (res.status === 202) {
+      // Same real-fal polling as the free lane (backend/vocal.mjs, verified
+      // live 2026-12): status_url answers 202 IN_QUEUE / 200 COMPLETED;
+      // response_url answers 400 until COMPLETED and is fetched only then.
+      const res = await falFetch(statusPollUrl, env);
+      if (res.status === 200 || res.status === 202) {
         const body = await res.json().catch(() => null);
-        const state = String(body?.status || "").toUpperCase();
-        if (state === "ERROR" || state === "FAILED") tick = { failed: true };
+        const state = falStateOf(body);
+        if (FAL_TERMINAL_BAD.has(state)) {
+          tick = { failed: true };
+        } else if (res.status === 200 && state === "COMPLETED") {
+          if (!row.fal_response_url) tick = { done: true, payload: body };
+          else {
+            const payloadRes = await falFetch(row.fal_response_url, env);
+            tick =
+              payloadRes.status === 200
+                ? { done: true, payload: await payloadRes.json().catch(() => null) }
+                : { failed: true };
+          }
+        }
+        // 202 IN_QUEUE / IN_PROGRESS, or 200 without COMPLETED: keep waiting
       } else if (res.status >= 400) tick = { failed: true };
     } catch {
       tick = { failed: true };
@@ -235,7 +250,7 @@ async function settleRender(env, row, ent) {
       return { ...row, status: out.success ? "failed" : row.status };
     }
     if (tick?.done && tick.payload) {
-      const remote = tick.payload.audio_url?.url || tick.payload.audio_url || tick.payload.video_url?.url || tick.payload.video_url;
+      const remote = falPayloadAudioUrl(tick.payload);
       if (!remote) {
         await env.DB.prepare("UPDATE renders SET status = 'failed' WHERE render_id = ? AND status != 'delivered'").bind(row.render_id).run();
         return { ...row, status: "failed" };
