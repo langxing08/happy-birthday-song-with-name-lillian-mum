@@ -3,7 +3,7 @@
 // The song maker: the site's one tool. Everything runs in the visitor's
 // browser — the tune is synthesised with Web Audio from a fixed melody,
 // the name line is handed to the browser's speech engine while playing,
-// and the saved WAV sings the name with the song's own synth voice (a
+// and the saved file sings the name with the song's own synth voice (a
 // page cannot record the browser's speech voice into a file, so the
 // download note says exactly that). No account, no server round trip.
 
@@ -547,7 +547,7 @@ export default function SongMaker({
     }
   };
 
-  const onStyleChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const onStyleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     if (value === "classic" || value === "funny") setStyle(value);
   };
@@ -635,8 +635,7 @@ export default function SongMaker({
 
   // The free download a visitor takes away is a real MP3 (the owner's product
   // decision and the free tier's stated entitlement): encode the rendered
-  // song on first press, then hand the file to the browser. The WAV stays
-  // alongside for DAWs and lossless edits.
+  // song on first press, then hand the file to the browser.
   const downloadMp3 = async () => {
     if (!song) return;
     setMp3Phase("working");
@@ -797,17 +796,13 @@ export default function SongMaker({
             />
             <p className="ss-note ss-prompt">{t.promptLine}</p>
           </Field>
-          <Field label={t.fieldStyle} htmlFor="song-style-classic">
-            <div className="ss-chip-row" role="radiogroup" aria-label={t.fieldStyle} data-tool-input="style">
-              <label className={"ss-chip" + (style === "classic" ? " is-on" : "")}>
-                <input id="song-style-classic" className="ss-radio" type="radio" name="song-style" value="classic" checked={style === "classic"} onChange={onStyleChange} />
-                {t.styleClassic}
-              </label>
-              <label className={"ss-chip" + (style === "funny" ? " is-on" : "")}>
-                <input id="song-style-funny" className="ss-radio" type="radio" name="song-style" value="funny" checked={style === "funny"} onChange={onStyleChange} />
-                {t.styleFunny}
-              </label>
-            </div>
+          <Field label={t.fieldStyle} htmlFor="song-style">
+            <span className="ss-select-wrap">
+              <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
+                <option value="classic">{t.styleClassic}</option>
+                <option value="funny">{t.styleFunny}</option>
+              </select>
+            </span>
           </Field>
         </Fields>
         <div className="capability-actions" ref={primaryRef}>
@@ -900,14 +895,6 @@ export default function SongMaker({
                   >
                     {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
                   </button>
-                  <a
-                    className="ss-secondary"
-                    href={song.url}
-                    download={`happy-birthday-${songFileStem(song.name)}.wav`}
-                    onClick={() => track("export", { format: "wav" })}
-                  >
-                    {t.download}
-                  </a>
                 </>
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}

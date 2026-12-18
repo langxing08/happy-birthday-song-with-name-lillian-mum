@@ -46,7 +46,6 @@ const primary = {
   errorRender: "The browser could not build the audio. Press play to try again.",
   seek: "Seek through the song",
   timeNow: "{position} of {total}",
-  download: "Download recording (WAV)",
   downloadFileBase: "happy-birthday",
   fileVoiceNote: "The saved file sings the name with the song's own voice; while it plays here, your browser's voice speaks the name too.",
   share: "Share",
@@ -95,7 +94,7 @@ const primary = {
   // MP3 download — the format every visitor takes away
   downloadMp3: "Download audio",
   mp3Working: "Encoding MP3…",
-  mp3Error: "Could not encode the MP3 — the WAV download still works.",
+  mp3Error: "Could not encode the MP3 — press download to try again.",
   // Studio vocal — the ai-vocal-render lane: a paid, sung render of the
   // shared name, one song per credit. Price is on the button (shown before
   // any press); errors name their cause next to the control that met them.
