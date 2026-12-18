@@ -6,746 +6,403 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Happy Birthday Song with Name – Free, Instant, Any Name",
-    "description": "Make a free happy birthday song with name sung in it. Type any name, get a classic or funny birthday song in seconds, right in your browser. Download or share it.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "c110fb7c21a1d4c834426c749e14d86abe58a946fcc8162463533e614d782905",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:b5f3ed84a04a88a27d305de167f25d934af1544fc8d82a2a9553dbd0ca5cd31b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/funny-birthday-song-generator/",
-    "contentKey": "funny-generator",
-    "title": "Funny Birthday Song Generator – Free, Any Name",
-    "description": "A funny birthday song generator that sings any name. Free, no sign-up, made in your browser in seconds. Play it, download it, send it before the cake.",
-    "index": true,
-    "canonical": "/funny-birthday-song-generator/",
-    "navLabel": "Funny Generator",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/funny-birthday-song-generator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1f99b4a2f05d314239261f6089417d519c68ad1dcaff59cf41f3f302661d7123",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f3f48c9c9666e3a9b37fc123f91061eeda61c0c5830f30d5e1fe949fce9c2894",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/funny-birthday-song/",
-    "contentKey": "funny-song",
-    "title": "Funny Birthday Songs: Ideas & Free Generator",
-    "description": "Funny birthday song ideas that actually land, plus a free generator that sings any name in a silly style. Steps, examples and where to make yours in seconds.",
-    "index": true,
-    "canonical": "/funny-birthday-song/",
-    "navLabel": "Funny Songs",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/funny-birthday-song/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "01650059fa92ac368eaa6dbf9d0e00b6ac39d089f5caefce6d20a35f6ece2989",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ad8793e77998ea276d627760c47bcc51303cac01e855f92cb350037b3bcf7427",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/happy-birthday-song-lyrics-with-name/",
-    "contentKey": "lyrics",
-    "title": "Happy Birthday Song Lyrics with a Name – How to Fit It",
-    "description": "The happy birthday song lyrics with a name slotted in: where the name goes, how to say it so it fits the beat, and a free tool that sings it for you.",
-    "index": true,
-    "canonical": "/happy-birthday-song-lyrics-with-name/",
-    "navLabel": "Lyrics",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/happy-birthday-song-lyrics-with-name/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c08821e305e9b7e0d7a7c87e9590ab88d65e1378cd11613a1fa40dd3751ed52b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6feac23b6cf0765da1666db572f7f4585a6ef508d1f0857ae6d3f6ba9ed85919",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Personalized Birthday Song Pricing – Free Song, $2.99 Vocal",
-    "description": "Free personalized birthday song in your browser, or a studio-grade AI vocal singing the name from $2.99 per song. One-time prices, no subscription, songs never expire.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f84158755d7ba9ffeb417ab3d052f6caad6b7f7aa749ace273bad1432583a309",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:b553cfc230213ee4c490c40c704504105933e64ce75feea2dd1dbef4b2b2bdbd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Us – Happy Birthday Song with Name",
-    "description": "Write to the people behind Happy Birthday Song with Name: wrong results, missing features, billing questions or privacy requests, straight through the message form.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f00f0fcccbfb48c818dc8aab5f6fdb44097daf198da1ba544d597d0ec8b4ceb4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:28f1c5723c44d90e7ba6ec239ab8ea0d18d05b7530ba755d1d4c6800fcfa73af",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Happy Birthday Song with Name",
-    "description": "How this site handles your name, your happy birthday lyrics and your payments when you make a birthday song with name here.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ead74422217550f994bfbacae7781ed91912481713037596a49463b73e94834a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:90dcb7cdeeede2194de80ff43aa74b1d79b1096b9b9b9368f5ef92209b5186fc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Happy Birthday Song with Name",
-    "description": "The simple terms for using this site: what you may do with your custom birthday song, what we promise, and what we do not.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "144052a446b65aa98732e3bfa044d62175dbd0e2d638254599dfe1ae8fe7c47c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e05e37d1f6b9a7caf4ae68e39023cb1ce421ef4f52454c36889c605e143e0ce8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Happy Birthday Song with Name",
-    "description": "Which cookies this site uses: analytics only, no advertising cookies, and nothing that follows you to other sites.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6def7d7cc4b746dbdcd7c52693911a4aba9e662ade678b39e1040581a792785a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0c570170746fdee5bbfddbf8df31325d3fc80df9f92c661b8681c74e2d453c63",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation – Happy Birthday Song with Name",
-    "description": "How to ask for a refund on a studio vocal song, what happens to unused renders, and when there is nothing to cancel.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9b4e72ac7bcdc973888891d60d5c528e65538138814955c8dc9ba1e556034505",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:298fd3d8c59dd47db3a9fc5f59646579aa892679c07ad2ee1e7c8dec1c7d82b3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-18"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Happy Birthday Song with Name – Free, Instant, Any Name",
+      "description": "Make a free happy birthday song with name sung in it. Type any name, get a classic or funny birthday song in seconds, right in your browser. Download or share it.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c110fb7c21a1d4c834426c749e14d86abe58a946fcc8162463533e614d782905",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:b5f3ed84a04a88a27d305de167f25d934af1544fc8d82a2a9553dbd0ca5cd31b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/funny-birthday-song-generator/",
+      "contentKey": "funny-generator",
+      "title": "Funny Birthday Song Generator – Free, Any Name",
+      "description": "A funny birthday song generator that sings any name. Free, no sign-up, made in your browser in seconds. Play it, download it, send it before the cake.",
+      "index": true,
+      "canonical": "/funny-birthday-song-generator/",
+      "navLabel": "Funny Generator",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/funny-birthday-song-generator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1f99b4a2f05d314239261f6089417d519c68ad1dcaff59cf41f3f302661d7123",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f3f48c9c9666e3a9b37fc123f91061eeda61c0c5830f30d5e1fe949fce9c2894",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/funny-birthday-song/",
+      "contentKey": "funny-song",
+      "title": "Funny Birthday Songs: Ideas & Free Generator",
+      "description": "Funny birthday song ideas that actually land, plus a free generator that sings any name in a silly style. Steps, examples and where to make yours in seconds.",
+      "index": true,
+      "canonical": "/funny-birthday-song/",
+      "navLabel": "Funny Songs",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/funny-birthday-song/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "01650059fa92ac368eaa6dbf9d0e00b6ac39d089f5caefce6d20a35f6ece2989",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ad8793e77998ea276d627760c47bcc51303cac01e855f92cb350037b3bcf7427",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/happy-birthday-song-lyrics-with-name/",
+      "contentKey": "lyrics",
+      "title": "Happy Birthday Song Lyrics with a Name – How to Fit It",
+      "description": "The happy birthday song lyrics with a name slotted in: where the name goes, how to say it so it fits the beat, and a free tool that sings it for you.",
+      "index": true,
+      "canonical": "/happy-birthday-song-lyrics-with-name/",
+      "navLabel": "Lyrics",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/happy-birthday-song-lyrics-with-name/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c08821e305e9b7e0d7a7c87e9590ab88d65e1378cd11613a1fa40dd3751ed52b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6feac23b6cf0765da1666db572f7f4585a6ef508d1f0857ae6d3f6ba9ed85919",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Personalized Birthday Song Pricing – Free Song, $2.99 Vocal",
+      "description": "Free personalized birthday song in your browser, or a studio-grade AI vocal singing the name from $2.99 per song. One-time prices, no subscription, songs never expire.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f84158755d7ba9ffeb417ab3d052f6caad6b7f7aa749ace273bad1432583a309",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:b553cfc230213ee4c490c40c704504105933e64ce75feea2dd1dbef4b2b2bdbd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us – Happy Birthday Song with Name",
+      "description": "Write to the people behind Happy Birthday Song with Name: wrong results, missing features, billing questions or privacy requests, straight through the message form.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f00f0fcccbfb48c818dc8aab5f6fdb44097daf198da1ba544d597d0ec8b4ceb4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:28f1c5723c44d90e7ba6ec239ab8ea0d18d05b7530ba755d1d4c6800fcfa73af",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Happy Birthday Song with Name",
+      "description": "How this site handles your name, your happy birthday lyrics and your payments when you make a birthday song with name here.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ead74422217550f994bfbacae7781ed91912481713037596a49463b73e94834a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:90dcb7cdeeede2194de80ff43aa74b1d79b1096b9b9b9368f5ef92209b5186fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Happy Birthday Song with Name",
+      "description": "The simple terms for using this site: what you may do with your custom birthday song, what we promise, and what we do not.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "144052a446b65aa98732e3bfa044d62175dbd0e2d638254599dfe1ae8fe7c47c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e05e37d1f6b9a7caf4ae68e39023cb1ce421ef4f52454c36889c605e143e0ce8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Happy Birthday Song with Name",
+      "description": "Which cookies this site uses: analytics only, no advertising cookies, and nothing that follows you to other sites.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6def7d7cc4b746dbdcd7c52693911a4aba9e662ade678b39e1040581a792785a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0c570170746fdee5bbfddbf8df31325d3fc80df9f92c661b8681c74e2d453c63",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation – Happy Birthday Song with Name",
+      "description": "How to ask for a refund on a studio vocal song, what happens to unused renders, and when there is nothing to cancel.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9b4e72ac7bcdc973888891d60d5c528e65538138814955c8dc9ba1e556034505",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:298fd3d8c59dd47db3a9fc5f59646579aa892679c07ad2ee1e7c8dec1c7d82b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Funny Generator",
-        "href": "/funny-birthday-song-generator/"
-      },
-      {
-        "label": "Lyrics",
-        "href": "/happy-birthday-song-lyrics-with-name/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Funny Generator",
+          "href": "/funny-birthday-song-generator/"
+        },
+        {
+          "label": "Lyrics",
+          "href": "/happy-birthday-song-lyrics-with-name/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#5a1038",
-  "surface": "#fdf3e7",
-  "text": "#33121f",
-  "accent": "#f2b33d",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One centred card column: the tool card and every section sha",
-  "navigationModel": "Header with brand left, three close links and Pricing as the",
-  "heroComposition": "One compact centred title line, then the tool card as the on",
-  "radiusFamily": "One family: 12px controls, 18px cards and the tool card",
-  "buttonGeometry": "Flat gold fill, dark plum ink label, 56px minimum height, no",
-  "surfaceTreatment": "Surfaces are fills one tone step from the ground; the ivory",
-  "backgroundTexture": "None — the ground stays one flat deep raspberry",
-  "dataDisplay": "Prices and results as big labelled figures; the lyric line p",
-  "iconLanguage": "No icon tiles; the only recurring glyph is the cut-paper can",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "why-it-is-free",
-    "questions",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Candles light one by one while the song plays, then hold a g",
-    "The result block rises 8px and fades in when the song is rea",
-    "Buttons answer presses with a 0.98 scale"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#5a1038",
     "surface": "#fdf3e7",
     "text": "#33121f",
     "accent": "#f2b33d",
-    "secondary": "#ff85b3",
-    "gradient": {
-      "angle": 180,
-      "from": "#6c2439",
-      "to": "#88413a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One centred card column: the tool card and every section sha",
+    "navigationModel": "Header with brand left, three close links and Pricing as the",
+    "heroComposition": "One compact centred title line, then the tool card as the on",
+    "radiusFamily": "One family: 12px controls, 18px cards and the tool card",
+    "buttonGeometry": "Flat gold fill, dark plum ink label, 56px minimum height, no",
+    "surfaceTreatment": "Surfaces are fills one tone step from the ground; the ivory",
+    "backgroundTexture": "None — the ground stays one flat deep raspberry",
+    "dataDisplay": "Prices and results as big labelled figures; the lyric line p",
+    "iconLanguage": "No icon tiles; the only recurring glyph is the cut-paper can",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "why-it-is-free",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Candles light one by one while the song plays, then hold a g",
+      "The result block rises 8px and fades in when the song is rea",
+      "Buttons answer presses with a 0.98 scale"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#5a1038",
+      "surface": "#fdf3e7",
+      "text": "#33121f",
+      "accent": "#f2b33d",
+      "secondary": "#ff85b3",
+      "gradient": {
+        "angle": 180,
+        "from": "#6c2439",
+        "to": "#88413a"
+      },
+      "font": "'Karla',system-ui,sans-serif",
+      "headingFont": "'Fredoka',system-ui,sans-serif"
     },
-    "font": "'Karla',system-ui,sans-serif",
-    "headingFont": "'Fredoka',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
-    "tool": "One bounded ivory card: inputs and style chips on top, one f"
-  },
-  "aestheticDirection": "party-card paper cut",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
+      "tool": "One bounded ivory card: inputs and style chips on top, one f"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Any name, sung in seconds.",
-    "lede": "Type a name and this page sings the birthday song with it — free, right in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "party-card paper cut",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "hero",
-        "variant": "one compact centred title line naming the tool, nothing else",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one large ivory paper-cut card: name input and Classic/Funny",
-        "capability": "browser-birthday-song"
-      },
-      {
-        "type": "prose",
-        "variant": "three plainly numbered steps at reading size",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-free"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "the party photograph as an attributed rounded-card figure",
-                "source": "why-free"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "single-column questions that open to answers",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing line whose single link says the tool's own verb"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/funny-birthday-song-generator/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred title line for the funny generator",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the same ivory tool card, preset to the Funny style with the",
-          "capability": "browser-birthday-song"
-        },
-        {
-          "type": "prose",
-          "source": "preset"
-        },
-        {
-          "type": "prose",
-          "source": "when-funny"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing link back to this page's tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Any name, sung in seconds.",
+      "lede": "Type a name and this page sings the birthday song with it — free, right in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/funny-birthday-song/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "two-line display headline over the paper-cut ground",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "idea cards in one tone step, no icon tiles",
-          "source": "ideas"
-        },
-        {
-          "type": "steps",
-          "variant": "plainly numbered steps at reading size",
-          "source": "how-to-make"
-        },
-        {
-          "type": "prose",
-          "source": "keeping-kind"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing link into the funny generator tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/happy-birthday-song-lyrics-with-name/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "two-line display headline",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "variant": "the song sheet set as a bordered lyric card with bold sectio",
-          "source": "the-lyrics"
-        },
-        {
-          "type": "prose",
-          "source": "fitting-the-name"
-        },
-        {
-          "type": "prose",
-          "source": "let-it-sing"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing link to the tool on the home"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line over the plans"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side: free card quiet, the two one-",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "feature comparison with the paid columns tinted",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "single-column questions",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line naming the page"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cant-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-free-tool-keeps"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-paid-render-sends"
-        },
-        {
-          "type": "prose",
-          "source": "payments"
-        },
-        {
-          "type": "prose",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-site"
-        },
-        {
-          "type": "prose",
-          "source": "what-you-buy"
-        },
-        {
-          "type": "prose",
-          "source": "what-you-may-do-with-a-song"
-        },
-        {
-          "type": "prose",
-          "source": "no-warranty"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-this"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-we-do-not-set"
-        },
-        {
-          "type": "prose",
-          "source": "controlling-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "nothing-to-cancel"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask-for-a-refund"
-        },
-        {
-          "type": "prose",
-          "source": "unused-renders"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -807,395 +464,763 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/funny-birthday-song-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred title line for the funny generator",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the same ivory tool card, preset to the Funny style with the",
+            "capability": "browser-birthday-song"
+          },
+          {
+            "type": "prose",
+            "source": "preset"
+          },
+          {
+            "type": "prose",
+            "source": "when-funny"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing link back to this page's tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/funny-birthday-song/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "two-line display headline over the paper-cut ground",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "idea cards in one tone step, no icon tiles",
+            "source": "ideas"
+          },
+          {
+            "type": "steps",
+            "variant": "plainly numbered steps at reading size",
+            "source": "how-to-make"
+          },
+          {
+            "type": "prose",
+            "source": "keeping-kind"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing link into the funny generator tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/happy-birthday-song-lyrics-with-name/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "two-line display headline",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "the song sheet set as a bordered lyric card with bold sectio",
+            "source": "the-lyrics"
+          },
+          {
+            "type": "prose",
+            "source": "fitting-the-name"
+          },
+          {
+            "type": "prose",
+            "source": "let-it-sing"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing link to the tool on the home"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line over the plans"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side: free card quiet, the two one-",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "feature comparison with the paid columns tinted",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming the page"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cant-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-free-tool-keeps"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-paid-render-sends"
+          },
+          {
+            "type": "prose",
+            "source": "payments"
+          },
+          {
+            "type": "prose",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-site"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-buy"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-may-do-with-a-song"
+          },
+          {
+            "type": "prose",
+            "source": "no-warranty"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-this"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-we-do-not-set"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "nothing-to-cancel"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask-for-a-refund"
+          },
+          {
+            "type": "prose",
+            "source": "unused-renders"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred title line naming the tool, nothing else",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large ivory paper-cut card: name input and Classic/Funny",
+            "capability": "browser-birthday-song"
+          },
+          {
+            "type": "prose",
+            "variant": "three plainly numbered steps at reading size",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-free"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the party photograph as an attributed rounded-card figure",
+                    "source": "why-free"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single-column questions that open to answers",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing line whose single link says the tool's own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "browser-birthday-song",
-    "title": "Happy Birthday Song with Name",
-    "jtbd": "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Name or title",
-        "placeholder": "Lillian, Mum, Uncle Ray…",
-        "required": true,
-        "typical": {
+    {
+      "id": "browser-birthday-song",
+      "title": "Happy Birthday Song with Name",
+      "jtbd": "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+      "inputs": [
+        {
+          "id": "name",
           "kind": "text",
-          "profile": "a first name, nickname or title, 1–30 characters, any script"
+          "label": "Name or title",
+          "placeholder": "Lillian, Mum, Uncle Ray…",
+          "required": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a first name, nickname or title, 1–30 characters, any script"
+          }
+        },
+        {
+          "id": "style",
+          "kind": "select",
+          "label": "Style",
+          "required": true,
+          "options": [
+            {
+              "value": "classic",
+              "label": "Classic"
+            },
+            {
+              "value": "funny",
+              "label": "Funny"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Your birthday song",
+        "description": "A playable audio result on the same card, with the lyric line printing the typed name, then Download audio (MP3) and Share song controls; the free result is made entirely on the visitor's own device."
       },
-      {
-        "id": "style",
-        "kind": "select",
-        "label": "Style",
-        "required": true,
-        "options": [
-          {
-            "value": "classic",
-            "label": "Classic"
+      "acceptance": [
+        {
+          "id": "classic-name",
+          "given": {
+            "name": "Mateo",
+            "style": "classic"
           },
-          {
-            "value": "funny",
-            "label": "Funny"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Your birthday song",
-      "description": "A playable audio result on the same card, with the lyric line printing the typed name, then Download audio (MP3) and Share song controls; the free result is made entirely on the visitor's own device."
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Mateo"
+            },
+            {
+              "kind": "contains",
+              "value": "Happy birthday"
+            }
+          ]
+        },
+        {
+          "id": "title-input",
+          "given": {
+            "name": "Uncle Ray",
+            "style": "classic"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Uncle Ray"
+            }
+          ]
+        },
+        {
+          "id": "funny-style",
+          "given": {
+            "name": "Priya",
+            "style": "funny"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Priya"
+            }
+          ]
+        },
+        {
+          "id": "empty-name",
+          "given": {
+            "name": "",
+            "style": "classic"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Type a name"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "play-and-download",
+          "given": {
+            "name": "Ada",
+            "style": "classic"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download audio",
+              "type": "mp3",
+              "minSeconds": 10
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The name and song never leave the visitor's device; synthesis uses Web Audio (MDN) and the browser's own speech engine."
     },
-    "acceptance": [
-      {
-        "id": "classic-name",
-        "given": {
-          "name": "Mateo",
-          "style": "classic"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Mateo"
+    {
+      "id": "ai-vocal-render",
+      "title": "AI Vocal Song",
+      "jtbd": "Render the same song with a studio-grade AI vocal singing the visitor's typed name by sending the name and lyrics text to fal.ai from the site backend with the owner's key, and deliver the finished audio only after payment is verified.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Name or title",
+          "placeholder": "Lillian, Mum, Uncle Ray…",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "AI vocal song",
+        "description": "A studio-grade vocal audio file delivered on the page after payment is verified; one render is $2.99 once, or five renders for $9.99, renders never expire."
+      },
+      "acceptance": [
+        {
+          "id": "unpaid-shows-price",
+          "given": {
+            "name": "Mateo"
           },
-          {
-            "kind": "contains",
-            "value": "Happy birthday"
-          }
-        ]
-      },
-      {
-        "id": "title-input",
-        "given": {
-          "name": "Uncle Ray",
-          "style": "classic"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$2.99"
+            },
+            {
+              "kind": "contains",
+              "value": "Mateo"
+            }
+          ],
+          "expectedState": "error"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Uncle Ray"
-          }
-        ]
-      },
-      {
-        "id": "funny-style",
-        "given": {
-          "name": "Priya",
-          "style": "funny"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Priya"
-          }
-        ]
-      },
-      {
-        "id": "empty-name",
-        "given": {
-          "name": "",
-          "style": "classic"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Type a name"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "play-and-download",
-        "given": {
-          "name": "Ada",
-          "style": "classic"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
+        {
+          "id": "render-delivered",
+          "given": {
+            "name": "Mateo"
           },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "download",
-            "target": "Download audio",
-            "type": "mp3",
-            "minSeconds": 10
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Mateo"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "A paid render sends the visitor's name and lyrics text to the site's server, which calls fal.ai with the owner's key; the free browser lane never uploads anything."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+      "Render the same song with a studio-grade AI vocal singing the visitor's typed name by sending the name and lyrics text to fal.ai from the site backend with the owner's key, and deliver the finished audio only after payment is verified."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The name and song never leave the visitor's device; synthesis uses Web Audio (MDN) and the browser's own speech engine."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "ai-vocal-render",
-    "title": "AI Vocal Song",
-    "jtbd": "Render the same song with a studio-grade AI vocal singing the visitor's typed name by sending the name and lyrics text to fal.ai from the site backend with the owner's key, and deliver the finished audio only after payment is verified.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Name or title",
-        "placeholder": "Lillian, Mum, Uncle Ray…",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "AI vocal song",
-      "description": "A studio-grade vocal audio file delivered on the page after payment is verified; one render is $2.99 once, or five renders for $9.99, renders never expire."
-    },
-    "acceptance": [
-      {
-        "id": "unpaid-shows-price",
-        "given": {
-          "name": "Mateo"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$2.99"
-          },
-          {
-            "kind": "contains",
-            "value": "Mateo"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "render-delivered",
-        "given": {
-          "name": "Mateo"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Mateo"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "A paid render sends the visitor's name and lyrics text to the site's server, which calls fal.ai with the owner's key; the free browser lane never uploads anything."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.","Render the same song with a studio-grade AI vocal singing the visitor's typed name by sending the name and lyrics text to fal.ai from the site backend with the owner's key, and deliver the finished audio only after payment is verified."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "3de3502cbd9f166862a9f0ab251a5dcc7cc35f4ba555944623ab719303265485",
   "assetPlan": [
-  {
-    "path": "/images/party-table-candles.png",
-    "subject": "A real birthday moment: friends around a table with a lit birthday cake mid-song",
-    "purpose": "",
-    "alt": "Friends around a table singing as a birthday cake with lit candles sits between them",
-    "source": "https://images.pexels.com/photos/9543834/pexels-photo-9543834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-blowing-birthday-candles-9543834/",
-    "license": "pexels-license",
-    "attribution": "Mikhail Nilov via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "why-free",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as an attributed figure in a rounded ivory card beside the why-free prose, cut to a soft paper-cut corner radius, with its credit line in the small print st",
-    "shape": "a rounded rectangle with one large cut corner, like a snipped card corner",
-    "caption": "The song lands seconds before the candles are lit."
-  },
-  {
-    "path": "/images/entities/pricing-price-row.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-price-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-voice-row.svg",
-    "subject": "Voice",
-    "purpose": "",
-    "alt": "Voice",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-voice-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-count-row.svg",
-    "subject": "Songs",
-    "purpose": "",
-    "alt": "Songs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-count-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-expiry-row.svg",
-    "subject": "Renders expire",
-    "purpose": "",
-    "alt": "Renders expire",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-expiry-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-where-row.svg",
-    "subject": "Where it runs",
-    "purpose": "",
-    "alt": "Where it runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-where-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-signin-row.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-signin-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/party-table-candles.png",
+      "subject": "A real birthday moment: friends around a table with a lit birthday cake mid-song",
+      "purpose": "",
+      "alt": "Friends around a table singing as a birthday cake with lit candles sits between them",
+      "source": "https://images.pexels.com/photos/9543834/pexels-photo-9543834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-blowing-birthday-candles-9543834/",
+      "license": "pexels-license",
+      "attribution": "Mikhail Nilov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "why-free",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as an attributed figure in a rounded ivory card beside the why-free prose, cut to a soft paper-cut corner radius, with its credit line in the small print st",
+      "shape": "a rounded rectangle with one large cut corner, like a snipped card corner",
+      "caption": "The song lands seconds before the candles are lit."
+    },
+    {
+      "path": "/images/entities/pricing-price-row.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-price-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-voice-row.svg",
+      "subject": "Voice",
+      "purpose": "",
+      "alt": "Voice",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-voice-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-count-row.svg",
+      "subject": "Songs",
+      "purpose": "",
+      "alt": "Songs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-count-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-expiry-row.svg",
+      "subject": "Renders expire",
+      "purpose": "",
+      "alt": "Renders expire",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-expiry-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-where-row.svg",
+      "subject": "Where it runs",
+      "purpose": "",
+      "alt": "Where it runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-where-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-signin-row.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-signin-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#5A1038;--surface:#FDF3E7;--surface-alt:#F6E3CC;--text:#33121F;--text-on-dark:#FBEFF2;--accent:#F2B33D;--accent-deep:#E09A18;--on-accent:#33121F;--secondary:#FF85B3;--line:#E7CFAF;--radius:18px;--radius-small:12px;} html{background:var(--background);color:var(--text-on-dark);font-family:'Karla',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15;} button,.ss-primary{font-family:inherit;} .ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-small);min-height:56px;font-weight:700;font-size:19px;padding:0 32px;} .ss-primary:hover{background:var(--accent-deep);} .ss-primary:active{transform:scale(0.98);} .ss-primary[aria-disabled='true']{opacity:.45;} .ss-primary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;} .ss-field input,.ss-field select,.ss-field textarea{border:2px solid var(--line);border-radius:var(--radius-small);background:var(--surface);color:var(--text);min-height:48px;font:inherit;padding:0 14px;} .ss-field input:focus-visible,.ss-field select:focus-visible,.ss-field textarea:focus-visible{border-color:var(--accent);outline:none;} .ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:28px;} a.quiet{color:var(--accent);font-weight:700;text-decoration:underline;padding:10px 2px;} a.quiet:hover{color:var(--accent-deep);} @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "browser-birthday-song",
-    "ai-vocal-render"
+    "executableCapabilityIds": [
+      "browser-birthday-song",
+      "ai-vocal-render"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap"],
   "ogImage": "/images/party-table-candles.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Song maker",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Funny Generator",
-        "href": "/funny-birthday-song-generator/"
-      },
-      {
-        "label": "Funny Songs",
-        "href": "/funny-birthday-song/"
-      },
-      {
-        "label": "Lyrics",
-        "href": "/happy-birthday-song-lyrics-with-name/"
-      }
-    ]
+    {
+      "title": "Song maker",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Funny Generator",
+          "href": "/funny-birthday-song-generator/"
+        },
+        {
+          "label": "Funny Songs",
+          "href": "/funny-birthday-song/"
+        },
+        {
+          "label": "Lyrics",
+          "href": "/happy-birthday-song-lyrics-with-name/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named on it. The free song is made on your own device; nothing you type is uploaded. AI vocal songs are $2.99 per song or $9.99 for five, one-time, and are not a subscription.",
+  "analyticsTags": {
+    "ga4": "G-P74FFHC4LL",
+    "clarity": "zu8kfgst0k",
+    "cloudflare": "5d2d39a70bf1420790b0559a26186e73",
+    "gtm": "GTM-WNW4KHDZ",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "songwithnames.com"
+    }
   },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
-  "footerNote": "An independent site run by its owner, not affiliated with any app, service or brand named on it. The free song is made on your own device; nothing you type is uploaded. AI vocal songs are $2.99 per song or $9.99 for five, one-time, and are not a subscription."
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }

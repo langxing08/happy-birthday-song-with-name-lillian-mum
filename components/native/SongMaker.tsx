@@ -654,19 +654,18 @@ export default function SongMaker({
       : song
         ? "success"
         : "idle";
+  // Terminal states only: the moment a song exists the output reports
+  // "result" (and keeps "error" while the input is unusable). The playing /
+  // paused phases stay visible on the zone's data-playing attribute (and the
+  // lyric sheet's), never on data-state — the state attribute answers "did
+  // the action reach a result", not the transport position.
   const outputState = phase === "working"
     ? "working"
     : error === "render" || nameMissing
       ? "error"
-      : phase === "playing"
-        ? "playing"
-        : phase === "paused"
-          ? "paused"
-          : phase === "ended"
-            ? "result"
-            : song
-              ? "result"
-              : "idle";
+      : song
+        ? "result"
+        : "idle";
   const buttonLabel = nameMissing
     ? t.playNotReady
     : phase === "playing"
@@ -803,7 +802,7 @@ export default function SongMaker({
         </div>
         </div>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
-        <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState}>
+        <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState} data-playing={phase === "playing" ? "" : undefined}>
           <div className="ss-candles" aria-hidden="true">
             {[0, 1, 2, 3, 4].map((candle) => (
               <span className="ss-candle" key={candle} data-lit={candlesLit > candle ? "" : undefined}>

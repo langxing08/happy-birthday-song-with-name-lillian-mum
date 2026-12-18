@@ -27,7 +27,7 @@ const CASES = [
 ];
 
 const PLAYING = () =>
-  document.querySelector("[data-tool-output]")?.getAttribute("data-state") === "playing";
+  document.querySelector("[data-tool-output]")?.hasAttribute("data-playing");
 
 function sylCount(raw) {
   const lower = raw.toLowerCase().replace(/[^a-z\s'-]/g, " ");

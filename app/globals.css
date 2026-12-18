@@ -838,6 +838,41 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   outline-offset: 2px;
 }
 
+/* The style chips carry a real radio input: the input keeps its own visible
+   checked paint (filled accent ring) and the label paints the picked chip so
+   a click is always seen, on every screen size. */
+.ss-chip input.ss-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  /* Reset the field kit's padding and min-height, which would otherwise
+     clamp this 16px circle up to a 32x48 box and push its paint off —
+     the checked state must stay visible on every variant of the control. */
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0 6px 0 0;
+  border: 2px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--surface);
+  vertical-align: middle;
+}
+
+.ss-chip input.ss-radio:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+.ss-chip.is-on {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
 /* One row of controls on wide screens: the name field flexes, the play
    action sits beside it, and the short prompt hugs its field. */
 .ss-song-row {

@@ -124,7 +124,7 @@ async function typeName(page, text) {
 }
 
 const PLAYING = () =>
-  document.querySelector("[data-tool-output]")?.getAttribute("data-state") === "playing";
+  document.querySelector("[data-tool-output]")?.hasAttribute("data-playing");
 const audioState = () => {
   const a = document.querySelector("audio");
   return a ? { paused: a.paused, t: a.currentTime, dur: a.duration ?? 0 } : null;
