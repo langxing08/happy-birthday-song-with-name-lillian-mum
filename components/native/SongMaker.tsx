@@ -352,6 +352,10 @@ export default function SongMaker({
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
   const [mp3Phase, setMp3Phase] = useState<"idle" | "working" | "error">("idle");
+  // True while the sample ("Listen to an example") itself is the thing
+  // playing, so the example button can honestly offer Pause and nothing
+  // else flips its label (P50).
+  const [exampleLive, setExampleLive] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -490,6 +494,7 @@ export default function SongMaker({
     }
     setError(null);
     if (!song || stale) {
+      setExampleLive(false);
       void rebuildAndPlay();
       return;
     }
@@ -510,6 +515,7 @@ export default function SongMaker({
       /* nothing speaking */
     }
     if (phase !== "paused") audio.currentTime = 0;
+    setExampleLive(false);
     void audio.play();
   };
 
@@ -556,12 +562,24 @@ export default function SongMaker({
    * no second press needed, sound within seconds of page open. Stays
    * present, enabled and clickable after a run (P53). */
   const onExample = () => {
+    const audio = audioRef.current;
+    if (phase === "playing" && exampleLive) {
+      // Finding: the example button reads as Pause while the sample plays,
+      // so a press must pause it (P50); a press when it is not playing
+      // restarts the sample (P53).
+      audio?.pause();
+      try {
+        window.speechSynthesis?.pause();
+      } catch {
+        /* nothing speaking */
+      }
+      return;
+    }
     try {
       window.speechSynthesis?.cancel();
     } catch {
       /* nothing speaking */
     }
-    const audio = audioRef.current;
     if (audio) {
       audio.pause();
       audio.currentTime = 0;
@@ -570,12 +588,14 @@ export default function SongMaker({
     setName(EXAMPLE_NAME);
     setError(null);
     if (style !== "classic") setStyle("classic");
+    setExampleLive(true);
     void rebuildAndPlay(EXAMPLE_NAME, "classic");
   };
 
   /** A sample-name chip: one press sets the name and sings it in the style
    * the visitor sees. */
   const onExampleName = (who: string) => {
+    setExampleLive(false);
     try {
       window.speechSynthesis?.cancel();
     } catch {
@@ -716,6 +736,14 @@ export default function SongMaker({
       optionsLabel={t.moreOptions}
       options={
         <>
+          <span className="ss-chips" role="group" aria-label={t.tryExample}>
+            <span className="ss-chips-label">{t.tryExample}</span>
+            {EXAMPLE_NAMES.map((who) => (
+              <button type="button" className="ss-chip" key={who} onClick={() => onExampleName(who)}>
+                {who}
+              </button>
+            ))}
+          </span>
           <Fields>
             <Field label={t.fieldLanguage} htmlFor="song-language">
               <span className="ss-select-wrap">
@@ -740,17 +768,9 @@ export default function SongMaker({
         data-state={rootState}
       >
         <div className="ss-example-row">
-          <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
-            {t.listenExample}
+          <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample} aria-pressed={phase === "playing" && exampleLive ? true : undefined}>
+            {phase === "playing" && exampleLive ? t.pauseExample : t.listenExample}
           </button>
-          <span className="ss-chips" role="group" aria-label={t.tryExample}>
-            <span className="ss-chips-label">{t.tryExample}</span>
-            {EXAMPLE_NAMES.map((who) => (
-              <button type="button" className="ss-chip" key={who} onClick={() => onExampleName(who)}>
-                {who}
-              </button>
-            ))}
-          </span>
         </div>
         <div className="ss-song-row">
         <Fields>

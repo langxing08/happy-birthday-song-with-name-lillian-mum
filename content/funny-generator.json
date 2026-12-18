@@ -2,7 +2,7 @@
   "title": "Funny Birthday Song Generator – Free, Any Name",
   "description": "A funny birthday song generator that sings any name. Free, no sign-up, made in your browser in seconds. Play it, download it, send it before the cake.",
   "h1": "Funny birthday song generator",
-  "heroText": "This page opens the same tool with the funny style already picked. Type the name, press the button, and get a silly birthday song that teases without being mean — free, on your own device, in seconds. [Prefer the classic tune?](/)",
+  "heroText": "The funny preset is the same tool as the home page with the funny style already picked: open it, type the name, press the button, and get a silly birthday song that teases without being mean — free, on your own device, in seconds. [Prefer the classic tune?](/)",
   "ctas": [
     {
       "label": "Make the Funny Song",
@@ -62,7 +62,7 @@
     },
     {
       "question": "Can I switch to the classic style from here?",
-      "answer": "Yes. The [home page tool](/) has both styles, and the funny preset here is simply the funny one already chosen for you."
+      "answer": "Yes. The [home page tool](/) has both styles, and the funny preset is simply the funny one already chosen for you."
     },
     {
       "question": "What if the joke goes too far?",

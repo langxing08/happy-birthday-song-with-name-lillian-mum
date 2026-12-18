@@ -251,7 +251,7 @@ export default function StudioLane({
       data-tool-blocker={errorCode === "fal_not_connected" ? "fal_not_connected" : undefined}
     >
       <div className="capability-actions">
-        <PrimaryAction className="primary" data-jtbd-action="" onClick={() => void start()} aria-busy={phase === "scheduling" || phase === "singing" || phase === "mixing" ? true : undefined}>
+        <PrimaryAction className="primary" onClick={() => void start()} aria-busy={phase === "scheduling" || phase === "singing" || phase === "mixing" ? true : undefined}>
           {t.studioAction}
         </PrimaryAction>
         {left !== null && left > 0 ? (

@@ -9,7 +9,6 @@ import { Faq, HeroTool, inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import SongMaker from "./SongMaker";
 
 export default function FunnyBirthdaySongGeneratorPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -71,7 +70,13 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
       <main id="main">
         <article>
           <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
-            <SongMaker uiStrings={t} initialName="Mateo" initialStyle="funny" />
+            {/* The tool lives on the home page (/#song-maker); this guide
+                teaches the task and hands the reader there with one CTA. */}
+            <div className="ss-closing-action">
+              <a className="ss-primary" href="/#song-maker">
+                {ctas.find((cta) => cta.primary)?.label}
+              </a>
+            </div>
           </HeroTool>
           {updated ? (
             <p className="ss-doc-updated ss-home-updated">
@@ -84,14 +89,14 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
               <Faq items={faq} />
             </Section>
           ) : null}
-          {/* The comp's closing actions: one path back to this page's tool. */}
+          {/* The comp's closing actions: one path to the tool's own page. */}
           <Section id="actions" className="ss-closing" band>
             <div className="ss-closing-action">
               {ctas.map((cta) => (
                 <a
                   key={cta.href}
                   className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-                  href={cta.href === "/funny-birthday-song-generator/" ? "#song-maker" : cta.href}
+                  href={cta.href === "/funny-birthday-song-generator/" ? "/#song-maker" : cta.href}
                 >
                   {cta.label}
                 </a>

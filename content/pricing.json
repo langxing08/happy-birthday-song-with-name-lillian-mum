@@ -50,8 +50,7 @@
               "$9.99 once"
             ],
             "status": "working",
-            "recordKey": "pricing-price-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-price-row"
           },
           {
             "cells": [
@@ -61,8 +60,7 @@
               "Studio-grade AI vocal"
             ],
             "status": "working",
-            "recordKey": "pricing-voice-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-voice-row"
           },
           {
             "cells": [
@@ -72,8 +70,7 @@
               "5 renders"
             ],
             "status": "working",
-            "recordKey": "pricing-count-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-count-row"
           },
           {
             "cells": [
@@ -83,8 +80,7 @@
               "Never expire"
             ],
             "status": "working",
-            "recordKey": "pricing-expiry-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-expiry-row"
           },
           {
             "cells": [
@@ -94,8 +90,7 @@
               "On our server after checkout"
             ],
             "status": "working",
-            "recordKey": "pricing-where-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-where-row"
           },
           {
             "cells": [
@@ -105,11 +100,9 @@
               "Comes with buying"
             ],
             "status": "working",
-            "recordKey": "pricing-signin-row",
-            "observedAt": "2026-12-18"
+            "recordKey": "pricing-signin-row"
           }
-        ],
-        "lastCheckedAt": "2026-12-18"
+        ]
       }
     },
     {

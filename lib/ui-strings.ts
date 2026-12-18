@@ -33,6 +33,7 @@ const primary = {
   working: "Building your song…",
   vocalWorking: "Generating your song…",
   listenExample: "▶ Listen to an example",
+  pauseExample: "⏸ Pause the example",
   tryExample: "Try an example:",
   promptLine: "Type a name, press play.",
   synthLabel: "Synth preview — synthesized music with a synth-sung name, not sung vocals. The studio vocal sings it for real.",
