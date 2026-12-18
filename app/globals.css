@@ -20,6 +20,11 @@
   --ground-muted: color-mix(in srgb, var(--text-on-dark) 72%, var(--background));
   --secondary: var(--gold);
   --control-line: var(--line);
+  /* Field edges are read against the warm well fill (#FDF3E7), not the page
+     ground, and a control's edge must hold 3:1 there (WCAG 1.4.11): a deep
+     gold-brown of the same family, darkened one step more on hover. */
+  --field-line: #9C7132;
+  --field-line-deep: #8A6428;
   --flame: var(--gold);
   --flame-core: #FFE29A;
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
@@ -245,7 +250,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   width: 100%;
   min-height: 44px;
   padding: 10px 14px;
-  border: 1px solid var(--control-line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-small);
   background: var(--surface);
   color: var(--text);
@@ -255,7 +260,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-field-input:hover,
 .ss-field-select:hover {
-  border-color: var(--accent);
+  border-color: var(--field-line-deep);
   background: var(--surface-alt);
 }
 .ss-field-select { cursor: pointer; }
@@ -275,8 +280,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   width: 10px;
   height: 10px;
   margin-top: -7px;
-  border-right: 2.5px solid var(--control-line);
-  border-bottom: 2.5px solid var(--control-line);
+  border-right: 2.5px solid var(--field-line);
+  border-bottom: 2.5px solid var(--field-line);
   transform: rotate(45deg);
   pointer-events: none;
 }
