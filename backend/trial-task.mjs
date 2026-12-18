@@ -26,7 +26,7 @@ export async function recordTrialTask(db, task) {
     outcome: task.outcome,
     cost_micros: valid(task.costMicros) ? task.costMicros : null,
     allowance: valid(task.allowance) ? task.allowance : null,
-    hit: typeof task.hit === "boolean" ? Number(task.hit) : null,
+    hit: task.hit === true || task.hit === 1 ? 1 : task.hit === false || task.hit === 0 ? 0 : null,
     covered_from: typeof task.coveredFrom === "string" && Date.parse(task.coveredFrom) <= time ? new Date(task.coveredFrom).toISOString() : null
   };
   await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,'trial_task','/',?,?,'') ON CONFLICT(id) DO NOTHING")

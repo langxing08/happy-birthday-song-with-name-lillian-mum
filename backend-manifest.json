@@ -17,6 +17,28 @@
       "name": "FAL_MODEL",
       "optional": true,
       "description": "The singing model id on the owner's fal.ai account (the queue model path), optional - when unset the free lane uses its public default, assembled at runtime and never written in code, wrangler config, git, logs or responses. The value is injected via Workers env/Secret only."
+    },
+    {
+      "name": "FAL_MODEL_PRO",
+      "optional": true,
+      "description": "The paid finished-song model id on the owner's fal.ai account (the queue model path), optional - when unset the paid lane falls back to FAL_MODEL, then to the free lane's public default. The value is injected via Workers env/Secret only and never written in code, wrangler config, git, logs or responses."
+    }
+  ],
+  "services": [
+    {
+      "id": "fal.ai",
+      "kind": "external_generation_provider",
+      "declared": true,
+      "role": "Paid sung-vocal birthday-song renders. The free lane never calls it (browser-side Web Audio synth). The paid lane (POST /api/render/song) submits ONE job per render to the owner's fal.ai queue with FAL_KEY (server-only), polls the queue for the finished MP3, stores it in the site's own R2 bucket and charges the buyer's credit once at delivery.",
+      "endpoints": [
+        "{FAL_BASE_URL}/{model} (queue submit)",
+        "{FAL_BASE_URL} status/response URLs returned per ticket"
+      ],
+      "env": ["FAL_KEY", "FAL_BASE_URL", "FAL_MODEL", "FAL_MODEL_PRO"],
+      "server_only": true,
+      "pricing_decision": "Owner's approved model plan: free preview ACE-Step (its env-configured queue model id), paid finished songs MiniMax Music 2.0 (fal-ai/minimax-music-2.0), upgradeable to MiniMax Music 2.6 (fal-ai/minimax-music-2.6) via FAL_MODEL_PRO. Model ids are configured by env, never hard-coded.",
+      "data_sent": "song name and fixed lyric sheet text (per the owner's fal.ai account terms); no other personal data",
+      "cost_source": "fal.ai account billing; the site records no cost estimate and leaves measured cost null"
     }
   ],
   "routes": [

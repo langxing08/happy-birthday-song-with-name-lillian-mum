@@ -19,7 +19,10 @@
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const SID_RE = /^[0-9a-f]{16}$/;
-const STORE_SIDE_ONLY = new Set(["checkout_started", "purchase", "refund", "checkout_completed"]);
+// trial_task joins the store-side-only names: it is written by the Worker's
+// own render settlement (backend/trial-task.mjs) with server-verified facts,
+// never accepted from a browser.
+const STORE_SIDE_ONLY = new Set(["checkout_started", "purchase", "refund", "checkout_completed", "trial_task"]);
 const PATH_MAX_CHARS = 300;
 const PROPS_MAX_CHARS = 1200;
 const QA_RATE_PER_MINUTE = 120;

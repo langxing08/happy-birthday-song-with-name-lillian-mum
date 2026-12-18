@@ -17,6 +17,44 @@
 
 import { TIERS, entitlement, consumeMeteredUnit, meteredUnitsRemaining } from "./pay.mjs";
 import { isBrowserNavigation } from "./auth.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
+
+// Server-only trial_task settlement (backend/trial-task.mjs): one row per
+// logical job, written at the job's terminal points from verified server
+// evidence only — never from lane, page claims, price or plan, and never from
+// a browser (events.mjs rejects the name). QA probes (x-shipsite-qa-visit)
+// are excluded. Unknown facts (the actual fal.ai cost; the start of continuous
+// complete measurement) stay null — never a price estimate. Measurement never
+// breaks a render.
+const isProbeRequest = (request) =>
+  Boolean(String(request?.headers?.get("x-shipsite-qa-visit") ?? "").trim());
+
+async function settleTrialTask(env, renderId, ent, outcome, probe) {
+  try {
+    await recordTrialTask(env.DB, {
+      projectId: String(env?.SHIPSITE_PROJECT_ID || ""),
+      jobId: renderId,
+      completedAt: new Date().toISOString(),
+      outcome,
+      // access comes from the entitlement actually resolved and reserved for
+      // this job (any non-free tier, packs included); free tier callers are
+      // turned away before a job exists.
+      access: ent?.tier && ent.tier !== "free" ? "paid" : "free",
+      costMicros: null,
+      allowance: null,
+      hit: 0,
+      coveredFrom: null,
+      production: String(env?.SHIPSITE_ENVIRONMENT || "") === "production",
+      realVisitor: Boolean(ent?.key) && !probe,
+      probe: Boolean(probe),
+      test: false,
+      sample: false,
+      analyticsAllowed: true,
+    });
+  } catch {
+    /* measurement must never break the render path */
+  }
+}
 
 // The free lane's default model id is public (fal.ai's own model path), but
 // the owner's FAL_MODEL secret happens to be bound to that same public id —
@@ -196,6 +234,7 @@ export async function renderSongPost(request, env) {
       )
         .bind(renderId, ent.key, name, style, falRequestId)
         .run();
+      await settleTrialTask(env, renderId, ent, "error", isProbeRequest(request));
       return json({ error: "render_failed" }, 502);
     }
     await env.DB.prepare(
@@ -204,6 +243,7 @@ export async function renderSongPost(request, env) {
       .bind(renderId, ent.key, name, style, falRequestId, statusUrl, responseUrl)
       .run();
   } catch {
+    await settleTrialTask(env, renderId, ent, "error", isProbeRequest(request));
     return json({ error: "render_failed" }, 502);
   }
   return json({ render_id: renderId, status: "queued", name, style }, 200, allowanceHeaders(ent, remaining));
@@ -211,7 +251,7 @@ export async function renderSongPost(request, env) {
 
 /** Pull one fal job to completion: fetch audio bytes and settle the row
  * exactly once (credit charged at delivery, guarded by credit_charged). */
-async function settleRender(env, row, ent) {
+async function settleRender(env, row, ent, probe = false) {
   const statusUrl = row.fal_status_url || row.fal_response_url;
   if (!statusUrl) return row;
   const deadline = Date.now() + INLINE_POLL_MS;
@@ -232,12 +272,14 @@ async function settleRender(env, row, ent) {
       const out = await env.DB.prepare("UPDATE renders SET status = 'failed' WHERE render_id = ? AND status != 'delivered'")
         .bind(row.render_id)
         .run();
+      if (out.success) await settleTrialTask(env, row.render_id, ent, "error", probe);
       return { ...row, status: out.success ? "failed" : row.status };
     }
     if (tick?.done && tick.payload) {
       const remote = tick.payload.audio_url?.url || tick.payload.audio_url || tick.payload.video_url?.url || tick.payload.video_url;
       if (!remote) {
         await env.DB.prepare("UPDATE renders SET status = 'failed' WHERE render_id = ? AND status != 'delivered'").bind(row.render_id).run();
+        await settleTrialTask(env, row.render_id, ent, "error", probe);
         return { ...row, status: "failed" };
       }
       // Fetch the finished MP3 once and put it in the site's own R2 bucket
@@ -275,6 +317,7 @@ async function settleRender(env, row, ent) {
         // Nothing stored: an honest failure, and the credit is never charged
         // (the charge rides the delivered UPDATE below).
         await env.DB.prepare("UPDATE renders SET status = 'failed' WHERE render_id = ? AND status != 'delivered'").bind(row.render_id).run();
+        await settleTrialTask(env, row.render_id, ent, "error", probe);
         return { ...row, status: "failed" };
       }
       // Deliver, then charge once: the guarded decrement runs only while
@@ -285,6 +328,7 @@ async function settleRender(env, row, ent) {
         .bind(audioB64, `/api/render/song/${row.render_id}/audio`, row.render_id)
         .run();
       await chargeOnDelivery(env, ent, row.render_id);
+      await settleTrialTask(env, row.render_id, ent, "ok", probe);
       const fresh = await env.DB.prepare("SELECT * FROM renders WHERE render_id = ?").bind(row.render_id).first();
       return fresh || { ...row, status: "delivered" };
     }
@@ -307,7 +351,7 @@ export async function renderSongGet(request, env, renderId) {
   if (!row) return json({ error: "render_not_found" }, 404);
   if (row.account_id !== ent.key) return json({ error: "not_yours" }, 403);
   if (row.status !== "delivered" && row.status !== "failed" && falReady(env)) {
-    const settled = await settleRender(env, row, ent);
+    const settled = await settleRender(env, row, ent, isProbeRequest(request));
     return renderPayload(settled, ent);
   }
   return renderPayload(row, ent);
