@@ -324,6 +324,30 @@
       ]
     },
     {
+      "method": "GET",
+      "path": "/api/vocal/status",
+      "implementation": "handler",
+      "description": "Readiness probe for the sung-vocal lane: { configured, model, base_url_configured } — configured true when the owner's fal.ai key is bound (FAL_KEY read from the Worker env only, never in code, config, git, logs or responses), model the env-configured queue model id (FAL_MODEL, falling back to the free lane's public default), base_url_configured whether the queue base URL is bound. Errors: 405 method_not_allowed for non-GET.",
+      "samples": [
+        {
+          "name": "status without secrets bound (model falls back to the free lane's public default)",
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "configured": false,
+            "model": "the free lane's public default, assembled at runtime (see the FAL_MODEL secret description above; never pinned in code, config, git or responses)",
+            "base_url_configured": false
+          }
+        }
+      ],
+      "responseKeys": [
+        "configured",
+        "model",
+        "base_url_configured"
+      ]
+    },
+    {
       "method": "POST",
       "path": "/api/_site/contact",
       "implementation": "handler",

@@ -24,6 +24,7 @@ import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus } from "./backend/pay.mjs";
 import { renderSongPost, renderSongGet, renderAudio } from "./backend/render.mjs";
+import { vocalStatus } from "./backend/vocal.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -194,6 +195,7 @@ export default {
     if (pathname === "/api/pay/portal") return payPortal(request, env);
     if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
+    if (pathname === "/api/vocal/status") return vocalStatus(request, env);
     if (pathname === "/api/render/song" && request.method === "POST") return renderSongPost(request, env);
     const renderMatch = /^\/api\/render\/song\/([^/]+)(\/audio)?$/.exec(pathname);
     if (renderMatch) {
