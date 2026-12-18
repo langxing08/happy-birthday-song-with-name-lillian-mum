@@ -35,9 +35,7 @@ const primary = {
   listenExample: "▶ Listen to an example",
   tryExample: "Try an example:",
   promptLine: "Type a name, press play.",
-  synthLabel: "Synthesized audio preview — not a human-sung vocal",
-  offerLine: "Like it? Download the full MP3 — $3.99",
-  offerBuy: "Buy the MP3 — $3.99",
+  synthLabel: "Synth preview — synthesized music with a synth-sung name, not sung vocals. The studio vocal sings it for real.",
   resultTitle: "Your birthday song",
   resultEmpty: "Press play and the song builds right here, with the name sung in it.",
   lyricLead: "Happy birthday dear",
@@ -56,27 +54,9 @@ const primary = {
   songRegion: "Birthday song player",
   // Example control (the sample a visitor can load and play)
   exampleButton: "Try an example: Mateo",
-  // The settings most visitors leave alone (style, singing language) fold behind this label.
+  // The settings most visitors leave alone (singing language) fold behind this label.
   moreOptions: "More options",
-  // Pricing columns: each column lists the sizes it sells as visible rows
-  // (data-shipsite-plan-option). The "coming soon" fact is said once, in the
-  // entry lead where the visitor decides; each column's action area instead
-  // carries new information about the size it sells — how far an allowance
-  // goes — instead of repeating the sentence.
-  planComingSoon: "Coming soon — nothing to buy today.",
-  planColSubLead: "One plan, two sizes — pick monthly or yearly.",
-  planColPackLead: "One pack, one size — pay once, nothing to renew.",
-  planColSubNote: "500 a month is room for about 16 songs a day — a whole classroom of birthdays several times over.",
-  planColPackNote: "At one song a week, a pack still has plays left in its third year — its size and price are on this card.",
-  planRowPro: "Pro monthly",
-  planRowProSize: "500 cloud generations a month",
-  planRowProPrice: "$7 a month · 1.4¢ a generation",
-  planRowYearly: "Pro yearly",
-  planRowYearlySize: "The same monthly allowance as Pro monthly",
-  planRowYearlyPrice: "$70 a year (about $5.83 a month) · 1.17¢ a generation",
-  planRowPack: "Credit pack — one-time",
-  planRowPackSize: "120 cloud generations, never expire",
-  planRowPackPrice: "$3.99 once · 3.3¢ a generation",
+  // Example licence line
   exampleCredit: "Example name from our own test list — the song is built fresh in your browser; nothing pre-recorded ships with the page, so the example is free for any use.",
   // Contact form
   contactFormTitle: "Send a message",
@@ -111,41 +91,91 @@ const primary = {
   voiceLineDe: "Zum Geburtstag viel Glück, {name}. Zum Geburtstag viel Glück.",
   voiceLineHi: "जन्मदिन मुबारक हो, {name}। जन्मदिन मुबारक हो।",
   voiceLineZh: "祝你生日快乐，{name}。祝你生日快乐。",
-  // MP3 download (the free tier's format, per the pricing contract)
-  downloadMp3: "Download MP3",
+  // MP3 download — the format every visitor takes away
+  downloadMp3: "Download audio",
   mp3Working: "Encoding MP3…",
   mp3Error: "Could not encode the MP3 — the WAV download still works.",
-  // AI lyrics — the paid lane: cloud-written verses for the sheet (the
-  // contract's metered entitlement), while the song itself stays free
-  aiButton: "Write lyrics with AI",
-  aiWorking: "Writing your lyrics…",
-  aiLeft: "{n} AI lyrics left",
-  aiNotConnected: "AI lyrics aren't connected yet — your in-browser song still works.",
-  aiError: "The AI lyrics didn't come back — your in-browser lyrics are still here.",
-  aiDone: "New verses written — press play and sing along.",
+  // Studio vocal — the ai-vocal-render lane: a paid, sung render of the
+  // shared name, one song per credit. Price is on the button (shown before
+  // any press); errors name their cause next to the control that met them.
+  studioAction: "Studio vocal · $2.99",
+  studioIdle: "A studio vocal sings your name into the song — one song is $2.99, five for $9.99.",
+  studioLeftOne: "1 studio render is ready on this browser — press to sing it.",
+  studioLeftMany: "{n} studio renders are ready on this browser.",
+  studioStage1: "Scheduling the studio session…",
+  studioStage2: "Singing the name…",
+  studioStage3: "Mixing your MP3…",
+  studioNoName: "Type a name first — the studio sings the name you give it.",
+  studioLimitLine: "Studio vocals are sung to order: one song with {name} in the lyrics is $2.99.",
+  studioLimitTitle: "Hear it sung for real",
+  studioBuyButton: "Get the studio vocal — $2.99",
+  studioBuyTerms: "One-time $2.99. Your render never expires.",
+  studioNotConnected: "Studio singing isn't connected yet — your free browser song still works.",
+  studioFailed: "The studio didn't answer — nothing was charged. Try again in a moment.",
+  studioRateLimited: "Too many studio renders right now — try again in a minute.",
+  studioResultCaption: "Sung with the name woven into the words — press play, then download.",
   // Offer — the result paywall moment, the pricing contract's entry offer
-  offerTitle: "Make every verse about them",
-  offerBullet1: "120 cloud generations that never expire",
-  offerBullet2: "Pay once, nothing to renew",
-  offerButton: "Get Credit pack — $3.99 once",
-  offerTerms: "One-time payment. Credits never expire.",
+  offerTitle: "Want it sung?",
+  offerBullet1: "A studio vocal sings the name into the words",
+  offerBullet2: "Studio-grade MP3, downloaded and kept",
+  offerBullet3: "Renders never expire — use it any birthday",
+  offerButton: "Get the studio vocal — $2.99",
+  offerTerms: "One-time $2.99. No account, nothing to renew.",
   offerNotNow: "Not now",
-  offerWorkaround: "The free song on this page is yours to keep either way.",
-  // Quota limit — a buyer who has spent their pack's 120 credits
-  quotaTitle: "You've spent the 120 AI lyrics in your pack",
-  quotaButton: "Add 120 AI lyrics — $3.99 once",
-  quotaFreeLabel: "Credits left",
-  quotaPaidLabel: "With a new pack",
-  quotaWorkaround: "The in-browser lyrics still work any time — your song is unchanged.",
-  // Pricing page cards — the four plans, prices straight from the contract
+  offerWorkaround: "Your free browser song stays yours either way.",
+  studioPackCompare: "Five studio songs for $9.99 (save $5) — the pack is on the same checkout page.",
+  // Checkout not connected — said once, where the visitor decides
+  planComingSoon: "Checkout isn't connected yet — nothing is for sale today.",
+  // Pricing columns: each column lists the sizes it sells as visible rows
+  // (data-shipsite-plan-option). The entry lead says the once-only fact;
+  // each column's action area carries new information about the size it
+  // sells — how far the renders go — instead of repeating the price.
+  planColSubLead: "One song or a five-song pack — pay once, nothing to renew.",
+  planColPackLead: "The pack: five studio songs, pay once.",
+  planColSubNote: "One render sings the whole song — the name woven into the lyrics, an MP3 to keep.",
+  planColPackNote: "Five renders cover a family's worth of birthdays — they never expire.",
+  planRowPro: "Studio vocal — one song",
+  planRowProSize: "1 studio render, never expires",
+  planRowProPrice: "$2.99 once · $2.99 a song",
+  planRowYearly: "Vocal pack — five songs",
+  planRowYearlySize: "5 studio renders, never expire",
+  planRowYearlyPrice: "$9.99 once · $2 a song",
+  planRowPack: "Vocal pack — five songs",
+  planRowPackSize: "5 studio renders, never expire",
+  planRowPackPrice: "$9.99 once · $2 a song",
+  // Pricing page cards — the plans, prices straight from the contract
   planFreeAction: "Make a free song",
   planFreeTerms: "No account, no card, nothing to cancel.",
-  planProAction: "Get Pro — $7 a month",
-  planProTerms: "500 AI lyric generations a month. Cancel anytime.",
-  planYearlyAction: "Get Pro yearly — $70 a year",
-  planYearlyTerms: "Billed once a year. Cancel anytime.",
-  planPackAction: "Get Credit pack — $3.99 once",
-  planPackTerms: "One-time payment. Credits never expire.",
+  planProAction: "Get the studio vocal — $2.99",
+  planProTerms: "One song sung with your name. Pay once, never expires.",
+  planYearlyAction: "Get the vocal pack — $9.99",
+  planYearlyTerms: "Five studio songs. Pay once, never expires.",
+  planPackAction: "Get the vocal pack — $9.99",
+  planPackTerms: "Five studio songs. Pay once, never expires.",
+  // Pricing page #purchases — the buyer's own record (one-time buys, no
+  // subscription: manage = sign in / see orders / restore cross-device)
+  purchasesTitle: "Your purchases",
+  purchasesLead: "Every plan is a one-time buy — no subscription, nothing recurring. Purchases made on this account or device appear here, with the renders each one has left.",
+  purchasesManage: "Manage your purchase",
+  purchasesManageNote: "Bought on another device, or cleared your browser? Manage signs you in and brings your orders back to this list.",
+  purchasesChecking: "Checking your purchases…",
+  purchasesSignInLead: "To see purchases from another device:",
+  purchasesSignInLink: "Sign in with Google",
+  purchasesSignInFirst: "Sign in first — restore matches orders to your verified Google identity.",
+  purchasesEmpty: "No purchases on this account yet. Anything you buy shows up in this list.",
+  purchasesRestore: "Restore purchases",
+  purchasesRestoring: "Restoring…",
+  purchasesRestoredOne: "1 purchase restored to this account.",
+  purchasesRestoredMany: "purchases restored to this account.",
+  purchasesRestoreNone: "Nothing to restore — no past order is waiting on this identity.",
+  purchasesRestoreError: "Restore failed. Try again, or write to us through the contact page.",
+  purchasesLookupFailed: "Purchases could not be loaded right now — try the manage link above.",
+  purchasesSkuSingle: "AI Vocal Song",
+  purchasesSkuPack: "AI Vocal Pack – 5 Songs",
+  purchasesSkuEarlier: "Earlier purchase",
+  purchasesRenderLeft: "render left",
+  purchasesRendersLeft: "renders left",
+  purchasesOrderPaid: "Paid",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -164,7 +194,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.studioLimitLine, { name: "Mateo" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

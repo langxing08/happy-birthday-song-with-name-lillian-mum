@@ -46,7 +46,8 @@
             "cells": [
               "Price",
               "$0",
-              "$2.99 once"
+              "$2.99 once",
+              "$9.99 once"
             ],
             "status": "working",
             "recordKey": "pricing-price-row",
@@ -56,6 +57,7 @@
             "cells": [
               "Voice",
               "Your device's own voice",
+              "Studio-grade AI vocal",
               "Studio-grade AI vocal"
             ],
             "status": "working",
@@ -66,7 +68,8 @@
             "cells": [
               "Songs",
               "Any number of names",
-              "1 render"
+              "1 render",
+              "5 renders"
             ],
             "status": "working",
             "recordKey": "pricing-count-row",
@@ -76,6 +79,7 @@
             "cells": [
               "Renders expire",
               "Never",
+              "Never expire",
               "Never expire"
             ],
             "status": "working",
@@ -86,6 +90,7 @@
             "cells": [
               "Where it runs",
               "On your device",
+              "On our server after checkout",
               "On our server after checkout"
             ],
             "status": "working",
@@ -96,6 +101,7 @@
             "cells": [
               "Sign-in",
               "None",
+              "Comes with buying",
               "Comes with buying"
             ],
             "status": "working",

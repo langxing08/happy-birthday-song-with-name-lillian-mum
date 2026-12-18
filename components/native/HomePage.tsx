@@ -100,7 +100,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
-          <SongMaker uiStrings={t} initialName="Lillian" initialStyle="classic" />
+          <SongMaker uiStrings={t} initialName="Mateo" initialStyle="classic" />
         </HeroTool>
         {updated ? (
           <p className="ss-doc-updated ss-home-updated">

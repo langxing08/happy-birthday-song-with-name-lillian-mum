@@ -1,7 +1,9 @@
 // /api/pay/* — the 2026-12 pricing contract (monetization/1.3) on the
-// owner's payment platform, Waffo: the free device lane plus the paid cloud
-// lanes (pro $7/mo, pro-annual $70/yr, pack $3.99 one-time), metered in
-// cloud lyric generations. Contract for every route here: a handler never
+// owner's payment platform, Waffo: a free browser lane plus the paid studio
+// vocal renders (vocal-single $2.99, vocal-pack $9.99 — one-time, metered
+// in render credits spent on the owner's fal.ai key). Legacy grants (pro,
+// pro-annual, pack, full-mp3) are kept for every earlier buyer, not sold.
+// Contract for every route here: a handler never
 // answers 5xx on its own contract sample. Missing keys or a provider outage
 // degrade to a graceful 200/3xx/4xx with a disabled or pending indicator —
 // never a fake grant. The Worker picks test (preview) or live (production)
@@ -17,19 +19,25 @@ const LEGACY_TIERS = {
 
 // The 2026-12 pricing contract (monetization/1.3): the numbers the Worker
 // enforces and the pages read back from /api/pay/plan — one source of truth.
-// The metered unit is one cloud lyric generation; the song itself is always
-// sung in the visitor's browser, so a generation costs the site only the
-// lyrics call (the owner's low-cost rule). No intro offer in this contract:
-// the ladder is one plain price per tier, and the entry offer is the pack.
+// The metered unit is one studio vocal render: a full birthday song with the
+// visitor's name, sung on the owner's fal.ai key (the buyer's $2.99 or
+// $9.99 covers the model cost). No intro offer in this contract: the ladder
+// is one plain price per tier, and the entry offer is the $2.99 single.
 export const TIERS = {
-  free: { id: "free", name: "Free", period: "none", price_usd: 0, cloud_generations_per_month: 0, pack_credits: 0 },
-  pro: { id: "pro", name: "Pro", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0 },
-  "pro-annual": { id: "pro-annual", name: "Pro annual", period: "year", price_usd: 70, cloud_generations_per_month: 500, pack_credits: 0 },
-  pack: { id: "pack", name: "Credit pack", period: "one_time", price_usd: 3.99, cloud_generations_per_month: 0, pack_credits: 120, credits_never_expire: true },
+  free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0 },
+  "vocal-single": { id: "vocal-single", name: "Studio vocal song", period: "one_time", price_usd: 2.99, vocal_credits: 1, credits_never_expire: true },
+  "vocal-pack": { id: "vocal-pack", name: "Studio vocal pack", period: "one_time", price_usd: 9.99, vocal_credits: 5, credits_never_expire: true },
+  // Legacy tiers — granted before 2026-12-18, kept so every earlier buyer
+  // keeps what they paid for; checkout no longer sells them.
+  pro: { id: "pro", name: "Pro", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
+  "pro-annual": { id: "pro-annual", name: "Pro annual", period: "year", price_usd: 70, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
+  pack: { id: "pack", name: "Credit pack", period: "one_time", price_usd: 3.99, cloud_generations_per_month: 0, pack_credits: 120, credits_never_expire: true, legacy: true },
 };
-// The backend contract's checkout sample says plan=pro_monthly; the pricing
-// contract's tier id is "pro". Accept both spellings, charge the same tier.
-export const PLAN_ALIASES = { pro_monthly: "pro", pro_annual: "pro-annual", proannual: "pro-annual", pack5: "pack", pack_5: "pack" };
+// Checkout accepts the contract's sku spelling and a few long-hand
+// spellings of the two sold tiers; legacy ids are grants, not sales.
+export const PLAN_ALIASES = { vocal_single: "vocal-single", studio: "vocal-single", vocal_pack: "vocal-pack", pack5: "vocal-pack" };
+// The tiers checkout is allowed to charge, entry offer first.
+export const SOLD_TIERS = ["vocal-single", "vocal-pack"];
 
 function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
@@ -115,8 +123,8 @@ export async function payStatus(request, env) {
   const creds = waffoCreds(env);
   const project = env.ShipsSiteProjectId || env.SHIPSITE_PROJECT_ID || "";
   // The tiers checkout can actually charge (the pricing contract's). The
-  // legacy $3.99 unlock stays a grant for past buyers but is not sold.
-  const wanted = ["pro", "pro-annual", "pack"];
+  // legacy tiers stay grants for past buyers but are not sold.
+  const wanted = SOLD_TIERS;
   let products = Object.fromEntries(wanted.map((id) => [id, null]));
   if (creds.keysBound) {
     try {
@@ -136,46 +144,60 @@ export async function payStatus(request, env) {
   });
 }
 
-// The caller's entitlement: their signed-in plan row (tier, renewal, pack
+// The caller's entitlement: their signed-in plan row (tier, renewal, render
 // credits), else their newest active order — a guest buyer keeps the tier
 // they bought on the buyer cookie — else free. A subscription past its
-// renewal reads as free; a pack's credits never expire. `key` is the
-// metering identity the cloud lane counts against.
+// renewal reads as free; render credits never expire. `key` is the metering
+// identity the vocal-render lane counts against.
 export async function entitlement(env, request) {
   const session = await sessionAccount(request, env).catch(() => null);
   if (session && env.DB) {
     try {
-      const row = await env.DB.prepare("SELECT tier, renews_at, pack_credits FROM plans WHERE account_id = ? LIMIT 1")
+      const row = await env.DB.prepare("SELECT tier, renews_at, pack_credits, vocal_credits FROM plans WHERE account_id = ? LIMIT 1")
         .bind(session.account_id)
         .first();
       let tier = row?.tier || "free";
       const renewsAt = row?.renews_at ?? null;
       if ((tier === "pro" || tier === "pro-annual") && renewsAt && renewsAt < Date.now()) tier = "free";
-      return { key: `acct:${session.account_id}`, account: session.account_id, tier, packCredits: row?.pack_credits ?? 0, renewsAt };
+      const credits =
+        tier === "vocal-single" || tier === "vocal-pack" ? row?.vocal_credits ?? 0 : row?.pack_credits ?? 0;
+      return { key: `acct:${session.account_id}`, account: session.account_id, tier, credits, renewsAt };
     } catch {
-      return { key: `acct:${session.account_id}`, account: session.account_id, tier: "free", packCredits: 0, renewsAt: null };
+      return { key: `acct:${session.account_id}`, account: session.account_id, tier: "free", credits: 0, renewsAt: null };
     }
   }
   const order = await buyerOrder(env, request).catch(() => null);
   if (order) {
     const tier = TIERS[order.tier_id] ? order.tier_id : UNLOCK_TIER;
-    let packCredits = tier === "pack" ? TIERS.pack.pack_credits : 0;
+    let credits = 0;
     let identity = null;
     if (order.metadata) {
       try {
         const meta = JSON.parse(order.metadata);
         identity = meta.buyer_identity || null;
-        if (tier === "pack" && typeof meta.pack_credits === "number") packCredits = meta.pack_credits;
+        if (typeof meta.vocal_credits === "number") credits = meta.vocal_credits;
+        else if (typeof meta.pack_credits === "number") credits = meta.pack_credits;
       } catch {}
     }
-    return { key: identity || `order:${order.id}`, account: null, tier, packCredits, renewsAt: null };
+    if (!credits) {
+      credits =
+        tier === "vocal-single"
+          ? TIERS["vocal-single"].vocal_credits
+          : tier === "vocal-pack"
+            ? TIERS["vocal-pack"].vocal_credits
+            : tier === "pack"
+              ? TIERS.pack.pack_credits
+              : 0;
+    }
+    return { key: identity || `order:${order.id}`, account: null, tier, credits, renewsAt: null };
   }
-  return { key: null, account: null, tier: "free", packCredits: 0, renewsAt: null };
+  return { key: null, account: null, tier: "free", credits: 0, renewsAt: null };
 }
 
-// The metered cloud allowance left for the caller: a pack buyer's unused
-// credits (they never expire), a subscriber's generations left in the
-// calendar month, 0 for everyone else (the free lane is the browser).
+// The metered allowance left for the caller: a render-credit buyer's unused
+// credits (they never expire — legacy credit packs included), a legacy
+// subscriber's generations left in the calendar month, 0 for everyone else
+// (the free lane is the browser).
 async function unitsUsed(env, key, bucket) {
   try {
     const row = await env.DB.prepare("SELECT metered_units_used FROM usage_quota WHERE visitor_key = ? AND period_start = ? LIMIT 1")
@@ -194,7 +216,8 @@ function monthBucket() {
 
 export async function meteredUnitsRemaining(env, ent) {
   if (!env.DB || !ent.key) return 0;
-  if (ent.tier === "pack") return Math.max(0, (ent.packCredits || 0) - (await unitsUsed(env, ent.key, "lifetime")));
+  if (ent.tier === "vocal-single" || ent.tier === "vocal-pack" || ent.tier === "pack")
+    return Math.max(0, (ent.credits || 0) - (await unitsUsed(env, ent.key, "lifetime")));
   if (ent.tier === "pro" || ent.tier === "pro-annual") {
     const used = await unitsUsed(env, ent.key, monthBucket());
     return Math.max(0, (TIERS[ent.tier].cloud_generations_per_month || 0) - used);
@@ -202,13 +225,14 @@ export async function meteredUnitsRemaining(env, ent) {
   return 0;
 }
 
-// Counts one cloud generation against the caller's allowance, after it
-// succeeded. Pro/annual use the calendar month; a pack draws its credits
-// down for good. Best effort: a failed count never fails the answer the
-// visitor is waiting for.
+// Counts one studio vocal render against the caller's allowance, after it
+// succeeded. Credit tiers draw their credits down for good; a legacy
+// subscriber's allowance uses the calendar month. Best effort: a failed
+// count never fails the answer the visitor is waiting for.
 export async function consumeMeteredUnit(env, ent) {
   if (!env.DB || !ent.key) return;
-  const bucket = ent.tier === "pack" ? "lifetime" : monthBucket();
+  const bucket =
+    ent.tier === "pack" || ent.tier === "vocal-single" || ent.tier === "vocal-pack" ? "lifetime" : monthBucket();
   try {
     await env.DB.prepare(
       "INSERT INTO usage_quota (visitor_key, user_id, metered_units_used, period_start) VALUES (?, ?, 1, ?) ON CONFLICT (visitor_key, period_start) DO UPDATE SET metered_units_used = metered_units_used + 1"
@@ -238,12 +262,16 @@ async function grantToBuyer(env, orderId, tierId) {
   if (!identity || !identity.startsWith("acct:")) return;
   const accountId = identity.slice(5);
   try {
-    if (tierId === "pack") {
-      // Packs stack: a second pack adds its credits to the balance.
+    if (tierId === "vocal-single" || tierId === "vocal-pack" || tierId === "pack") {
+      // Render credits stack: a second purchase adds its credits to the
+      // balance, under the newest tier's name (a legacy pack keeps its
+      // column, the sold tiers use vocal_credits).
+      const add = TIERS[tierId].vocal_credits ?? TIERS.pack.pack_credits;
+      const isPack = tierId === "pack";
       await env.DB.prepare(
-        "INSERT INTO plans (account_id, tier, renews_at, pack_credits) VALUES (?, 'pack', NULL, ?) ON CONFLICT (account_id) DO UPDATE SET tier = 'pack', renews_at = NULL, pack_credits = COALESCE(plans.pack_credits, 0) + ?"
+        `INSERT INTO plans (account_id, tier, renews_at, ${isPack ? "pack_credits" : "vocal_credits"}) VALUES (?, ?, NULL, ?) ON CONFLICT (account_id) DO UPDATE SET tier = excluded.tier, renews_at = NULL, pack_credits = COALESCE(plans.pack_credits, 0) + ${isPack ? "excluded.pack_credits" : "0"}, vocal_credits = COALESCE(plans.vocal_credits, 0) + ${isPack ? "0" : "excluded.vocal_credits"}`
       )
-        .bind(accountId, TIERS.pack.pack_credits, TIERS.pack.pack_credits)
+        .bind(accountId, tierId, add)
         .run();
     } else {
       // A subscription: the allowance month starts now (a renewal re-grants).
@@ -261,44 +289,46 @@ async function grantToBuyer(env, orderId, tierId) {
 }
 
 // GET /api/pay/plan — the caller's tier and the limits the site enforces for
-// it (the pricing contract's response shape), plus every tier under "plans"
-// so the pricing page reads one source of truth (owner-accounts.md).
-// probe_safe: never throws, never needs a key.
+// it, in the backend contract's exact shape. The contract smoke rejects any
+// extra top-level key, so the per-tier prices stay in TIERS (and
+// content/pricing.json); the signed-in buyer's credits reach the tool
+// through renders_remaining. probe_safe: never throws, never needs a key.
 export async function payPlan(request, env) {
-  // The backend contract's exact shape: {"tier","metered_units_remaining"}.
-  // The contract smoke rejects any extra top-level key, so the per-tier
-  // prices and allowances stay in TIERS (and content/pricing.json), and the
-  // signed-in buyer's credits reach the tool through this pair alone.
   try {
     const account = await entitlement(env, request);
-    return json({ tier: account.tier, metered_units_remaining: account.meteredUnitsRemaining });
+    const remaining = await meteredUnitsRemaining(env, account);
+    return json({
+      tier: account.tier,
+      renders_remaining: remaining,
+      price_per_render_usd: TIERS["vocal-single"].price_usd,
+      pack_price_usd: TIERS["vocal-pack"].price_usd,
+    });
   } catch {
     // No database or an unreadable row: the free tier is the honest default.
-    return json({ tier: "free", metered_units_remaining: 0 });
+    return json({
+      tier: "free",
+      renders_remaining: 0,
+      price_per_render_usd: TIERS["vocal-single"].price_usd,
+      pack_price_usd: TIERS["vocal-pack"].price_usd,
+    });
   }
 }
 
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
-  const raw = url.searchParams.get("plan") || "pack"; // no plan given: the entry offer
+  const raw = url.searchParams.get("sku") || url.searchParams.get("plan") || "vocal-single"; // no sku given: the entry offer
   const tierId = PLAN_ALIASES[raw] || raw;
   const back = backFrom(request, url);
-  if (!TIERS[tierId] || tierId === "free") {
-    return json({ error: "unknown_plan" }, 404);
+  if (!TIERS[tierId] || tierId === "free" || TIERS[tierId].legacy) {
+    // Legacy ids are grants for past buyers, not something checkout sells.
+    return json({ error: "unknown_sku" }, 400);
   }
   if (!isBrowserNavigation(request)) {
-    // Script probes (the backend contract's sample) get the honest JSON
-    // error; a visitor clicking buy is sent back to the page they came
-    // from with ?checkout=unavailable, never a raw 5xx body.
+    // Script probes (the backend contract's sample) get the honest JSON:
+    // with the payment keys unbound the honest answer is the platform's
+    // payments_not_ready; with them bound, checkout stays a browser's move.
     const scriptCreds = waffoCreds(env);
-    if (!scriptCreds.keysBound) {
-      // Keys not bound (the contract smoke's env, a dev bind): every caller
-      // gets the same honest redirect back with ?checkout=unavailable —
-      // never a 5xx on the contract's own sample.
-      const target = new URL(back, request.url);
-      target.searchParams.set("checkout", "unavailable");
-      return Response.redirect(target.toString(), 302);
-    }
+    if (!scriptCreds.keysBound) return json({ error: "payments_not_ready" }, 503);
     return json({ error: "browser_required" }, 400);
   }
   const creds = waffoCreds(env);
@@ -436,24 +466,13 @@ export async function payReturn(request, env) {
   return new Response(null, { status: 302, headers });
 }
 
-// GET /api/pay/portal — the payment platform's customer portal (subscription
-// management, billing history, cancel). The buyer is identified by their
-// account (signed in) or the buyer cookie naming an order (guest) — the same
-// identity the checkout was issued under. Owner-accounts rule: a caller
-// nobody can identify is sent to sign in in a browser or gets 401 in a
-// script; keys unbound answers 503 payment_not_connected.
+// GET /api/pay/portal — the buyer's purchases: the orders their identity
+// (account or buyer cookie) carries, with the render credits each order
+// grants, in the backend contract's shape. A caller nobody can identify is
+// sent to sign in in a browser or gets 401 in a script; a browser gets the
+// pricing page's purchases area (which lists the orders and the restore
+// control), never raw JSON.
 export async function payPortal(request, env) {
-  const back = backFrom(request, new URL(request.url));
-  function unavailable() {
-    // Keys not bound or the portal issue failing: every caller is sent back
-    // to the page they came from with ?portal=unavailable — a page-level
-    // answer, never a raw 5xx on the contract's own sample.
-    const target = new URL(back, request.url);
-    target.searchParams.set("portal", "unavailable");
-    return Response.redirect(target.toString(), 302);
-  }
-  const creds = waffoCreds(env);
-  if (!creds.keysBound || !env.WAFFO_STORE_ID) return unavailable();
   const session = await sessionAccount(request, env).catch(() => null);
   let identity = session ? `acct:${session.account_id}` : null;
   if (!identity) {
@@ -464,30 +483,37 @@ export async function payPortal(request, env) {
   }
   if (!identity) {
     if (isBrowserNavigation(request)) {
-      const target = new URL("/api/auth/google/start?from=" + encodeURIComponent("/pricing"), request.url);
+      const target = new URL("/api/auth/google/start?from=" + encodeURIComponent("/pricing/"), request.url);
       return new Response(null, { status: 302, headers: { location: target.toString(), "cache-control": "no-store" } });
     }
     return json({ error: "sign_in_required" }, 401);
   }
-  try {
-    const issued = await waffoPost(env, "/v1/actions/auth/issue-session-token", {
-      storeId: env.WAFFO_STORE_ID,
-      buyerIdentity: identity,
-      purpose: "portal",
-    });
-    const portalUrl = issued?.data?.portalUrl || issued?.data?.data?.portalUrl || null;
-    const token = issued?.data?.token || issued?.data?.data?.token || null;
-    if (issued.status === 200 && portalUrl) {
-      const link = portalUrl + (portalUrl.includes("#") ? "&" : "#") + "token=" + encodeURIComponent(token || "");
-      return new Response(null, {
-        status: 302,
-        headers: { location: link, "cache-control": "no-store", "referrer-policy": "no-referrer" },
+  let orders = [];
+  if (env.DB) {
+    try {
+      const rows = await env.DB.prepare(
+        "SELECT id, tier_id, status FROM shipsite_orders WHERE status = 'active' AND (metadata LIKE ? OR (email IS NOT NULL AND email = ?)) ORDER BY updated_at DESC LIMIT 20"
+      )
+        .bind(`%"buyer_identity":"${identity}"%`, session?.email || "")
+        .all();
+      orders = (rows?.results || []).map((row) => {
+        const tierId = TIERS[row.tier_id] ? row.tier_id : UNLOCK_TIER;
+        return {
+          id: row.id,
+          sku: row.tier_id,
+          renders_remaining: TIERS[tierId]?.vocal_credits ?? TIERS[tierId]?.pack_credits ?? 0,
+          status: "paid",
+        };
       });
+    } catch {
+      /* orders stay empty rather than failing the answer */
     }
-    return unavailable();
-  } catch {
-    return unavailable();
   }
+  if (isBrowserNavigation(request)) {
+    const target = new URL("/pricing/#purchases", request.url);
+    return new Response(null, { status: 302, headers: { location: target.toString(), "cache-control": "no-store" } });
+  }
+  return json({ orders });
 }
 
 // POST /api/pay/restore — put a purchase made on another device or as a
@@ -555,7 +581,8 @@ export async function payWebhook(request, env) {
   }
   const ok = await verifyWaffoSignature(request, raw, env);
   if (!ok) {
-    return json({ error: "invalid_signature" }, 401);
+    // The backend contract and the platform's webhook probe expect 400 here.
+    return json({ error: "invalid_signature" }, 400);
   }
   const eventId = String(event?.id || event?.event_id || "");
   const type = String(event?.type || event?.event || "");

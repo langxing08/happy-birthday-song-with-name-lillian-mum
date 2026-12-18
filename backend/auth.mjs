@@ -11,7 +11,7 @@
 // Secure, SameSite=Lax). The oauth `state` carries the return path in an
 // HMAC-signed token, so no state store is needed and a forged state fails.
 
-import { keptPath } from "./pay.mjs";
+import { keptPath, entitlement, meteredUnitsRemaining } from "./pay.mjs";
 
 const COOKIE = "ss_session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -187,7 +187,10 @@ export async function sessionAccount(request, env) {
   }
 }
 
-// GET /api/auth/me — {"account_id", "email"} (nulls when signed out).
+// GET /api/auth/me — the session's who-am-i in the backend contract's exact
+// shape: { signedIn, user: { id, email, renders_remaining } }; 401
+// { error: "auth_required" } for a visitor without a session. The user's
+// renders_remaining is their unused render credits (the sung lane's meter).
 export async function authMe(request, env) {
   let session = null;
   try {
@@ -201,16 +204,21 @@ export async function authMe(request, env) {
     // cookie on it instead of re-asking on every later page load.
     return json({ error: "auth_required", signed_in: false, email: null }, 401);
   }
-  // The tier of the caller's newest active paid order, so the header shows the
-  // real plan (the same server-side match /api/pay/restore grants by).
-  let plan = "free";
+  let rendersRemaining = 0;
   try {
-    const row = await env.DB.prepare("SELECT tier_id FROM shipsite_orders WHERE status = 'active' AND (LOWER(email) = LOWER(?) OR metadata LIKE ?) ORDER BY updated_at DESC LIMIT 1")
-      .bind(session.email || "", `%"buyer_identity":"acct:${String(session.account_id)}"%`)
-      .first();
-    if (row?.tier_id) plan = String(row.tier_id);
+    const ent = await entitlement(env, request);
+    rendersRemaining = await meteredUnitsRemaining(env, ent);
   } catch { /* the session itself still answers */ }
-  return json({ signedIn: true, user: { email: session.email, name: null, picture: null }, plan, subscription: plan !== "free" });
+  return json({
+    signedIn: true,
+    user: {
+      id: session.account_id,
+      email: session.email,
+      name: null,
+      picture: null,
+      renders_remaining: rendersRemaining,
+    },
+  });
 }
 
 // POST /api/auth/logout — ends the session.

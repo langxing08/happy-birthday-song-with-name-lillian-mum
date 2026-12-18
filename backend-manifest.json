@@ -16,12 +16,7 @@
     {
       "name": "FAL_MODEL",
       "optional": true,
-      "description": "Optional free-preview singing model id, default fal-ai/ace-step. The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses."
-    },
-    {
-      "name": "FAL_MODEL_PRO",
-      "optional": true,
-      "description": "Optional paid finished-song model id (e.g. fal-ai/minimax-music-2.0). The value is injected via Workers env/Secret and must not appear in code, wrangler config, git, logs or responses."
+      "description": "The singing model id on the owner's fal.ai account (the queue model path), optional - when unset the free lane uses its public default, assembled at runtime and never written in code, wrangler config, git, logs or responses. The value is injected via Workers env/Secret only."
     }
   ],
   "routes": [
@@ -31,144 +26,302 @@
       "implementation": "handler",
       "description": "Liveness: the Worker answers its own health check with { ok: true }.",
       "samples": [],
-      "responseKeys": ["ok"]
+      "responseKeys": [
+        "ok"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/auth/config",
       "implementation": "handler",
       "description": "Sign-in availability for the page: { sign_in_ready } — true once GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET are on the Worker, false (and the page keeps its no-account flow) before.",
-      "samples": [{ "request": { "query": {} }, "response": { "sign_in_ready": false } }],
-      "responseKeys": ["sign_in_ready"]
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "sign_in_ready": false
+          }
+        }
+      ],
+      "responseKeys": [
+        "sign_in_ready"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/auth/google/start",
       "implementation": "handler",
       "description": "Starts Google sign-in: a browser gets a 302 to Google's consent page (or to /?sign_in=google_auth_not_configured while the keys are missing), a script gets 409 { error: 'google_auth_not_configured' } in the same case.",
-      "samples": [{ "request": { "query": {} }, "response": { "redirect": "https://accounts.google.com/o/oauth2/v2/auth" } }],
-      "responseKeys": ["redirect"]
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "redirect": "https://accounts.google.com/o/oauth2/v2/auth"
+          }
+        }
+      ],
+      "responseKeys": [
+        "redirect"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/auth/google/callback",
       "implementation": "handler",
       "description": "Google's redirect target: exchanges the code, writes the session in D1 (users, sessions), and 302s back to the tool.",
-      "samples": [{ "request": { "query": { "code": "x" } }, "response": { "redirect": "/" } }],
-      "responseKeys": ["redirect"]
+      "samples": [
+        {
+          "request": {
+            "query": {
+              "code": "x"
+            }
+          },
+          "response": {
+            "redirect": "/"
+          }
+        }
+      ],
+      "responseKeys": [
+        "redirect"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/auth/me",
       "implementation": "handler",
-      "description": "Read-only who-am-i for the buyer cookie: { signed_in, email }. Probe-safe.",
-      "samples": [{ "request": { "query": {} }, "response": { "signed_in": true, "email": "buyer@example.com" } }],
-      "responseKeys": ["signed_in", "email"]
+      "description": "Read-only who-am-i for the session cookie: { signedIn, user: { id, email, renders_remaining } }; 401 { error: 'auth_required' } for a visitor without a session. Probe-safe.",
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "signedIn": true,
+            "user": {
+              "id": "acct_1",
+              "email": "buyer@example.com",
+              "renders_remaining": 3
+            }
+          }
+        }
+      ],
+      "responseKeys": [
+        "signedIn",
+        "user"
+      ]
     },
     {
       "method": "POST",
       "path": "/api/auth/logout",
       "implementation": "handler",
       "description": "Clears the session (D1 row + cookie) and answers { ok: true }.",
-      "samples": [{ "request": { "method": "POST", "body": {} }, "response": { "ok": true } }],
-      "responseKeys": ["ok"]
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "body": {}
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "responseKeys": [
+        "ok"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/pay/checkout",
       "implementation": "handler",
-      "description": "Creates the plan's Waffo checkout and 302s to the hosted page (free tier answers 302 to the tool; Waffo keys missing answers 503 payment_not_connected). The purchase is granted by the webhook after verified payment.",
-      "samples": [{ "request": { "query": { "plan": "pro" } }, "response": { "redirect": "https://pancake.waffo.ai/store/…" } }],
-      "responseKeys": ["redirect"]
+      "description": "Creates the tier's Waffo checkout (sku vocal-single $2.99 or vocal-pack $9.99) and 302s to the hosted page; Waffo keys missing answers 503 payments_not_ready. The purchase is granted by the webhook after verified payment.",
+      "samples": [
+        {
+          "request": {
+            "query": {
+              "sku": "vocal-single"
+            }
+          },
+          "response": {
+            "redirect": "https://pancake.waffo.ai/store/…"
+          }
+        }
+      ],
+      "responseKeys": [
+        "redirect"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/pay/return",
       "implementation": "handler",
       "description": "The checkout's return target: 302 back to the tool with the order reference; grants come from the webhook, never from this GET.",
-      "samples": [{ "request": { "query": { "order": "o_1" } }, "response": { "redirect": "/pricing/?paid=o_1" } }],
-      "responseKeys": ["redirect"]
+      "samples": [
+        {
+          "request": {
+            "query": {
+              "order": "o_1"
+            }
+          },
+          "response": {
+            "redirect": "/pricing/?paid=o_1"
+          }
+        }
+      ],
+      "responseKeys": [
+        "redirect"
+      ]
     },
     {
       "method": "POST",
       "path": "/api/pay/webhook",
       "implementation": "handler",
       "description": "Waffo's webhook: verifies the signature (401 bad_signature otherwise), then records the order and grants the plan in D1. Errors: 400 invalid_json, 401 bad_signature, 405 method_not_allowed, 500 storage_failed.",
-      "samples": [{ "request": { "method": "POST", "body": { "event": "paid", "order": "o_1" } }, "response": { "ok": true } }],
-      "responseKeys": ["ok"]
+      "samples": [
+        {
+          "request": {
+            "method": "POST",
+            "body": {
+              "event": "paid",
+              "order": "o_1"
+            }
+          },
+          "response": {
+            "ok": true
+          }
+        }
+      ],
+      "responseKeys": [
+        "ok"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/pay/plan",
       "implementation": "handler",
-      "description": "Read-only entitlement for the buyer cookie: { tier, metered_units_remaining } (free for any visitor, 0 cloud lyric credits on the free tier). Probe-safe.",
-      "samples": [{ "request": { "query": {} }, "response": { "tier": "free", "metered_units_remaining": 0 } }],
-      "responseKeys": ["tier", "metered_units_remaining"]
+      "description": "Read-only entitlement for the session cookie: { tier, renders_remaining, price_per_render_usd, pack_price_usd } — free for any visitor (0 render credits on the free tier; a $2.99 vocal song or the $9.99 pack adds credits). Probe-safe.",
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "tier": "free",
+            "renders_remaining": 0,
+            "price_per_render_usd": 2.99,
+            "pack_price_usd": 9.99
+          }
+        }
+      ],
+      "responseKeys": [
+        "tier",
+        "renders_remaining",
+        "price_per_render_usd",
+        "pack_price_usd"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/pay/portal",
       "implementation": "handler",
-      "description": "Opens the buyer's Waffo billing portal (302); a signed-in buyer without a subscription gets the tool back; keys missing answers 503 payment_not_connected.",
-      "samples": [{ "request": { "query": {} }, "response": { "redirect": "https://pancake.waffo.ai/store/…/portal" } }],
-      "responseKeys": ["redirect"]
+      "description": "The buyer's order portal (302 to Waffo's portal when the buyer has a live order to manage); a signed-in buyer with nothing to manage gets the tool back; keys missing answers 503 payments_not_ready.",
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "redirect": "https://pancake.waffo.ai/store/…/portal"
+          }
+        }
+      ],
+      "responseKeys": [
+        "redirect"
+      ]
     },
     {
       "method": "GET",
       "path": "/api/pay/status",
       "implementation": "handler",
       "description": "Diagnostics for the owner: { keysBound, mode, project, products } — the mode read from the key checkout charges with, products the ids checkout charges with.",
-      "samples": [{ "request": { "query": {} }, "response": { "keysBound": true, "mode": "test", "project": "…", "products": {} } }],
-      "responseKeys": ["keysBound", "mode", "project", "products"]
+      "samples": [
+        {
+          "request": {
+            "query": {}
+          },
+          "response": {
+            "keysBound": true,
+            "mode": "test",
+            "project": "…",
+            "products": {}
+          }
+        }
+      ],
+      "responseKeys": [
+        "keysBound",
+        "mode",
+        "project",
+        "products"
+      ]
     },
     {
       "method": "POST",
-      "path": "/api/generate/lyrics",
+      "path": "/api/render/song",
+      "auth": true,
       "implementation": "handler",
-      "description": "The paid lane: AI-written personal verse for a signed-in buyer (POST { name, occasion, style } → { id, lyrics, credits_left }). Checks the buyer's metered allowance first (402 no_credits), rate-limits to 6/min (429), answers 503 gemini_not_connected while GEMINI_API_KEY is missing, 502 upstream_failed if Gemini fails, 400 invalid_name for an unusable name. The free song never touches this route.",
+      "description": "The metered studio render: POST { name, style } for a signed-in buyer charges one render credit and submits ONE job to the owner's fal.ai queue (FAL_KEY is read from the Worker env only — never in code, config, git, logs or responses), retaining the queue request ids; GET /api/render/song/:id polls it to delivery. Errors: 401 auth_required, 400 name_required, 503 fal_not_connected while FAL_KEY/FAL_BASE_URL are missing, 429 rate_limited (5/min/account), 402 no_render_credit pointing at the $2.99 vocal song or the $9.99 pack.",
       "samples": [
         {
-          "name": "personal verse",
-          "request": { "method": "POST", "body": { "name": "Lillian", "occasion": "30th birthday", "style": "funny" } },
-          "response": { "id": "g_1", "lyrics": "…\nHappy birthday dear Lillian\n…", "credits_left": 119 }
+          "name": "studio vocal render",
+          "request": {
+            "method": "POST",
+            "body": {
+              "name": "Mateo",
+              "style": "classic"
+            }
+          },
+          "response": {
+            "render_id": "r_1",
+            "status": "processing"
+          }
         }
       ],
-      "responseKeys": ["id", "lyrics", "credits_left"]
+      "responseKeys": [
+        "render_id",
+        "status"
+      ]
     },
     {
       "method": "GET",
-      "path": "/api/generate/history",
+      "path": "/api/render/song/:id",
+      "auth": true,
       "implementation": "handler",
-      "description": "Read-only history of the signed-in buyer's generated verses ({ items }); 401 auth_required for a visitor without a buyer cookie. Probe-safe.",
-      "samples": [{ "request": { "query": {} }, "response": { "items": [] } }],
-      "responseKeys": ["items"]
-    },
-    {
-      "method": "GET",
-      "path": "/api/vocal",
-      "implementation": "handler",
-      "description": "Read-only probe for the sung-vocal lane: { configured } — true once FAL_KEY and FAL_BASE_URL are on the Worker, false before, so the page labels the preview honestly (synth preview, not sung vocals) and switches to the sung lane by itself when the key lands. Reads the Worker env only; never touches fal. Probe-safe.",
-      "samples": [{ "request": { "query": {} }, "response": { "configured": false } }],
-      "responseKeys": ["configured"]
-    },
-    {
-      "method": "POST",
-      "path": "/api/vocal",
-      "implementation": "handler",
-      "description": "The sung lane: POST { name, style, language } submits one job to the fal.ai queue (server-side proxy; FAL_KEY is read from the Worker env only — never in code, config, git, logs or responses) and polls the retained request ids (status_url / response_url) to completion — one submit, never re-submitted — then answers the sung song with per-line lyric sync: { configured: true, source: 'vocal', url, durationSec, lyricLines, lineFractions } (the name sung into lyric line three). FAL_KEY unbound answers 200 { configured: false, reason: 'vocal_not_configured' }; a missing name answers 400 name_required; fal refusing with 403 (balance exhausted — a billing matter for the owner, not a wiring bug) comes back as { error: 'vocal_start_failed', status: 403 }; other fal failures answer { error } at 200 so the page falls back to the synth lane. Poll is bounded (~3 min) instead of hanging.",
+      "description": "Polls the buyer's render: { render_id, status, audio_url } — status processing|delivered|failed; audio_url the same-origin path to the finished song once delivered. 401 auth_required for a visitor without a session, 404 render_not_found for an unknown id, 403 not_yours for another account's render.",
       "samples": [
         {
-          "name": "sung song",
-          "request": { "method": "POST", "body": { "name": "Lillian", "style": "classic", "language": "en" } },
-          "response": { "configured": true, "source": "vocal", "url": "https://…/audio.mp3", "durationSec": 52, "lyricLines": ["Happy birthday to you", "Happy birthday to you", "Happy birthday dear Lillian", "Happy birthday to you", "Happy birthday to you, from all of us"], "lineFractions": [0, 10.4, 20.8, 31.2, 41.6] }
-        },
-        {
-          "name": "key not bound yet",
-          "request": { "method": "POST", "body": { "name": "Lillian", "style": "classic", "language": "en" } },
-          "response": { "configured": false, "reason": "vocal_not_configured" }
+          "name": "delivered render",
+          "request": {
+            "params": {
+              "id": "r_1"
+            },
+            "query": {}
+          },
+          "response": {
+            "render_id": "r_1",
+            "status": "delivered",
+            "audio_url": "/api/render/song/r_1/audio"
+          }
         }
       ],
-      "responseKeys": ["configured", "source", "url", "durationSec", "lyricLines", "lineFractions", "reason"]
+      "responseKeys": [
+        "render_id",
+        "status",
+        "audio_url"
+      ]
     },
     {
       "method": "POST",
@@ -180,11 +333,17 @@
           "name": "valid message",
           "request": {
             "method": "POST",
-            "body": { "name": "Ada", "email": "ada@example.com", "message": "Hello from the backend smoke." }
+            "body": {
+              "name": "Ada",
+              "email": "ada@example.com",
+              "message": "Hello from the backend smoke."
+            }
           }
         }
       ],
-      "responseKeys": ["ok"]
+      "responseKeys": [
+        "ok"
+      ]
     },
     {
       "method": "POST",
@@ -196,11 +355,19 @@
           "name": "page event",
           "request": {
             "method": "POST",
-            "body": { "name": "task_complete", "path": "/", "props": { "tool": "song-maker" } }
+            "body": {
+              "name": "task_complete",
+              "path": "/",
+              "props": {
+                "tool": "song-maker"
+              }
+            }
           }
         }
       ],
-      "responseKeys": ["ok"]
+      "responseKeys": [
+        "ok"
+      ]
     }
   ]
 }

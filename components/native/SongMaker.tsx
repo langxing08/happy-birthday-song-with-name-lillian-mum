@@ -10,8 +10,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
+import { OfferCard } from "../Paywall";
 import type { UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
+import StudioLane from "./StudioLane";
 
 
 type SongStyle = "classic" | "funny";
@@ -330,7 +332,7 @@ const songFileStem = (name: string) => {
 
 export default function SongMaker({
   uiStrings: t,
-  initialName = "Lillian",
+  initialName = "Mateo",
   initialStyle = "classic",
   initialLanguage = "en",
 }: {
@@ -343,20 +345,13 @@ export default function SongMaker({
   const [name, setName] = useState(initialName);
   const [style, setStyle] = useState<SongStyle>(initialStyle);
   const [language, setLanguage] = useState<LanguageCode>(initialLanguage);
+  const [studioOfferVisible, setStudioOfferVisible] = useState(false);
   const [song, setSong] = useState<BuiltSong | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<ErrorCode | null>(null);
   const [time, setTime] = useState(0);
   const [copied, setCopied] = useState(false);
   const [mp3Phase, setMp3Phase] = useState<"idle" | "working" | "error">("idle");
-  // The singing lane's state, read from the backend: when the singing key is
-  // bound the tool sings; until then the same controls render the synth
-  // preview under its honest label. Nothing on the page asks for the key.
-  const [vocalConfigured, setVocalConfigured] = useState<boolean | null>(null);
-  // Whether checkout is live: the finished-preview offer shows a buy button
-  // only when the payment keys are bound, and stays a coming-soon note until
-  // then.
-  const [payKeysBound, setPayKeysBound] = useState<boolean | null>(null);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -408,31 +403,9 @@ export default function SongMaker({
     };
   }, []);
 
-  // The singing lane's and checkout's state come from the backend on mount:
-  // a bound singing key switches the tool to sung generation with no frontend
-  // change, and bound payment keys turn the finished-preview offer's buy
-  // button on. Either fetch failing leaves the quiet fallbacks (synth lane,
-  // coming-soon note) — nothing on the page asks for or reminds about a key.
-  useEffect(() => {
-    let cancelled = false;
-    const read = (url: string, apply: (data: Record<string, unknown>) => void) => {
-      void fetch(url, { cache: "no-store" })
-        .then((response) => (response.ok ? response.json() : null))
-        .then((data: Record<string, unknown> | null) => {
-          if (!cancelled && data) apply(data);
-        })
-        .catch(() => undefined);
-    };
-    read("/api/vocal", (data) => {
-      if (typeof data.configured === "boolean") setVocalConfigured(data.configured);
-    });
-    read("/api/pay/status", (data) => {
-      if (typeof data.keysBound === "boolean") setPayKeysBound(data.keysBound);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // The studio lane probes its own metered route on mount; the free lane
+  // needs no backend at all — nothing on the page asks for or reminds
+  // about a key.
 
   useEffect(
     () => () => {
@@ -470,54 +443,9 @@ export default function SongMaker({
     }
   };
 
-  /** Ask the backend to sing `target` (the lane is on only while the singing
-   * key is bound). Returns the sung song, or throws when the lane is not
-   * available — the caller then falls back to the browser synth. */
-  const requestVocal = async (target: string, whichStyle: SongStyle): Promise<BuiltSong> => {
-    const response = await fetch("/api/vocal", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name: target, style: whichStyle, language }),
-    });
-    const data = (await response.json()) as {
-      configured?: boolean;
-      source?: string;
-      url?: string;
-      durationSec?: number;
-      lyricLines?: string[];
-      lineFractions?: number[];
-    };
-    if (!response.ok || data.configured !== true || data.source !== "vocal" || !data.url) {
-      throw new Error("vocal-unavailable");
-    }
-    const duration = typeof data.durationSec === "number" && data.durationSec > 0 ? data.durationSec : 0;
-    const lines = Array.isArray(data.lyricLines) && data.lyricLines.length ? data.lyricLines : null;
-    const fractions =
-      Array.isArray(data.lineFractions) && lines && data.lineFractions.length === lines.length
-        ? data.lineFractions
-        : null;
-    return {
-      url: data.url,
-      duration,
-      thresholds:
-        fractions && duration > 0
-          ? fractions.map((fraction) => Math.min(Math.max(fraction, 0), 0.999) * duration)
-          : [duration * 0.02, duration * 0.27, duration * 0.5, duration * 0.77, duration * 0.92],
-      // The sung file already carries its own voice: the browser's speech
-      // engine stays silent for it (speechAt beyond any playback position).
-      speechAt: Number.POSITIVE_INFINITY,
-      name: target,
-      style: whichStyle,
-      language,
-      source: "vocal",
-      lyricLines: lines ?? undefined,
-    };
-  };
-
   /** Build the song for `who` in `whichStyle` (defaults to what the visitor
-   * sees) and play it. The sung lane is tried first when the backend reports
-   * it configured; anything going wrong there falls back to the browser
-   * synth, honestly labelled. */
+   * sees) and play it. The free lane is the browser synth, honestly
+   * labelled; the studio lane sings for real on its own action. */
   const rebuildAndPlay = async (who: string = trimmed, whichStyle: SongStyle = style) => {
     const target = who.trim();
     if (!target) {
@@ -529,17 +457,7 @@ export default function SongMaker({
     setPhase("working");
     setError(null);
     try {
-      let built: BuiltSong;
-      if (vocalConfigured) {
-        try {
-          built = await requestVocal(target, whichStyle);
-        } catch {
-          setVocalConfigured(false);
-          built = await renderSong(target, whichStyle, language);
-        }
-      } else {
-        built = await renderSong(target, whichStyle, language);
-      }
+      const built = await renderSong(target, whichStyle, language);
       const audio = audioRef.current;
       if (!audio) throw new Error("no-audio-element");
       if (urlRef.current && urlRef.current !== built.url) URL.revokeObjectURL(urlRef.current);
@@ -615,7 +533,7 @@ export default function SongMaker({
     }
   };
 
-  const onStyleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+  const onStyleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     if (value === "classic" || value === "funny") setStyle(value);
   };
@@ -767,6 +685,17 @@ export default function SongMaker({
     <p className="ss-result-empty">{t.resultEmpty}</p>
   ) : null;
 
+  // The pricing contract's entry offer: one studio vocal, $2.99. Every
+  // paywall moment offers this entry; the pack is the comparison, never
+  // the first button.
+  const entryOffer = {
+    id: "vocal-single-intro",
+    tierId: "vocal-single",
+    button: t.offerButton,
+    terms: t.offerTerms,
+    href: "/api/pay/checkout?plan=vocal-single",
+  };
+
   return (
     // The style and language selects and the example's licence line are the
     // settings most visitors leave alone: they fold behind one "More
@@ -781,14 +710,6 @@ export default function SongMaker({
       options={
         <>
           <Fields>
-            <Field label={t.fieldStyle} htmlFor="song-style">
-              <span className="ss-select-wrap">
-                <select id="song-style" data-tool-input="style" className="ss-field-select" value={style} onChange={onStyleChange}>
-                  <option value="classic">{t.styleClassic}</option>
-                  <option value="funny">{t.styleFunny}</option>
-                </select>
-              </span>
-            </Field>
             <Field label={t.fieldLanguage} htmlFor="song-language">
               <span className="ss-select-wrap">
                 <select id="song-language" data-tool-input="language" className="ss-field-select" value={language} onChange={onLanguageChange}>
@@ -807,8 +728,8 @@ export default function SongMaker({
     >
       <div
         className="ss-song"
-        data-capability="birthday-song-maker"
-        data-operation="make-song"
+        data-capability="browser-birthday-song"
+        data-operation="tool-spec"
       >
         <div className="ss-example-row">
           <button type="button" className="ss-example" data-shipsite-example="" onClick={onExample}>
@@ -848,6 +769,18 @@ export default function SongMaker({
             />
             <p className="ss-note ss-prompt">{t.promptLine}</p>
           </Field>
+          <Field label={t.fieldStyle} htmlFor="song-style-classic">
+            <div className="ss-chip-row" role="radiogroup" aria-label={t.fieldStyle} data-tool-input="style">
+              <label className={"ss-chip" + (style === "classic" ? " is-on" : "")}>
+                <input id="song-style-classic" className="ss-radio" type="radio" name="song-style" value="classic" checked={style === "classic"} onChange={onStyleChange} />
+                {t.styleClassic}
+              </label>
+              <label className={"ss-chip" + (style === "funny" ? " is-on" : "")}>
+                <input id="song-style-funny" className="ss-radio" type="radio" name="song-style" value="funny" checked={style === "funny"} onChange={onStyleChange} />
+                {t.styleFunny}
+              </label>
+            </div>
+          </Field>
         </Fields>
         <div className="capability-actions" ref={primaryRef}>
           {/* Not ready (empty name): the label names what is missing and the
@@ -863,6 +796,7 @@ export default function SongMaker({
             data-notready={!trimmed || undefined}
             aria-busy={phase === "working" || undefined}
             data-tool-primary=""
+            data-jtbd-action=""
           >
             {buttonLabel}
           </PrimaryAction>
@@ -928,55 +862,40 @@ export default function SongMaker({
                 </span>
               </div>
               <div className="ss-actions">
-                {song.source === "studio" ? (
+                <>
+                  <button
+                    type="button"
+                    className="ss-secondary"
+                    onClick={downloadMp3}
+                    aria-busy={mp3Phase === "working" || undefined}
+                  >
+                    {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
+                  </button>
                   <a
                     className="ss-secondary"
                     href={song.url}
-                    download={`happy-birthday-${songFileStem(song.name)}.mp3`}
-                    onClick={() => track("export", { format: "mp3", source: "studio" })}
+                    download={`happy-birthday-${songFileStem(song.name)}.wav`}
+                    onClick={() => track("export", { format: "wav" })}
                   >
-                    {t.downloadMp3}
+                    {t.download}
                   </a>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      className="ss-secondary"
-                      onClick={downloadMp3}
-                      aria-busy={mp3Phase === "working" || undefined}
-                    >
-                      {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
-                    </button>
-                    <a
-                      className="ss-secondary"
-                      href={song.url}
-                      download={`happy-birthday-${songFileStem(song.name)}.wav`}
-                      onClick={() => track("export", { format: "wav" })}
-                    >
-                      {t.download}
-                    </a>
-                  </>
-                )}
+                </>
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
                 </button>
               </div>
               <p className="ss-note">{t.fileVoiceNote}</p>
-              {phase === "ended" ? (
-                <div className="ss-offer" data-offer="">
-                  <p className="ss-offer-line">{t.offerLine}</p>
-                  {payKeysBound ? (
-                    <a
-                      className="ss-primary"
-                      href="/api/pay/checkout?plan=pack"
-                      onClick={() => track("checkout_started", { plan: "pack" })}
-                    >
-                      {t.offerBuy}
-                    </a>
-                  ) : (
-                    <p className="ss-note">{t.planComingSoon}</p>
-                  )}
-                </div>
+              {phase === "ended" && !studioOfferVisible ? (
+                <>
+                  <OfferCard
+                    moment="result"
+                    offer={entryOffer}
+                    title={t.offerTitle}
+                    bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+                    workaround={t.offerWorkaround}
+                  />
+                  <p className="ss-note">{t.studioPackCompare}</p>
+                </>
               ) : null}
             </>
           ) : null}
@@ -1016,6 +935,7 @@ export default function SongMaker({
             onTimeUpdate={onTimeUpdate}
           />
         </div>
+        <StudioLane uiStrings={t} name={trimmed} style={style} onOfferVisible={setStudioOfferVisible} />
       </div>
     </ToolFrame>
   );
