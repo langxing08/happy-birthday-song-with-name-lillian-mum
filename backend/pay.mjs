@@ -39,31 +39,6 @@ export const PLAN_ALIASES = { vocal_single: "vocal-single", studio: "vocal-singl
 // The tiers checkout is allowed to charge, entry offer first.
 export const SOLD_TIERS = ["vocal-single", "vocal-pack"];
 
-// What each sold tier delivers, in the numbers the Worker enforces (TIERS
-// above) — /api/pay/plan answers this so pages and QA read the entitlements
-// from the same source of truth instead of the component code.
-export function soldPlanLimits() {
-  return Object.fromEntries(
-    SOLD_TIERS.map((id) => {
-      const t = TIERS[id];
-      return [
-        id,
-        {
-          period: t.period,
-          price_usd: t.price_usd,
-          limits: {
-            studio_vocal_renders: t.vocal_credits,
-            metered_units_per_month: t.vocal_credits,
-            mp3_download: true,
-            credits_expire: false,
-            ...(id === "vocal-single" ? { render_minutes: 1 } : {}),
-          },
-        },
-      ];
-    })
-  );
-}
-
 function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
     status,
@@ -327,7 +302,6 @@ export async function payPlan(request, env) {
       renders_remaining: remaining,
       price_per_render_usd: TIERS["vocal-single"].price_usd,
       pack_price_usd: TIERS["vocal-pack"].price_usd,
-      plans: soldPlanLimits(),
     });
   } catch {
     // No database or an unreadable row: the free tier is the honest default.
