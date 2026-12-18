@@ -31,23 +31,35 @@ const primary = {
   pause: "Pause",
   resume: "Resume song",
   working: "Building your song…",
-  vocalWorking: "Generating your song…",
+  vocalWorking: "Singing your preview for real… (about 20 seconds)",
   listenExample: "▶ Listen to an example",
   pauseExample: "⏸ Pause the example",
   tryExample: "Try an example:",
-  promptLine: "Type a name, press play.",
-  synthLabel: "Synth preview — synthesized music with a synth-sung name, not sung vocals. The studio vocal sings it for real.",
+  promptLine: "Type a name, press play — hear it sung.",
+  // Shown only when the sung service is not connected (the honest fallback),
+  // and the honest degradations when a sung request fails or runs out of credit.
+  synthFallback:
+    "Synth preview — your browser's synthesized song, not sung vocals. Real sung previews switch on automatically once singing is connected.",
+  vocalBalance:
+    "The studio is out of singing credit right now, so this is the browser's synth song instead — nothing was wrong with your request; the studio's account needs a top-up.",
+  vocalRateLimited:
+    "Too many sung previews from this connection right now — try again in a minute.",
+  vocalDegraded:
+    "The sung preview took too long this time — here's the browser's synth song instead.",
+  // The paid lane after the free sung preview ends: the full sung MP3.
+  vocalFullCta: "Get the full sung MP3 — $2.99",
+  vocalFullNote: "The free preview sings the first lines; the full song is yours to download and keep.",
   resultTitle: "Your birthday song",
   resultEmpty: "Press play and the song builds right here, with the name sung in it.",
   lyricLead: "Happy birthday dear",
   lyricSheetLine: "Happy birthday to you",
-  lyricSheetCaption: "Sung with the name you typed — everything stays on your device.",
+  lyricSheetCaption: "Sung with the name you typed — the preview is yours to keep.",
   errorNameRequired: "Type a name first — the song sings the name you give it.",
   errorRender: "The browser could not build the audio. Press play to try again.",
   seek: "Seek through the song",
   timeNow: "{position} of {total}",
   downloadFileBase: "happy-birthday",
-  fileVoiceNote: "The saved file sings the name with the song's own voice; while it plays here, your browser's voice speaks the name too.",
+  fileVoiceNote: "The saved file is the free preview your browser built; the full sung MP3 is on the checkout page.",
   share: "Share",
   shareCopied: "Copied — paste the link in a message",
   rebuild: "Name or style changed — press play to rebuild.",
@@ -119,10 +131,10 @@ const primary = {
   offerBullet1: "A studio vocal sings the name into the words",
   offerBullet2: "Studio-grade MP3, downloaded and kept",
   offerBullet3: "Renders never expire — use it any birthday",
-  offerButton: "Get the studio vocal — $2.99",
+  offerButton: "Get AI Vocal Song — $2.99 once",
   offerTerms: "One-time $2.99. No account, nothing to renew.",
   offerNotNow: "Not now",
-  offerWorkaround: "Your free browser song stays yours either way.",
+  offerWorkaround: "Your free sung preview stays free to replay.",
   studioPackCompare: "Five studio songs for $9.99 (save $5) — the pack is on the same checkout page.",
   // Checkout not connected — said once, where the visitor decides
   planComingSoon: "Checkout isn't connected yet — nothing is for sale today.",
@@ -146,11 +158,11 @@ const primary = {
   // Pricing page cards — the plans, prices straight from the contract
   planFreeAction: "Make a free song",
   planFreeTerms: "No account, no card, nothing to cancel.",
-  planProAction: "Get the studio vocal — $2.99",
+  planProAction: "Get AI Vocal Song — $2.99",
   planProTerms: "One song sung with your name. Pay once, never expires.",
-  planYearlyAction: "Get the vocal pack — $9.99",
+  planYearlyAction: "AI Vocal Pack – 5 Songs — $9.99",
   planYearlyTerms: "Five studio songs. Pay once, never expires.",
-  planPackAction: "Get the vocal pack — $9.99",
+  planPackAction: "AI Vocal Pack – 5 Songs — $9.99",
   planPackTerms: "Five studio songs. Pay once, never expires.",
   // Pricing page #purchases — the buyer's own record (one-time buys, no
   // subscription: manage = sign in / see orders / restore cross-device)

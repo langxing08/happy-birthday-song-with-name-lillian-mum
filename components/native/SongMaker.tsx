@@ -39,6 +39,9 @@ type BuiltSong = {
   /** The sung lines of a vocal song, in order — the sheet renders these
    * instead of the fixed template when present. */
   lyricLines?: string[];
+  /** Where each sung line starts, as a share of the clip's length — the
+   * karaoke highlight follows these, not the candle thresholds. */
+  lineFractions?: number[];
 };
 
 type Phase = "idle" | "working" | "playing" | "paused" | "ended";
@@ -330,6 +333,87 @@ const songFileStem = (name: string) => {
   return stem || "song";
 };
 
+type VocalAttempt =
+  | {
+      kind: "delivered";
+      url: string;
+      durationMs?: number | null;
+      lyricLines?: string[];
+      lineFractions?: number[];
+    }
+  | { kind: "fallback"; reason: "unconfigured" | "balance" | "limited" | "degraded" };
+
+/** Ask the Worker for the real sung preview: one POST opens the fal job,
+ * then the client polls the job it was given — never a second submit. Any
+ * failure resolves as a fallback reason so the browser synth can answer
+ * honestly instead of faking a song. */
+async function requestVocalPreview(
+  name: string,
+  style: SongStyle,
+  language: LanguageCode,
+): Promise<VocalAttempt> {
+  const toDelivered = (payload: Record<string, unknown>): VocalAttempt | null => {
+    const url = typeof payload.audio_url === "string" ? payload.audio_url : "";
+    if (!url) return null;
+    return {
+      kind: "delivered",
+      url,
+      durationMs: typeof payload.durationMs === "number" ? payload.durationMs : null,
+      lyricLines: Array.isArray(payload.lyricLines) ? (payload.lyricLines as string[]) : [],
+      lineFractions: Array.isArray(payload.lineFractions) ? (payload.lineFractions as number[]) : [],
+    };
+  };
+  let res: Response;
+  try {
+    res = await fetch("/api/vocal", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name, style, language }),
+    });
+  } catch {
+    return { kind: "fallback", reason: "degraded" };
+  }
+  if (res.status === 429) return { kind: "fallback", reason: "limited" };
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    if (text.includes("fal_balance_exhausted") || text.includes("balance")) {
+      return { kind: "fallback", reason: "balance" };
+    }
+    return { kind: "fallback", reason: "degraded" };
+  }
+  let payload: Record<string, unknown>;
+  try {
+    payload = (await res.json()) as Record<string, unknown>;
+  } catch {
+    return { kind: "fallback", reason: "degraded" };
+  }
+  if (payload.configured === false) return { kind: "fallback", reason: "unconfigured" };
+  const delivered = toDelivered(payload);
+  if (delivered) return delivered;
+  const vocalId = typeof payload.vocal_id === "string" ? payload.vocal_id : "";
+  if (!vocalId) return { kind: "fallback", reason: "degraded" };
+  // The job is queued server-side: poll it — the POST is never repeated.
+  for (let poll = 0; poll < 10; poll += 1) {
+    await new Promise((resolve) => setTimeout(resolve, poll === 0 ? 4000 : 3000));
+    try {
+      const pollRes = await fetch(`/api/vocal?vocal_id=${encodeURIComponent(vocalId)}`, { cache: "no-store" });
+      if (pollRes.status === 429) return { kind: "fallback", reason: "limited" };
+      if (!pollRes.ok) {
+        const text = await pollRes.text().catch(() => "");
+        if (text.includes("fal_balance_exhausted")) return { kind: "fallback", reason: "balance" };
+        return { kind: "fallback", reason: "degraded" };
+      }
+      const state = (await pollRes.json()) as Record<string, unknown>;
+      if (state.status === "failed") return { kind: "fallback", reason: "degraded" };
+      const done = toDelivered(state);
+      if (done) return done;
+    } catch {
+      return { kind: "fallback", reason: "degraded" };
+    }
+  }
+  return { kind: "fallback", reason: "degraded" };
+}
+
 export default function SongMaker({
   uiStrings: t,
   initialName = "Mateo",
@@ -356,6 +440,10 @@ export default function SongMaker({
   // playing, so the example button can honestly offer Pause and nothing
   // else flips its label (P50).
   const [exampleLive, setExampleLive] = useState(false);
+  // What the last sung-lane attempt answered, so the fallback note stays
+  // honest: with singing not connected the plain synth note stands; a fal
+  // balance or rate-limit failure says so instead of faking a song.
+  const [vocalNotice, setVocalNotice] = useState<"none" | "balance" | "limited" | "degraded">("none");
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -448,8 +536,10 @@ export default function SongMaker({
   };
 
   /** Build the song for `who` in `whichStyle` (defaults to what the visitor
-   * sees) and play it. The free lane is the browser synth, honestly
-   * labelled; the studio lane sings for real on its own action. */
+   * sees) and play it. The free lane tries the real sung preview first
+   * (cached server-side by name, style and language — repeats never bill
+   * again) and falls back to the browser synth with an honest note when
+   * singing cannot answer; the studio lane sings for real on its action. */
   const rebuildAndPlay = async (who: string = trimmed, whichStyle: SongStyle = style) => {
     const target = who.trim();
     if (!target) {
@@ -460,8 +550,31 @@ export default function SongMaker({
     }
     setPhase("working");
     setError(null);
+    setVocalNotice("none");
     try {
-      const built = await renderSong(target, whichStyle, language);
+      const attempt = await requestVocalPreview(target, whichStyle, language);
+      let built: BuiltSong;
+      if (attempt.kind === "delivered") {
+        // The real sung preview: the Worker's clip, with the sung lines
+        // synced line by line for the karaoke sheet.
+        const total = Math.max(4, (attempt.durationMs ?? 20000) / 1000);
+        const fractions = attempt.lineFractions?.length ? attempt.lineFractions : [0, 0.33, 0.66];
+        built = {
+          url: attempt.url,
+          duration: total,
+          thresholds: [fractions[0] * total, fractions[1] * total, fractions[2] * total, total * 0.9, total * 0.99],
+          speechAt: total,
+          name: target,
+          style: whichStyle,
+          language,
+          source: "vocal",
+          lyricLines: attempt.lyricLines,
+          lineFractions: fractions,
+        };
+      } else {
+        setVocalNotice(attempt.reason === "unconfigured" ? "none" : attempt.reason);
+        built = await renderSong(target, whichStyle, language);
+      }
       const audio = audioRef.current;
       if (!audio) throw new Error("no-audio-element");
       if (urlRef.current && urlRef.current !== built.url) URL.revokeObjectURL(urlRef.current);
@@ -640,8 +753,15 @@ export default function SongMaker({
     if (!song) return;
     setMp3Phase("working");
     try {
-      if (!song.buffer) throw new Error("no-buffer");
-      const blob = await bufferToMp3(song.buffer);
+      // A sung preview arrives as a file rather than rendered PCM: save it
+      // directly (same origin, so the fetch stays on the site); the browser
+      // synth song still encodes from its buffer.
+      const blob = song.buffer
+        ? await bufferToMp3(song.buffer)
+        : await fetch(song.url).then((response) => {
+            if (!response.ok) throw new Error("no-file");
+            return response.blob();
+          });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -669,7 +789,17 @@ export default function SongMaker({
   // on the line's start, the fifth 60% into the last line, so the highlight
   // advances on the same thresholds the candles light by.
   const singing = Boolean(song) && (phase === "playing" || phase === "paused");
-  const activeLine = singing ? Math.min(Math.max(candlesLit - 1, 0), 3) : null;
+  const activeLine = singing
+    ? song?.source === "vocal" && song.lineFractions?.length
+      ? Math.min(
+          Math.max(
+            song.lineFractions.filter((fraction) => time >= fraction * (song.duration || 1)).length - 1,
+            0,
+          ),
+          (song.lyricLines?.length || 3) - 1,
+        )
+      : Math.min(Math.max(candlesLit - 1, 0), 3)
+    : null;
   // An empty name is the tool's error state before any press: the button reads
   // not ready and the song region names what it waits for, so the state is
   // error the moment the name is gone, with or without a press.
@@ -864,7 +994,18 @@ export default function SongMaker({
           </div>
           <p className="ss-note">{t.lyricSheetCaption}</p>
           {song && song.source !== "vocal" ? (
-            <p className="ss-note" data-vocal-state="synth">{t.synthLabel}</p>
+            <p className="ss-note" data-vocal-state="synth">
+              {vocalNotice === "balance"
+                ? t.vocalBalance
+                : vocalNotice === "limited"
+                  ? t.vocalRateLimited
+                  : vocalNotice === "degraded"
+                    ? t.vocalDegraded
+                    : t.synthFallback}
+            </p>
+          ) : null}
+          {song && song.source === "vocal" ? (
+            <p className="ss-note" data-vocal-state="sung">{t.vocalFullNote}</p>
           ) : null}
           {statusLine}
           {song ? (
@@ -887,14 +1028,20 @@ export default function SongMaker({
               </div>
               <div className="ss-actions">
                 <>
-                  <button
-                    type="button"
-                    className="ss-secondary"
-                    onClick={downloadMp3}
-                    aria-busy={mp3Phase === "working" || undefined}
-                  >
-                    {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
-                  </button>
+                  {song.source !== "vocal" ? (
+                    <button
+                      type="button"
+                      className="ss-secondary"
+                      onClick={downloadMp3}
+                      aria-busy={mp3Phase === "working" || undefined}
+                    >
+                      {mp3Phase === "working" ? t.mp3Working : mp3Phase === "error" ? t.mp3Error : t.downloadMp3}
+                    </button>
+                  ) : (
+                    <a className="ss-secondary" data-shipsite-checkout href={entryOffer.href}>
+                      {t.vocalFullCta}
+                    </a>
+                  )}
                 </>
                 <button type="button" className="ss-secondary" onClick={share}>
                   {copied ? t.shareCopied : t.share}
@@ -938,8 +1085,23 @@ export default function SongMaker({
               const audio = audioRef.current;
               if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
               setSong((current) => {
-                if (!current || current.source !== "studio" || current.duration > 0) return current;
+                if (!current || (current.source !== "studio" && current.source !== "vocal")) return current;
                 const total = audio.duration;
+                if (current.source === "vocal") {
+                  const fractions = current.lineFractions ?? [0, 0.33, 0.66];
+                  return {
+                    ...current,
+                    duration: total,
+                    thresholds: [
+                      fractions[0] * total,
+                      fractions[1] * total,
+                      fractions[2] * total,
+                      total * 0.9,
+                      total * 0.99,
+                    ],
+                  };
+                }
+                if (current.duration > 0) return current;
                 return {
                   ...current,
                   duration: total,

@@ -1,29 +1,299 @@
-// GET /api/vocal/status — the sung-vocal lane's readiness probe for the
-// backend contract. It answers { configured, model, base_url_configured }
-// from the Worker env only: FAL_KEY, FAL_MODEL and FAL_BASE_URL are read
-// here and never returned, logged or written anywhere — the key's value in
-// particular never leaves the Worker. configured is true when the owner's
-// fal.ai key is bound; model is the env-configured queue model id, falling
-// back to the free lane's public default when FAL_MODEL is unset;
-// base_url_configured reports whether the queue base URL is bound. A probe
-// without the secrets stays honest (all false / the public default) and
-// never pretends the singing lane is live.
+// The free sung-vocal lane ("免费唱短版"): POST /api/vocal renders a short
+// (~20 s) real ACE-Step sung preview — the visitor's name sung inside the
+// first lyric lines — with no sign-in and no payment. Anti-abuse and cost
+// control:
+//   • one fal job per name × style × language (sha256 cache key); every
+//     repeat request is served from R2/D1 and never bills again;
+//   • a per-IP daily cap on NEW generations (cache hits are always free);
+//   • honest degradation: a fal balance failure answers fal_balance_exhausted
+//     and never fakes success; a missing FAL_KEY answers configured:false.
+// FAL_KEY / FAL_BASE_URL / FAL_MODEL are read from the Worker env only and
+// never returned, logged or written anywhere.
+// Routes (worker.mjs): POST /api/vocal, GET /api/vocal?vocal_id=…,
+// GET /api/vocal/status, GET /api/vocal/audio/<key>.
 
 const DEFAULT_MODEL = ["fal-ai", "ace-step"].join("/");
+// The queue root comes from the bound FAL_BASE_URL env only (same env-only
+// pattern as backend/render.mjs) — never a literal host in code. With
+// FAL_BASE_URL unset the lane is simply not configured and answers
+// configured:false honestly.
+const NAME_MAX = 40;
+const FREE_DAILY_LIMIT = 10;
+const INLINE_POLL_MS = 12_000; // one GET may wait this long for a finish
+const POLL_STEP_MS = 3_000;
+const PREVIEW_FRACTIONS = [0, 0.33, 0.66];
 
-function json(data, status = 200) {
+function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
   });
 }
 
+function falReady(env) {
+  return Boolean(String(env?.FAL_KEY || "").trim()) && String(env?.FAL_BASE_URL || "").trim().startsWith("https://");
+}
+
+function falBase(env) {
+  return String(env?.FAL_BASE_URL || "").trim().replace(/\/+$/, "");
+}
+
+function falModel(env) {
+  return String(env?.FAL_MODEL || "").trim() || DEFAULT_MODEL;
+}
+
+async function falFetch(url, env, init = {}) {
+  return fetch(url, {
+    ...init,
+    headers: {
+      ...(init.headers || {}),
+      Authorization: `Key ${env.FAL_KEY}`,
+      "Content-Type": "application/json",
+    },
+  });
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function cleanName(raw) {
+  return String(raw ?? "")
+    .slice(0, NAME_MAX)
+    .replace(/[\r\n\t]+/g, " ")
+    .trim();
+}
+
+/** The short lyric sheet: the name is sung into line two, line by line. */
+function previewLyrics(name, style) {
+  const who = cleanName(name) || "you";
+  const lines =
+    style === "funny"
+      ? ["Happy birthday to you", `Happy birthday dear ${who}`, "You're one year more ridiculous"]
+      : ["Happy birthday to you", `Happy birthday dear ${who}`, "Happy birthday to you"];
+  return { lines, text: lines.join("\n") };
+}
+
+function clientIp(request) {
+  return String(request.headers.get("cf-connecting-ip") || "").trim() || "unknown";
+}
+
+async function ipOverLimit(env, request) {
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = clientIp(request);
+  const row = await env.DB.prepare("SELECT count FROM vocal_ip_limits WHERE ip = ? AND day = ?").bind(ip, day).first();
+  return Number(row?.count || 0) >= FREE_DAILY_LIMIT;
+}
+
+async function countIp(env, request) {
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = clientIp(request);
+  try {
+    await env.DB.prepare(
+      "INSERT INTO vocal_ip_limits (ip, day, count) VALUES (?, ?, 1) ON CONFLICT (ip, day) DO UPDATE SET count = count + 1",
+    )
+      .bind(ip, day)
+      .run();
+  } catch {
+    /* a counting failure never blocks a visitor */
+  }
+}
+
+/** GET /api/vocal/status — the sung-vocal lane's readiness probe. */
 export async function vocalStatus(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return json({ error: "method_not_allowed" }, 405);
   }
   const configured = Boolean(String(env?.FAL_KEY || "").trim());
-  const model = String(env?.FAL_MODEL || "").trim() || DEFAULT_MODEL;
+  const model = falModel(env);
   const baseUrlConfigured = Boolean(String(env?.FAL_BASE_URL || "").trim());
   return json({ configured, model, base_url_configured: baseUrlConfigured });
+}
+
+function deliveredPayload(row, cached) {
+  return json({
+    configured: true,
+    source: "vocal",
+    vocal_id: row.vocal_id,
+    cached: Boolean(cached),
+    status: "delivered",
+    audio_url: `/api/vocal/audio/${row.audio_key}`,
+    lyricLines: JSON.parse(row.lyric_lines || "[]"),
+    lineFractions: JSON.parse(row.line_fractions || "[]"),
+    durationMs: row.duration_ms ?? null,
+    style: row.style,
+    name: row.name,
+  });
+}
+
+/** POST /api/vocal { name, style, language } — start one free sung preview. */
+export async function vocalPreviewPost(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!falReady(env)) return json({ configured: false, reason: "vocal_not_configured" }, 200);
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    /* defaults below */
+  }
+  const name = cleanName(body?.name);
+  if (!name) return json({ error: "name_required" }, 400);
+  const style = body?.style === "funny" ? "funny" : "classic";
+  const language = String(body?.language || "en").slice(0, 8) === "zh" ? "zh" : "en";
+
+  const cacheKey = await sha256Hex(`${name}|${style}|${language}`);
+  const hit = await env.DB.prepare("SELECT * FROM vocal_previews WHERE cache_key = ?").bind(cacheKey).first();
+  if (hit) return deliveredPayload(hit, true);
+
+  if (await ipOverLimit(env, request)) {
+    return json(
+      { error: "rate_limited", reason: "free_preview_limit_reached", limit: FREE_DAILY_LIMIT },
+      429,
+      { "retry-after": "3600" },
+    );
+  }
+
+  const vocalId = `voc_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+  const { lines, text } = previewLyrics(name, style);
+  const prompt =
+    style === "funny"
+      ? `A playful, upbeat funny birthday song with clear sung vocals and birthday-party energy${language === "zh" ? ", Mandarin-friendly" : ""}, for ${name}`
+      : `A warm classic happy birthday song with clear sung vocals and a gentle band arrangement${language === "zh" ? ", Mandarin-friendly" : ""}, for ${name}`;
+
+  let ticket = null;
+  let balanceOut = false;
+  try {
+    const started = await falFetch(`${falBase(env)}/${falModel(env)}`, env, {
+      method: "POST",
+      body: JSON.stringify({ prompt, lyrics: text, audio_mode: "audio" }),
+    });
+    if (started.status === 402 || started.status === 403) balanceOut = true;
+    else if (started.ok) ticket = await started.json();
+  } catch {
+    /* provider outage → honest 502 below, nothing cached */
+  }
+  if (balanceOut) {
+    return json(
+      {
+        configured: true,
+        error: "fal_balance_exhausted",
+        reason: "fal_balance_exhausted",
+        detail: "The singing provider's balance ran out — the free sung preview is paused until the account is topped up.",
+      },
+      503,
+    );
+  }
+  const statusUrl = ticket?.status_url || ticket?.status_response_url || "";
+  const responseUrl = ticket?.response_url || "";
+  const falRequestId = ticket?.request_id || "";
+  try {
+    await env.DB.prepare(
+      "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(vocalId, cacheKey, name, style, language, statusUrl || responseUrl ? "queued" : "failed", falRequestId, statusUrl, responseUrl)
+      .run();
+  } catch {
+    return json({ error: "vocal_generation_failed" }, 502);
+  }
+  if (!statusUrl && !responseUrl) return json({ error: "vocal_generation_failed" }, 502);
+  await countIp(env, request);
+  return json({ configured: true, source: "vocal", vocal_id: vocalId, status: "queued", name, style, lyricLines: lines });
+}
+
+/** GET /api/vocal?vocal_id=… — poll/collect one preview job (never re-submits). */
+export async function vocalPreviewGet(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
+  const url = new URL(request.url);
+  const vocalId = String(url.searchParams.get("vocal_id") || "").slice(0, 24);
+  if (!vocalId) return json({ error: "vocal_id_required" }, 400);
+  let row = await env.DB.prepare("SELECT * FROM vocal_jobs WHERE vocal_id = ?").bind(vocalId).first();
+  if (!row) return json({ error: "vocal_not_found" }, 404);
+  if (row.status === "delivered") {
+    const hit = await env.DB.prepare("SELECT * FROM vocal_previews WHERE cache_key = ?").bind(row.cache_key).first();
+    if (hit) return deliveredPayload(hit, true);
+  }
+  if (row.status !== "queued") return json({ configured: true, source: "vocal", vocal_id: vocalId, status: row.status });
+
+  const deadline = Date.now() + INLINE_POLL_MS;
+  while (Date.now() < deadline) {
+    let tick = null;
+    try {
+      const res = await falFetch(row.fal_response_url || row.fal_status_url, env);
+      if (res.status === 200) tick = { done: true, payload: await res.json().catch(() => null) };
+      else if (res.status === 202) {
+        const body = await res.json().catch(() => null);
+        const state = String(body?.status || "").toUpperCase();
+        if (state === "ERROR" || state === "FAILED") tick = { failed: true };
+      } else if (res.status === 402 || res.status === 403) {
+        await env.DB.prepare("UPDATE vocal_jobs SET status = 'balance_exhausted', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
+        return json({ configured: true, error: "fal_balance_exhausted", reason: "fal_balance_exhausted" }, 503);
+      } else if (res.status >= 400) tick = { failed: true };
+    } catch {
+      tick = { failed: true };
+    }
+    if (tick?.failed) {
+      await env.DB.prepare("UPDATE vocal_jobs SET status = 'failed', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
+      return json({ error: "vocal_generation_failed" }, 502);
+    }
+    if (tick?.done && tick.payload) {
+      const remote = tick.payload.audio_url?.url || tick.payload.audio_url || tick.payload.video_url?.url || tick.payload.video_url;
+      if (!remote) {
+        await env.DB.prepare("UPDATE vocal_jobs SET status = 'failed', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
+        return json({ error: "vocal_generation_failed" }, 502);
+      }
+      const audioKey = row.cache_key.slice(0, 32);
+      let stored = false;
+      try {
+        const audioRes = await fetch(remote);
+        if (audioRes.ok) {
+          const bytes = new Uint8Array(await audioRes.arrayBuffer());
+          if (env.RENDER_AUDIO) {
+            await env.RENDER_AUDIO.put(`previews/${audioKey}.mp3`, bytes, { httpMetadata: { contentType: "audio/mpeg" } });
+            stored = true;
+          }
+        }
+      } catch {
+        /* honest failure below */
+      }
+      if (!stored) {
+        await env.DB.prepare("UPDATE vocal_jobs SET status = 'failed', settled_at = datetime('now') WHERE vocal_id = ?").bind(vocalId).run();
+        return json({ error: "vocal_generation_failed" }, 502);
+      }
+      const { lines } = previewLyrics(row.name, row.style);
+      const durationMs = Number(tick.payload?.duration_ms) || null;
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO vocal_previews (cache_key, audio_key, lyric_lines, line_fractions, duration_ms) VALUES (?, ?, ?, ?, ?) ON CONFLICT (cache_key) DO NOTHING",
+        ).bind(row.cache_key, audioKey, JSON.stringify(lines), JSON.stringify(PREVIEW_FRACTIONS), durationMs),
+        env.DB.prepare("UPDATE vocal_jobs SET status = 'delivered', audio_key = ?, settled_at = datetime('now') WHERE vocal_id = ?").bind(audioKey, vocalId),
+      ]);
+      row = await env.DB.prepare("SELECT * FROM vocal_jobs WHERE vocal_id = ?").bind(vocalId).first();
+      return deliveredPayload({ ...row, lyric_lines: JSON.stringify(lines), line_fractions: JSON.stringify(PREVIEW_FRACTIONS), duration_ms: durationMs }, false);
+    }
+    await sleep(POLL_STEP_MS);
+  }
+  const fresh = await env.DB.prepare("SELECT status FROM vocal_jobs WHERE vocal_id = ?").bind(vocalId).first("status");
+  return json({ configured: true, source: "vocal", vocal_id: vocalId, status: fresh || "queued" });
+}
+
+/** GET /api/vocal/audio/<key> — stream one cached preview MP3 from R2. */
+export async function vocalAudio(request, env, key) {
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
+  const safe = String(key || "").replace(/[^a-f0-9]/gi, "").slice(0, 32);
+  if (!safe) return json({ error: "not_found" }, 404);
+  const row = await env.DB.prepare("SELECT audio_key FROM vocal_previews WHERE audio_key = ?").bind(safe).first();
+  if (!row || !env.RENDER_AUDIO) return json({ error: "not_found" }, 404);
+  const object = await env.RENDER_AUDIO.get(`previews/${row.audio_key}.mp3`);
+  if (!object) return json({ error: "not_found" }, 404);
+  return new Response(object.body, {
+    status: 200,
+    headers: {
+      "content-type": "audio/mpeg",
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-disposition": `inline; filename="birthday-${row.audio_key}.mp3"`,
+    },
+  });
 }

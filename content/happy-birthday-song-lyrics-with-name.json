@@ -115,18 +115,18 @@
         },
         {
           "title": "Hear the synced preview",
-          "body": "The tool sings the song with the name in it right in the browser, so you can check the pronunciation before you send anything."
+          "body": "The tool sings the song with the name in it right on the page, line by line, so you can check the pronunciation before you send anything."
         },
         {
-          "title": "Take the MP3 with you — free",
-          "body": "The full MP3 download is free on the home page: the finished song is yours to keep, no account and no payment. What is paid is the AI-written verse — the entry offer is the Credit pack, $3.99 once for 120 cloud generations that never expire."
+          "title": "Keep the preview — or take the full song",
+          "body": "The short sung preview is free to play and download, no account needed. The full sung MP3 — every verse and chorus, studio-grade — is the paid download: the AI Vocal Song is $2.99 once, or five songs for $9.99, on the [pricing page](/pricing/)."
         }
       ]
     },
     {
       "id": "copyright",
       "title": "Can you use these lyrics with any name?",
-      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the AI-written verse, priced in the steps above. The MP3 download itself is free."
+      "body": "Yes. The \"Happy Birthday\" melody and words are [public domain in the United States since 2016](https://en.wikipedia.org/wiki/Happy_Birthday_to_You), which means singing them, sharing them and adapting them with any name is free for everyone. The templates on this page are yours to use the same way — the only thing on this site that costs anything is the full sung MP3 download."
     }
   ],
   "faq": [
@@ -144,11 +144,11 @@
     },
     {
       "question": "How do I get the full MP3?",
-      "answer": "From the home page, free: the MP3 download button appears with your song — no purchase, no account, nothing recurring. The one paid step, the AI-written verse and its Credit pack entry offer, is priced in the steps above."
+      "answer": "The short sung preview is free on the home page — play it and download it, no purchase and no account. The full studio-grade sung MP3 is the paid download: $2.99 once for one song, or $9.99 for a five-song pack, on the pricing page."
     },
     {
       "question": "Is there a limit on how many names I can try?",
-      "answer": "No fixed limit is published — free lyric generation, previews and the MP3 download need no account, so you can test several spellings and choruses before choosing one. The only paid step is the AI-written verse; its Credit pack entry offer and the Pro plan are priced in the steps above."
+      "answer": "Lyrics and previews need no account, so you can test several spellings and choruses before choosing one. Sung previews are limited to a fair number per visitor per day so the singing stays free for everyone. The paid downloads are one-time buys: $2.99 once for one full song, $9.99 for five."
     }
   ]
 }

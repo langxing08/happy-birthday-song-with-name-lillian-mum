@@ -3,7 +3,7 @@
   "description": "Make a free happy birthday song with name sung in it. Type any name, get a classic or funny birthday song in seconds, right in your browser. Download or share it.",
   "h1": "Happy Birthday Song with Name",
   "heroHint": "Any name · Free to try · No sign-up · Hear it instantly",
-  "heroText": "Type any name and hear a happy birthday song with name sung in it — free, in seconds, right here on this page. The song is made on your own device: nothing is uploaded and there is no sign-up. Pick the classic tune or the funny version, then play it, download it or share it with the birthday person. [Want a studio-grade vocal instead?](/pricing/)",
+  "heroText": "Type any name and hear a happy birthday song with name sung in it — a free sung preview in seconds, right here on this page. No sign-up needed. Pick the classic tune or the funny version, play it and download it, or [upgrade to the full studio-grade vocal](/pricing/) for the complete song.",
   "ctas": [
     {
       "label": "Make My Song",
@@ -59,7 +59,7 @@
         },
         {
           "title": "Pick the style",
-          "body": "Classic for the tune everyone knows, funny for a silly twist. The music is built right in your browser, and the audio guide [MDN Web Audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) describes the same technique behind it."
+          "body": "Classic for the tune everyone knows, funny for a silly twist — the free preview sings whichever you pick."
         },
         {
           "title": "Play, download or share",
@@ -70,7 +70,7 @@
     {
       "id": "why-free",
       "title": "Free, and why",
-      "body": "This birthday song maker costs nothing because everything happens on your device. No account, no daily limit, no watermark on the result.",
+      "body": "The sung preview costs nothing and needs no account, and there is no watermark on the result. The paid part — the full sung MP3 — is a one-time buy, never a subscription.",
       "items": [
         {
           "title": "Any name, any spelling",
@@ -78,7 +78,7 @@
         },
         {
           "title": "A free birthday song, honestly",
-          "body": "The free path makes the song on your phone or computer, so there is nothing to pay for and nothing to sign up for. Only the studio-grade vocal is a paid extra."
+          "body": "The free path gives you a real sung preview — your name inside the first lines. Only the full studio-grade vocal, the complete downloadable song, is a paid extra."
         },
         {
           "title": "Made for last-minute gifting",
