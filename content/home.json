@@ -2,6 +2,7 @@
   "title": "Happy Birthday Song with Name – Free, Instant, Any Name",
   "description": "Make a free happy birthday song with name sung in it. Type any name, get a classic or funny birthday song in seconds, right in your browser. Download or share it.",
   "h1": "Happy Birthday Song with Name",
+  "heroHint": "Any name · Free to try · No sign-up · Hear it instantly",
   "heroText": "Type any name and hear a happy birthday song with name sung in it — free, in seconds, right here on this page. The song is made on your own device: nothing is uploaded and there is no sign-up. Pick the classic tune or the funny version, then play it, download it or share it with the birthday person. [Want a studio-grade vocal instead?](/pricing/)",
   "ctas": [
     {
@@ -16,6 +17,37 @@
     }
   ],
   "sections": [
+    {
+      "id": "mateo-example",
+      "title": "Hear the name sung: Mateo",
+      "body": "A verification example, shown line by line. Type \"Mateo\", press play, and the song sings his name exactly as typed — not a recorded file made for someone else.",
+      "exampleName": "Mateo",
+      "lyricLines": [
+        "Happy birthday to you",
+        "Happy birthday to you",
+        "Happy birthday dear Mateo",
+        "Happy birthday to you"
+      ]
+    },
+    {
+      "id": "why-any-name",
+      "title": "Why any name can be sung: made now, not a fixed-name MP3 library",
+      "body": "There is no shelf of pre-recorded name songs behind this page. Each song is put together the moment you press play, so the tune bends around whatever you type.",
+      "items": [
+        {
+          "title": "Generated on the spot",
+          "body": "The song is assembled from the tune and your text when you press play. Mateo, Aoife, Khadijah, or the nickname only your family uses — each one gets its own rendering, seconds after you type it."
+        },
+        {
+          "title": "Not a fixed-name MP3 library",
+          "body": "A library can only hold the names someone recorded in advance, and every library has an edge where your name falls outside it. Nothing here is stored or picked from a list, so there is no name the tool cannot sing."
+        },
+        {
+          "title": "Exact spelling, sung back",
+          "body": "The song sings the letters you type. Type the name the way it sounds and that is what you hear — no nearest-match substitution, no silent swap for a more common spelling."
+        }
+      ]
+    },
     {
       "id": "how-it-works",
       "title": "How it works",

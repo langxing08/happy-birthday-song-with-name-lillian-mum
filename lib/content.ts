@@ -63,6 +63,9 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Verification example: lyric lines rendered one per line; occurrences of exampleName get the accent pill. */
+  lyricLines?: string[];
+  exampleName?: string;
 };
 
 export type PageContent = {
@@ -70,6 +73,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** One short line directly under the h1, above the tool. */
+  heroHint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];

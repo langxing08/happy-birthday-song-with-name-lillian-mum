@@ -50,6 +50,32 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       );
       return;
     }
+    if (section.lyricLines) {
+      // Verification example: the verse one line per row; the typed name
+      // reads in the accent pill wherever it appears.
+      const name = section.exampleName ?? "";
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <div className="ss-lyric-sheet">
+            {section.lyricLines.map((line, index) => {
+              const parts = name && line.includes(name)
+                ? line.split(name).flatMap((part, i, all) =>
+                    i < all.length - 1
+                      ? [part, <span key={i} className="ss-lyric-name">{name}</span>]
+                      : [part],
+                  )
+                : [line];
+              return (
+                <p key={index} className="ss-verse">
+                  <span>{parts}</span>
+                </p>
+              );
+            })}
+          </div>
+        </Section>,
+      );
+      return;
+    }
     if (section.items) {
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<CandlesFigure />}>
@@ -100,6 +126,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
+          {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
           <SongMaker uiStrings={t} initialName="Mateo" initialStyle="classic" />
         </HeroTool>
         {updated ? (
