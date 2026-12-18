@@ -31,6 +31,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // is the closing band with the content's own call-to-action links.
   const body: ReactNode[] = [];
   let closingNode: ReactNode = null;
+  // The candle figure illustrates one items section, not each of them: the
+  // first keeps it, the rest read beside their own tables and points (the
+  // page stays one screen shorter for it).
+  let figureUsed = false;
   content.sections.forEach((section) => {
     if (section.steps) {
       body.push(
@@ -78,7 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     }
     if (section.items) {
       body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={<CandlesFigure />}>
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={figureUsed ? undefined : <CandlesFigure />}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
           {section.items.some((item) => item.title.startsWith("One tune")) ? (
             <LandingTable
@@ -94,6 +98,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
         </Section>,
       );
+      figureUsed = true;
       return;
     }
     if (section.id === "faq") {

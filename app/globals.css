@@ -45,6 +45,11 @@
 /* Sections painted on the ribbon red soften their small print to ivory;
    cards re-scope the ink back to berry (rule above). */
 main { --text-muted: var(--ground-muted); }
+/* One room between the hero and the first section, like the kit's own
+   section + section rule: the hero already carries the section's bottom
+   padding (frame.css), so the next plain section does not add its top
+   padding on top of it. */
+.ss-hero:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: 0; }
 main .ss-index-list a:where(:hover, [aria-current]) {
   color: var(--on-accent);
   background: var(--accent);
@@ -534,7 +539,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 0;
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
 }
 .ss-steps li {
   display: grid;
