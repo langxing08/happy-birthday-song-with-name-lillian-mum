@@ -281,6 +281,10 @@ export default function StudioLane({
           ? t.paidStageMix
           : "";
   const offer = { id: ENTRY_OFFER.id, tierId: ENTRY_OFFER.tierId, button: t.offerButton, terms: t.offerTerms, href: ENTRY_OFFER.href };
+  // A signed-out press goes to sign-in first; the return address carries
+  // the checkout for the same tier, so after signing in the purchase
+  // continues instead of dropping the buyer back with nothing to buy.
+  const signInHref = `/api/auth/google/start?from=${encodeURIComponent(`/api/pay/checkout?plan=${ownedTier}`)}`;
   const fractions = song && song.lines.length ? song.lines.map((_, index) => index / song.lines.length) : [0, 0.25, 0.5, 0.75];
 
   if (phase === "idle") {
@@ -330,7 +334,7 @@ export default function StudioLane({
           </p>
           {errorCode === "not_signed_in" ? (
             <p className="ss-note">
-              <a className="ss-quiet-link" href="/api/auth/google/start?from=%2F">
+              <a className="ss-quiet-link" href={signInHref}>
                 {t.signInLink}
               </a>
             </p>

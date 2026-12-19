@@ -172,7 +172,7 @@ const primary = {
   buyPersonalized: "Get the Personalized Song — $3.99",
   buyCustomLyrics: "Get the Custom Lyrics Song — $9.99",
   buyPremiumStudio: "Get the Premium Studio Song — $19.99",
-  buyGiftPack: "Get the Gift Pack – 3 Songs — $24.99",
+  buyGiftPack: "Get the Gift Pack — $24.99",
   buyTerms: "One-time payment. Your songs never expire — no subscription.",
   planFreeAction: "Make a free song",
 

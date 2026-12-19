@@ -26,7 +26,7 @@
       "product": "premium-studio"
     },
     {
-      "label": "Buy the Gift Pack – 3 Songs",
+      "label": "Buy the Gift Pack",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -57,7 +57,7 @@
         },
         {
           "title": "Gift Pack – 3 Songs — $24.99",
-          "body": "Three custom-lyrics songs for three different people, bought in one checkout. Works out to about $8.33 a song."
+          "body": "Sung for each person you choose, bought in one checkout. Works out to about $8.33 a song."
         }
       ]
     },
