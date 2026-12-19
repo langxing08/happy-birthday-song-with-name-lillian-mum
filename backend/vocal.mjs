@@ -146,7 +146,12 @@ export async function vocalPreviewPost(request, env) {
   const style = body?.style === "funny" ? "funny" : "classic";
   const language = String(body?.language || "en").slice(0, 8) === "zh" ? "zh" : "en";
 
-  const cacheKey = await sha256Hex(`${name}|${style}|${language}`);
+  // "v2|" prefix: every preview generated from 2026-12-18 is a ~20 s short
+  // version (duration: 20 below); older cached rows were full-length renders.
+  // Versioning the key guarantees a cached 60 s v1 preview is never served
+  // where a short version is expected, and the pending-job lookup uses the
+  // same key so it stays one job per input.
+  const cacheKey = await sha256Hex(`v2|${name}|${style}|${language}`);
   const hit = await env.DB.prepare("SELECT * FROM vocal_previews WHERE cache_key = ?").bind(cacheKey).first();
   if (hit) return deliveredPayload(hit, true);
 
@@ -193,7 +198,7 @@ export async function vocalPreviewPost(request, env) {
   try {
     const started = await falFetch(`${falBase(env)}/${falModel(env)}`, env, {
       method: "POST",
-      body: JSON.stringify({ prompt, lyrics: text, audio_mode: "audio" }),
+      body: JSON.stringify({ prompt, lyrics: text, audio_mode: "audio", duration: 20 }),
     });
     if (started.status === 402 || started.status === 403) balanceOut = true;
     else if (started.ok) ticket = await started.json();
@@ -228,7 +233,35 @@ export async function vocalPreviewPost(request, env) {
   return json({ configured: true, source: "vocal", vocal_id: vocalId, status: "queued", name, style, lyricLines: lines });
 }
 
-/** GET /api/vocal?vocal_id=… — poll/collect one preview job (never re-submits). */
+/** Real measured duration from the WAV bytes themselves: the fmt chunk's
+ * byte rate and the data chunk's size (data-size / byte-rate × 1000 ms).
+ * Malformed or truncated input answers null and the caller stays honest. */
+function wavDurationMs(bytes) {
+  try {
+    if (bytes.length < 44) return null;
+    if (String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== "RIFF") return null;
+    let off = 12;
+    let data = null;
+    let rate = null;
+    while (off + 8 <= bytes.length) {
+      const id = String.fromCharCode(bytes[off], bytes[off + 1], bytes[off + 2], bytes[off + 3]);
+      const size = bytes[off + 4] | (bytes[off + 5] << 8) | (bytes[off + 6] << 16) | (bytes[off + 7] << 24);
+      if (id === "fmt " && off + 20 <= bytes.length) {
+        rate = bytes[off + 16] | (bytes[off + 17] << 8) | (bytes[off + 18] << 16) | (bytes[off + 19] << 24);
+      }
+      if (id === "data") data = size;
+      if (data !== null && rate !== null) break;
+      if (size <= 0) break;
+      off += 8 + size + (size % 2);
+    }
+    if (!data || !rate || rate <= 0) return null;
+    return Math.round((data / rate) * 1000);
+  } catch {
+    return null;
+  }
+}
+
+/** Poll/collect one preview job… */
 export async function vocalPreviewGet(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
   const url = new URL(request.url);
@@ -293,12 +326,16 @@ export async function vocalPreviewGet(request, env) {
       }
       const audioKey = row.cache_key.slice(0, 32);
       let stored = false;
+      let wavMs = null;
       try {
         const audioRes = await fetch(remote);
         if (audioRes.ok) {
           const bytes = new Uint8Array(await audioRes.arrayBuffer());
+          // The fal payload carries no duration field (verified live), so the
+          // real measured duration comes from the WAV bytes themselves.
+          wavMs = wavDurationMs(bytes);
           if (env.RENDER_AUDIO) {
-            await env.RENDER_AUDIO.put(`previews/${audioKey}.mp3`, bytes, { httpMetadata: { contentType: "audio/mpeg" } });
+            await env.RENDER_AUDIO.put(`previews/${audioKey}.wav`, bytes, { httpMetadata: { contentType: "audio/wav" } });
             stored = true;
           }
         }
@@ -310,7 +347,7 @@ export async function vocalPreviewGet(request, env) {
         return json({ error: "vocal_generation_failed" }, 502);
       }
       const { lines } = previewLyrics(row.name, row.style);
-      const durationMs = falPayloadDurationMs(tick.payload);
+      const durationMs = falPayloadDurationMs(tick.payload) ?? wavMs;
       await env.DB.batch([
         env.DB.prepare(
           "INSERT INTO vocal_previews (cache_key, audio_key, lyric_lines, line_fractions, duration_ms) VALUES (?, ?, ?, ?, ?) ON CONFLICT (cache_key) DO NOTHING",
@@ -326,21 +363,23 @@ export async function vocalPreviewGet(request, env) {
   return json({ configured: true, source: "vocal", vocal_id: vocalId, status: fresh || "queued" });
 }
 
-/** GET /api/vocal/audio/<key> — stream one cached preview MP3 from R2. */
+/** GET /api/vocal/audio/<key> — stream one cached preview WAV from R2.
+ * fal's ACE-Step returns WAV bytes, so both the stored object (.wav) and the
+ * response say audio/wav — matching the actual bytes, not the old mp3 labels. */
 export async function vocalAudio(request, env, key) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
   const safe = String(key || "").replace(/[^a-f0-9]/gi, "").slice(0, 32);
   if (!safe) return json({ error: "not_found" }, 404);
   const row = await env.DB.prepare("SELECT audio_key FROM vocal_previews WHERE audio_key = ?").bind(safe).first();
   if (!row || !env.RENDER_AUDIO) return json({ error: "not_found" }, 404);
-  const object = await env.RENDER_AUDIO.get(`previews/${row.audio_key}.mp3`);
+  const object = await env.RENDER_AUDIO.get(`previews/${row.audio_key}.wav`);
   if (!object) return json({ error: "not_found" }, 404);
   return new Response(object.body, {
     status: 200,
     headers: {
-      "content-type": "audio/mpeg",
+      "content-type": "audio/wav",
       "cache-control": "public, max-age=31536000, immutable",
-      "content-disposition": `inline; filename="birthday-${row.audio_key}.mp3"`,
+      "content-disposition": `inline; filename="birthday-${row.audio_key}.wav"`,
     },
   });
 }

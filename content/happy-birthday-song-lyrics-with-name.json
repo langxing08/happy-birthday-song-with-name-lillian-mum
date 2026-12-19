@@ -132,7 +132,7 @@
   "faq": [
     {
       "question": "How does the tool sing a name it has never heard before?",
-      "answer": "It generates the singing on your own device, from the text you type — nothing is pulled from a pre-recorded library. That is why any name, in any language's spelling, plays instantly instead of coming back with \"name not found\"."
+      "answer": "It sends the name you type to the site's server and its singing provider, which sings it fresh — nothing is pulled from a pre-recorded library. That is why any name, in any language's spelling, comes back sung instead of with \"name not found\"."
     },
     {
       "question": "The preview pronounces an unusual name oddly — what do I do?",

@@ -2,7 +2,7 @@
   "title": "Privacy Policy – Happy Birthday Song with Name",
   "description": "How this site handles your name, your happy birthday lyrics and your payments when you make a birthday song with name here.",
   "h1": "Privacy Policy",
-  "heroText": "This page explains what happens to the name and lyrics you type, and to anything you buy. Short version: the free song is made and kept on your own device, and the paid studio vocal sends only the text you typed to our server so it can sing it.",
+  "heroText": "This page explains what happens to the name and lyrics you type, and to anything you buy. Short version: the free sung preview sends the name you typed to our server and its singing provider (fal.ai) so it can sing it back to you on the page; the paid full song uses the same service.",
   "ctas": [
     {
       "label": "Contact the owner",
@@ -14,7 +14,7 @@
     {
       "id": "what-the-free-tool-keeps",
       "title": "What the free tool keeps",
-      "body": "Nothing. The free birthday song with name is made on your own device, in your browser, and the finished audio file never leaves it. You can delete it whenever you like; we never see it."
+      "body": "Only what you typed: the name, the style and the language. They go to our server and its singing provider (fal.ai) so it can sing the ~20-second preview back to you; the paid full song uses the same service."
     },
     {
       "id": "what-the-paid-render-sends",
@@ -39,7 +39,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "You never upload a file: only the text you typed goes to the server and its singing provider. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

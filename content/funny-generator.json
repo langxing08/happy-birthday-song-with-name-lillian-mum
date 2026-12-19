@@ -2,7 +2,7 @@
   "title": "Funny Birthday Song Generator – Free, Any Name",
   "description": "A funny birthday song generator that sings any name. Free, no sign-up, made in your browser in seconds. Play it, download it, send it before the cake.",
   "h1": "Funny birthday song generator",
-  "heroText": "The funny preset is the same tool as the home page with the funny style already picked: open it, type the name, press the button, and get a silly birthday song that teases without being mean — free, on your own device, in seconds. [Prefer the classic tune?](/)",
+  "heroText": "The funny preset is the same tool as the home page with the funny style already picked: open it, type the name, press the button, and get a silly birthday song that teases without being mean — free, sung right on the page, in seconds. [Prefer the classic tune?](/)",
   "ctas": [
     {
       "label": "Make the Funny Song",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Generate",
-          "body": "The generator builds the tune on your device, so nothing is uploaded and no account is needed. It leans on the same browser audio technique the [MDN Web Audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) covers."
+          "body": "The sung preview is real: the name you type goes to the site's server and its singing provider (fal.ai), which sings it fresh and returns the audio — no account needed. The synced lyric sheet leans on the same browser audio technique the [MDN Web Audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) covers."
         },
         {
           "title": "Download or share",

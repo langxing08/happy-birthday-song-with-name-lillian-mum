@@ -422,7 +422,20 @@ export async function payCheckout(request, env) {
     // Diagnosable bounce: the reason goes in the query string and the Waffo
     // response body (never keys) goes to the Worker log.
     const payErr = created.status !== 200 ? "session_create_failed" : "no_checkout_url";
-    console.error(`payCheckout: waffo create-session status=${created.status} pay_err=${payErr}`, JSON.stringify(created?.data ?? null));
+    // Full diagnosis in one place: status, Waffo's response body (never
+    // keys) and the exact request payload — it holds no secrets (product
+    // id, currency, success URL, metadata). Common causes, named: 403
+    // "Store is not approved" is an owner step in the Waffo dashboard
+    // (approve the store / publish the products); 401 is key permissions;
+    // a 4xx naming successUrl or metadata means this auth mode rejects
+    // that field.
+    console.error(
+      `payCheckout: waffo create-session failed status=${created.status} pay_err=${payErr} body=${JSON.stringify(created?.data ?? null)} payload=${JSON.stringify(payload)}`,
+    );
+    if (created.status === 403)
+      console.error("payCheckout: 403 from Waffo usually means the store is not approved or its products are not live in the Waffo dashboard — an owner-side step, not a code fault.");
+    if (created.status === 401)
+      console.error("payCheckout: 401 from Waffo usually means the API key is wrong or lacks checkout permission.");
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
     target.searchParams.set("pay_err", payErr);
