@@ -165,7 +165,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <article className="ss-pricing">
-          <Section id="about" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText}>
+          <Section id="about" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText} className="ss-pricing-hero">
             {doc.ctas?.length ? (
               <p className="ss-inline-ctas">
                 {doc.ctas.map((cta) =>

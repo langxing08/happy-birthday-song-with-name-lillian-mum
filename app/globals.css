@@ -1174,3 +1174,10 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
 .ss-purchases-meta { display: block; color: var(--ink-muted); font-size: 0.9375rem; margin-top: 2px; }
 .ss-restore { appearance: none; background: none; border: 0; padding: 6px 0; font: inherit; cursor: pointer; }
 .ss-restore:disabled { opacity: 0.6; cursor: default; }
+
+/* /pricing/ opens with its h1 as the page title (Section level=1): the section
+   display step (--step-4, ~46px) read too heavy against the ~19px lead, so the
+   pricing hero takes the platform's hero-title scale, like every other h1. */
+.ss-pricing-hero h1 {
+  font-size: var(--step-3);
+}
