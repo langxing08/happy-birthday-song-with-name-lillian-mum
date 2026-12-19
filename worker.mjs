@@ -22,7 +22,7 @@
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
-import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus } from "./backend/pay.mjs";
+import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
 import { renderSongPost, renderSongGet, renderAudio } from "./backend/render.mjs";
 import { vocalStatus, vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
@@ -253,6 +253,7 @@ export default {
     if (pathname === "/api/pay/portal") return payPortal(request, env);
     if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
+    if (pathname === "/api/pay/diag") return payDiag(request, env);
     if (pathname === "/api/vocal/status") return vocalStatus(request, env);
     // The free sung-preview lane: one short real ACE-Step render per
     // name × style × language (cached in D1/R2), per-IP daily cap.

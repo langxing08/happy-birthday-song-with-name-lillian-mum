@@ -455,6 +455,12 @@ export default function SongMaker({
 
   const trimmed = name.trim();
   const stale = Boolean(song) && (song?.name !== trimmed || song?.style !== style);
+  // Real sung audio — the Worker's sung preview or a paid studio render. The
+  // seek timer and a download mean something only once it exists: the mount
+  // prebuild is a browser-synth stand-in whose "0:00 / 0:12" timer and
+  // "Download audio" button promised nothing its file holds, against the
+  // ~20-second real sung preview the page says to expect.
+  const sungAudio = song !== null && (song.source === "vocal" || song.source === "studio");
 
   // A shared link (?name=…&style=…) opens the tool with the name set — and
   // the answer is computed from the visible defaults on load: the song is
@@ -965,7 +971,15 @@ export default function SongMaker({
         </div>
         </div>
         {song && stale && trimmed && phase !== "working" ? <p className="ss-note">{t.rebuild}</p> : null}
-        <div className="ss-result-zone" role="region" aria-label={t.resultTitle} data-tool-output="" data-state={outputState} data-playing={phase === "playing" ? "" : undefined}>
+        <div
+          className="ss-result-zone"
+          role="region"
+          aria-label={t.resultTitle}
+          data-tool-output=""
+          data-state={outputState}
+          data-playing={phase === "playing" ? "" : undefined}
+          data-vocal-state={sungAudio ? "sung" : song ? "synth" : "neutral"}
+        >
           <div className="ss-candles" aria-hidden="true">
             {[0, 1, 2, 3, 4].map((candle) => (
               <span className="ss-candle" key={candle} data-lit={candlesLit > candle ? "" : undefined}>
@@ -1020,25 +1034,27 @@ export default function SongMaker({
           {statusLine}
           {song ? (
             <>
-              <div className="ss-seek">
-                <input
-                  className="ss-seek-range"
-                  type="range"
-                  min={0}
-                  max={Math.max(0.1, song.duration)}
-                  step={0.1}
-                  value={Math.min(time, song.duration)}
-                  onChange={(event) => seekTo(Number(event.target.value))}
-                  aria-label={t.seek}
-                  aria-valuetext={`${formatTime(time)} of ${formatTime(song.duration)}`}
-                />
-                <span className="ss-time" aria-hidden="true">
-                  {formatTime(time)} / {formatTime(song.duration)}
-                </span>
-              </div>
+              {sungAudio ? (
+                <div className="ss-seek">
+                  <input
+                    className="ss-seek-range"
+                    type="range"
+                    min={0}
+                    max={Math.max(0.1, song.duration)}
+                    step={0.1}
+                    value={Math.min(time, song.duration)}
+                    onChange={(event) => seekTo(Number(event.target.value))}
+                    aria-label={t.seek}
+                    aria-valuetext={`${formatTime(time)} of ${formatTime(song.duration)}`}
+                  />
+                  <span className="ss-time" aria-hidden="true">
+                    {formatTime(time)} / {formatTime(song.duration)}
+                  </span>
+                </div>
+              ) : null}
               <div className="ss-actions">
                 <>
-                  {song.source !== "vocal" ? (
+                  {song.source === "studio" ? (
                     <button
                       type="button"
                       className="ss-secondary"
