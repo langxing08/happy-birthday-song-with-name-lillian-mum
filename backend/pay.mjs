@@ -314,6 +314,23 @@ export async function payPlan(request, env) {
   }
 }
 
+export async function payDiag(request, env) {
+  // The stored last_checkout_failure row, as JSON: the diagnosis outlives the
+  // Worker log. Holds no secrets (status, response body, request payload).
+  if (!env.DB) return Response.json({ ok: false, error: "db_missing" }, { status: 503 });
+  try {
+    const row = await env.DB.prepare(
+      "SELECT value, updated_at FROM shipsite_pay_diag WHERE key = 'last_checkout_failure'"
+    ).first();
+    if (!row) return Response.json({ ok: true, stored: false, diag: null });
+    let diag = null;
+    try { diag = JSON.parse(row.value); } catch { diag = null; }
+    return Response.json({ ok: true, stored: true, updatedAt: row.updated_at, diag });
+  } catch (err) {
+    return Response.json({ ok: false, error: err?.message || String(err) }, { status: 500 });
+  }
+}
+
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
   const raw = url.searchParams.get("sku") || url.searchParams.get("plan") || "vocal-single"; // no sku given: the entry offer
@@ -419,9 +436,21 @@ export async function payCheckout(request, env) {
         .run();
       return Response.redirect(hosted, 302);
     }
-    // Diagnosable bounce: the reason goes in the query string and the Waffo
-    // response body (never keys) goes to the Worker log.
-    const payErr = created.status !== 200 ? "session_create_failed" : "no_checkout_url";
+    // Diagnosable bounce: the class of failure goes in the query string (with
+    // Waffo's HTTP status in it), the full diagnosis is stored for
+    // GET /api/pay/diag (the Worker log is not retrievable), and the response
+    // body (never keys) goes to the Worker log.
+    const payErr =
+      created.status !== 200
+        ? `session_create_failed_${created.status}`
+        : "no_checkout_url";
+    const diag = {
+      at: new Date().toISOString(),
+      pay_err: payErr,
+      status: created.status,
+      body: created?.data ?? null,
+      payload,
+    };
     // Full diagnosis in one place: status, Waffo's response body (never
     // keys) and the exact request payload — it holds no secrets (product
     // id, currency, success URL, metadata). Common causes, named: 403
@@ -432,6 +461,7 @@ export async function payCheckout(request, env) {
     console.error(
       `payCheckout: waffo create-session failed status=${created.status} pay_err=${payErr} body=${JSON.stringify(created?.data ?? null)} payload=${JSON.stringify(payload)}`,
     );
+    await persistPayDiag(env, diag);
     if (created.status === 403)
       console.error("payCheckout: 403 from Waffo usually means the store is not approved or its products are not live in the Waffo dashboard — an owner-side step, not a code fault.");
     if (created.status === 401)
@@ -441,11 +471,36 @@ export async function payCheckout(request, env) {
     target.searchParams.set("pay_err", payErr);
     return Response.redirect(target.toString(), 302);
   } catch (err) {
-    console.error("payCheckout: waffo create-session threw", err?.message || String(err));
+    const message = err?.message || String(err);
+    console.error("payCheckout: waffo create-session threw", message);
+    await persistPayDiag(env, {
+      at: new Date().toISOString(),
+      pay_err: "session_create_failed",
+      status: null,
+      body: null,
+      payload: null,
+      error: message,
+    });
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
     target.searchParams.set("pay_err", "session_create_failed");
     return Response.redirect(target.toString(), 302);
+  }
+}
+
+// Upsert the last failed checkout's diagnosis into shipsite_pay_diag so
+// GET /api/pay/diag can read it back after the fact. Best effort: a storage
+// hiccup must not change the buyer's redirect.
+async function persistPayDiag(env, diag) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_pay_diag (key, value, updated_at) VALUES ('last_checkout_failure', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at"
+    )
+      .bind(JSON.stringify(diag), new Date().toISOString())
+      .run();
+  } catch (e) {
+    console.error("payCheckout: could not store the checkout diagnosis", e?.message || String(e));
   }
 }
 
