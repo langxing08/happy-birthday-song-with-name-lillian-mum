@@ -314,7 +314,41 @@ export async function payPlan(request, env) {
   }
 }
 
+// The diag gate: /api/pay/diag is the owner's diagnosis, not a public page.
+// It takes a server-side site secret — env.PAY_DIAG_KEY when the owner has
+// bound one, otherwise a digest only this Worker's payment credentials can
+// produce (sha256 of merchantId ":" private key, whitespace stripped; the
+// digest is never stored or returned, so the raw key never travels). No key
+// given → 401; wrong key or no secret bound → 403 — never the diag body.
+async function payDiagExpectedKey(env) {
+  if (env.PAY_DIAG_KEY) return String(env.PAY_DIAG_KEY);
+  const creds = waffoCreds(env);
+  if (!creds.keysBound) return null;
+  return sha256Hex(`${creds.merchantId}:${String(creds.privateKeyPem).replace(/\s+/g, "")}`);
+}
+
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function payDiagDenied(request, env) {
+  const url = new URL(request.url);
+  const provided = url.searchParams.get("key") ?? request.headers.get("x-pay-diag-key");
+  if (!provided) return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
+  const expected = await payDiagExpectedKey(env);
+  if (!expected || !timingSafeEqual(provided, expected)) {
+    return Response.json({ ok: false, error: "forbidden" }, { status: 403 });
+  }
+  return null;
+}
+
 export async function payDiag(request, env) {
+  // Owner-only: the gate above answers 401/403 before anything is read.
+  const denied = await payDiagDenied(request, env);
+  if (denied) return denied;
   // The stored last_checkout_failure row, as JSON: the diagnosis outlives the
   // Worker log. Holds no secrets (status, response body, request payload).
   if (!env.DB) return Response.json({ ok: false, error: "db_missing" }, { status: 503 });

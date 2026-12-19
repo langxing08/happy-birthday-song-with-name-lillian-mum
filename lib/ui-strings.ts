@@ -192,6 +192,11 @@ const primary = {
   purchasesRenderLeft: "render left",
   purchasesRendersLeft: "renders left",
   purchasesOrderPaid: "Paid",
+  // Shown when a paid checkout bounces back with checkout=unavailable in the
+  // URL: the honest reason, not a dead button. The store line covers the
+  // Waffo 403 "store not approved" case, the generic one everything else.
+  checkoutUnavailableStore: "Checkout is temporarily unavailable while our payment store finishes approval. The free sung preview still works — please check back soon.",
+  checkoutUnavailableGeneric: "Checkout is temporarily unavailable right now. The free sung preview still works — please try again soon.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
