@@ -49,8 +49,8 @@
           "body": "No account, no email, no card, no watermark. The download is free too."
         },
         {
-          "title": "Stays on your device",
-          "body": "The free song is made on your own device and nothing about it leaves it. A paid song is different: your brief goes to our server and a singing service."
+          "title": "What we send where",
+          "body": "The free sung preview is a short (~20 second) real sung version that sings only the name you type. Making it sends that name, and the style you picked, to our server, which passes them to the singing service; nothing else about you is sent and the audio is kept only to serve it back to you. A paid song sends more: your brief goes to our server and a singing service."
         },
         {
           "title": "Paid adds length and words",
@@ -98,7 +98,7 @@
     },
     {
       "question": "Where is my song made?",
-      "answer": "The free song is created on your own device; nothing about it is sent anywhere. A paid song runs on a server instead: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
+      "answer": "The free sung preview runs on our server: the name you type and the style you picked go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
     },
     {
       "question": "Can I get a full-length personalized birthday song?",
@@ -171,7 +171,7 @@
             "name": "Where is my song made?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free song is created on your own device; nothing about it is sent anywhere. A paid song runs on a server instead: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
+              "text": "The free sung preview runs on our server: the name you type and the style you picked go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
             }
           },
           {

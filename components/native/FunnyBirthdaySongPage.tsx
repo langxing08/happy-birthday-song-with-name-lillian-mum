@@ -132,6 +132,10 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
                 Prefer the plain song? Read the full{" "}
                 <a href="/happy-birthday-song-lyrics-with-name/">happy birthday song with name lyrics</a>.
               </p>
+              <p className="ss-aside-more">
+                Starting from scratch? Follow{" "}
+                <a href="/how-to-make-a-birthday-song-with-name/">how to make a birthday song with a name</a>, step by step.
+              </p>
             </div>
           </aside>
         </div>,
@@ -190,6 +194,17 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
       </Section>,
     );
   }
+
+  // Related guides render on every layout of this page: the aside card that
+  // also carries them only appears beside the record table.
+  body.push(
+    <Section key="related-guides" id="related-guides" title="Related guides">
+      <p className="ss-aside-more">
+        Starting from scratch? Follow{" "}
+        <a href="/how-to-make-a-birthday-song-with-name/">how to make a birthday song with a name</a>, step by step — free, in your browser.
+      </p>
+    </Section>,
+  );
 
   return (
     <>

@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy — Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles the name and details you type, what the free tool keeps on your device, and what a paid song sends to the server.",
+  "description": "How Happy Birthday Song with Name handles the name and details you type, what the free sung preview sends to our server, and what a paid song sends.",
   "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [
@@ -14,12 +14,12 @@
     {
       "id": "what-we-collect",
       "title": "What the free tool collects",
-      "body": "The free birthday song with name on our homepage is made entirely on your own device. The name you type never leaves your browser: the tune is synthesised and the singing is done locally, and the finished file is yours to download. Nothing from a free render is uploaded to us or to anyone else."
+      "body": "The free sung preview on our homepage is made for you in the cloud. To make it, the name you type and the style you picked are sent to our server, which passes them to the singing service; the short sung file comes back to you, and nothing else about you is sent. The other free players — the browser song maker and the lyrics pages — run entirely in your browser and send nothing."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "A paid song is the only thing this site processes in the cloud. Its finished audio file is stored on the operator's own storage so the signed-in buyer can download it again at any time — a purchased song never expires. The details of your brief (the name, the relationship, the optional line and the style) are kept only with the order that made the song — to deliver it and to handle support, refunds and fraud — and you can ask us to delete the song and its brief at any time through the contact form. The free song is made entirely on your own device: nothing about it is uploaded, and no file of yours is ever read."
+      "body": "Paid songs and the free sung preview are the things this site processes in the cloud. A paid song's finished audio file is stored on the operator's own storage so the signed-in buyer can download it again at any time — a purchased song never expires. The details of your brief (the name, the relationship, the optional line and the style) are kept only with the order that made the song — to deliver it and to handle support, refunds and fraud — and you can ask us to delete the song and its brief at any time through the contact form. The free sung preview is kept only to serve it back to you, and you can ask us to delete it at any time through the contact form."
     },
     {
       "id": "paid-songs",
@@ -34,7 +34,7 @@
     {
       "id": "your-rights",
       "title": "Your choices",
-      "body": "You can use the free tool without giving us anything at all, because nothing is asked for or stored. For a paid song you choose what to write in the optional line about the birthday person, so you can keep the brief as private as you like. To ask what we hold about an order, to correct it, or to have it deleted, use the message form on our contact page and include the email address you paid with. We answer every data request through that form; we do not sell your details and we do not send you marketing unless you asked for it."
+      "body": "You can use the free tool without an account: only the name you type and the style you pick are sent, and no email, address or payment details are asked for or stored. For a paid song you choose what to write in the optional line about the birthday person, so you can keep the brief as private as you like. To ask what we hold about an order, to correct it, or to have it deleted, use the message form on our contact page and include the email address you paid with. We answer every data request through that form; we do not sell your details and we do not send you marketing unless you asked for it."
     }
   ],
   "schema": {

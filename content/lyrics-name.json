@@ -1,6 +1,6 @@
 {
-  "title": "Happy Birthday Song Lyrics with Name — Any Name, Free",
-  "description": "The full happy birthday song lyrics with any name slotted in, free to copy — plus which names fit the melody and how to get the name sung, free in your browser.",
+  "title": "Happy Birthday Song Lyrics with Name \u2014 Any Name, Free",
+  "description": "The full happy birthday song lyrics with any name slotted in, free to copy \u2014 plus which names fit the melody and how to get the name sung, free in your browser.",
   "h1": "Happy Birthday Song Lyrics with Name",
   "heroText": "The words everyone half-remembers, written out with the name already in place. Copy the happy birthday song lyrics with your person's name slotted in, learn where long names need a small bend in the melody, then hear it sung free in your browser.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "lyrics",
       "title": "The lyrics, with a name in place",
-      "body": "Swap in any name where you see the brackets:",
+      "body": "Swap in any name where you see the brackets: Want the name actually sung, not just written in? [How to make a birthday song with a name](/how-to-make-a-birthday-song-with-name/) shows how, free in your browser.",
       "items": [
         {
           "title": "Verse 1",
@@ -42,7 +42,7 @@
       "steps": [
         {
           "title": "One-beat names",
-          "body": "Ann, Sam, Kai: sing the name and hold it — \"dear Ann\" gives the line its full length."
+          "body": "Ann, Sam, Kai: sing the name and hold it \u2014 \"dear Ann\" gives the line its full length."
         },
         {
           "title": "Two- and three-beat names",
@@ -50,20 +50,20 @@
         },
         {
           "title": "Nicknames work best",
-          "body": "The name you actually call them — Bobby, not Robert — is the one people recognise instantly when it is sung."
+          "body": "The name you actually call them \u2014 Bobby, not Robert \u2014 is the one people recognise instantly when it is sung."
         }
       ]
     },
     {
       "id": "rights",
       "title": "Can you use these lyrics?",
-      "body": "Yes. The song has been in the public domain in the United States since 2016, when the copyright claims finally ended — you can read the whole history on [Wikipedia's Happy Birthday to You page](https://en.wikipedia.org/wiki/Happy_Birthday_to_You). Sing it, print it, put it on a cake."
+      "body": "Yes. The song has been in the public domain in the United States since 2016, when the copyright claims finally ended \u2014 you can read the whole history on [Wikipedia's Happy Birthday to You page](https://en.wikipedia.org/wiki/Happy_Birthday_to_You). Sing it, print it, put it on a cake."
     }
   ],
   "faq": [
     {
       "question": "Are these the real lyrics of the happy birthday song?",
-      "answer": "Yes — the tune and four short lines, plus the blessing verse many families sing. There is no longer official version; everything else is a variation."
+      "answer": "Yes \u2014 the tune and four short lines, plus the blessing verse many families sing. There is no longer official version; everything else is a variation."
     },
     {
       "question": "Can the tool sing any name in the song?",
@@ -71,7 +71,7 @@
     },
     {
       "question": "Can the lyrics include the relationship, not just the name?",
-      "answer": "The free song's words change with the relationship you pick — Mum, Dad, Best Friend and more. Original lyrics written from a line about the person are part of the paid Custom Lyrics Song."
+      "answer": "The free song's words change with the relationship you pick \u2014 Mum, Dad, Best Friend and more. Original lyrics written from a line about the person are part of the paid Custom Lyrics Song."
     },
     {
       "question": "Is it legal to sing or print these lyrics?",
@@ -102,7 +102,7 @@
             "name": "Are these the real lyrics of the happy birthday song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the tune and four short lines, plus the blessing verse many families sing. There is no longer official version; everything else is a variation."
+              "text": "Yes \u2014 the tune and four short lines, plus the blessing verse many families sing. There is no longer official version; everything else is a variation."
             }
           },
           {
@@ -118,7 +118,7 @@
             "name": "Can the lyrics include the relationship, not just the name?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free song's words change with the relationship you pick — Mum, Dad, Best Friend and more. Original lyrics written from a line about the person are part of the paid Custom Lyrics Song."
+              "text": "The free song's words change with the relationship you pick \u2014 Mum, Dad, Best Friend and more. Original lyrics written from a line about the person are part of the paid Custom Lyrics Song."
             }
           },
           {

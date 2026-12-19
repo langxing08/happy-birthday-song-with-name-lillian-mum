@@ -296,12 +296,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-19"
+    },
+    {
+      "path": "/how-to-make-a-birthday-song-with-name/",
+      "contentKey": "how-to-make-a-birthday-song-with-name",
+      "role": "guide",
+      "title": "How to Make a Birthday Song with Name (Free, Instant)",
+      "description": "Type a name, pick classic or funny, then play or download a birthday song with the name in it — free in your browser, with a checked example.",
+      "index": true,
+      "navLabel": "Make a Song with a Name",
+      "lastModified": "2026-12-19",
+      "canonical": "/how-to-make-a-birthday-song-with-name/"
     }
   ],
   "nav": [
     {
       "label": "Make a Song",
       "href": "/"
+    },
+    {
+      "label": "Make a Song with a Name",
+      "href": "/how-to-make-a-birthday-song-with-name/"
     },
     {
       "label": "Pricing",
@@ -319,6 +334,10 @@
         {
           "label": "Lyrics + Name",
           "href": "/happy-birthday-song-lyrics-with-name/"
+        },
+        {
+          "label": "Make a Song with a Name",
+          "href": "/how-to-make-a-birthday-song-with-name/"
         }
       ]
     }
@@ -1321,6 +1340,10 @@
         {
           "label": "Make a Song",
           "href": "/"
+        },
+        {
+          "label": "Make a Song with a Name",
+          "href": "/how-to-make-a-birthday-song-with-name/"
         },
         {
           "label": "Funny Generator",

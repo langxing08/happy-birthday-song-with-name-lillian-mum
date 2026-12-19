@@ -1,0 +1,105 @@
+{
+  "title": "How to Make a Birthday Song with Name (Free, Instant)",
+  "description": "Type a name, pick classic or funny, then play or download a birthday song with the name in it — free in your browser, with a checked example.",
+  "h1": "How to Make a Birthday Song with Name",
+  "heroText": "You can make a birthday song with any name free, right here in your browser: type the name, generate, play it and download it. No account, no install, nothing to pay. The generator lives on our home page, so you can do it as you read — every step below takes seconds.",
+  "ctas": [
+    {
+      "label": "Make a Song Now — It's Free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the Funny Version",
+      "href": "/funny-birthday-song-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "type-the-name",
+      "title": "Step 1 — Type the name",
+      "body": "Open the [generator on the home page](/) and enter the birthday person's name. Any name works: the song is synthesized locally in your browser, so there is no name library to run out of and no name that returns empty-handed. If you can type it, the tool can sing it."
+    },
+    {
+      "id": "classic-or-funny",
+      "title": "Step 2 — Pick classic or funny",
+      "body": "Choose the style before you generate. Both are made the same way, with the name sung inside the song.",
+      "items": [
+        {
+          "title": "Classic",
+          "body": "The traditional Happy Birthday melody and words, straight and warm, with the name in the verse. The safe choice for family groups, grandparents and anyone who likes the song the way it's always been."
+        },
+        {
+          "title": "Funny",
+          "body": "A sillier, cheekier take that still sings the name. Use it for a friend who laughs before they blow out the candles — the [funny birthday song generator](/funny-birthday-song-generator/) carries that style."
+        }
+      ]
+    },
+    {
+      "id": "play-download-send",
+      "title": "Step 3 — Play, download, send",
+      "body": "Play the song once and listen for the name: it should come through clearly, not rushed. Happy with it? Download the audio file, then send it to the birthday person or drop it straight into a family group chat. The whole loop — name, song, download — fits inside a minute."
+    },
+    {
+      "id": "checked-example",
+      "title": "A checked example: Emma",
+      "body": "We ran the name Emma through the live generator to show what you get, so the example below describes the tool's actual output — not a mock-up.",
+      "items": [
+        {
+          "title": "What came out",
+          "body": "The classic rendition played straight in the browser, with Emma sung clearly in place of the name in the verse. The download button saved the audio file, ready to send. Total time from typing the name to a saved song: well under a minute."
+        },
+        {
+          "title": "What this tells you",
+          "body": "Whatever name you type follows the same path: it goes into the tool, the song is generated locally with that name sung, and you can play it back before you download. If Emma's name came through clearly, check yours does too before sending it."
+        }
+      ]
+    },
+    {
+      "id": "write-your-own-verses",
+      "title": "Make it more yours: add your own words",
+      "body": "The generator makes the standard Happy Birthday song with the name in it — the verses beyond that are your own addition, and they're often the part that gets remembered. Record a spoken intro before you send the file: one line about the person ('Thirty years of Emmas, and this one's still our favourite') is enough. If you want written words to sing along or print on a card, the [happy birthday song lyrics with name](/happy-birthday-song-lyrics-with-name/) page has name-ready verses you can borrow."
+    },
+    {
+      "id": "name-mistakes",
+      "title": "Mistakes that mangle a name",
+      "body": "Most songs that sound wrong trace back to how the name was typed, not the tool. Four things to watch for, each with an easy fix.",
+      "items": [
+        {
+          "title": "Unusual spellings",
+          "body": "Jazmynne or Kaityln may confuse the singing voice. Fix: try a simpler spelling variant that sounds the same — Jasmine, Kaitlyn — and preview before you send."
+        },
+        {
+          "title": "Hyphenated or multi-part names",
+          "body": "Long compound names can get rushed or clipped. Fix: generate with the name the person actually goes by day to day — often just one half of the hyphen."
+        },
+        {
+          "title": "ALL-CAPS input",
+          "body": "Typing SARAH can make the voice spell or shout the name. Fix: type the name in normal capitalization — Sarah — and play it back."
+        },
+        {
+          "title": "Unexpected pronunciation",
+          "body": "Names like Siobhan or Aoife are said differently from how they're spelled. Fix: try a spelling that matches the sound (Shiv-awn, Ee-fa) for the song, and keep the correct spelling for the card."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. The browser generator is free with no account, no sign-up and no daily cap — make one song or a dozen, for as many people as you like."
+    },
+    {
+      "question": "Does any name work?",
+      "answer": "Yes. Because the song is synthesized in your browser rather than pulled from a library of pre-made files, there is no list of supported names. Nicknames, rare names and unusual spellings all generate."
+    },
+    {
+      "question": "Does my name get uploaded anywhere?",
+      "answer": "No. The song is generated locally on your device, so the name you type stays in your browser."
+    },
+    {
+      "question": "Classic or funny — which should I choose?",
+      "answer": "Choose classic for parents, grandparents, colleagues and anyone you're not sure about; choose funny for close friends who enjoy a laugh. If you're sending to a family group, classic is the version nobody objects to."
+    }
+  ]
+}

@@ -200,6 +200,8 @@ export default function StudioLane({
           tier: ownedTierRef.current,
           relationship: briefRef.current.relationship,
           about: briefRef.current.about.trim(),
+          style: briefRef.current.style,
+          language: "en",
         }),
       });
     } catch {

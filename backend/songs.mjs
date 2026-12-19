@@ -151,11 +151,13 @@ export function personalLyrics(name, relationship) {
 // Original lyrics for the custom lanes, through the owner's LLM key. Two
 // tries, then null — the caller answers 502 render_failed honestly and no
 // credit moves (nothing has been submitted to fal yet).
-async function llmLyrics(env, { name, relationship, about, rich }) {
+async function llmLyrics(env, { name, relationship, about, rich, style }) {
   const count = rich ? 16 : 8;
+  const tone = style === "funny" ? "The tone is funny and playful, a loving parody that keeps the birthday melody." : "The tone is warm and classic.";
   const prompt = [
     `Write original, singable birthday song lyrics for someone named ${name}${relationship ? `, the customer's ${relationship.toLowerCase()}` : ""}.`,
     about ? `Personal touches to work in naturally: "${about}".` : "",
+    tone,
     `${count} short lines, one line per element, warm and playful, the name sung at least twice, no stage directions, no headings.`,
     `Reply with JSON only: {"lines": ["...", "..."]}`,
   ]
@@ -184,8 +186,9 @@ async function llmLyrics(env, { name, relationship, about, rich }) {
   }
 }
 
-// The brief cache: the same name × relationship × brief never pays for a
-// second LLM call (the owner's cache-key decision, with the version root).
+// The brief cache: the same name × relationship × brief × style × language
+// never pays for a second LLM call (the owner's cache-key decision, with
+// the version root; v2 adds the style and language the brief now carries).
 async function cachedLyrics(env, briefKey) {
   const row = await env.DB.prepare(
     "SELECT lyrics FROM songs WHERE brief_key = ? AND lyrics IS NOT NULL AND status != 'failed' ORDER BY created_at DESC LIMIT 1",
@@ -198,8 +201,13 @@ async function cachedLyrics(env, briefKey) {
   return lines.length >= 4 ? { lines, text } : null;
 }
 
-function briefKeyOf(lane, name, relationship, about) {
-  return sha256Hex(["v1", lane, name.toLowerCase(), relationship.toLowerCase(), about.toLowerCase()].join("|"));
+// Every brief input that changes the sung output is in the key: name,
+// relationship, the one-line brief, the style and the language (the
+// owner's B-tier cache-key spec).
+function briefKeyOf(lane, name, relationship, about, style, language) {
+  return sha256Hex(
+    ["v2", lane, name.toLowerCase(), relationship.toLowerCase(), about.toLowerCase(), style, language].join("|"),
+  );
 }
 
 // The contract's tier spellings (underscores) land on the site's tier ids;
@@ -372,7 +380,9 @@ export async function songsRenderPost(request, env, ctx) {
 
   const relationship = String(body?.relationship ?? "").slice(0, REL_MAX).trim();
   const about = String(body?.about ?? "").slice(0, ABOUT_MAX).trim();
-  const briefKey = await briefKeyOf(lane, name, relationship, about);
+  const style = ["classic", "funny"].includes(String(body?.style ?? "").toLowerCase()) ? String(body.style).toLowerCase() : "classic";
+  const language = String(body?.language ?? "en").toLowerCase() === "en" ? "en" : "en";
+  const briefKey = await briefKeyOf(lane, name, relationship, about, style, language);
 
   let lyrics = null;
   if (lane === "personalized") {
@@ -380,7 +390,7 @@ export async function songsRenderPost(request, env, ctx) {
   } else {
     lyrics = await cachedLyrics(env, briefKey).catch(() => null);
     if (!lyrics) {
-      const brief = { name, relationship, about, rich: lane === "premium-studio" };
+      const brief = { name, relationship, about, style, rich: lane === "premium-studio" };
       lyrics = (await llmLyrics(env, brief).catch(() => null)) || (await llmLyrics(env, brief).catch(() => null));
       if (!lyrics) return json({ error: "render_failed" }, 502);
     }

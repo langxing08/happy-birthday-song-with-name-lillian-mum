@@ -92,6 +92,10 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config, r
     body.push(
       <Section key="faq" title={t.faqTitle}>
         <Faq items={faq} />
+        <p className="ss-table-note">
+          Making one from scratch? Follow{" "}
+          <a href="/how-to-make-a-birthday-song-with-name/">how to make a birthday song with a name</a> — free, in your browser.
+        </p>
       </Section>,
     );
   }
