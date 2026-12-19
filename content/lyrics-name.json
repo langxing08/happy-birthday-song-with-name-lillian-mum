@@ -67,7 +67,7 @@
     },
     {
       "question": "Can the tool sing any name in the song?",
-      "answer": "Yes. Type the name and the free tool sings it through the melody in your browser, in classic or funny style, and you can download the result."
+      "answer": "Yes. Type the name and the free tool sings a real 20-second sung preview for you — made on our server from just the name and the style — in classic or funny style, and you can download the result."
     },
     {
       "question": "Can the lyrics include the relationship, not just the name?",
@@ -110,7 +110,7 @@
             "name": "Can the tool sing any name in the song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Type the name and the free tool sings it through the melody in your browser, in classic or funny style, and you can download the result."
+              "text": "Yes. Type the name and the free tool sings a real 20-second sung preview for you — made on our server from just the name and the style — in classic or funny style, and you can download the result."
             }
           },
           {

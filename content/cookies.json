@@ -14,7 +14,7 @@
     {
       "id": "what-we-set",
       "title": "Cookies we use",
-      "body": "This site keeps cookies to a minimum. A free visit needs no cookie at all: the custom birthday song tool runs in your browser and stores nothing about you. When you buy a song, our payment provider sets the cookies it needs to run checkout securely and remember your cart during payment. Those cookies belong to the payment provider and follow its own policy."
+      "body": "This site keeps cookies to a minimum. A free visit needs no cookie at all: the free sung preview sends only the name and the style you type to our server to make the song, and nothing about you is stored there. When you buy a song, our payment provider sets the cookies it needs to run checkout securely and remember your cart during payment. Those cookies belong to the payment provider and follow its own policy."
     },
     {
       "id": "analytics",
