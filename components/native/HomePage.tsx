@@ -82,7 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     }
     if (section.items) {
       body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={figureUsed ? undefined : <CandlesFigure />}>
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body} className={figureUsed ? "ss-narrow" : undefined} aside={figureUsed ? undefined : <CandlesFigure />}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
           {section.items.some((item) => item.title.startsWith("One tune")) ? (
             <LandingTable

@@ -181,6 +181,16 @@ export default function FunnyBirthdaySongPage({ content, config }: NativeRoutePr
     );
   });
 
+  // The guide's own answers, rendered even when the content keeps the FAQ as
+  // a separate key with no matching section (the frozen copy stores it there).
+  if (faq.length && !sections.some((s) => s.id === "faq")) {
+    body.push(
+      <Section key="faq" id="faq" title="Questions people ask">
+        <Faq items={faq} />
+      </Section>,
+    );
+  }
+
   return (
     <>
       <SiteHeader config={config} />
