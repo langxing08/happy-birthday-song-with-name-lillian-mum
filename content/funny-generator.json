@@ -1,119 +1,89 @@
 {
-  "title": "Funny Birthday Song Generator – Free, Any Name",
-  "description": "A funny birthday song generator that sings any name. Free, no sign-up, made in your browser in seconds. Play it, download it, send it before the cake.",
-  "h1": "Funny birthday song generator",
-  "heroText": "The funny preset is the same tool as the home page with the funny style already picked: open it, type the name, press the button, and get a silly birthday song that teases without being mean — free, sung right on the page, in seconds. [Prefer the classic tune?](/)",
+  "title": "Funny Birthday Song Generator — Free, Any Name",
+  "description": "Turn any name into a funny birthday song free — silly verses that change with who it's for, made in your browser in seconds. No account, nothing uploaded.",
+  "h1": "Funny Birthday Song Generator",
+  "heroText": "Pick Funny and the verses turn silly: kind roasts sized to the person, with the name sung where everyone can laugh at it. Type a name, choose who it is for, and the funny birthday song is made in your browser — free, no account, nothing uploaded.",
   "ctas": [
     {
-      "label": "Make the Funny Song",
+      "label": "Generate a funny song",
       "href": "/funny-birthday-song-generator/",
       "primary": true
-    },
-    {
-      "label": "Classic version",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "preset",
-      "title": "What the funny preset does",
-      "body": "Same tool as the home page, one setting different: the music comes out playful instead of familiar.",
-      "steps": [
+      "id": "what-it-adds",
+      "title": "What the funny version adds",
+      "body": "",
+      "items": [
         {
-          "title": "Type the name",
-          "body": "The birthday person's name, or something they answer to — Bub, Chief, Aunt Rosie."
+          "title": "Jokes that stay kind",
+          "body": "The verses tease, not roast: one gentle dig at the person's age or habits, then straight back to wishing them well. Safe to play in front of the whole family."
         },
         {
-          "title": "Generate",
-          "body": "The sung preview is real: the name you type goes to the site's server and its singing provider (fal.ai), which sings it fresh and returns the audio — no account needed. The synced lyric sheet leans on the same browser audio technique the [MDN Web Audio documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) covers."
+          "title": "Words that fit the relationship",
+          "body": "The funny lines change with who you say it is for — the jokes for Dad are not the jokes for your best friend, and neither is a grandparent's."
         },
         {
-          "title": "Download or share",
-          "body": "Save the file or share it straight from the page. A funny song works best played out loud with everyone watching."
+          "title": "Still a real song",
+          "body": "It keeps the melody everyone knows, so people can sing along by the second verse — which is exactly what makes the silly lines land."
         }
       ]
     },
     {
-      "id": "when-funny",
-      "title": "When funny is the right call",
-      "body": "Funny lands with people who can take a joke on their own day, and badly with people who hate attention. Know yours.",
-      "items": [
+      "id": "how-it-works",
+      "title": "How to use it",
+      "body": "",
+      "steps": [
         {
-          "title": "Great for",
-          "body": "Friends, siblings, colleagues, anyone who laughs loudest at their own party. Pair the song with an equally silly caption."
+          "title": "Type the name",
+          "body": "However you say it at the party: Nicky, Uncle Raj, Grandma Joan."
         },
         {
-          "title": "Skip it for",
-          "body": "A boss you barely know, a shy cousin, a first birthday. Use the classic style for those, or read the ideas guide for a softer angle: [funny birthday songs, ideas & free generator](/funny-birthday-song/)."
+          "title": "Pick Funny",
+          "body": "Funny is one of the two styles. Classic is there if the room wants the original."
         },
         {
-          "title": "Make it land",
-          "body": "Use the name they answer to, not the name on their ID. Marcus sings politely; Sparky gets the laugh."
+          "title": "Play it at the right moment",
+          "body": "Download the audio and hold it for cake time, or drop it straight into the group chat."
         }
       ]
+    },
+    {
+      "id": "limits",
+      "title": "Honest limits",
+      "body": "The free funny song is 20 seconds and sings the name only — it does not improvise about their job, their age or last year's barbecue. If you want jokes written about the actual person, the [Custom Lyrics Song](/pricing/) takes one line about them and turns it into original verses."
     }
   ],
   "faq": [
     {
-      "question": "Is the funny generator free like the classic one?",
-      "answer": "Yes — the same free browser song with any name, no sign-up and no limit. The funny style is a preset, not a paid extra. Only the studio-grade vocal is paid."
+      "question": "Is the funny generator free?",
+      "answer": "Yes. The funny style is part of the free tool: 20 seconds, the name sung in it, made in your browser, download included. No account and no card."
     },
     {
-      "question": "Can I switch to the classic style from here?",
-      "answer": "Yes. The [home page tool](/) has both styles, and the funny preset is simply the funny one already chosen for you."
+      "question": "Will the jokes fit an older relative?",
+      "answer": "Yes. The funny verses tease gently and change with the relationship you pick, so the version for a grandparent is warmer than the version for a flatmate."
     },
     {
-      "question": "What if the joke goes too far?",
-      "answer": "The song teases with music, not insults — it never reads a message you typed about the person. If the vibe is wrong, regenerate with the classic style instead."
+      "question": "Can I write my own jokes into it?",
+      "answer": "Not in the free version. The paid Custom Lyrics Song writes original verses from a line you supply about the person, sung over the full-length song."
+    },
+    {
+      "question": "How long is the funny song?",
+      "answer": "About 20 seconds on the free plan. The paid plans run two to three minutes and can be funny style too."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Funny Birthday Song Generator",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "url": "https://songwithnames.com/funny-birthday-song-generator/",
-        "description": "A free browser generator for a funny birthday song that sings any typed name.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the funny generator free like the classic one?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — the same free browser song with any name, no sign-up and no limit. Only the studio-grade vocal is paid."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I switch to the classic style from here?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The home page tool has both styles."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if the joke goes too far?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The song teases with music, not insults — it never reads a message you typed about the person."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Funny Birthday Song Generator",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "url": "https://songwithnames.com/funny-birthday-song-generator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

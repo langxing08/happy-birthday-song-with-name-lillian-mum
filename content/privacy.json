@@ -1,45 +1,35 @@
 {
-  "title": "Privacy Policy – Happy Birthday Song with Name",
-  "description": "How this site handles your name, your happy birthday lyrics and your payments when you make a birthday song with name here.",
+  "title": "Privacy Policy — Happy Birthday Song with Name",
+  "description": "How Happy Birthday Song with Name handles the name and details you type, what the free tool keeps on your device, and what a paid song sends to the server.",
   "h1": "Privacy Policy",
-  "heroText": "This page explains what happens to the name and lyrics you type, and to anything you buy. Short version: the free sung preview sends the name you typed to our server and its singing provider (fal.ai) so it can sing it back to you on the page; the paid full song uses the same service.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Contact the owner",
+      "label": "Contact us about your data",
       "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-the-free-tool-keeps",
-      "title": "What the free tool keeps",
-      "body": "Only what you typed: the name, the style and the language. They go to our server and its singing provider (fal.ai) so it can sing the ~20-second preview back to you; the paid full song uses the same service."
+      "id": "what-we-collect",
+      "title": "What the free tool collects",
+      "body": "The free birthday song with name on our homepage is made entirely on your own device. The name you type never leaves your browser: the tune is synthesised and the singing is done locally, and the finished file is yours to download. Nothing from a free render is uploaded to us or to anyone else."
     },
     {
-      "id": "what-the-paid-render-sends",
-      "title": "What a paid studio vocal sends",
-      "body": "When you buy a studio vocal, the name you typed and the happy birthday lyrics you chose are sent to our server, which passes them to a stronger cloud model to sing them. Any language works, including a birthday song in hindi, because it is just text. We keep the result only long enough to deliver it to you."
+      "id": "paid-songs",
+      "title": "What a paid song sends",
+      "body": "A cloud song is different. When you buy a Personalized Song ($3.99), a Custom Lyrics Song ($9.99), a Premium Studio Song ($19.99) or a Gift Pack of 3 songs ($24.99), we send the details from your brief to our server: your name, your relationship to the birthday person, the style you picked, and the one line about them if you wrote it. Our server then passes those words to the singing service that records the track, and the finished song comes back to you. We do not send your payment details to the singing service; checkout is handled by our payment provider."
     },
     {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments are handled by our payment provider. We never see or store your card details. Your purchase is linked to the email address you pay with, so we can find your order if you write to us."
+      "id": "how-long-we-keep",
+      "title": "How long we keep things",
+      "body": "We keep the details from a paid song order only as long as we need to make your song and handle support or refund questions about it. Your purchased songs never expire, and you can download them whenever you like. If you ask us to delete your order details, we will, once any open question about the order is settled."
     },
     {
-      "id": "analytics",
-      "title": "Analytics",
-      "body": "The site uses privacy-friendly analytics to count visits and find broken pages. These counts do not identify you. Details are on the cookie policy."
-    },
-    {
-      "id": "your-choices",
+      "id": "your-rights",
       "title": "Your choices",
-      "body": "You do not need an account and we do not ask for your email. If you bought a song and want its records deleted, or you have a question about anything here, send us a message through the contact form and tell us the email you paid with."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "You never upload a file: only the text you typed goes to the server and its singing provider. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "You can use the free tool without giving us anything at all, because nothing is asked for or stored. For a paid song you choose what to write in the optional line about the birthday person, so you can keep the brief as private as you like. To ask what we hold about an order, to correct it, or to have it deleted, use the message form on our contact page and include the email address you paid with. We answer every data request through that form; we do not sell your details and we do not send you marketing unless you asked for it."
     }
   ],
   "schema": {

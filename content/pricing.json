@@ -1,136 +1,156 @@
 {
-  "title": "Personalized Birthday Song Pricing – Free Song, $2.99 Vocal",
-  "description": "Free personalized birthday song in your browser, or a studio-grade AI vocal singing the name from $2.99 per song. One-time prices, no subscription, songs never expire.",
-  "h1": "Personalized birthday song pricing",
-  "heroText": "Everything here is a one-time buy: the free song for every name, and a studio-grade vocal upgrade when you want the song to sound like a recording. No subscription, no monthly bill.",
+  "title": "Pricing — Personalized Birthday Song Plans",
+  "description": "One-time prices, nothing renews: full-length personalized songs, custom lyrics sung by an AI voice, a premium studio version, or a 3-song gift pack.",
+  "h1": "Pricing for personalized birthday songs",
+  "heroText": "Pay once for the song you need. No membership, no renewal, and every song you buy is yours to use whenever you like. The free 20-second song stays free on this page too — the plans buy length, custom words and a better voice.",
   "ctas": [
     {
-      "label": "Make a Free Song",
-      "href": "/",
-      "primary": false
+      "label": "Buy the Personalized Song",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "personalized"
+    },
+    {
+      "label": "Buy the Custom Lyrics Song",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "custom-lyrics"
+    },
+    {
+      "label": "Buy the Premium Studio Song",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "premium-studio"
+    },
+    {
+      "label": "Buy the Gift Pack – 3 Songs",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "gift-pack-3"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Three ways to get the song, from free to a full vocal pack.",
+      "title": "One song at a time",
+      "body": "These plans are for gift buyers who want more than the 20-second free version: a song that runs longer, uses the person's real relationship in its words, or sings lyrics written just for them. Each purchase is one song, delivered once, yours forever.",
       "items": [
         {
-          "title": "Free browser song",
-          "body": "$0. A ~20-second sung birthday preview with any name, played right on the page in a classic or funny style. No sign-up, no limit — play and share from the page."
+          "title": "Free",
+          "body": "The 20-second happy birthday song with any name, made in your browser. Play it, download it, share it — [start free on the home page](/)."
         },
         {
-          "title": "AI Vocal Song",
-          "body": "$2.99 once. One cloud studio vocal render of your song: a stronger cloud model sings the name in a studio-grade voice. The song is delivered after your payment is verified."
+          "title": "Personalized Song — $3.99",
+          "body": "A full-length song whose words and greeting change with the relationship you pick — Mum, Dad, Grandpa, Best Friend and more. Classic or funny style."
         },
         {
-          "title": "AI Vocal Pack – 5 Songs",
-          "body": "$9.99 once. Five studio vocal renders for less than the price of four singles — enough for the party, the family chat and the one you forgot until this morning. Renders never expire."
+          "title": "Custom Lyrics Song — $9.99",
+          "body": "Original lyrics written from the name, the relationship and one line you add about them, sung over the full-length song. This is the plan most people choose for a real gift."
+        },
+        {
+          "title": "Premium Studio Song — $19.99",
+          "body": "The same full-length custom song, rendered with the best-sounding AI singing voice available. For milestone birthdays you want to sound like a record."
+        },
+        {
+          "title": "Gift Pack – 3 Songs — $24.99",
+          "body": "Three custom-lyrics songs for three different people, bought in one checkout. Works out to about $8.33 a song."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row each, so you can pick in a glance.",
+      "body": "Every difference between the tiers, in one table.",
       "table": {
-        "caption": "Free vs AI Vocal Song vs AI Vocal Pack",
+        "caption": "Plans at a glance",
         "columns": [
-          "Free browser song",
-          "AI Vocal Song",
-          "AI Vocal Pack – 5 Songs"
+          "Free",
+          "Personalized",
+          "Custom Lyrics",
+          "Premium Studio",
+          "Gift Pack"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$2.99 once",
-              "$9.99 once"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price-row"
+              "$3.99",
+              "$9.99",
+              "$19.99"
+            ]
           },
           {
             "cells": [
-              "Voice",
-              "Your device's own voice",
-              "Studio-grade AI vocal",
-              "Studio-grade AI vocal"
-            ],
-            "status": "working",
-            "recordKey": "pricing-voice-row"
+              "Length",
+              "20 seconds",
+              "2 minutes",
+              "3 minutes",
+              "3 minutes"
+            ]
           },
           {
             "cells": [
-              "Songs",
-              "Any number of names",
-              "1 render",
-              "5 renders"
-            ],
-            "status": "working",
-            "recordKey": "pricing-count-row"
+              "The words",
+              "Name only",
+              "Change with the relationship",
+              "Original lyrics from your own line",
+              "Original lyrics from your own line"
+            ]
           },
           {
             "cells": [
-              "Renders expire",
-              "Never",
-              "Never expire",
-              "Never expire"
-            ],
-            "status": "working",
-            "recordKey": "pricing-expiry-row"
+              "The voice",
+              "Your device's speech voice",
+              "AI vocal",
+              "AI vocal",
+              "Best-sounding AI vocal"
+            ]
           },
           {
             "cells": [
-              "Where it runs",
-              "On your device",
-              "On our server after checkout",
-              "On our server after checkout"
-            ],
-            "status": "working",
-            "recordKey": "pricing-where-row"
-          },
-          {
-            "cells": [
-              "Sign-in",
-              "None",
-              "Comes with buying",
-              "Comes with buying"
-            ],
-            "status": "working",
-            "recordKey": "pricing-signin-row"
+              "Songs per purchase",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-18"
       }
+    },
+    {
+      "id": "payments",
+      "title": "Payment",
+      "body": "Checkout takes card, Apple Pay and Google Pay."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers to what buyers ask before checkout."
+      "body": "How the one-time plans work."
     }
   ],
   "faq": [
     {
-      "question": "How do I get my song after paying?",
-      "answer": "Checkout runs first; the finished studio vocal is delivered on the page once your payment is verified. Nothing is sent before the payment clears, and the result appears where you bought it — download it there."
+      "question": "Do the plans renew?",
+      "answer": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
     },
     {
-      "question": "Do the vocal renders expire?",
-      "answer": "No. A render from AI Vocal Song or the 5-song pack stays yours until you use it, whether that is today or before next year's birthdays."
+      "question": "Do purchased songs expire?",
+      "answer": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
     },
     {
-      "question": "Can I cancel or get a refund?",
-      "answer": "There is no subscription to cancel — every plan is a one-time purchase. If a render fails or you were charged twice, write through the contact page; the [refund policy](/refund/) has the details."
+      "question": "What happens after I pay?",
+      "answer": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
     },
     {
-      "question": "Is this cheaper than a custom song service?",
-      "answer": "Custom-written songs from services like SongVow start at $39 per song ([songvow.com](https://www.songvow.com/songs/birthday), as of 18 Dec 2026). This site sells a vocal upgrade to a song you generate yourself, at a smaller price, and the free browser song stays free either way."
-    },
-    {
-      "question": "Who do I ask if something looks wrong?",
-      "answer": "Use the [contact form](/contact/) and include your name input and what you expected — it makes wrong renders fast to fix."
+      "question": "Can I get a refund?",
+      "answer": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our [Refund & Cancellation Policy](/refund/)."
     }
   ],
   "schema": {
@@ -138,61 +158,68 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "AI Vocal Song",
-        "description": "A studio-grade AI vocal render of a personalized birthday song with any name.",
-        "offers": {
-          "@type": "Offer",
-          "price": "2.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://songwithnames.com/pricing/"
-        }
-      },
-      {
-        "@type": "Product",
-        "name": "AI Vocal Pack – 5 Songs",
-        "description": "Five studio-grade AI vocal renders of personalized birthday songs.",
-        "offers": {
-          "@type": "Offer",
-          "price": "9.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://songwithnames.com/pricing/"
-        }
+        "name": "Personalized birthday song plans",
+        "url": "https://songwithnames.com/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Personalized Song",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Custom Lyrics Song",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Premium Studio Song",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Gift Pack – 3 Songs",
+            "price": "24.99",
+            "priceCurrency": "USD"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I get my song after paying?",
+            "name": "Do the plans renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Checkout runs first; the finished studio vocal is delivered on the page once your payment is verified."
+              "text": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
             }
           },
           {
             "@type": "Question",
-            "name": "Do the vocal renders expire?",
+            "name": "Do purchased songs expire?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A render stays yours until you use it."
+              "text": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel or get a refund?",
+            "name": "What happens after I pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no subscription to cancel — every plan is a one-time purchase. Failed renders or double charges are handled through the contact page and the refund policy."
+              "text": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
             }
           },
           {
             "@type": "Question",
-            "name": "Who do I ask if something looks wrong?",
+            "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the contact form and include your name input and what you expected."
+              "text": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our Refund & Cancellation Policy."
             }
           }
         ]

@@ -1,45 +1,35 @@
 {
-  "title": "Terms of Service – Happy Birthday Song with Name",
-  "description": "The simple terms for using this site: what you may do with your custom birthday song, what we promise, and what we do not.",
+  "title": "Terms of Service — Happy Birthday Song with Name",
+  "description": "The terms for using Happy Birthday Song with Name: what the free tool gives you, what a purchased song includes, and the rules that apply to both.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the free tool and any song you buy. The site is an independent site run by its owner and is not affiliated with any song service or rights holder.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Ask a question",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "See prices",
-      "href": "/pricing/",
+      "label": "Read the refund policy",
+      "href": "/refund/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "You may use the free tool as often as you like to make a birthday song with names for family and friends. Do not use it to break the law or to harass anyone. The names and lyrics you type are your responsibility."
+      "id": "the-service",
+      "title": "What this service is",
+      "body": "Happy Birthday Song with Name makes birthday songs you can personalise. The free tool runs in your browser: it plays a happy birthday song with the name you type, in a classic or funny style, and families use it to surprise several people at once with a birthday song with names they choose, and lets you play, download or share the result. The name you type can be in any language, so a birthday song in Hindi, Spanish or any script your keyboard writes works the same way. Paid cloud songs go further: a Personalized Song ($3.99) sings your name in a full arrangement, a Custom Lyrics Song ($9.99) writes lyrics around the name and details in your brief, and a Premium Studio Song ($19.99) uses a stronger cloud model for the finished track. Every purchase is one payment for a set number of songs that never expire; there is no subscription."
     },
     {
-      "id": "what-you-buy",
-      "title": "What you buy",
-      "body": "A paid studio vocal is a custom birthday song sung with a studio-grade voice. Each purchase is a one-time buy, and the renders it includes never expire. Prices are shown on the pricing page before you pay."
+      "id": "acceptable-use",
+      "title": "How you may use your songs",
+      "body": "The happy birthday lyrics we use are in the public domain, and the songs you receive are for you to enjoy and share with the person you made them for. You may not resell the songs, upload them to a music service as your own work, or use them in a way that suggests we endorse a product. The name and details you submit must be ones you have the right to use; we cannot check every brief, but orders that ask us to impersonate someone or carry abusive content may be refused and refunded."
     },
     {
-      "id": "what-you-may-do-with-a-song",
-      "title": "What you may do with a song",
-      "body": "Songs you make are for you and the person you made them for: play them at a party, send them in a chat, post them privately. Do not sell them or claim another artist made them."
+      "id": "availability",
+      "title": "Availability and changes",
+      "body": "The free tool works whenever your browser works, and we aim to deliver each paid song promptly after your order. If a singing service outage delays your song, we will tell you through the email on your order and you can cancel for a full refund. We may change the plans or the styles offered over time; songs you have already bought are never taken away."
     },
     {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The site and its tools come as they are. We work to keep the song tool working and the paid renders delivering, but we do not promise the site will never be down or that every result will suit your taste. If a paid render fails to deliver, we refund it."
-    },
-    {
-      "id": "who-runs-this",
-      "title": "Who runs this",
-      "body": "Happy Birthday Song with Name is an independent site run by its owner. We are not affiliated with, endorsed by, or connected to any music label, publisher or other song service named or unnamed on this site."
+      "id": "disclaimers",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as is. We work hard on quality, but we cannot promise every song will suit every taste, and our responsibility for any problem with the service is limited to what you paid us. This site is independent and is not affiliated with, endorsed by, or connected to any music platform, artist or rights holder. Questions about an order go to the contact page; refunds follow the policy on our refund page."
     }
   ],
   "schema": {

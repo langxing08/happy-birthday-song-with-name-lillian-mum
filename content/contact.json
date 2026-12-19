@@ -1,49 +1,59 @@
 {
-  "title": "Contact Us – Happy Birthday Song with Name",
-  "description": "Write to the people behind Happy Birthday Song with Name: wrong results, missing features, billing questions or privacy requests, straight through the message form.",
-  "h1": "Contact us",
-  "heroText": "This site is run by its owner, and the form below goes straight to them. Tell us what happened and include what we need to act on it — every message gets read.",
+  "title": "Contact Us",
+  "description": "Write to Happy Birthday Song with Name: a song that came out wrong, a feature you miss, a billing or privacy question. Tell us what you expected and we fix it.",
+  "h1": "Contact Us",
+  "heroText": "Use the form below — messages come straight to us, and we read every one. We usually reply within a couple of days.",
   "ctas": [
     {
-      "label": "Back to the Song Maker",
-      "href": "/",
-      "primary": false
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Four kinds of messages are useful here, each with what to include.",
+      "title": "What to include",
+      "body": "So we can act on your message in one round:",
       "items": [
         {
-          "title": "A result that sounds wrong",
-          "body": "Tell us the name you typed, the style you picked, and what you expected to hear. That is everything needed to reproduce and fix it."
-        },
-        {
-          "title": "A billing or purchase question",
-          "body": "Include the name on the order and roughly when you paid. Questions about refunds are answered by the refund policy first, linked in the footer."
+          "title": "A song that came out wrong",
+          "body": "The name and style you chose, and what you expected to hear instead. That is enough for us to reproduce the problem."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you tried to do and what stopped you. Requests shape what gets built next."
+          "body": "What you were trying to do and where you got stuck. Requests steer what we build next."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what you asked us to remove. The privacy policy lists everything the site keeps, including the typed name sent to generate the sung preview."
+          "title": "A billing question",
+          "body": "The plan you bought and roughly when. Screenshots of the checkout help but are not required."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say you want data deleted and include the name or brief you used, so we can find it."
         }
       ]
     },
     {
-      "id": "what-we-cant-help",
+      "id": "not-for",
       "title": "What we cannot help with",
-      "body": "This site makes one kind of song: the birthday tune with a name sung in it. We do not write original lyrics about someone's life story, we do not produce songs for other occasions, and we cannot recover a file after you have closed the page — download before you leave."
+      "body": "A few honest limits, so you do not wait on a reply that cannot come:",
+      "items": [
+        {
+          "title": "Custom songs made by hand",
+          "body": "We do not take song orders by email or make recordings outside the tool. The tool and its paid plans are the whole product."
+        },
+        {
+          "title": "Copyrighted recordings",
+          "body": "We cannot help put commercial recordings or a real artist's voice into a birthday song."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact us",
+    "name": "Contact Us",
     "url": "https://songwithnames.com/contact/"
   }
 }

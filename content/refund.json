@@ -1,41 +1,41 @@
 {
-  "title": "Refund & Cancellation – Happy Birthday Song with Name",
-  "description": "How to ask for a refund on a studio vocal song, what happens to unused renders, and when there is nothing to cancel.",
-  "h1": "Refund & Cancellation",
-  "heroText": "Purchases here are one-time buys, so there is no subscription to cancel. If something went wrong with your song, write to us and we will make it right or refund you.",
+  "title": "Refund & Cancellation Policy — Happy Birthday Song with Name",
+  "description": "When Happy Birthday Song with Name refunds a purchased song, how to cancel, and what happens to songs that never expire.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "",
   "ctas": [
     {
       "label": "Request a refund",
       "href": "/contact/",
       "primary": true
-    },
-    {
-      "label": "See prices",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "nothing-to-cancel",
-      "title": "There is no subscription",
-      "body": "Every purchase on this site is a single payment: a studio vocal song is $2.99 once and the 5-song pack is $9.99 once. There is no plan that renews, so there is nothing to cancel and nothing that charges you again. The free tool needs no account and no payment at all."
+      "id": "one-time-purchases",
+      "title": "One-time purchases, no subscription",
+      "body": "Everything on this site is bought once. A Personalized Song is $3.99, a Custom Lyrics Song is $9.99, a Premium Studio Song is $19.99, and the Gift Pack of 3 songs is $24.99. There is no subscription to cancel: nothing renews, and nothing is charged again after your order. Your songs never expire, so an unused song stays usable for as long as you like."
     },
     {
-      "id": "how-to-ask-for-a-refund",
-      "title": "How to ask for a refund",
-      "body": "Send a message through the contact form. Include the email address you paid with and what went wrong: the song never arrived, the wrong name was sung, or the audio will not play. We will fix it first where we can; if we cannot, we refund the purchase to the same payment method."
+      "id": "when-we-refund",
+      "title": "When you get a refund",
+      "body": "Tell us within 14 days of your order and we refund it in full if the song was not delivered, arrived broken or will not play, or if the finished track clearly does not match the brief you submitted. Because a custom birthday song is made from the words you gave us, we cannot refund one that came out as ordered simply because you changed your mind after hearing it; that is why the free tool on the homepage lets you hear the style before you pay. If the singing service fails and we cannot deliver, the refund is automatic and we tell you by email."
     },
     {
-      "id": "unused-renders",
-      "title": "Unused renders",
-      "body": "Renders included in a purchase never expire, so an unused one is always ready when you need it. If you bought a pack by mistake and have not used any render, tell us within the same message and we will refund it in full."
+      "id": "how-to-request",
+      "title": "How to ask",
+      "body": "Use the message form on our contact page with the email address you paid with, the order date, and one line about what went wrong; if the song will not play, say what device and browser you used. Refunds go back to the card or account you paid from, usually within a few business days, and we confirm each one by email. A refund removes the songs it covered from your order; songs you already downloaded keep playing, and we ask only that you stop sharing a refunded track."
+    },
+    {
+      "id": "changes",
+      "title": "If plans change",
+      "body": "If we ever retire a song style or a plan, songs already bought are not affected, and we would refund any order we could no longer deliver. Cancellation is only ever a question when an order has not been delivered yet: ask through the contact form before the song is finished and we cancel it for a full refund."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation",
+    "name": "Refund & Cancellation Policy",
     "url": "https://songwithnames.com/refund/"
   }
 }

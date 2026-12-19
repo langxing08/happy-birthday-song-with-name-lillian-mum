@@ -1,25 +1,36 @@
 {
   "title": "Cookie Policy — Happy Birthday Song with Name",
-  "description": "Cookie Policy for Happy Birthday Song with Name: data practices, commitments, and how to reach the operator.",
+  "description": "Which cookies Happy Birthday Song with Name sets, why each one exists, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Happy Birthday Song with Name. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "Cookies we use",
+      "body": "This site keeps cookies to a minimum. A free visit needs no cookie at all: the custom birthday song tool runs in your browser and stores nothing about you. When you buy a song, our payment provider sets the cookies it needs to run checkout securely and remember your cart during payment. Those cookies belong to the payment provider and follow its own policy."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "We measure how visitors use the site so we can fix what confuses them: which pages are read, where a song gets made, where a visit ends. These measurement cookies are set by our analytics provider, they record behaviour on the site rather than your identity, and we never use them to build advertising profiles. If you prefer, you can block them in your browser without losing any feature of the site."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you delete cookies or refuse new ones, usually in its privacy settings. Blocking the payment provider's cookies may stop checkout from completing; blocking our measurement cookies changes nothing else. Questions about this policy go through the message form on our contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-18"
+    "url": "https://songwithnames.com/cookies/"
   }
 }

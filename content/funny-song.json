@@ -1,123 +1,101 @@
 {
-  "title": "Funny Birthday Songs: Ideas & Free Generator",
-  "description": "Funny birthday song ideas that actually land, plus a free generator that sings any name in a silly style. Steps, examples and where to make yours in seconds.",
-  "h1": "Funny birthday songs: ideas and a free generator",
-  "heroText": "A funny birthday song works when the joke is about the occasion, not the person. This guide gives you ideas that land, the steps to make one with any name in it, and a [free generator](/funny-birthday-song-generator/) ready when you are.",
+  "title": "Funny Birthday Song with Name — Free in Your Browser",
+  "description": "A funny birthday song with any name sung in it, free in your browser: kind roast verses over the tune everyone knows. Play, download and share in seconds.",
+  "h1": "Funny Birthday Song with Name",
+  "heroText": "Same tune everyone knows, sillier words. A funny birthday song keeps the melody singable and swaps the verses for gentle jokes about the person — with their name sung right in it. Free, made in your browser, no account, download included.",
   "ctas": [
     {
-      "label": "Open the Funny Generator",
-      "href": "/funny-birthday-song-generator/",
+      "label": "Make a funny birthday song",
+      "href": "/funny-birthday-song/",
       "primary": true
+    },
+    {
+      "label": "Try the generator",
+      "href": "/funny-birthday-song-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "ideas",
-      "title": "Ideas that land",
-      "body": "Pick the idea that fits your person, then let the generator do the singing.",
+      "id": "what-you-get",
+      "title": "What makes it funny",
+      "body": "Not a voice doing a comedy accent — the humour is in the words, sung over the tune, in about twenty seconds.",
       "items": [
         {
-          "title": "The over-the-top intro",
-          "body": "Play the song as if it were a stadium announcement. The tune does the teasing; you just turn the volume up and wait."
+          "title": "A gentle dig, then the wish",
+          "body": "One light joke at the person's age or habits, then back to the birthday wish, so the room laughs and still sings along."
         },
         {
-          "title": "The title instead of the name",
-          "body": "Type Boss, Captain, Grandma-in-Charge. Titles get a bigger laugh than first names because everyone in the room agrees."
+          "title": "Their name in the punchline",
+          "body": "The name is sung where the joke lands, which is why it works better than reading a joke off a card."
         },
         {
-          "title": "The morning ambush",
-          "body": "Send the file at 7 a.m. with no caption. The song itself is the joke, and it works even from another time zone."
-        },
-        {
-          "title": "The group version",
-          "body": "One song, played during cake, everyone humming along. Generate it before the party and keep it offline on your phone."
+          "title": "Jokes sized to who it's for",
+          "body": "Tell the tool the relationship — Dad, best friend, Grandma — and the verses come out suited to that person."
         }
       ]
     },
     {
-      "id": "how-to-make",
-      "title": "How to make one in a minute",
-      "body": "No software, no account, no cost — the generator runs in your browser.",
+      "id": "how-to-use-it",
+      "title": "How to use one",
+      "body": "",
       "steps": [
         {
-          "title": "Choose the target",
-          "body": "Decide who laughs loudest: the person having the birthday, or the room. That decides whether you go silly style or classic."
+          "title": "Make it before the day",
+          "body": "The song takes seconds, so make two versions and keep the better one."
         },
         {
-          "title": "Type the name or title",
-          "body": "The generator sings exactly what you type, so test a nickname if the real name feels flat. The tune everyone recognizes traces back to Happy Birthday to You, the song the [Wikipedia article](https://en.wikipedia.org/wiki/Happy_Birthday_to_You) covers — and the funny version bends that familiarity for the laugh."
+          "title": "Save the audio file",
+          "body": "Download it so it plays even without a signal at the restaurant."
         },
         {
-          "title": "Preview before you send",
-          "body": "Play it once yourself. If you smile, send it; if you wince, switch styles. The result is free to remake as many times as you like."
+          "title": "Pick your moment",
+          "body": "Cake time, the group chat, or as the ringtone when you call to sing — badly — yourself."
         }
       ]
     },
     {
-      "id": "keeping-kind",
-      "title": "Keeping it kind",
-      "body": "The line between a laugh and a low blow is simple: the joke lives in the music, never in a message about the person's flaws. The tool does not read any text you type about them — only the name — so it cannot insult anyone. If your person hates attention, the classic style with their name sung straight is the warmer gift, and the ideas above still work around it."
+      "id": "good-moments",
+      "title": "Where it lands best",
+      "body": "From real party habits:",
+      "items": [
+        {
+          "title": "The birthday group chat",
+          "body": "Beats a long text message, and everyone can play it without asking what the link is."
+        },
+        {
+          "title": "Milestone birthdays",
+          "body": "30th, 40th and 50th are where the gentle age jokes get the biggest laugh."
+        },
+        {
+          "title": "Office desks",
+          "body": "Short, kind and playable out loud — safe for colleagues."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What makes a birthday song funny rather than awkward?",
-      "answer": "Two things: the joke sits in the music, and the name is one the person answers to proudly. A song that sings a childhood nickname to a room of friends lands; one that reads out an embarrassing story does not — which is why the tool only sings the name you type."
+      "question": "Is it really a song or just a funny voice?",
+      "answer": "It is the Happy Birthday melody, sung, with the person's name in it. The funny part is the verses: light jokes written to fit whoever the song is for."
     },
     {
-      "question": "Can I make a funny song for a kid's party?",
-      "answer": "Yes, and it is one of the safest uses: kids love hearing their own name sung silly, and there is no edge to soften. Type the nickname the family uses and play it during the cake."
+      "question": "Is it fine for a kid's party?",
+      "answer": "Yes. The jokes are gentle and there is nothing rude in the verses — it was written to be played in front of the whole family."
     },
     {
-      "question": "Does the funny version cost anything?",
-      "answer": "No. The funny generator is the same free browser tool with a different preset — no account, no limit. Only the studio-grade vocal upgrade is paid, on the [pricing page](/pricing/)."
+      "question": "Does the funny birthday song cost anything?",
+      "answer": "No. Like the classic style, the funny version is free: 20 seconds, the name sung in it, made in your browser, download included."
+    },
+    {
+      "question": "Where do longer versions come in?",
+      "answer": "If 20 seconds is too short for the party, the paid plans sell full-length songs, including funny style, with words fitted to the person — [see the plans](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Funny birthday songs: ideas and a free generator",
-        "url": "https://songwithnames.com/funny-birthday-song/",
-        "author": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What makes a birthday song funny rather than awkward?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The joke sits in the music, and the name is one the person answers to proudly — which is why the tool only sings the name you type."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I make a funny song for a kid's party?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Type the nickname the family uses and play it during the cake."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the funny version cost anything?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The funny generator is the same free browser tool with a different preset. Only the studio-grade vocal upgrade is paid."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Funny Birthday Song with Name",
+    "url": "https://songwithnames.com/funny-birthday-song/"
   }
 }
