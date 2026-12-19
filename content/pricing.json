@@ -41,7 +41,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "The 20-second happy birthday song with any name, made in your browser. Play it, download it, share it — [start free on the home page](/)."
+          "body": "The 20-second happy birthday song with any name, really sung on our server — only the name and the style are sent. Play it, download it, share it — [start free on the home page](/)."
         },
         {
           "title": "Personalized Song — $3.99",
@@ -105,7 +105,7 @@
           {
             "cells": [
               "The voice",
-              "Your device's speech voice",
+              "Real sung preview (20 s)",
               "AI vocal",
               "AI vocal",
               "Best-sounding AI vocal"

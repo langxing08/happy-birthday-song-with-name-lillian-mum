@@ -1,14 +1,17 @@
 "use client";
 
-// The home tool: the browser birthday-song maker. The visitor types a
-// name, picks a style, and the song renders offline in their browser
-// (song-engine.ts) — nothing uploads, and the song is ready in a couple
-// of seconds, name sung at the "dear" line. The brief fold ("who it is
-// for + one line about them") is the paid path: pressing sing with the
-// brief filled also fires the studio lane (StudioLane.tsx), which
-// renders the full sung song on the caller's song credit. The free path
-// never blocks: legal input always sings, and paid answers appear in the
-// lane below the result, not on the button.
+// The home tool: the birthday-song maker. The visitor types a name, picks
+// a style, and the free sung preview is made on our server (the name and
+// style go to /api/vocal and the singing service; a ~20-second sung file
+// comes back — the owner's decision 2026-12: the free lane is server-side,
+// never presented as "made in your browser"). If the singing service is
+// unreachable, P45 keeps the tool working: a synthetic preview renders
+// locally, honestly labelled as a placeholder, so legal input always sings.
+// The brief fold ("who it is for + one line about them") is the paid path:
+// pressing sing with the brief filled also fires the studio lane
+// (StudioLane.tsx), which renders the full sung song on the caller's song
+// credit. The free path never blocks: paid answers appear in the lane
+// below the result, not on the button.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
@@ -20,6 +23,47 @@ import StudioLane from "./StudioLane";
 import { downloadBlob, lyricText, ShareButton } from "./song-actions";
 import { bufferToMp3, EXAMPLE_NAMES, renderSong, songFileStem } from "./song-engine";
 import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
+
+// One sung preview from the site's own server lane: POST /api/vocal,
+// then poll until the job delivers (bounded, ~90 s). Resolves with a
+// BuiltSong whose url is the site's own audio route; throws when the
+// lane is unconfigured, rate-limited, failed or too slow, so the caller
+// can fall back to the local synthetic render.
+const POLL_STEP_MS = 3_000;
+const POLL_BUDGET_MS = 90_000;
+
+async function requestSungPreview(name: string, style: SongStyle): Promise<BuiltSong> {
+  const post = await fetch("/api/vocal", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, style, language: "en" }),
+  });
+  const posted = (await post.json().catch(() => null)) || null;
+  if (!post.ok || !posted?.vocal_id) throw new Error("vocal_unavailable");
+  const deadline = Date.now() + POLL_BUDGET_MS;
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, POLL_STEP_MS));
+    const get = await fetch(`/api/vocal?vocal_id=${encodeURIComponent(posted.vocal_id)}`);
+    const state = (await get.json().catch(() => null)) || null;
+    if (state?.status === "delivered" && state.audio_url) {
+      const total = Math.max(1, (Number(state.durationMs) || 20_000) / 1000);
+      const fractions: number[] = Array.isArray(state.line_fractions) ? state.line_fractions : [];
+      const thresholds = fractions.length ? fractions.map((f) => Math.min(total, Math.max(0, Number(f) * total))) : [0];
+      return {
+        url: String(state.audio_url),
+        duration: total,
+        totalDuration: total,
+        thresholds,
+        speechAt: thresholds[0] ?? 0,
+        name,
+        style,
+        language: "en",
+      };
+    }
+    if (state?.status === "failed") throw new Error("vocal_failed");
+  }
+  throw new Error("vocal_timeout");
+}
 
 // The pricing contract's entry offer: one full personalized song at
 // $3.99, straight to its checkout. The pack is the offer's comparison
@@ -50,6 +94,7 @@ export default function SongMaker({
   const [showResultOffer, setShowResultOffer] = useState(false);
   const [mp3Busy, setMp3Busy] = useState(false);
   const [mp3Error, setMp3Error] = useState(false);
+  const [synthetic, setSynthetic] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -69,7 +114,7 @@ export default function SongMaker({
   const briefActive = relationship !== "" || about.trim() !== "";
 
   const go = useCallback(
-    (raw?: string) => {
+    async (raw?: string) => {
       const value = (raw ?? name).trim();
       if (!value) {
         nameInputRef.current?.focus();
@@ -80,19 +125,27 @@ export default function SongMaker({
       setMp3Error(false);
       setShowResultOffer(false);
       setPhase("working");
-      renderSong(value, style, "en")
-        .then((built) => {
-          setSong(built);
-          setPhase("playing");
-          setPlaying(true);
-          const active = relationship !== "" || about.trim() !== "";
-          if (active) setStartToken((token) => token + 1);
-          else setShowResultOffer(true);
-        })
-        .catch(() => {
+      const active = relationship !== "" || about.trim() !== "";
+      const finish = (built: BuiltSong, fellBack: boolean) => {
+        setSynthetic(fellBack);
+        setSong(built);
+        setPhase("playing");
+        setPlaying(true);
+        if (active) setStartToken((token) => token + 1);
+        else setShowResultOffer(true);
+      };
+      try {
+        finish(await requestSungPreview(value, style), false);
+      } catch {
+        // P45: the singing service is unavailable or slow — keep the tool
+        // working with the local synthetic render, honestly labelled.
+        try {
+          finish(await renderSong(value, style, "en"), true);
+        } catch {
           setPhase("error");
           setError("render");
-        });
+        }
+      }
     },
     [about, name, phase, relationship, style],
   );
@@ -126,12 +179,21 @@ export default function SongMaker({
 
   const downloadMp3 = useCallback(async () => {
     const current = song;
-    if (!current?.buffer || mp3Busy) return;
+    if (!current || mp3Busy) return;
     setMp3Busy(true);
     setMp3Error(false);
     try {
-      const mp3 = await bufferToMp3(current.buffer);
-      downloadBlob(mp3, `${songFileStem(current.name)}-birthday-song.mp3`);
+      if (current.buffer) {
+        const mp3 = await bufferToMp3(current.buffer);
+        downloadBlob(mp3, `${songFileStem(current.name)}-birthday-song.mp3`);
+      } else {
+        // The server lane's file is already encoded (audio/wav) — save it
+        // as delivered instead of re-encoding in the browser.
+        const res = await fetch(current.url);
+        if (!res.ok) throw new Error("audio_fetch_failed");
+        const audio = await res.blob();
+        downloadBlob(audio, `${songFileStem(current.name)}-birthday-song.wav`);
+      }
     } catch {
       setMp3Error(true);
     }
@@ -342,6 +404,7 @@ export default function SongMaker({
                 <ShareButton t={t} name={clean} extra={{ capability: "browser-birthday-song", style }} />
               </div>
               <p className="ss-note">{t.fileNote}</p>
+              {synthetic ? <p className="ss-note">{t.fallbackNote}</p> : null}
               {mp3Error ? <p className="ss-error">{t.mp3Error}</p> : null}
               {!briefActive && showResultOffer && !studioOfferVisible ? (
                 <OfferCard

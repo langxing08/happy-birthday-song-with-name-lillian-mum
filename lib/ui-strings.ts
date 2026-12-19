@@ -20,7 +20,7 @@ const primary = {
   mainNavLabel: "Main",
   brandHome: "Happy Birthday Song with Name — home",
 
-  // Song maker fields (free lane, browser-made)
+  // Song maker fields (free lane: server sung preview)
   fieldName: "Name or title",
   namePlaceholder: "Lillian, Mum, Uncle Ray…",
   fieldStyle: "Style",
@@ -45,7 +45,7 @@ const primary = {
   mp3Working: "Encoding MP3…",
   mp3Error: "Could not encode the MP3 — press download to try again.",
   errorNameRequired: "Type a name first — the song sings the name you give it.",
-  errorRender: "Your browser could not build the audio. Press the button to try again.",
+  errorRender: "The preview could not be built — press the button to try again.",
 
   // Downloads, copy, share
   downloadWav: "Download WAV",
@@ -61,7 +61,7 @@ const primary = {
   tryExample: "Try an example:",
   exampleButton: "Try {name}",
   exampleCredit:
-    "Examples are built fresh in your browser by the same engine as your own name — no sample audio ships with the page.",
+    "Examples are sung fresh by the same singing service as your own name — no sample audio ships with the page.",
 
   // The settings most visitors leave alone, folded in one closed row
   moreOptions: "More options",
@@ -91,8 +91,8 @@ const primary = {
   paidStageQueue: "In the singing queue…",
   paidStageSing: "Singing the words…",
   paidStageMix: "Finishing your file…",
-  errNotSignedIn: "Sign in to use a song credit — your browser song still works.",
-  errNoCredits: "No song credits on this account — your browser song still works.",
+  errNotSignedIn: "Sign in to use a song credit — your free sung preview still works.",
+  errNoCredits: "No song credits on this account — your free sung preview still works.",
   errRateLimited: "Too many songs from this connection right now — try again in a minute.",
   errNotConnected: "The singing studio isn't connected right now — please try again soon.",
   errRender: "The song studio didn't answer — nothing was charged. Try again in a moment.",
@@ -100,12 +100,14 @@ const primary = {
   studioCaption: "The full sung song for {name} — every line below is sung in order.",
   promptLine: "Up to 40 characters. The name is sung at the “dear” line.",
   relPick: "Choose…",
-  resultHint: "Your song renders here, in your browser — nothing uploads.",
+  resultHint: "Press play to hear a real sung preview, made on our server — only the name and the style are sent.",
   fileNote: "The MP3 keeps the melody and your name — yours to keep and share.",
+  fallbackNote:
+    "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",
 
   // The limit moment (a brief that needs a credit, met where it happened)
   limitTitle: "That brief needs a song credit",
-  limitFreeLine: "Free browser song: 20 seconds, the name sung in it",
+  limitFreeLine: "Free sung preview: 20 seconds, the name sung in it",
   limitPaidLine: "With a credit: a full song, words fitted to them",
   limitWorkaround: "Without a credit, the free 20-second song still sings their name.",
 
@@ -144,8 +146,8 @@ const primary = {
   salutation: "Dear {name},",
   verseCaption: "The verse and the words change with who it is for — try another relation and hear the difference.",
   singForName: "Sing for {name}",
-  shareText: "A happy birthday song with {name} sung in it — made free in a browser:",
-  lyricsFooter: "Made free with the browser birthday-song maker.",
+  shareText: "A happy birthday song with {name} sung in it — made free on our site:",
+  lyricsFooter: "Made free with the birthday-song maker.",
   verseFriendClassic: "Happy birthday, {name},\nA true friend through and through,\nMay this year bring you laughter\nAnd every wish come true.",
   verseFriendFunny: "Happy birthday, dear {name},\nMy favourite friend, that's true —\nYou promised to stay youthful,\nThen ate my cake too.",
   verseFamilyClassic: "Happy birthday, dear {name},\nThe heart of our family,\nMay your day be warm and joyful\nAs a family can be.",
@@ -218,16 +220,16 @@ const primary = {
   tableChecked: "Angles checked",
   guideAsideTitle: "Ready to hear yours?",
   guideAsideBody:
-    "Pick a line from the table, type it into the funny generator, and hear it sung in your browser — free, no sign-up.",
+    "Pick a line from the table, type it into the funny generator, and hear it sung — free, no sign-up.",
   faqTitle: "Questions people ask",
   backToTool: "Make a birthday song now",
 
   // Shown when a paid checkout bounces back with checkout=unavailable in the
   // URL: the honest reason, not a dead button.
   checkoutUnavailableStore:
-    "Checkout is temporarily unavailable while our payment store finishes approval. The free browser song still works — please check back soon.",
+    "Checkout is temporarily unavailable while our payment store finishes approval. The free sung preview still works — please check back soon.",
   checkoutUnavailableGeneric:
-    "Checkout is temporarily unavailable right now. The free browser song still works — please try again soon.",
+    "Checkout is temporarily unavailable right now. The free sung preview still works — please try again soon.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -24,6 +24,7 @@ import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
+import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -258,6 +259,12 @@ export default {
     // poll/audio routes for the song it delivers.
     if (pathname === "/api/songs/render" && request.method === "POST") return songsRenderPost(request, env, ctx);
     const songMatch = /^\/api\/songs\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
+    // The free sung preview: the home tool's free lane (server-side, 20 s,
+    // name only; cached per name×style, per-IP capped).
+    if (pathname === "/api/vocal" && request.method === "POST") return vocalPreviewPost(request, env);
+    if (pathname === "/api/vocal") return vocalPreviewGet(request, env);
+    const vocalMatch = /^\/api\/vocal\/audio\/([A-Za-z0-9._-]{1,120})$/.exec(pathname);
+    if (vocalMatch) return vocalAudio(request, env, vocalMatch[1]);
     if (songMatch) {
       const songId = decodeURIComponent(songMatch[1]);
       return songMatch[2] ? songsAudio(request, env, songId) : songsGet(request, env, songId);

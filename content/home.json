@@ -1,8 +1,8 @@
 {
   "title": "Happy Birthday Song with Name — Free, Instant, Any Name",
-  "description": "Type any name and hear it sung in a free happy birthday song — made in your browser in seconds, classic or funny style. Play, download and share it free.",
+  "description": "Type any name and hear it sung in a free happy birthday song — a real sung preview made on our server in seconds, classic or funny style. Play, download and share it free.",
   "h1": "Happy Birthday Song with Name",
-  "heroText": "Type a name, pick a style, and hear it sung back in seconds. This happy birthday song maker runs entirely in your browser: no account, nothing uploaded, and the finished audio is yours to play, download and share. The free version is a real 20-second song — enough to make someone laugh before the candles are cut.",
+  "heroText": "Type a name, pick a style, and hear it sung back in seconds. No account is needed, and the finished audio is yours to play, download and share. The free version is a real 20-second sung song: we send only the name and the style to our server, where a singing service sings it and sends the audio back to you — enough to make someone laugh before the candles are cut.",
   "ctas": [
     {
       "label": "Sing a name now",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Play, download, share",
-          "body": "The song finishes right in your browser. Save the audio file and send it in a message, or play it while the cake comes out."
+          "body": "Your sung preview is made on our server and comes back to you in seconds. Save the audio file and send it in a message, or play it while the cake comes out."
         }
       ]
     },

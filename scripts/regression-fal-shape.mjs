@@ -18,7 +18,7 @@ import { settleRender } from "../backend/render.mjs";
 const FAL_BASE = "https://queue.fal.run";
 const MODEL = process.env.FAL_MODEL || "regression-model-id"; // never the owner's literal secret value in-tree
 const SUBMIT_URL = `${FAL_BASE}/${MODEL}`;
-const AUDIO_URL = "https://v3.fal.media/files/regression/fake-preview.mp3";
+const AUDIO_URL = "https://v3.fal.media/files/regression/fake-preview.wav";
 const FAKE_MP3 = new Uint8Array(2048).map((_, i) => i & 0xff);
 const STATUS_POLICY = { queue202s: 2 }; // 202 IN_QUEUE twice, then 200 COMPLETED
 
@@ -81,7 +81,7 @@ function exec(db, sql, params = []) {
     return { success: true };
   }
   if (/UPDATE vocal_jobs SET status = 'delivered'/.test(q)) {
-    const r = db.vocal_jobs.find((x) => x.vocal_id === params[1]);
+    const r = db.vocal_jobs.find((x) => x.vocal_id === params[2]);
     if (r) {
       r.status = "delivered";
       r.audio_key = params[0];
@@ -203,7 +203,7 @@ function installFalStub(state) {
     }
     if (u === AUDIO_URL) {
       calls.audio += 1;
-      return new Response(FAKE_MP3, { status: 200, headers: { "content-type": "audio/mpeg" } });
+      return new Response(FAKE_MP3, { status: 200, headers: { "content-type": "audio/wav" } });
     }
     return realFetch(url, init);
   };
@@ -320,11 +320,11 @@ async function main() {
       assert(get?.durationMs === 20500, `completed case: duration from payload.audio.duration (seconds→ms) = ${get?.durationMs}`);
 
       const audioKey = String(get?.audio_url || "").split("/").pop();
-      const stored = e.RENDER_AUDIO.objects.get(`previews/${audioKey}.mp3`);
-      assert(stored && stored.bytes.length === FAKE_MP3.length && stored.contentType === "audio/mpeg", "completed case: MP3 bytes stored in R2 (RENDER_AUDIO) as audio/mpeg");
+      const stored = e.RENDER_AUDIO.objects.get(`previews/${audioKey}`);
+      assert(stored && stored.bytes.length === FAKE_MP3.length && stored.contentType === "audio/wav", "completed case: WAV bytes stored in R2 (RENDER_AUDIO) as audio/wav");
 
       const audioRes = await vocalAudio(new Request(`https://site.test/api/vocal/audio/${audioKey}`), e, audioKey);
-      assert(audioRes.status === 200 && audioRes.headers.get("content-type") === "audio/mpeg", `completed case: GET ${get?.audio_url} → 200 audio/mpeg (http=${audioRes.status})`);
+      assert(audioRes.status === 200 && audioRes.headers.get("content-type") === "audio/wav", `completed case: GET ${get?.audio_url} → 200 audio/wav (http=${audioRes.status})`);
 
       const previewRow = database.db.vocal_previews.find((r) => r.cache_key === database.db.vocal_jobs[0].cache_key);
       assert(previewRow && previewRow.audio_key === audioKey, "completed case: vocal_previews row written with the audio key");
@@ -371,8 +371,8 @@ async function main() {
       assert(settled?.status === "delivered", `render case: settleRender delivers (status=${settled?.status})`);
       assert(calls.response === 1 && calls.responseBeforeCompleted === 0, "render case: response_url fetched once, only after COMPLETED");
       assert(settled?.audio_url === "/api/render/song/rnd_1/audio", `render case: audio_url points at the site route (${settled?.audio_url})`);
-      const stored = e.RENDER_AUDIO.objects.get("renders/rnd_1.mp3");
-      assert(stored && stored.bytes.length === FAKE_MP3.length, "render case: delivered MP3 stored in R2 (RENDER_AUDIO)");
+      const stored = e.RENDER_AUDIO.objects.get("renders/rnd_1.wav");
+      assert(stored && stored.bytes.length === FAKE_MP3.length, "render case: delivered audio stored in R2 (RENDER_AUDIO)");
       assert(database.db.renders[0].status === "delivered" && database.db.renders[0].credit_charged === 1, "render case: renders row delivered, credit charged exactly once");
     }
 
