@@ -12,6 +12,8 @@ type Note = readonly [frequency: number, beats: number];
 type BuiltSong = {
   url: string;
   duration: number;
+  /** The full length the player shows: the sung part plus the ring-out. */
+  totalDuration: number;
   /** The moment each of the five candles lights, in seconds. */
   thresholds: number[];
   /** When the name line begins — the browser's voice joins here. */
@@ -203,7 +205,7 @@ async function bufferToMp3(buffer: AudioBuffer): Promise<Blob> {
 async function renderSong(rawName: string, style: SongStyle, language: LanguageCode): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
-  const beat = style === "classic" ? 0.5 : 0.5 / 1.3;
+  const beat = style === "classic" ? 0.5 : 0.46;
   const syls = syllabify(name);
   const nameNotes: Note[] = syls.map((_, index) => [
     NAME_PITCHES[Math.min(index, NAME_PITCHES.length - 1)],
@@ -217,7 +219,11 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
   const sampleRate = 44100;
   const totalBeats = score.reduce((sum, note) => sum + note[1], 0);
   const duration = totalBeats * beat;
-  const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * (duration + 1.5)), sampleRate);
+  // The free song is a ~20-second piece (the promise every page makes): the
+  // sung part, then a soft bell chord that rings the song out to about
+  // twenty seconds total.
+  const tail = Math.min(6, Math.max(1.2, 20 - duration));
+  const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * (duration + tail)), sampleRate);
 
   const master = ctx.createGain();
   master.gain.value = 0.85;
@@ -284,11 +290,31 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
     voiceAt += dur;
   });
 
+  // The ring-out: one soft bell pair on the tonic decaying across the tail.
+  const chimeAt = duration + 0.15;
+  [
+    [783.99, 0.11],
+    [1046.5, 0.06],
+  ].forEach(([freq, gain], index) => {
+    const bell = ctx.createOscillator();
+    bell.type = "sine";
+    bell.frequency.value = freq;
+    const bellGain = ctx.createGain();
+    const at = chimeAt + index * 0.06;
+    bellGain.gain.setValueAtTime(gain, at);
+    bellGain.gain.exponentialRampToValueAtTime(0.0001, duration + tail);
+    bell.connect(bellGain);
+    bellGain.connect(master);
+    bell.start(at);
+    bell.stop(duration + tail);
+  });
+
   const buffer = await ctx.startRendering();
   const line3Start = times[line3At];
   return {
     url: URL.createObjectURL(bufferToWav(buffer)),
     duration,
+    totalDuration: duration + tail,
     thresholds: [
       times[0],
       times[line2At],

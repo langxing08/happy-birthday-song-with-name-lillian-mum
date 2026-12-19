@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 
-type Order = { id: string; sku: string; renders_remaining: number; status: string };
+type Order = { order_id: string; tier: string; songs_remaining: number | null; status: string };
 
 export function PurchasesArea({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<"loading" | "signedOut" | "ready">("loading");
@@ -67,8 +67,16 @@ export function PurchasesArea({ t }: { t: UiStrings }) {
     }
   }
 
-  const label = (sku: string) =>
-    sku === "vocal-pack" ? t.purchasesSkuPack : sku === "vocal-single" ? t.purchasesSkuSingle : t.purchasesSkuEarlier;
+  const label = (tier: string) =>
+    tier === "personalized"
+      ? t.purchasesSkuPersonalized
+      : tier === "custom-lyrics"
+        ? t.purchasesSkuCustomLyrics
+        : tier === "premium-studio"
+          ? t.purchasesSkuPremiumStudio
+          : tier === "gift-pack-3"
+            ? t.purchasesSkuGiftPack
+            : t.purchasesSkuEarlier;
 
   return (
     <div className="ss-purchases" data-shipsite-purchases="">
@@ -92,10 +100,10 @@ export function PurchasesArea({ t }: { t: UiStrings }) {
       {orders !== null && orders.length > 0 ? (
         <ul className="ss-purchases-orders">
           {orders.map((o) => (
-            <li key={o.id}>
-              <span className="ss-purchases-sku">{label(o.sku)}</span>
+            <li key={o.order_id}>
+              <span className="ss-purchases-sku">{label(o.tier)}</span>
               <span className="ss-purchases-meta">
-                {o.renders_remaining} {o.renders_remaining === 1 ? t.purchasesRenderLeft : t.purchasesRendersLeft}
+                {o.songs_remaining ?? 0} {o.songs_remaining === 1 ? t.purchasesSongLeft : t.purchasesSongsLeft}
                 {" · "}
                 {t.purchasesOrderPaid}
               </span>

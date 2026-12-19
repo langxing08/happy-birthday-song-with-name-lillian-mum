@@ -23,8 +23,7 @@ import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
-import { renderSongPost, renderSongGet, renderAudio } from "./backend/render.mjs";
-import { vocalStatus, vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
+import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -254,18 +253,14 @@ export default {
     if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
     if (pathname === "/api/pay/diag") return payDiag(request, env);
-    if (pathname === "/api/vocal/status") return vocalStatus(request, env);
-    // The free sung-preview lane: one short real ACE-Step render per
-    // name × style × language (cached in D1/R2), per-IP daily cap.
-    if (pathname === "/api/vocal" && request.method === "POST") return vocalPreviewPost(request, env);
-    if (pathname === "/api/vocal" && request.method === "GET") return vocalPreviewGet(request, env);
-    const vocalAudioMatch = /^\/api\/vocal\/audio\/([0-9a-f]{8,64})$/.exec(pathname);
-    if (vocalAudioMatch) return vocalAudio(request, env, vocalAudioMatch[1]);
-    if (pathname === "/api/render/song" && request.method === "POST") return renderSongPost(request, env);
-    const renderMatch = /^\/api\/render\/song\/([^/]+)(\/audio)?$/.exec(pathname);
-    if (renderMatch) {
-      const renderId = decodeURIComponent(renderMatch[1]);
-      return renderMatch[2] ? renderAudio(request, env, renderId) : renderSongGet(request, env, renderId);
+    // The paid-song contract: one render route that queues a sung song on
+    // the owner's fal key for a signed-in credit buyer, and buyer-only
+    // poll/audio routes for the song it delivers.
+    if (pathname === "/api/songs/render" && request.method === "POST") return songsRenderPost(request, env, ctx);
+    const songMatch = /^\/api\/songs\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
+    if (songMatch) {
+      const songId = decodeURIComponent(songMatch[1]);
+      return songMatch[2] ? songsAudio(request, env, songId) : songsGet(request, env, songId);
     }
     // An environment without the assets binding (the backend contract
     // smoke's miniflare, a bare run of this file alone) has no dist to

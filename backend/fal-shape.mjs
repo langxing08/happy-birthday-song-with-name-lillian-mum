@@ -3,8 +3,8 @@
 // GET status_url answers 202 {status:"IN_QUEUE"}; only when status_url says
 // COMPLETED (HTTP 200) does GET response_url carry the finished payload
 // {audio:{url}, lyrics, seed, tags} — note: NO audio_url field.
-// Both fal lanes (backend/vocal.mjs free previews and backend/render.mjs
-// paid renders) poll through these helpers so there is one source of truth.
+// The paid-song lane (backend/songs.mjs) polls through these helpers so
+// there is one source of truth.
 
 export const FAL_TERMINAL_BAD = new Set(["ERROR", "FAILED"]);
 

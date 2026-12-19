@@ -138,12 +138,12 @@
       "method": "GET",
       "path": "/api/pay/checkout",
       "implementation": "handler",
-      "description": "Creates the tier's Waffo checkout (sku vocal-single $2.99 or vocal-pack $9.99) and 302s to the hosted page; Waffo keys missing answers 503 payments_not_ready. The purchase is granted by the webhook after verified payment.",
+      "description": "Creates the tier's Waffo checkout (plan=personalized $3.99, custom-lyrics $9.99, premium-studio $19.99 or gift-pack-3 $24.99) and 302s to the hosted page; with the Waffo keys unbound every request 302s back with checkout=unavailable (the page's honest banner), never raw JSON or a 5xx. The purchase is granted by the webhook after verified payment.",
       "samples": [
         {
           "request": {
             "query": {
-              "sku": "vocal-single"
+              "plan": "personalized"
             }
           },
           "response": {
@@ -203,7 +203,7 @@
       "method": "GET",
       "path": "/api/pay/plan",
       "implementation": "handler",
-      "description": "Read-only entitlement for the session cookie: { tier, renders_remaining, price_per_render_usd, pack_price_usd } — free for any visitor (0 render credits on the free tier; a $2.99 vocal song or the $9.99 pack adds credits). Probe-safe.",
+      "description": "Read-only entitlement for the session cookie: { tier, tiers, remaining, plans } — free for any visitor (0 songs on the free tier; a $3.99 personalized song, a $9.99 custom-lyrics song, a $19.99 premium-studio song or the $24.99 gift pack adds credits). Probe-safe.",
       "samples": [
         {
           "request": {
@@ -211,19 +211,28 @@
           },
           "response": {
             "tier": "free",
-            "renders_remaining": 0,
-            "price_per_render_usd": 2.99,
-            "pack_price_usd": 9.99,
+            "tiers": [
+              { "id": "personalized", "name": "Personalized song", "period": "one_time", "price_usd": 3.99, "songs": 1, "ready": true },
+              { "id": "custom-lyrics", "name": "Custom Lyrics song", "period": "one_time", "price_usd": 9.99, "songs": 1, "ready": true },
+              { "id": "premium-studio", "name": "Premium Studio song", "period": "one_time", "price_usd": 19.99, "songs": 1, "ready": true },
+              { "id": "gift-pack-3", "name": "Gift Pack", "period": "one_time", "price_usd": 24.99, "songs": 3, "ready": true }
+            ],
+            "remaining": {
+              "personalized": 0,
+              "custom-lyrics": 0,
+              "premium-studio": 0,
+              "gift-pack-3": 0
+            },
             "plans": {
               "free": {
                 "name": "Free",
                 "period": "none",
                 "price_usd": 0,
-                "vocal_credits": 0,
+                "songs": 0,
                 "cloud_generations_per_month": 0,
                 "credits_never_expire": false,
                 "sold": false,
-                "free_daily_previews_per_ip": 10
+                "legacy": false
               }
             }
           }
@@ -231,9 +240,8 @@
       ],
       "responseKeys": [
         "tier",
-        "renders_remaining",
-        "price_per_render_usd",
-        "pack_price_usd",
+        "tiers",
+        "remaining",
         "plans"
       ]
     },
@@ -283,82 +291,85 @@
     },
     {
       "method": "POST",
-      "path": "/api/render/song",
+      "path": "/api/songs/render",
       "auth": true,
       "implementation": "handler",
-      "description": "The metered studio render: POST { name, style } for a signed-in buyer charges one render credit and submits ONE job to the owner's fal.ai queue (FAL_KEY is read from the Worker env only — never in code, config, git, logs or responses), retaining the queue request ids; GET /api/render/song/:id polls it to delivery. Errors: 401 auth_required, 400 name_required, 503 fal_not_connected while FAL_KEY/FAL_BASE_URL are missing, 429 rate_limited (5/min/account), 402 no_render_credit pointing at the $2.99 vocal song or the $9.99 pack.",
+      "description": "The paid-song contract's render route: POST { name, tier, relationship?, about? } for a signed-in credit buyer (or a guest buyer's active order) queues ONE sung song on the owner's fal.ai key — the lyrics are identity-aware on the personalized lane, written by the owner's LLM key on the custom lanes (brief-cached, so the same brief never pays twice) — and answers { song_id, status } while the job runs; GET /api/songs/:id polls it to delivery. Errors: 401 not_signed_in, 400 name_required, 400 unknown_tier, 403 no_credits naming the entry tier, 429 rate_limited (6/min/account), 503 fal_not_connected while FAL_KEY/FAL_BASE_URL are missing, 503 llm_not_connected when a custom lane's LLM_API_KEY is missing.",
       "samples": [
         {
-          "name": "studio vocal render",
+          "name": "render queued",
           "request": {
             "method": "POST",
             "body": {
-              "name": "Mateo",
-              "style": "classic"
+              "name": "Lillian",
+              "tier": "custom_lyrics",
+              "relationship": "friend",
+              "about": "loves gardening"
             }
           },
           "response": {
-            "render_id": "r_1",
-            "status": "processing"
+            "song_id": "song_9f2",
+            "status": "rendering"
           }
         }
       ],
       "responseKeys": [
-        "render_id",
+        "song_id",
         "status"
       ]
     },
     {
       "method": "GET",
-      "path": "/api/render/song/:id",
+      "path": "/api/songs/:id",
       "auth": true,
       "implementation": "handler",
-      "description": "Polls the buyer's render: { render_id, status, audio_url } — status processing|delivered|failed; audio_url the same-origin path to the finished song once delivered. 401 auth_required for a visitor without a session, 404 render_not_found for an unknown id, 403 not_yours for another account's render.",
+      "description": "Polls the buyer's song: { song_id, status, audio_url, lyrics } — status rendering|done|failed; audio_url the same-origin buyer-only path once done; lyrics the sheet the model sang. Unknown ids and another buyer's ids answer the same 404 not_found (no existence oracle). A still-rendering poll waits briefly on the queue before answering.",
       "samples": [
         {
-          "name": "delivered render",
+          "name": "delivered song",
           "request": {
             "params": {
-              "id": "r_1"
+              "id": "song_9f2"
             },
             "query": {}
           },
           "response": {
-            "render_id": "r_1",
-            "status": "delivered",
-            "audio_url": "/api/render/song/r_1/audio"
+            "song_id": "song_9f2",
+            "status": "done",
+            "audio_url": "/api/songs/song_9f2/audio",
+            "lyrics": "Happy birthday to you\nHappy birthday to you\nHappy birthday dear Lillian\nTo our friend, loved more than words can say\nHappy birthday to you"
           }
         }
       ],
       "responseKeys": [
-        "render_id",
+        "song_id",
         "status",
-        "audio_url"
+        "audio_url",
+        "lyrics"
       ]
     },
     {
       "method": "GET",
-      "path": "/api/vocal/status",
+      "path": "/api/songs/:id/audio",
+      "auth": true,
       "implementation": "handler",
-      "description": "Readiness probe for the sung-vocal lane: { configured, model, base_url_configured } — configured true when the owner's fal.ai key is bound (FAL_KEY read from the Worker env only, never in code, config, git, logs or responses), model the env-configured queue model id (FAL_MODEL, falling back to the free lane's public default), base_url_configured whether the queue base URL is bound. Errors: 405 method_not_allowed for non-GET.",
+      "description": "Streams the delivered MP3 out of the site's own R2 bucket (SONGS, key <song_id>.mp3, 7-day lifecycle) to its owning buyer only; everyone else reads 404 not_found. There is no public bucket path.",
       "samples": [
         {
-          "name": "status without secrets bound (model falls back to the free lane's public default)",
+          "name": "buyer audio",
           "request": {
+            "params": {
+              "id": "song_9f2"
+            },
             "query": {}
           },
           "response": {
-            "configured": false,
-            "model": "the free lane's public default, assembled at runtime (see the FAL_MODEL secret description above; never pinned in code, config, git or responses)",
-            "base_url_configured": false
+            "status": 200,
+            "contentType": "audio/mpeg"
           }
         }
       ],
-      "responseKeys": [
-        "configured",
-        "model",
-        "base_url_configured"
-      ]
+      "responseKeys": []
     },
     {
       "method": "POST",

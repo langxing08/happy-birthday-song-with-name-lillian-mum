@@ -16,7 +16,8 @@
   --gold: var(--accent);
   --accent-press: #8C0B30;
   --accent-soft: #F8D9E0;
-  --ink-muted: color-mix(in srgb, var(--text) 72%, var(--surface));
+--ink-muted: color-mix(in srgb, var(--on-accent) 72%, var(--surface));
+  --text-on-dark: var(--text-on-ground); /* ink painted directly on the plum ground */
   --ground-muted: color-mix(in srgb, var(--text-on-dark) 72%, var(--background));
   --secondary: var(--gold);
   --control-line: var(--line);
@@ -34,7 +35,12 @@
    (and the kit's muted small print follows it); on the red ground text
    inherits the ivory ink, and the kit's muted falls back to it. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
-.ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card {
+.ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
+.ss-lyric-sheet {
+  /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
+     ink family: root --text follows the page ground, so every painted
+     context re-states the ink it sits on. --on-accent is that same berry. */
+  --text: var(--on-accent);
   color: var(--text);
   --text-muted: var(--ink-muted);
 }
@@ -215,6 +221,20 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   outline-offset: 2px;
 }
 
+/* Feature lines may carry inline links in the approved copy, and the
+   kit renders text and link as separate grid items — the text run would
+   land in the 1.25em marker column and squeeze to one character per
+   line. Block flow keeps one marker and one readable line. */
+.ss-plan-features > li {
+  display: block;
+  position: relative;
+  padding-inline-start: 1.75em;
+}
+.ss-plan-features > li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.1em;
+}
 /* The pricing card's checkout: the primary button at full card width. */
 .ss-plan-checkout {
   inline-size: 100%;
@@ -384,7 +404,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-lyric-name {
   background: var(--accent);
-  color: var(--text);
+  color: var(--on-accent);
   border-radius: 999px;
   padding: 0.06em 0.45em;
 }
@@ -856,7 +876,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   background: none;
   border: none;
   padding: 2px 0;
-  min-height: 24px;
+  min-height: 44px;
   font: inherit;
   font-size: 0.9rem;
   color: var(--text);
@@ -1180,6 +1200,16 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
    page's sections; list rows separated by space (no divider lines); the
    restore action reuses the site's quiet-link look, so the page keeps its
    two-button inventory (primary fill + quiet link). */
+/* The plan comparison keeps whole words in readable columns: at phone
+   width it scrolls inside .ss-scroll instead of squeezing each cell to
+   one or two characters per line. */
+.ss-compare {
+  min-inline-size: 640px;
+}
+.ss-compare th,
+.ss-compare td {
+  overflow-wrap: normal;
+}
 .ss-purchases { max-width: 62ch; }
 .ss-purchases .ss-note { text-align: left; margin: 0; }
 .ss-purchases-manage { display: block; line-height: 1.6; margin: 0 0 14px; }

@@ -53,7 +53,7 @@ database_id = "e4bfcadf-d0b3-4d9d-be67-05d81919e92f"
 migrations_dir = "migrations"
 
 [[env.preview.r2_buckets]]
-binding = "RENDER_AUDIO"
+binding = "SONGS"
 bucket_name = "happy-birthday-song-audio-preview"
 
 [env.production]
@@ -85,5 +85,5 @@ database_id = "14fdf6ae-3c1e-4668-8400-58472714637c"
 migrations_dir = "migrations"
 
 [[env.production.r2_buckets]]
-binding = "RENDER_AUDIO"
+binding = "SONGS"
 bucket_name = "happy-birthday-song-audio-production"

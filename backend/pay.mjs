@@ -1,8 +1,9 @@
-// /api/pay/* — the 2026-12 pricing contract (monetization/1.3) on the
-// owner's payment platform, Waffo: a free browser lane plus the paid studio
-// vocal renders (vocal-single $2.99, vocal-pack $9.99 — one-time, metered
-// in render credits spent on the owner's fal.ai key). Legacy grants (pro,
-// pro-annual, pack, full-mp3) are kept for every earlier buyer, not sold.
+// /api/pay/* — the 2026-12-20 pricing contract on the owner's payment
+// platform, Waffo: the free browser lane plus four one-time song tiers
+// (personalized $3.99, custom-lyrics $9.99, premium-studio $19.99,
+// gift-pack-3 $24.99 — metered in song credits spent on the owner's fal.ai
+// key). Legacy grants (pro, pro-annual, pack, full-mp3, vocal-single,
+// vocal-pack) are kept for every earlier buyer, not sold.
 // Contract for every route here: a handler never
 // answers 5xx on its own contract sample. Missing keys or a provider outage
 // degrade to a graceful 200/3xx/4xx with a disabled or pending indicator —
@@ -10,7 +11,6 @@
 // keys by its SHIPSITE_ENVIRONMENT var, never by which secrets it finds.
 
 import { waffoCreds, waffoPost, pickProduct, STORE_QUERY } from "./waffo.mjs";
-import { FREE_DAILY_LIMIT, freeRemainingToday } from "./vocal.mjs";
 import { sessionAccount, isBrowserNavigation } from "./auth.mjs";
 
 export const UNLOCK_TIER = "full-mp3"; // the earlier $3.99 unlock — no longer sold, its grants kept
@@ -18,16 +18,20 @@ const LEGACY_TIERS = {
   "full-mp3": { id: "full-mp3", name: "Full MP3 download", period: "one_time", price_usd: 3.99 },
 };
 
-// The 2026-12 pricing contract (monetization/1.3): the numbers the Worker
-// enforces and the pages read back from /api/pay/plan — one source of truth.
-// The metered unit is one studio vocal render: a full birthday song with the
-// visitor's name, sung on the owner's fal.ai key (the buyer's $2.99 or
-// $9.99 covers the model cost). No intro offer in this contract: the ladder
-// is one plain price per tier, and the entry offer is the $2.99 single.
+// The 2026-12-20 pricing contract: the numbers the Worker enforces and the
+// pages read back from /api/pay/plan — one source of truth. The metered unit
+// is one song: a full-length birthday song for the visitor's brief, sung on
+// the owner's fal.ai key (ACE-Step; Premium Studio on the pro model), the
+// tier price covering the model cost. Entry offer: the $3.99 personalized
+// song.
 export const TIERS = {
   free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0 },
-  "vocal-single": { id: "vocal-single", name: "Studio vocal song", period: "one_time", price_usd: 2.99, vocal_credits: 1, credits_never_expire: true },
-  "vocal-pack": { id: "vocal-pack", name: "Studio vocal pack", period: "one_time", price_usd: 9.99, vocal_credits: 5, credits_never_expire: true },
+  personalized: { id: "personalized", name: "Personalized song", period: "one_time", price_usd: 3.99, vocal_credits: 1, credits_never_expire: true },
+  "custom-lyrics": { id: "custom-lyrics", name: "Custom Lyrics song", period: "one_time", price_usd: 9.99, vocal_credits: 1, credits_never_expire: true },
+  "premium-studio": { id: "premium-studio", name: "Premium Studio song", period: "one_time", price_usd: 19.99, vocal_credits: 1, credits_never_expire: true },
+  "gift-pack-3": { id: "gift-pack-3", name: "Gift Pack", period: "one_time", price_usd: 24.99, vocal_credits: 3, credits_never_expire: true },
+  "vocal-single": { id: "vocal-single", name: "Studio vocal song", period: "one_time", price_usd: 2.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "vocal-pack": { id: "vocal-pack", name: "Studio vocal pack", period: "one_time", price_usd: 9.99, vocal_credits: 5, credits_never_expire: true, legacy: true },
   // Legacy tiers — granted before 2026-12-18, kept so every earlier buyer
   // keeps what they paid for; checkout no longer sells them.
   pro: { id: "pro", name: "Pro", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
@@ -36,9 +40,38 @@ export const TIERS = {
 };
 // Checkout accepts the contract's sku spelling and a few long-hand
 // spellings of the two sold tiers; legacy ids are grants, not sales.
-export const PLAN_ALIASES = { vocal_single: "vocal-single", studio: "vocal-single", vocal_pack: "vocal-pack", pack5: "vocal-pack" };
+export const PLAN_ALIASES = {
+  personalized: "personalized", identity: "personalized", song: "personalized",
+  "custom-lyrics": "custom-lyrics", custom_lyrics: "custom-lyrics", lyrics: "custom-lyrics",
+  "premium-studio": "premium-studio", premium: "premium-studio", premium_studio: "premium-studio",
+  "gift-pack-3": "gift-pack-3", gift_pack: "gift-pack-3", gift_pack_3: "gift-pack-3", gift: "gift-pack-3",
+};
 // The tiers checkout is allowed to charge, entry offer first.
-export const SOLD_TIERS = ["vocal-single", "vocal-pack"];
+export const SOLD_TIERS = ["personalized", "custom-lyrics", "premium-studio", "gift-pack-3"];
+export const ENTRY_TIER = "personalized";
+// Which render lane each owned tier buys: the sold tier is its own lane and
+// the gift pack's three songs are personalized songs; a legacy credit
+// buyer's grant maps to the personalized lane — what they paid for, kept
+// whole. A tier absent here renders no cloud song (free, full-mp3, subs).
+export const SONG_LANES = {
+  personalized: "personalized",
+  "gift-pack-3": "personalized",
+  "custom-lyrics": "custom-lyrics",
+  "premium-studio": "premium-studio",
+  "vocal-single": "personalized",
+  "vocal-pack": "personalized",
+  pack: "personalized",
+};
+// The paid lanes' connection state, from the env alone: the personalized
+// lane needs the fal key; the custom-lyrics lanes need the fal key and the
+// LLM key. A lane whose key is missing is not buyable — the pages hide its
+// purchase entry and say so honestly (the PRD's not-connected state), the
+// route answers 503 fal_not_connected / llm_not_connected.
+export function laneConnected(env, lane) {
+  const fal = Boolean(env?.FAL_KEY && String(env.FAL_KEY).trim() && String(env?.FAL_BASE_URL || "").startsWith("https://"));
+  if (lane === "personalized") return fal;
+  return fal && Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim());
+}
 
 function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
@@ -160,8 +193,11 @@ export async function entitlement(env, request) {
       let tier = row?.tier || "free";
       const renewsAt = row?.renews_at ?? null;
       if ((tier === "pro" || tier === "pro-annual") && renewsAt && renewsAt < Date.now()) tier = "free";
+      // Credit tiers (the four sold one-time tiers and the legacy vocal
+      // tiers) all carry vocal_credits on the plans row; pack_credits is the
+      // legacy pack's column alone; subscriptions meter by month, not credits.
       const credits =
-        tier === "vocal-single" || tier === "vocal-pack" ? row?.vocal_credits ?? 0 : row?.pack_credits ?? 0;
+        TIERS[tier]?.vocal_credits != null ? row?.vocal_credits ?? 0 : row?.pack_credits ?? 0;
       return { key: `acct:${session.account_id}`, account: session.account_id, tier, credits, renewsAt };
     } catch {
       return { key: `acct:${session.account_id}`, account: session.account_id, tier: "free", credits: 0, renewsAt: null };
@@ -181,14 +217,10 @@ export async function entitlement(env, request) {
       } catch {}
     }
     if (!credits) {
-      credits =
-        tier === "vocal-single"
-          ? TIERS["vocal-single"].vocal_credits
-          : tier === "vocal-pack"
-            ? TIERS["vocal-pack"].vocal_credits
-            : tier === "pack"
-              ? TIERS.pack.pack_credits
-              : 0;
+      // Any tier's full allowance read straight from TIERS — the sold tiers
+      // and the legacy credit tiers alike (a fresh active order whose
+      // metadata predates the credits fields).
+      credits = TIERS[tier]?.vocal_credits ?? TIERS[tier]?.pack_credits ?? 0;
     }
     return { key: identity || `order:${order.id}`, account: null, tier, credits, renewsAt: null };
   }
@@ -217,7 +249,8 @@ function monthBucket() {
 
 export async function meteredUnitsRemaining(env, ent) {
   if (!env.DB || !ent.key) return 0;
-  if (ent.tier === "vocal-single" || ent.tier === "vocal-pack" || ent.tier === "pack")
+  // Every one-time credit tier (sold and legacy) draws a lifetime balance.
+  if (TIERS[ent.tier]?.vocal_credits != null || ent.tier === "pack")
     return Math.max(0, (ent.credits || 0) - (await unitsUsed(env, ent.key, "lifetime")));
   if (ent.tier === "pro" || ent.tier === "pro-annual") {
     const used = await unitsUsed(env, ent.key, monthBucket());
@@ -233,7 +266,7 @@ export async function meteredUnitsRemaining(env, ent) {
 export async function consumeMeteredUnit(env, ent) {
   if (!env.DB || !ent.key) return;
   const bucket =
-    ent.tier === "pack" || ent.tier === "vocal-single" || ent.tier === "vocal-pack" ? "lifetime" : monthBucket();
+    TIERS[ent.tier]?.vocal_credits != null || ent.tier === "pack" ? "lifetime" : monthBucket();
   try {
     await env.DB.prepare(
       "INSERT INTO usage_quota (visitor_key, user_id, metered_units_used, period_start) VALUES (?, ?, 1, ?) ON CONFLICT (visitor_key, period_start) DO UPDATE SET metered_units_used = metered_units_used + 1"
@@ -263,7 +296,7 @@ async function grantToBuyer(env, orderId, tierId) {
   if (!identity || !identity.startsWith("acct:")) return;
   const accountId = identity.slice(5);
   try {
-    if (tierId === "vocal-single" || tierId === "vocal-pack" || tierId === "pack") {
+    if (TIERS[tierId]?.vocal_credits != null || tierId === "pack") {
       // Render credits stack: a second purchase adds its credits to the
       // balance, under the newest tier's name (a legacy pack keeps its
       // column, the sold tiers use vocal_credits).
@@ -289,12 +322,24 @@ async function grantToBuyer(env, orderId, tierId) {
   }
 }
 
-// GET /api/pay/plan — the caller's tier and the limits the site enforces for
-// it, plus `plans`: every tier's allowances read straight from TIERS (the
-// free tier included), so a signed-out visitor can look up the limits of
-// their own plan and the pages can show allowances without hard-coding them.
-// probe_safe: never throws, never needs a key.
+// GET /api/pay/plan — the pricing contract for any caller, no sign-in and no
+// key needed: `tiers` lists every sold tier's price and song count in the
+// contract's numbers, `remaining` is what this caller can still render per
+// tier (0 for the tiers they do not own), and `plans` carries every tier's
+// allowances read straight from TIERS (the free tier included), so the pages
+// show allowances without hard-coding them. probe_safe: never throws.
 export async function payPlan(request, env) {
+  const tiers = SOLD_TIERS.map((id) => ({
+    id,
+    price_usd: TIERS[id].price_usd,
+    name: TIERS[id].name,
+    period: TIERS[id].period,
+    songs: TIERS[id].vocal_credits ?? 0,
+    // A tier whose lane's key is missing is not buyable: the pages hide its
+    // purchase entry and say so honestly (the PRD's not-connected state),
+    // while the route itself keeps answering the contract's 503s.
+    ready: laneConnected(env, SONG_LANES[id]),
+  }));
   const plans = Object.fromEntries(
     Object.entries(TIERS).map(([id, tier]) => [
       id,
@@ -302,35 +347,33 @@ export async function payPlan(request, env) {
         name: tier.name,
         period: tier.period,
         price_usd: tier.price_usd,
-        vocal_credits: tier.vocal_credits ?? 0,
+        songs: tier.vocal_credits ?? 0,
         cloud_generations_per_month: tier.cloud_generations_per_month ?? 0,
         credits_never_expire: tier.credits_never_expire === true,
         sold: SOLD_TIERS.includes(id),
-        ...(id === "free" ? { free_daily_previews_per_ip: FREE_DAILY_LIMIT } : {}),
+        legacy: tier.legacy === true,
       },
     ]),
   );
   try {
     const account = await entitlement(env, request);
-    const remaining = account.tier === "free"
-      ? await freeRemainingToday(env, request)
-      : await meteredUnitsRemaining(env, account);
-    return json({
-      tier: account.tier,
-      renders_remaining: remaining,
-      price_per_render_usd: TIERS["vocal-single"].price_usd,
-      pack_price_usd: TIERS["vocal-pack"].price_usd,
-      plans,
-    });
+    // A credit buyer's whole balance is spendable in their tier's lane (the
+    // gift pack's three songs are personalized songs), so `remaining` fills
+    // every sold tier of the lane they own — 0 for the lanes they did not
+    // buy, 0 everywhere once the credits are spent.
+    const pool = await meteredUnitsRemaining(env, account).catch(() => 0);
+    const lane = SONG_LANES[account.tier] ?? null;
+    const remaining = Object.fromEntries(
+      SOLD_TIERS.map((id) => [id, lane && SONG_LANES[id] === lane ? pool : 0]),
+    );
+    return json({ tier: account.tier, tiers, remaining, plans });
   } catch {
-    // No database or an unreadable row: the free tier is the honest default,
-    // reported with its full daily allowance (the lane itself fails open the
-    // same way when the meter is unreadable).
+    // No database or an unreadable row: an anonymous caller's honest answer —
+    // the contract's tiers with nothing owned and nothing remaining.
     return json({
       tier: "free",
-      renders_remaining: FREE_DAILY_LIMIT,
-      price_per_render_usd: TIERS["vocal-single"].price_usd,
-      pack_price_usd: TIERS["vocal-pack"].price_usd,
+      tiers,
+      remaining: Object.fromEntries(SOLD_TIERS.map((id) => [id, 0])),
       plans,
     });
   }
@@ -389,21 +432,19 @@ export async function payDiag(request, env) {
 
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
-  const raw = url.searchParams.get("sku") || url.searchParams.get("plan") || "vocal-single"; // no sku given: the entry offer
+  // The backend contract names the parameter `tier`; `sku`/`plan` stay accepted
+  // for the older links already printed on pages. No tier given: the entry offer.
+  const raw = url.searchParams.get("tier") || url.searchParams.get("sku") || url.searchParams.get("plan") || "personalized";
   const tierId = PLAN_ALIASES[raw] || raw;
   const back = backFrom(request, url);
   if (!TIERS[tierId] || tierId === "free" || TIERS[tierId].legacy) {
     // Legacy ids are grants for past buyers, not something checkout sells.
-    return json({ error: "unknown_sku" }, 400);
+    return json({ error: "unknown_tier" }, 400);
   }
-  if (!isBrowserNavigation(request)) {
-    // Script probes (the backend contract's sample) get the honest JSON:
-    // with the payment keys unbound the honest answer is the platform's
-    // payments_not_ready; with them bound, checkout stays a browser's move.
-    const scriptCreds = waffoCreds(env);
-    if (!scriptCreds.keysBound) return json({ error: "payments_not_ready" }, 503);
-    return json({ error: "browser_required" }, 400);
-  }
+  // Checkout is a browser's move on every path, script probes included: with
+  // the Waffo keys unbound (or the store's products missing) the handler
+  // answers the same honest redirect the visitor's click gets — never raw
+  // JSON and never a 5xx on its own contract sample.
   const creds = waffoCreds(env);
   if (!creds.keysBound) {
     const target = new URL(back, request.url);
@@ -619,7 +660,7 @@ export async function payPortal(request, env) {
       const target = new URL("/api/auth/google/start?from=" + encodeURIComponent("/pricing/"), request.url);
       return new Response(null, { status: 302, headers: { location: target.toString(), "cache-control": "no-store" } });
     }
-    return json({ error: "sign_in_required" }, 401);
+    return json({ error: "not_signed_in" }, 401);
   }
   let orders = [];
   if (env.DB) {
@@ -632,10 +673,10 @@ export async function payPortal(request, env) {
       orders = (rows?.results || []).map((row) => {
         const tierId = TIERS[row.tier_id] ? row.tier_id : UNLOCK_TIER;
         return {
-          id: row.id,
-          sku: row.tier_id,
-          renders_remaining: TIERS[tierId]?.vocal_credits ?? TIERS[tierId]?.pack_credits ?? 0,
+          order_id: row.id,
+          tier: tierId,
           status: "paid",
+          songs_remaining: TIERS[tierId]?.vocal_credits ?? TIERS[tierId]?.pack_credits ?? 0,
         };
       });
     } catch {

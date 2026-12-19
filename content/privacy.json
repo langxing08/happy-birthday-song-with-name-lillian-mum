@@ -17,6 +17,11 @@
       "body": "The free birthday song with name on our homepage is made entirely on your own device. The name you type never leaves your browser: the tune is synthesised and the singing is done locally, and the finished file is yours to download. Nothing from a free render is uploaded to us or to anyone else."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "A paid song is the only thing this site processes in the cloud. Its finished audio file is stored on the operator's own storage so the signed-in buyer can download it again at any time — a purchased song never expires. The details of your brief (the name, the relationship, the optional line and the style) are kept only with the order that made the song — to deliver it and to handle support, refunds and fraud — and you can ask us to delete the song and its brief at any time through the contact form. The free song is made entirely on your own device: nothing about it is uploaded, and no file of yours is ever read."
+    },
+    {
       "id": "paid-songs",
       "title": "What a paid song sends",
       "body": "A cloud song is different. When you buy a Personalized Song ($3.99), a Custom Lyrics Song ($9.99), a Premium Studio Song ($19.99) or a Gift Pack of 3 songs ($24.99), we send the details from your brief to our server: your name, your relationship to the birthday person, the style you picked, and the one line about them if you wrote it. Our server then passes those words to the singing service that records the track, and the finished song comes back to you. We do not send your payment details to the singing service; checkout is handled by our payment provider."

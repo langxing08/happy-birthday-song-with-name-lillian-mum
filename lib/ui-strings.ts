@@ -19,81 +19,107 @@ const primary = {
   skipToContent: "Skip to content",
   mainNavLabel: "Main",
   brandHome: "Happy Birthday Song with Name — home",
-  // Song maker fields
+
+  // Song maker fields (free lane, browser-made)
   fieldName: "Name or title",
+  namePlaceholder: "Lillian, Mum, Uncle Ray…",
   fieldStyle: "Style",
-  namePlaceholder: "Lillian, Mum, Grandpa Joe…",
   styleClassic: "Classic",
   styleFunny: "Funny",
-  // Song maker actions and states
-  playNotReady: "Type a name to play",
+  singAction: "Sing the song",
+  singNotReady: "Type a name to sing",
+  working: "Building your song…",
+
+  // Result: the lyric sheet and the player
+  resultTitle: "Your birthday song",
+  lyricLine1: "Happy birthday to you",
+  lyricLine2: "Happy birthday to you",
+  lyricLine3: "Happy birthday dear {name}",
+  lyricLine4: "Happy birthday to you",
   play: "Play song",
   pause: "Pause",
   resume: "Resume song",
-  working: "Building your song…",
-  vocalWorking: "Singing your preview for real… (about 20 seconds)",
-  listenExample: "▶ Listen to an example",
-  pauseExample: "⏸ Pause the example",
-  tryExample: "Try an example:",
-  promptLine: "Type a name, press play — hear it sung.",
-  // Shown only when the sung service is not connected (the honest fallback),
-  // and the honest degradations when a sung request fails or runs out of credit.
-  synthFallback:
-    "Synth preview — your browser's synthesized song, not sung vocals. Real sung previews switch on automatically once singing is connected.",
-  vocalBalance:
-    "The studio is out of singing credit right now, so this is the browser's synth song instead — nothing was wrong with your request; the studio's account needs a top-up.",
-  vocalRateLimited:
-    "Too many sung previews from this connection right now — try again in a minute.",
-  vocalDegraded:
-    "The sung preview took too long this time — here's the browser's synth song instead.",
-  // The neutral line before any sung attempt: no synth disclaimer until a
-  // request actually fails or finds singing not connected.
-  previewNeutral:
-    "Press play to hear a real sung preview with the name sung in.",
-  // The paid lane after the free sung preview ends: the full sung MP3.
-  vocalFullCta: "Get the full sung MP3 — $2.99",
-  vocalFullNote: "The free preview sings the first lines; the full song is yours to download and keep.",
-  resultTitle: "Your birthday song",
-  resultEmpty: "Press play and the song builds right here, with the name sung in it.",
-  lyricLead: "Happy birthday dear",
-  lyricSheetLine: "Happy birthday to you",
-  lyricSheetCaption: "Sung with the name you typed — the free ~20-second preview plays right here on the page.",
-  errorNameRequired: "Type a name first — the song sings the name you give it.",
-  errorRender: "The browser could not build the audio. Press play to try again.",
   seek: "Seek through the song",
   timeNow: "{position} of {total}",
-  downloadFileBase: "happy-birthday",
-  fileVoiceNote: "The free sung preview (~20 seconds) plays right here; the downloadable full song is the $2.99 option.",
+  candlesLabel: "Candles lighting as the song plays",
+  mp3Working: "Encoding MP3…",
+  mp3Error: "Could not encode the MP3 — press download to try again.",
+  errorNameRequired: "Type a name first — the song sings the name you give it.",
+  errorRender: "Your browser could not build the audio. Press the button to try again.",
+
+  // Downloads, copy, share
+  downloadWav: "Download WAV",
+  downloadMp3: "Download audio",
+  downloadLyrics: "Download lyrics",
+  copyLyrics: "Copy lyrics",
+  copied: "Copied",
   share: "Share",
   shareCopied: "Copied — paste the link in a message",
-  rebuild: "Name or style changed — press play to rebuild.",
-  songRegion: "Birthday song player",
-  // Example control (the sample a visitor can load and play)
-  exampleButton: "Try an example: Mateo",
-  // The settings most visitors leave alone (singing language) fold behind this label.
+  downloadFileBase: "happy-birthday",
+
+  // Example controls (a real run of the same engine, no sample file ships)
+  tryExample: "Try an example:",
+  exampleButton: "Try {name}",
+  exampleCredit:
+    "Examples are built fresh in your browser by the same engine as your own name — no sample audio ships with the page.",
+
+  // The settings most visitors leave alone, folded in one closed row
   moreOptions: "More options",
-  // Example licence line
-  exampleCredit: "Example name from our own test list — pressing it requests a real sung preview the same way your own name does; no sample audio ships with the page.",
-  // Contact form
-  contactFormTitle: "Send a message",
-  contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
-  contactName: "Your name (optional)",
-  contactEmail: "Your email",
-  contactMessage: "Your message",
-  contactSend: "Send message",
-  contactSending: "Sending…",
-  contactOk: "Message stored — thank you. The owner reads every message.",
-  contactError: "The message could not be stored. Check the fields and try again.",
-  contactRateLimited: "Too many messages from this connection right now — try again in a few minutes.",
-  // Legal pages
-  legalUpdated: "Last updated",
-  tableChecked: "Angles checked",
-  guideAsideTitle: "Ready to hear yours?",
-  guideAsideBody:
-    "Pick a line from the table, type it into the funny generator, and hear it sung in your browser — free, no sign-up.",
-  faqTitle: "Questions people ask",
-  backToTool: "Make a birthday song now",
-  // Voice language — the browser voice that speaks the name line
+
+  // The full gift-song brief (the paid lane's fields, optional)
+  briefFold: "Full gift song (optional)",
+  briefFoldHint:
+    "Add who it is for and a line about them, and Sing uses a purchased song credit for a full-length song with words fitted to them.",
+  fieldRelationship: "Who is it for",
+  relMum: "Mum",
+  relDad: "Dad",
+  relGrandma: "Grandma",
+  relGrandpa: "Grandpa",
+  relBestFriend: "Best friend",
+  relFamily: "Family member",
+  relFriend: "Friend",
+  relChild: "Child",
+  relColleague: "Colleague",
+  fieldAbout: "One line about them (optional)",
+  aboutPlaceholder: "Loves gardening, trains for half-marathons, boss of the BBQ…",
+  aboutChars: "{count} of 140",
+
+  // The paid lane (a purchased song credit, server-rendered)
+  creditsLeftOne: "1 full song credit is ready on this account.",
+  creditsLeftMany: "{count} full song credits are ready on this account.",
+  paidWorking: "Singing your full song…",
+  paidStageQueue: "In the singing queue…",
+  paidStageSing: "Singing the words…",
+  paidStageMix: "Finishing your file…",
+  errNotSignedIn: "Sign in to use a song credit — your browser song still works.",
+  errNoCredits: "No song credits on this account — your browser song still works.",
+  errRateLimited: "Too many songs from this connection right now — try again in a minute.",
+  errNotConnected: "The singing studio isn't connected right now — please try again soon.",
+  errRender: "The song studio didn't answer — nothing was charged. Try again in a moment.",
+  signInLink: "Sign in with Google",
+  studioCaption: "The full sung song for {name} — every line below is sung in order.",
+  promptLine: "Up to 40 characters. The name is sung at the “dear” line.",
+  relPick: "Choose…",
+  resultHint: "Your song renders here, in your browser — nothing uploads.",
+  fileNote: "The MP3 keeps the melody and your name — yours to keep and share.",
+
+  // The limit moment (a brief that needs a credit, met where it happened)
+  limitTitle: "That brief needs a song credit",
+  limitFreeLine: "Free browser song: 20 seconds, the name sung in it",
+  limitPaidLine: "With a credit: a full song, words fitted to them",
+  limitWorkaround: "Without a credit, the free 20-second song still sings their name.",
+
+  // The result moment's offer — the pricing contract's entry offer
+  offerTitle: "Make it a full gift song",
+  offerBullet1: "Full-length songs, two to three minutes",
+  offerBullet2: "Words that change with Mum, Dad, Grandpa or Best friend",
+  offerBullet3: "Original lyrics from one line you write about them",
+  offerButton: "Get the Personalized Song — $3.99",
+  offerTerms: "One-time $3.99. Your song never expires — no subscription.",
+  offerPack: "Three songs for three people: the Gift Pack, $24.99 (about $8.33 a song).",
+  offerNotNow: "Not now",
+
+  // Voice language — the browser voice that sings the name line
   fieldLanguage: "Voice language",
   langEn: "English",
   langEs: "Spanish",
@@ -107,73 +133,53 @@ const primary = {
   voiceLineDe: "Zum Geburtstag viel Glück, {name}. Zum Geburtstag viel Glück.",
   voiceLineHi: "जन्मदिन मुबारक हो, {name}। जन्मदिन मुबारक हो।",
   voiceLineZh: "祝你生日快乐，{name}。祝你生日快乐。",
-  // MP3 download — the format every visitor takes away
-  downloadMp3: "Download audio",
-  mp3Working: "Encoding MP3…",
-  mp3Error: "Could not encode the MP3 — press download to try again.",
-  // Studio vocal — the ai-vocal-render lane: a paid, sung render of the
-  // shared name, one song per credit. Price is on the button (shown before
-  // any press); errors name their cause next to the control that met them.
-  studioAction: "Studio vocal · $2.99",
-  studioIdle: "A studio vocal sings your name into the song — one song is $2.99, five for $9.99.",
-  studioLeftOne: "1 studio render is ready on this browser — press to sing it.",
-  studioLeftMany: "{n} studio renders are ready on this browser.",
-  studioStage1: "Scheduling the studio session…",
-  studioStage2: "Singing the name…",
-  studioStage3: "Mixing your MP3…",
-  studioNoName: "Type a name first — the studio sings the name you give it.",
-  studioLimitLine: "Studio vocals are sung to order: one song with {name} in the lyrics is $2.99.",
-  studioLimitTitle: "Hear it sung for real",
-  studioBuyButton: "Get the studio vocal — $2.99",
-  studioBuyTerms: "One-time $2.99. Your render never expires.",
-  studioNotConnected: "Studio singing isn't connected yet — your free browser song still works.",
-  studioFailed: "The studio didn't answer — nothing was charged. Try again in a moment.",
-  studioRateLimited: "Too many studio renders right now — try again in a minute.",
-  studioResultCaption: "Sung with the name woven into the words — press play, then download.",
-  // Offer — the result paywall moment, the pricing contract's entry offer
-  offerTitle: "Want it sung?",
-  offerBullet1: "A studio vocal sings the name into the words",
-  offerBullet2: "Studio-grade MP3, downloaded and kept",
-  offerBullet3: "Renders never expire — use it any birthday",
-  offerButton: "Get AI Vocal Song — $2.99 once",
-  offerTerms: "One-time $2.99. No account, nothing to renew.",
-  offerNotNow: "Not now",
-  offerWorkaround: "Your free sung preview stays free to replay.",
-  studioPackCompare: "Five studio songs for $9.99 (save $5) — the pack is on the same checkout page.",
-  // Checkout not connected — said once, where the visitor decides
-  planComingSoon: "Checkout isn't connected yet — nothing is for sale today.",
-  // Pricing columns: each column lists the sizes it sells as visible rows
-  // (data-shipsite-plan-option). The entry lead says the once-only fact;
-  // each column's action area carries new information about the size it
-  // sells — how far the renders go — instead of repeating the price.
-  planColSubLead: "One song or a five-song pack — pay once, nothing to renew.",
-  planColPackLead: "The pack: five studio songs, pay once.",
-  planColSubNote: "One render sings the whole song — the name woven into the lyrics, an MP3 to keep.",
-  planColPackNote: "Five renders cover a family's worth of birthdays — they never expire.",
-  planRowPro: "Studio vocal — one song",
-  planRowProSize: "1 studio render, never expires",
-  planRowProPrice: "$2.99 once · $2.99 a song",
-  planRowYearly: "Vocal pack — five songs",
-  planRowYearlySize: "5 studio renders, never expire",
-  planRowYearlyPrice: "$9.99 once · $2 a song",
-  planRowPack: "Vocal pack — five songs",
-  planRowPackSize: "5 studio renders, never expire",
-  planRowPackPrice: "$9.99 once · $2 a song",
-  // Pricing page cards — the plans, prices straight from the contract
+
+  // Relationship verse tool (the funny generator and funny song pages)
+  fieldWho: "Who is it for",
+  whoFriend: "Friend",
+  whoFamily: "Family member",
+  whoChild: "Child",
+  whoColleague: "Colleague",
+  verseTitle: "Your birthday verse",
+  salutation: "Dear {name},",
+  verseCaption: "The verse and the words change with who it is for — try another relation and hear the difference.",
+  singForName: "Sing for {name}",
+  shareText: "A happy birthday song with {name} sung in it — made free in a browser:",
+  lyricsFooter: "Made free with the browser birthday-song maker.",
+  verseFriendClassic: "Happy birthday, {name},\nA true friend through and through,\nMay this year bring you laughter\nAnd every wish come true.",
+  verseFriendFunny: "Happy birthday, dear {name},\nMy favourite friend, that's true —\nYou promised to stay youthful,\nThen ate my cake too.",
+  verseFamilyClassic: "Happy birthday, dear {name},\nThe heart of our family,\nMay your day be warm and joyful\nAs a family can be.",
+  verseFamilyFunny: "Happy birthday, {name}!\nThe whole family agrees:\nNobody tells the stories quite\nAs long as you.",
+  verseChildClassic: "Happy birthday, our little star,\nSweet {name}, shiny and new,\nMay your day be full of wonder\nAnd dreams that all come true.",
+  verseChildFunny: "Happy birthday, {name}!\nOur little star grew once more —\nThere's more cake on the ceiling now\nThan cake on the floor.",
+  verseColleagueClassic: "Happy birthday, {name},\nThe kindest colleague here,\nMay your meetings all be short ones\nAnd your coffee always near.",
+  verseColleagueFunny: "Happy birthday, {name}!\nThe office cheers out loud:\nBest colleague in the building —\nAnd the snacks drawer's proud.",
+  lyricsAction: "Show the lyrics",
+  lyricsNotReady: "Type a name first",
+  lyricsDedication: "Happy birthday to {name}!",
+  workingLine: "Composing your song…",
+
+  // Lyrics-with-name tool
+  lyricsTitle: "Lyrics with your name",
+  lyricsCaption: "The name slots into the melody line — the tune carries up to six sung notes, so long names still fit.",
+  copyLine: "Copy this line",
+  copyAll: "Copy all four lines",
+
+  // Pricing page — the four sold plans, prices straight from the contract
+  buyPersonalized: "Get the Personalized Song — $3.99",
+  buyCustomLyrics: "Get the Custom Lyrics Song — $9.99",
+  buyPremiumStudio: "Get the Premium Studio Song — $19.99",
+  buyGiftPack: "Get the Gift Pack – 3 Songs — $24.99",
+  buyTerms: "One-time payment. Your songs never expire — no subscription.",
   planFreeAction: "Make a free song",
-  planFreeTerms: "No account, no card, nothing to cancel.",
-  planProAction: "Get AI Vocal Song — $2.99",
-  planProTerms: "One song sung with your name. Pay once, never expires.",
-  planYearlyAction: "AI Vocal Pack – 5 Songs — $9.99",
-  planYearlyTerms: "Five studio songs. Pay once, never expires.",
-  planPackAction: "AI Vocal Pack – 5 Songs — $9.99",
-  planPackTerms: "Five studio songs. Pay once, never expires.",
-  // Pricing page #purchases — the buyer's own record (one-time buys, no
-  // subscription: manage = sign in / see orders / restore cross-device)
+
+  // Purchases (one-time buys, no subscription: manage = sign in / restore)
   purchasesTitle: "Your purchases",
-  purchasesLead: "Every plan is a one-time buy — no subscription, nothing recurring. Purchases made on this account or device appear here, with the renders each one has left.",
+  purchasesLead:
+    "Every plan is a one-time buy — no subscription, nothing recurring. Purchases made on this account or device appear here, with the songs each one has left.",
   purchasesManage: "Manage your purchase",
-  purchasesManageNote: "Bought on another device, or cleared your browser? Manage signs you in and brings your orders back to this list.",
+  purchasesManageNote:
+    "Bought on another device, or cleared your browser? Manage signs you in and brings your orders back to this list.",
   purchasesChecking: "Checking your purchases…",
   purchasesSignInLead: "To see purchases from another device:",
   purchasesSignInLink: "Sign in with Google",
@@ -186,17 +192,42 @@ const primary = {
   purchasesRestoreNone: "Nothing to restore — no past order is waiting on this identity.",
   purchasesRestoreError: "Restore failed. Try again, or write to us through the contact page.",
   purchasesLookupFailed: "Purchases could not be loaded right now — try the manage link above.",
-  purchasesSkuSingle: "AI Vocal Song",
-  purchasesSkuPack: "AI Vocal Pack – 5 Songs",
+  purchasesSkuPersonalized: "Personalized Song",
+  purchasesSkuCustomLyrics: "Custom Lyrics Song",
+  purchasesSkuPremiumStudio: "Premium Studio Song",
+  purchasesSkuGiftPack: "Gift Pack – 3 Songs",
   purchasesSkuEarlier: "Earlier purchase",
-  purchasesRenderLeft: "render left",
-  purchasesRendersLeft: "renders left",
+  purchasesSongLeft: "song left",
+  purchasesSongsLeft: "songs left",
   purchasesOrderPaid: "Paid",
+
+  // Contact form
+  contactFormTitle: "Send a message",
+  contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
+  contactName: "Your name (optional)",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored — thank you. The owner reads every message.",
+  contactError: "The message could not be stored. Check the fields and try again.",
+  contactRateLimited: "Too many messages from this connection right now — try again in a few minutes.",
+
+  // Legal pages
+  legalUpdated: "Last updated",
+  tableChecked: "Angles checked",
+  guideAsideTitle: "Ready to hear yours?",
+  guideAsideBody:
+    "Pick a line from the table, type it into the funny generator, and hear it sung in your browser — free, no sign-up.",
+  faqTitle: "Questions people ask",
+  backToTool: "Make a birthday song now",
+
   // Shown when a paid checkout bounces back with checkout=unavailable in the
-  // URL: the honest reason, not a dead button. The store line covers the
-  // Waffo 403 "store not approved" case, the generic one everything else.
-  checkoutUnavailableStore: "Checkout is temporarily unavailable while our payment store finishes approval. The free sung preview still works — please check back soon.",
-  checkoutUnavailableGeneric: "Checkout is temporarily unavailable right now. The free sung preview still works — please try again soon.",
+  // URL: the honest reason, not a dead button.
+  checkoutUnavailableStore:
+    "Checkout is temporarily unavailable while our payment store finishes approval. The free browser song still works — please check back soon.",
+  checkoutUnavailableGeneric:
+    "Checkout is temporarily unavailable right now. The free browser song still works — please try again soon.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -215,7 +246,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.studioLimitLine, { name: "Mateo" }). */
+/** Fill "{name}" slots: formatMessage(t.lyricLine3, { name: "Lillian" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

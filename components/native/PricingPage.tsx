@@ -33,7 +33,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     h1?: string;
     title: string;
     heroText?: string;
-    ctas?: { label: string; href: string; primary?: boolean }[];
+    ctas?: { label: string; href: string; primary?: boolean; action?: string; product?: string }[];
     sections?: PricingSection[];
   };
   const sections = doc.sections ?? [];
@@ -49,63 +49,50 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   sections.forEach((section) => {
     if (section.id === "plans") {
       const items = section.items ?? [];
+      // The tiers behind each content item, in the content's own order: the
+      // free browser song first, then the four one-time buys, the contract's
+      // entry price ($3.99 Personalized) featured. Every card's checkout
+      // link charges that card's tier; prices come from the content titles,
+      // which must equal /api/pay/plan's numbers.
+      const tiers: (string | null)[] = [null, "personalized", "custom-lyrics", "premium-studio", "gift-pack-3"];
+      const buys = [t.planFreeAction, t.buyPersonalized, t.buyCustomLyrics, t.buyPremiumStudio, t.buyGiftPack];
+      const priceOf = (title: string) => (title.match(/\$\d+(?:\.\d{2})?/) ?? ["$0"])[0];
+      const nameOf = (title: string) => title.replace(/\s*—\s*\$\d+(?:\.\d{2})?\s*$/, "").trim();
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
           <Plans>
-            <PlanCard
-              name={items[0]?.title ?? "Free browser song"}
-              price="$0"
-              terms={t.planFreeTerms}
-              features={items[0] ? [items[0].body] : undefined}
-              action={<a className="ss-quiet-link" href="/#song-maker">{t.planFreeAction}</a>}
-            />
-            <PlanCard
-              name={items[1]?.title ?? "AI Vocal Song"}
-              price="$2.99"
-              period="once"
-              terms={t.planProTerms}
-              features={items[1] ? [items[1].body] : undefined}
-              featured
-              action={
-                <a
-                  className="ss-primary ss-plan-checkout"
-                  href="/api/pay/checkout?plan=vocal-single"
-                  data-shipsite-checkout=""
-                  data-product="vocal-single"
-                  data-shipsite-cta=""
-                  data-shipsite-moment="page"
-                  data-shipsite-offer="vocal-single"
-                  rel="nofollow"
-                >
-                  {t.planProAction}
-                </a>
-              }
-            >
-              <p className="ss-note">{t.planColSubNote}</p>
-            </PlanCard>
-            <PlanCard
-              name={items[2]?.title ?? "AI Vocal Pack – 5 Songs"}
-              price="$9.99"
-              period="once"
-              terms={t.planYearlyTerms}
-              features={items[2] ? [items[2].body] : undefined}
-              action={
-                <a
-                  className="ss-primary ss-plan-checkout"
-                  href="/api/pay/checkout?plan=vocal-pack"
-                  data-shipsite-checkout=""
-                  data-product="vocal-pack"
-                  data-shipsite-cta=""
-                  data-shipsite-moment="page"
-                  data-shipsite-offer="vocal-pack"
-                  rel="nofollow"
-                >
-                  {t.planYearlyAction}
-                </a>
-              }
-            >
-              <p className="ss-note">{t.planColPackNote}</p>
-            </PlanCard>
+            {items.map((item, index) => {
+              const tier = tiers[index] ?? null;
+              return (
+                <PlanCard
+                  key={tier ?? "free"}
+                  name={nameOf(item.title)}
+                  price={priceOf(item.title)}
+                  period={tier ? "once" : undefined}
+                  terms={t.buyTerms}
+                  features={[item.body]}
+                  featured={tier === "personalized"}
+                  action={
+                    tier ? (
+                      <a
+                        className="ss-primary ss-plan-checkout"
+                        href={`/api/pay/checkout?plan=${tier}`}
+                        data-shipsite-checkout=""
+                        data-product={tier}
+                        data-shipsite-cta=""
+                        data-shipsite-moment="page"
+                        data-shipsite-offer={tier}
+                        rel="nofollow"
+                      >
+                        {buys[index]}
+                      </a>
+                    ) : (
+                      <a className="ss-quiet-link" href="/#song-maker">{buys[index]}</a>
+                    )
+                  }
+                />
+              );
+            })}
           </Plans>
         </Section>,
       );
@@ -168,13 +155,27 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <Section id="about" title={doc.h1 ?? doc.title} level={1} lead={doc.heroText} className="ss-pricing-hero">
             {doc.ctas?.length ? (
               <p className="ss-inline-ctas">
-                {doc.ctas.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="ss-primary" href={cta.href}>{cta.label}</a>
-                  ) : (
-                    <a key={cta.href} className="ss-quiet-link" href={cta.href}>{cta.label}</a>
-                  ),
-                )}
+                {doc.ctas.map((cta) => {
+                  // A buy control that names a plan charges that plan: its
+                  // link goes to that tier's checkout, never to this page.
+                  const buysPlan = cta.action === "checkout" && !!cta.product;
+                  const href = buysPlan ? `/api/pay/checkout?plan=${cta.product}` : cta.href;
+                  return (
+                    <a
+                      key={cta.href}
+                      className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+                      href={href}
+                      rel={buysPlan ? "nofollow" : undefined}
+                      data-shipsite-checkout={buysPlan ? "" : undefined}
+                      data-product={buysPlan ? cta.product : undefined}
+                      data-shipsite-cta={buysPlan ? "" : undefined}
+                      data-shipsite-moment={buysPlan ? "page" : undefined}
+                      data-shipsite-offer={buysPlan ? cta.product : undefined}
+                    >
+                      {cta.label}
+                    </a>
+                  );
+                })}
               </p>
             ) : null}
           </Section>
