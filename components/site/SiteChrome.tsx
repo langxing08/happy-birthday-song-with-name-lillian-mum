@@ -8,6 +8,7 @@
 import { usePathname } from "next/navigation";
 import { Brand, Footer as KitFooter, Header as KitHeader } from "../Layout";
 import { AccountArea } from "../AccountArea";
+import { CheckoutNotice } from "./CheckoutNotice";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -76,6 +77,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         actions={<AccountArea />}
         menuLabel={t.mainNavLabel}
       />
+      {/* The honest checkout bounce notice — every page it lands on, paid
+          buttons stay visible beneath it. */}
+      <CheckoutNotice language={config.language} />
     </>
   );
 }

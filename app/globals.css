@@ -1181,3 +1181,14 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
 .ss-pricing-hero h1 {
   font-size: var(--step-3);
 }
+
+/* The honest checkout bounce notice: one banner under the header on the page
+   the paid button bounced back to, styled from the site's own tokens. */
+.ss-checkout-notice {
+  max-width: 80ch;
+  margin: var(--space-s) auto 0;
+  padding: var(--space-s);
+  border: 1px solid var(--control-line, #c99bb1);
+  border-radius: var(--radius-small);
+  text-align: center;
+}
