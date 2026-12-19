@@ -266,8 +266,20 @@ export default function StudioLane({
   }, [song, mp3Busy]);
 
   const rootState = phase === "idle" ? "idle" : phase === "done" ? "result" : phase === "error" ? "error" : "working";
+  // The custom lanes run the LLM inside the submit POST: the honest stage
+  // line for that window is "Writing your lyrics…", the queue line only
+  // for the personalized lane's quick template + submit.
+  const llmLane = ownedTier === "custom-lyrics" || ownedTier === "premium-studio";
   const stageLine =
-    phase === "scheduling" ? t.paidStageQueue : phase === "singing" ? t.paidStageSing : phase === "mixing" ? t.paidStageMix : "";
+    phase === "scheduling"
+      ? llmLane
+        ? t.paidStageLyrics
+        : t.paidStageQueue
+      : phase === "singing"
+        ? t.paidStageSing
+        : phase === "mixing"
+          ? t.paidStageMix
+          : "";
   const offer = { id: ENTRY_OFFER.id, tierId: ENTRY_OFFER.tierId, button: t.offerButton, terms: t.offerTerms, href: ENTRY_OFFER.href };
   const fractions = song && song.lines.length ? song.lines.map((_, index) => index / song.lines.length) : [0, 0.25, 0.5, 0.75];
 

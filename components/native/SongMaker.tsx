@@ -32,11 +32,13 @@ import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
 const POLL_STEP_MS = 3_000;
 const POLL_BUDGET_MS = 90_000;
 
-async function requestSungPreview(name: string, style: SongStyle): Promise<BuiltSong> {
+async function requestSungPreview(name: string, style: SongStyle, relationship: string): Promise<BuiltSong> {
   const post = await fetch("/api/vocal", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ name, style, language: "en" }),
+    // Tier A identity: the relationship rides along when given; the name-only
+    // request (the free tier as-is) sends relationship: "".
+    body: JSON.stringify({ name, style, relationship, language: "en" }),
   });
   const posted = (await post.json().catch(() => null)) || null;
   if (!post.ok || !posted?.vocal_id) throw new Error("vocal_unavailable");
@@ -135,7 +137,7 @@ export default function SongMaker({
         else setShowResultOffer(true);
       };
       try {
-        finish(await requestSungPreview(value, style), false);
+        finish(await requestSungPreview(value, style, relationship.trim()), false);
       } catch {
         // P45: the singing service is unavailable or slow — keep the tool
         // working with the local synthetic render, honestly labelled.
@@ -207,29 +209,33 @@ export default function SongMaker({
     downloadBlob(blob, `${songFileStem(clean)}-lyrics.txt`);
   }, [clean, t]);
 
-  const lines = useMemo(
-    () => [
+  // Tier A identity: the dear line follows the chosen relationship when one
+  // is picked ("Happy birthday dear Mum"); without it the name sits there,
+  // exactly the free tier as it ships today.
+  const lines = useMemo(() => {
+    const rel = relationship.trim();
+    return [
       formatMessage(t.lyricLine1, { name: clean }),
       formatMessage(t.lyricLine2, { name: clean }),
-      formatMessage(t.lyricLine3, { name: clean }),
+      formatMessage(t.lyricLine3, { name: rel || clean }),
       formatMessage(t.lyricLine4, { name: clean }),
-    ],
-    [clean, t],
-  );
+    ];
+  }, [clean, relationship, t]);
 
   const withNameMark = useCallback(
     (line: string) => {
-      const at = line.indexOf(clean);
-      if (at < 0) return line;
+      const token = relationship.trim() || clean;
+      const at = line.indexOf(token);
+      if (at < 0 || !token) return line;
       return (
         <>
           {line.slice(0, at)}
-          <mark className="ss-lyric-name">{clean}</mark>
-          {line.slice(at + clean.length)}
+          <mark className="ss-lyric-name">{token}</mark>
+          {line.slice(at + token.length)}
         </>
       );
     },
-    [clean],
+    [clean, relationship],
   );
 
   const rootState =
