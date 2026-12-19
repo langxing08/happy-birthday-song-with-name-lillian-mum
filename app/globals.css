@@ -625,6 +625,23 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   margin-top: 10px;
   line-height: 1.5;
 }
+/* An aside column of the body layout that carries only a figure fills its
+   row's height, so a short illustration reads as its own full-height card
+   beside taller content instead of leaving a void column. */
+.ss-body[data-aside] > aside.ss-flow {
+  align-self: stretch;
+}
+.ss-body[data-aside] > aside.ss-flow > .ss-figure {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.ss-body[data-aside] > aside.ss-flow .ss-figure-art {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
 
 /* Motion that honours a visitor's setting -------------------- */
 @media (prefers-reduced-motion: reduce) {
