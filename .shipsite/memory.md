@@ -16,6 +16,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-19 · Free lane is server-side: the fact sheet's "free result made entirely on the visitor's own device / Free tier never calls fal.ai" (tool-specs.json:37, pricing.md:592) is superseded by the owner's later decisions (免费唱短版 v — why: 2026-12 post-launch batch item 2: recheck asked to align lyrics page with the fact sheet, but the owner's O6/O8/O11/O15 asks made the free sung lane server-side and O8 verified it; writing the fact-sheet value would be a false privacy claim about the running p (from run_72fd2a7e-9c0)
 - 2026-12-16 · 域名深度调研已交付（只调研未购买）：推荐排序 songwithyourname.com > namebirthday.com > songwithnames.com > birthsong.app；主要风险是与已注册的 songwithname.com 变体分流；购买与最终决策归站长。 — why: 站长两轮要求（B1/B2）域名深入调研后再买；后续购买、绑定或品牌讨论都应引用这份排序，不要重复调研或推荐已注册域名。 (from run_496a17ff-215)
 - 2026-12-16 · 域名可注册性实测（站长 2026-12-15 在 namebeta 核对）：birthsong.app、namebirthday.com、songwithnames.com、songwithyourname.com 可注册；songwithname.com、namedgift.com、birthdaysong.app 已被注册。域名购买决策由站长做，我们只调研不购买。 — why: 后续域名购买、绑定与品牌决策都要用这份实测事实，避免重复查询或推荐已被注册的域名。 (from dijiang:turn_0744918d421b4ab6bad7)
 - 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
