@@ -67,7 +67,7 @@ const primary = {
   moreOptions: "More options",
 
   // The full gift-song brief (the paid lane's fields, optional)
-  briefFold: "Full gift song (optional)",
+  briefFold: "More options — who it’s for and a line about them",
   briefFoldHint:
     "Add who it is for and a line about them, and Sing uses a purchased song credit for a full-length song with words fitted to them.",
   fieldRelationship: "Who is it for",
@@ -88,6 +88,7 @@ const primary = {
   creditsLeftOne: "1 full song credit is ready on this account.",
   creditsLeftMany: "{count} full song credits are ready on this account.",
   paidWorking: "Singing your full song…",
+  paidStageLyrics: "Writing your lyrics…",
   paidStageQueue: "In the singing queue…",
   paidStageSing: "Singing the words…",
   paidStageMix: "Finishing your file…",
@@ -100,7 +101,7 @@ const primary = {
   studioCaption: "The full sung song for {name} — every line below is sung in order.",
   promptLine: "Up to 40 characters. The name is sung at the “dear” line.",
   relPick: "Choose…",
-  resultHint: "Press play to hear a real sung preview, made on our server — only the name and the style are sent.",
+  resultHint: "Press play to hear a real sung preview, made on our server — the name, the style and any relationship you pick are sent.",
   fileNote: "The MP3 keeps the melody and your name — yours to keep and share.",
   fallbackNote:
     "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",

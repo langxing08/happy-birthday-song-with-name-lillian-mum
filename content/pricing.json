@@ -64,9 +64,9 @@
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Every difference between the tiers, in one table.",
+      "body": "Every difference between the tiers, in one table. Proposed prices — awaiting the owner's typed confirmation; nothing is charged until the owner confirms them.",
       "table": {
-        "caption": "Plans at a glance",
+        "caption": "Plans at a glance — proposed prices, awaiting the owner's typed confirmation",
         "columns": [
           "Free",
           "Personalized",
@@ -81,7 +81,8 @@
               "$0",
               "$3.99",
               "$9.99",
-              "$19.99"
+              "$19.99",
+              "$24.99"
             ]
           },
           {
@@ -90,7 +91,8 @@
               "20 seconds",
               "2 minutes",
               "3 minutes",
-              "3 minutes"
+              "3 minutes",
+              "3 songs, about 3 minutes each"
             ]
           },
           {
@@ -99,7 +101,8 @@
               "Name only",
               "Change with the relationship",
               "Original lyrics from your own line",
-              "Original lyrics from your own line"
+              "Original lyrics from your own line",
+              "Original lyrics from your own line, one brief per song"
             ]
           },
           {
@@ -108,7 +111,8 @@
               "Real sung preview (20 s)",
               "AI vocal",
               "AI vocal",
-              "Best-sounding AI vocal"
+              "Best-sounding AI vocal",
+              "AI vocal"
             ]
           },
           {
@@ -117,11 +121,11 @@
               "1",
               "1",
               "1",
-              "1"
+              "1",
+              "3"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-18"
+        ]
       }
     },
     {

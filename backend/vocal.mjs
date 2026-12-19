@@ -1,8 +1,10 @@
 // Free sung preview lane (the home tool's free result): one real fal.ai
-// ACE-Step render per name × style × language, exactly 20 s, the name sung
-// in it. Cached and re-served free (cache key v2|name|style|language), with
-// a per-IP daily cap for abuse. The visitor sends only the name and the
-// style; the short sung file comes back and is stored in this site's own
+// ACE-Step render per name × relationship × style × language, exactly 20 s,
+// the name (or the chosen relationship at the dear line) sung in it. Cached
+// and re-served free (cache key v3|name|relationship|style|language), with
+// a per-IP daily cap for abuse. The visitor sends the name and the style,
+// plus an optional relationship (Tier A identity); the short sung file comes
+// back and is stored in this site's own
 // R2 (RENDER_AUDIO binding, falling back to the SONGS bucket).
 //
 // Polling follows the real fal queue shape verified live 2026-12 (owner
@@ -45,20 +47,22 @@ function storageBinding(env) {
 }
 
 // The four sung lines the free preview delivers (the classic birthday verse
-// with the name at the "dear" line; the funny verse keeps the same length).
-function previewLines(name, style) {
+// with the name — or, when the visitor picked one (Tier A identity), the
+// relationship — at the "dear" line; the funny verse keeps the same length).
+function previewLines(name, style, relationship = "") {
+  const who = String(relationship || "").trim() || name;
   if (style === "funny") {
     return [
       "Happy birthday, here's the deal,",
       "Another year, but you're still real,",
-      `Happy birthday, dear ${name},`,
+      `Happy birthday, dear ${who},`,
       "Cake for breakfast is a meal.",
     ];
   }
   return [
     "Happy birthday to you",
     "Happy birthday to you",
-    `Happy birthday dear ${name}`,
+    `Happy birthday dear ${who}`,
     "Happy birthday to you",
   ];
 }
@@ -69,8 +73,9 @@ function previewFractions() {
   return [0, 0.25, 0.5, 0.75];
 }
 
-function cacheKey(name, style, language) {
-  return sha256Hex(`v2|${name.trim().toLowerCase()}|${style}|${language}`);
+function cacheKey(name, relationship, style, language) {
+  const rel = String(relationship || "").trim().toLowerCase();
+  return sha256Hex(`v3|${name.trim().toLowerCase()}|${rel}|${style}|${language}`);
 }
 
 function submitBody(name, style, lines) {
@@ -116,7 +121,7 @@ async function storeAudio(env, row, audioUrl, payload) {
     httpMetadata: { contentType: ext === "wav" ? "audio/wav" : "audio/mpeg" },
   });
   const durationMs = falPayloadDurationMs(payload) ?? FALLBACK_DURATION_MS;
-  const lines = previewLines(row.name, row.style);
+  const lines = previewLines(row.name, row.style, row.relationship);
   await env.DB.prepare(
     "UPDATE vocal_jobs SET status = 'delivered', audio_key = ?1, settled_at = ?2 WHERE vocal_id = ?3",
   )
@@ -174,10 +179,11 @@ export async function vocalPreviewPost(request, env) {
   const body = (await request.json().catch(() => null)) || {};
   const name = String(body.name || "").trim().slice(0, 40);
   const style = body.style === "funny" ? "funny" : "classic";
+  const relationship = String(body.relationship || "").trim().slice(0, 24);
   const language = "en";
   if (!name) return json({ error: "name_required" }, 400);
 
-  const key = await cacheKey(name, style, language);
+  const key = await cacheKey(name, relationship, style, language);
   const preview = await env.DB.prepare("SELECT * FROM vocal_previews WHERE cache_key = ?1")
     .bind(key)
     .first()
@@ -214,7 +220,7 @@ export async function vocalPreviewPost(request, env) {
   const submit = await fetch(`${falBase(env)}/${model}`, {
     method: "POST",
     headers: { Authorization: `Key ${env.FAL_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify(submitBody(name, style, previewLines(name, style))),
+    body: JSON.stringify(submitBody(name, style, previewLines(name, style, relationship))),
   });
   if (!submit.ok) {
     return json({ configured: true, status: "failed", error: "fal_submit_failed" }, 502);
@@ -222,7 +228,7 @@ export async function vocalPreviewPost(request, env) {
   const ticket = (await submit.json().catch(() => null)) || {};
   const vocalId = newVocalId();
   await env.DB.prepare(
-    "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+    "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, relationship, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
   )
     .bind(
       vocalId,
@@ -230,6 +236,7 @@ export async function vocalPreviewPost(request, env) {
       name,
       style,
       language,
+      relationship,
       "queued",
       ticket.request_id ?? ticket.requestId ?? "",
       ticket.status_url ?? ticket.statusUrl ?? "",

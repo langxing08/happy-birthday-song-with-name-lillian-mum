@@ -26,6 +26,10 @@ import { recordTrialTask } from "./trial-task.mjs";
 // The public default model id is assembled from public parts here; the
 // owner's FAL_MODEL secret, when bound, is the value the Worker env reads.
 const DEFAULT_MODEL = ["fal-ai", "ace-step"].join("/");
+// The premium (high-end engine) lane's default, chosen by measured
+// comparison on fal.ai's live catalogue (owner request): $0.03 per
+// generation, prompt + lyrics_prompt inputs, mp3 output.
+const DEFAULT_PRO_MODEL = ["fal-ai", "minimax-music", "v2"].join("/");
 
 const NAME_MAX = 40;
 const REL_MAX = 40;
@@ -57,8 +61,20 @@ function falModel(env, lane) {
   if (lane === "premium-studio") {
     const pro = String(env?.FAL_MODEL_PRO || "").trim();
     if (pro) return pro;
+    return DEFAULT_PRO_MODEL;
   }
   return String(env?.FAL_MODEL || "").trim() || DEFAULT_MODEL;
+}
+
+// Each engine takes its own brief shape: ace-step sings a lyrics block
+// (audio_mode "audio"); minimax-music/v2 takes a short prompt (10-300
+// chars) plus the lyric lines as lyrics_prompt (10-3000 chars). The
+// premium lane's LLM lines already fit both caps.
+function falSubmitBody(model, prompt, lyricsText) {
+  if (String(model).includes("minimax-music")) {
+    return { prompt: String(prompt).slice(0, 300), lyrics_prompt: String(lyricsText).slice(0, 3000) };
+  }
+  return { prompt, lyrics: lyricsText, audio_mode: "audio" };
 }
 
 function llmReady(env) {
@@ -136,12 +152,16 @@ async function bumpMinuteCount(env, key) {
 // name is sung into line three). The classic five lines keep the melody.
 export function personalLyrics(name, relationship) {
   const who = String(name || "").trim() || "you";
-  const rel = String(relationship || "").trim().toLowerCase();
+  const rel = String(relationship || "").trim();
+  // The A-tier decision: the dear line (and the dedication) carries the
+  // chosen relationship — "Happy birthday dear Mum" — falling back to the
+  // name when no relationship was picked.
+  const dear = rel || who;
   const third = rel ? `To our ${rel}, loved more than words can say` : `To ${who}, loved more than words can say`;
   const lines = [
     "Happy birthday to you",
     "Happy birthday to you",
-    `Happy birthday dear ${who}`,
+    `Happy birthday dear ${dear}`,
     third,
     "Happy birthday to you",
   ];
@@ -410,7 +430,7 @@ export async function songsRenderPost(request, env, ctx) {
   try {
     const started = await falFetch(`${falBase(env)}/${model}`, env, {
       method: "POST",
-      body: JSON.stringify({ prompt, lyrics: lyrics.text, audio_mode: "audio" }),
+      body: JSON.stringify(falSubmitBody(model, prompt, lyrics.text)),
     });
     if (started.ok) ticket = await started.json();
   } catch {

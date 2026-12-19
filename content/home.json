@@ -2,7 +2,7 @@
   "title": "Happy Birthday Song with Name — Free, Instant, Any Name",
   "description": "Type any name and hear it sung in a free happy birthday song — a real sung preview made on our server in seconds, classic or funny style. Play, download and share it free.",
   "h1": "Happy Birthday Song with Name",
-  "heroText": "Type a name, pick a style, and hear it sung back in seconds. No account is needed, and the finished audio is yours to play, download and share. The free version is a real 20-second sung song: we send only the name and the style to our server, where a singing service sings it and sends the audio back to you — enough to make someone laugh before the candles are cut.",
+  "heroText": "Type a name, pick a style, and hear it sung back in seconds. No account is needed, and the finished audio is yours to play, download and share. The free version is a real 20-second sung song: we send the name and the style — plus the relationship if you pick one — to our server, where a singing service sings it and sends the audio back to you — enough to make someone laugh before the candles are cut.",
   "ctas": [
     {
       "label": "Sing a name now",
@@ -50,7 +50,7 @@
         },
         {
           "title": "What we send where",
-          "body": "The free sung preview is a short (~20 second) real sung version that sings only the name you type. Making it sends that name, and the style you picked, to our server, which passes them to the singing service; nothing else about you is sent and the audio is kept only to serve it back to you. A paid song sends more: your brief goes to our server and a singing service."
+          "body": "The free sung preview is a short (~20 second) real sung version that sings the name you type — and, if you pick one under “More options”, carries your chosen relationship in the “dear” line. Making it sends the name, the style and any relationship you picked to our server, which passes them to the singing service; nothing else about you is sent and the audio is kept only to serve it back to you. A paid song sends more: your brief goes to our server and a singing service."
         },
         {
           "title": "Paid adds length and words",
@@ -98,7 +98,7 @@
     },
     {
       "question": "Where is my song made?",
-      "answer": "The free sung preview runs on our server: the name you type and the style you picked go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
+      "answer": "The free sung preview runs on our server: the name you type, the style you picked and, if you picked one under More options, the relationship go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
     },
     {
       "question": "Can I get a full-length personalized birthday song?",
@@ -171,7 +171,7 @@
             "name": "Where is my song made?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free sung preview runs on our server: the name you type and the style you picked go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
+              "text": "The free sung preview runs on our server: the name you type, the style you picked and, if you picked one under More options, the relationship go to our server and the singing service, and come back as a short sung file. A paid song sends more: your name, the relationship and any detail you type go to our server and the singing service, then come back as the finished file."
             }
           },
           {
