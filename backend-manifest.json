@@ -213,7 +213,19 @@
             "tier": "free",
             "renders_remaining": 0,
             "price_per_render_usd": 2.99,
-            "pack_price_usd": 9.99
+            "pack_price_usd": 9.99,
+            "plans": {
+              "free": {
+                "name": "Free",
+                "period": "none",
+                "price_usd": 0,
+                "vocal_credits": 0,
+                "cloud_generations_per_month": 0,
+                "credits_never_expire": false,
+                "sold": false,
+                "free_daily_previews_per_ip": 10
+              }
+            }
           }
         }
       ],
@@ -221,7 +233,8 @@
         "tier",
         "renders_remaining",
         "price_per_render_usd",
-        "pack_price_usd"
+        "pack_price_usd",
+        "plans"
       ]
     },
     {

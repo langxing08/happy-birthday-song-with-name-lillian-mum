@@ -10,6 +10,7 @@
 // keys by its SHIPSITE_ENVIRONMENT var, never by which secrets it finds.
 
 import { waffoCreds, waffoPost, pickProduct, STORE_QUERY } from "./waffo.mjs";
+import { FREE_DAILY_LIMIT, freeRemainingToday } from "./vocal.mjs";
 import { sessionAccount, isBrowserNavigation } from "./auth.mjs";
 
 export const UNLOCK_TIER = "full-mp3"; // the earlier $3.99 unlock — no longer sold, its grants kept
@@ -289,27 +290,48 @@ async function grantToBuyer(env, orderId, tierId) {
 }
 
 // GET /api/pay/plan — the caller's tier and the limits the site enforces for
-// it, in the backend contract's exact shape. The contract smoke rejects any
-// extra top-level key, so the per-tier prices stay in TIERS (and
-// content/pricing.json); the signed-in buyer's credits reach the tool
-// through renders_remaining. probe_safe: never throws, never needs a key.
+// it, plus `plans`: every tier's allowances read straight from TIERS (the
+// free tier included), so a signed-out visitor can look up the limits of
+// their own plan and the pages can show allowances without hard-coding them.
+// probe_safe: never throws, never needs a key.
 export async function payPlan(request, env) {
+  const plans = Object.fromEntries(
+    Object.entries(TIERS).map(([id, tier]) => [
+      id,
+      {
+        name: tier.name,
+        period: tier.period,
+        price_usd: tier.price_usd,
+        vocal_credits: tier.vocal_credits ?? 0,
+        cloud_generations_per_month: tier.cloud_generations_per_month ?? 0,
+        credits_never_expire: tier.credits_never_expire === true,
+        sold: SOLD_TIERS.includes(id),
+        ...(id === "free" ? { free_daily_previews_per_ip: FREE_DAILY_LIMIT } : {}),
+      },
+    ]),
+  );
   try {
     const account = await entitlement(env, request);
-    const remaining = await meteredUnitsRemaining(env, account);
+    const remaining = account.tier === "free"
+      ? await freeRemainingToday(env, request)
+      : await meteredUnitsRemaining(env, account);
     return json({
       tier: account.tier,
       renders_remaining: remaining,
       price_per_render_usd: TIERS["vocal-single"].price_usd,
       pack_price_usd: TIERS["vocal-pack"].price_usd,
+      plans,
     });
   } catch {
-    // No database or an unreadable row: the free tier is the honest default.
+    // No database or an unreadable row: the free tier is the honest default,
+    // reported with its full daily allowance (the lane itself fails open the
+    // same way when the meter is unreadable).
     return json({
       tier: "free",
-      renders_remaining: 0,
+      renders_remaining: FREE_DAILY_LIMIT,
       price_per_render_usd: TIERS["vocal-single"].price_usd,
       pack_price_usd: TIERS["vocal-pack"].price_usd,
+      plans,
     });
   }
 }

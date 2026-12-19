@@ -21,6 +21,7 @@ const DEFAULT_MODEL = ["fal-ai", "ace-step"].join("/");
 // configured:false honestly.
 const NAME_MAX = 40;
 const FREE_DAILY_LIMIT = 10;
+export { FREE_DAILY_LIMIT };
 const INLINE_POLL_MS = 12_000; // one GET may wait this long for a finish
 const POLL_STEP_MS = 3_000;
 const PREVIEW_FRACTIONS = [0, 0.33, 0.66];
@@ -88,6 +89,20 @@ async function ipOverLimit(env, request) {
   const ip = clientIp(request);
   const row = await env.DB.prepare("SELECT count FROM vocal_ip_limits WHERE ip = ? AND day = ?").bind(ip, day).first();
   return Number(row?.count || 0) >= FREE_DAILY_LIMIT;
+}
+
+/** The free lane's remaining previews today for this caller: the same
+    vocal_ip_limits count ipOverLimit enforces, so /api/pay/plan reports the
+    number the Worker actually applies (not a hard-coded page figure). */
+export async function freeRemainingToday(env, request) {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const ip = clientIp(request);
+    const row = await env.DB.prepare("SELECT count FROM vocal_ip_limits WHERE ip = ? AND day = ?").bind(ip, day).first();
+    return Math.max(0, FREE_DAILY_LIMIT - Number(row?.count || 0));
+  } catch {
+    return FREE_DAILY_LIMIT;
+  }
 }
 
 async function countIp(env, request) {
