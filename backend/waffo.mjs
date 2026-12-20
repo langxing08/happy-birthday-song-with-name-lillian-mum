@@ -99,6 +99,17 @@ export const STORE_QUERY = {
     "query StoreCatalog($storeId: String!) { subscriptionProducts(storeId: $storeId) { id status metadata } onetimeProducts(storeId: $storeId) { id status metadata } }",
 };
 
+// The same signed catalog read with the price fields included, for the
+// owner's store audit (GET /api/pay/status → "catalog"). Exported so
+// backend/pay.mjs can request it; a Waffo schema without these fields is
+// answered by the plain STORE_QUERY fallback in fetchStoreFull.
+export const STORE_QUERY_FULL = {
+  query:
+    // Waffo's real schema (probe 2026-12: `price` is not a product field;
+    // products carry a prices list): prices { currency priceInfo { amount } }.
+    "query StoreCatalogFull($storeId: String!) { subscriptionProducts(storeId: $storeId) { id status prices { currency priceInfo { amount } } metadata } onetimeProducts(storeId: $storeId) { id status prices { currency priceInfo { amount } } metadata } }",
+};
+
 // Find this site's product for a tier: tagged shipsite_project_id (this
 // project) and shipsite_tier_id (the tier), never another site's product.
 // Waffo stores metadata as a JSON string — parse before matching.

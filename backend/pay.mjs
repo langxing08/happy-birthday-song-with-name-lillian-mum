@@ -10,7 +10,7 @@
 // never a fake grant. The Worker picks test (preview) or live (production)
 // keys by its SHIPSITE_ENVIRONMENT var, never by which secrets it finds.
 
-import { waffoCreds, waffoPost, pickProduct, STORE_QUERY } from "./waffo.mjs";
+import { waffoCreds, waffoPost, pickProduct, STORE_QUERY, STORE_QUERY_FULL } from "./waffo.mjs";
 import { sessionAccount, isBrowserNavigation } from "./auth.mjs";
 
 export const UNLOCK_TIER = "full-mp3"; // the earlier $3.99 unlock — no longer sold, its grants kept
@@ -152,7 +152,23 @@ async function fetchStore(env) {
   return catalog;
 }
 
-// GET /api/pay/status — { keysBound, mode, project, products }.
+// Mirror of fetchStore using STORE_QUERY_FULL, so every product comes back
+// with its price — the owner's one-read store audit. If the price query is
+// not supported (non-200, or GraphQL errors such as an unknown field), fall
+// back to fetchStore: the caller then reports price: null.
+async function fetchStoreFull(env) {
+  const storeId = env.WAFFO_STORE_ID;
+  if (!storeId) return null;
+  const res = await waffoPost(env, "/v1/graphql", { ...STORE_QUERY_FULL, variables: { storeId } });
+  const catalog = res.data?.data;
+  const errors = res.data?.errors;
+  if (res.status !== 200 || !catalog || (Array.isArray(errors) && errors.length > 0)) {
+    return null;
+  }
+  return catalog;
+}
+
+// GET /api/pay/status — { keysBound, mode, project, products, catalog }.
 export async function payStatus(request, env) {
   const creds = waffoCreds(env);
   const project = env.ShipsSiteProjectId || env.SHIPSITE_PROJECT_ID || "";
@@ -160,11 +176,58 @@ export async function payStatus(request, env) {
   // legacy tiers stay grants for past buyers but are not sold.
   const wanted = SOLD_TIERS;
   let products = Object.fromEntries(wanted.map((id) => [id, null]));
+  let catalog = [];
   if (creds.keysBound) {
     try {
-      const catalog = await fetchStore(env);
-      if (catalog) {
-        for (const id of wanted) products[id] = pickProduct(catalog, project, id);
+      // One read of the whole store, prices included (the owner's audit).
+      // fetchStoreFull falls back to the plain catalog when the price query
+      // is not supported; then every price below is honestly null.
+      let full = null;
+      try {
+        full = await fetchStoreFull(env);
+      } catch {
+        full = null;
+      }
+      const storeData = full ?? (await fetchStore(env));
+      const withPrices = Boolean(full);
+      if (storeData) {
+        for (const id of wanted) products[id] = pickProduct(storeData, project, id);
+        const metaOf = (p) => {
+          let meta = p?.metadata;
+          if (typeof meta === "string") {
+            try {
+              meta = JSON.parse(meta);
+            } catch {
+              meta = {};
+            }
+          }
+          return meta ?? {};
+        };
+        // Waffo returns prices as a list: [{ currency, priceInfo: { amount } }].
+        const priceOf = (p) => {
+          const first = Array.isArray(p?.prices) ? p.prices[0] : null;
+          return first?.priceInfo?.amount ?? first?.priceInfo?.amountUSD ?? null;
+        };
+        const currencyOf = (p) => {
+          const first = Array.isArray(p?.prices) ? p.prices[0] : null;
+          return first?.currency ?? null;
+        };
+        catalog = [
+          ...(Array.isArray(storeData.subscriptionProducts) ? storeData.subscriptionProducts : []),
+          ...(Array.isArray(storeData.onetimeProducts) ? storeData.onetimeProducts : []),
+        ].map((p) => {
+          const meta = metaOf(p);
+          const tier = meta.shipsite_tier_id ?? null;
+          return {
+            id: p?.id ?? null,
+            status: p?.status ?? null,
+            price: withPrices ? priceOf(p) : null,
+            currency: withPrices ? currencyOf(p) : null,
+            project: meta.shipsite_project_id ?? null,
+            tier,
+            legacy: !SOLD_TIERS.includes(tier),
+          };
+        });
       }
     } catch {
       /* status stays honest with nulls */
@@ -175,6 +238,7 @@ export async function payStatus(request, env) {
     mode: creds.mode,
     project,
     products,
+    catalog,
   });
 }
 
