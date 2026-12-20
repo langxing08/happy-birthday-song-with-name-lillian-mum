@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Samples: named examples the visitor can back-fill into the tool (style + who it is for). */
+  samples?: { name: string; style: string; who: string }[];
   /** Verification example: lyric lines rendered one per line; occurrences of exampleName get the accent pill. */
   lyricLines?: string[];
   exampleName?: string;

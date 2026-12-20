@@ -3,7 +3,7 @@
 // fetches. The maker and the studio lane both consume it; every word a
 // visitor reads stays in lib/ui-strings.ts.
 
-export type SongStyle = "classic" | "funny";
+export type SongStyle = "classic" | "funny" | "rock";
 export type LanguageCode = "en" | "es" | "fr" | "de" | "hi" | "zh";
 const LANGUAGES: readonly LanguageCode[] = ["en", "es", "fr", "de", "hi", "zh"];
 const LANG_TAGS: Record<LanguageCode, string> = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", hi: "hi-IN", zh: "zh-CN" };
