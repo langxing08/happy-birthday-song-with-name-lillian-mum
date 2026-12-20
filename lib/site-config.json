@@ -214,6 +214,33 @@
       "lastModified": "2026-12-19"
     },
     {
+      "path": "/aup/",
+      "contentKey": "aup",
+      "title": "Acceptable Use Policy — Happy Birthday Song with Name",
+      "description": "The content standards for songs made on Happy Birthday Song with Name, how we enforce them, how to report a violation, and how we review content.",
+      "index": false,
+      "canonical": "/aup/",
+      "navLabel": "Acceptable Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/aup/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-20"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy — Happy Birthday Song with Name",
@@ -707,6 +734,33 @@
           {
             "type": "prose",
             "source": "disclaimers"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/aup/": {
+      "root": {
+        "type": "section",
+        "id": "aup-document",
+        "children": [
+          {
+            "type": "prose",
+            "source": "content-standards"
+          },
+          {
+            "type": "prose",
+            "source": "enforcement"
+          },
+          {
+            "type": "prose",
+            "source": "reporting-violations"
+          },
+          {
+            "type": "prose",
+            "source": "content-review"
           },
           {
             "type": "footer"
@@ -1298,6 +1352,10 @@
         {
           "label": "Terms",
           "href": "/terms/"
+        },
+        {
+          "label": "Acceptable Use Policy",
+          "href": "/aup/"
         },
         {
           "label": "Cookies",

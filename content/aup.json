@@ -1,0 +1,41 @@
+{
+  "title": "Acceptable Use Policy — Happy Birthday Song with Name",
+  "description": "The content standards for songs made on Happy Birthday Song with Name, how we enforce them, how to report a violation, and how we review content.",
+  "h1": "Acceptable Use Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the terms of service",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "content-standards",
+      "title": "Content standards — what you may not generate",
+      "body": "We do not generate songs that contain any of the following, in the name, brief, lyrics or audio: (1) Pornographic or NSFW content; (2) Violence or gore; (3) Hate speech targeting people or groups; (4) Child-unsafe content, including any sexualisation of minors (CSAM); (5) Deepfakes or impersonation of a real person's identity or voice; (6) Content that infringes copyright or trademark. Orders containing these are blocked."
+    },
+    {
+      "id": "enforcement",
+      "title": "Enforcement",
+      "body": "If an order breaks these rules we refuse to deliver the song and refund the payment in full, may disable the account that placed it, and delete the offending content and any stored brief. Serious violations (especially anything child-unsafe) are escalated to the relevant authorities."
+    },
+    {
+      "id": "reporting-violations",
+      "title": "Reporting violations",
+      "body": "If you see or receive a song that breaks these rules, report it through our [contact form](/contact/) or by email at support@songwithnames.com with the song name and roughly when it was made. We acknowledge every report within 2 business days and remove confirmed violating content immediately once reviewed."
+    },
+    {
+      "id": "content-review",
+      "title": "How we review content",
+      "body": "Every song brief is screened automatically before generation against the standards above, and paid orders get an additional human review of the lyrics before delivery. Reports from users are reviewed by a person within the 2-business-day window, the reporter is told the outcome, and repeat offenders lose access permanently."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Acceptable Use Policy",
+    "url": "https://songwithnames.com/aup/"
+  }
+}
