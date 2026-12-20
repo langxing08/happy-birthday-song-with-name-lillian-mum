@@ -10,6 +10,8 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
+import { SampleFillButton } from "./SampleFillButton";
+import { relLabelFor, styleLabelFor } from "../../lib/ui-strings";
 import { CandlesFigure } from "./CandlesFigure";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
@@ -99,6 +101,26 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </Section>,
       );
       figureUsed = true;
+      return;
+    }
+    if (section.samples) {
+      // Hear-the-difference cards: each sample shows its style and who it is
+      // for, and "Make one like this" back-fills both into the tool above.
+      body.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <div className="ss-sample-grid">
+            {section.samples.map((sample) => (
+              <div key={sample.name} className="ss-sample-card">
+                <p className="ss-sample-name">{sample.name}</p>
+                <p className="ss-sample-meta">
+                  {styleLabelFor(t, sample.style)} · {relLabelFor(t, sample.who)}
+                </p>
+                <SampleFillButton t={t} name={sample.name} style={sample.style} who={sample.who} />
+              </div>
+            ))}
+          </div>
+        </Section>,
+      );
       return;
     }
     if (section.id === "faq") {

@@ -72,6 +72,13 @@ async function requestSungPreview(name: string, style: SongStyle, relationship: 
 // line, never a second card at this moment.
 const ENTRY_OFFER = { id: "personalized-intro", tierId: "personalized", href: "/api/pay/checkout?plan=personalized" };
 
+// The three style capsules, in the order the visitor meets them.
+const STYLES: SongStyle[] = ["classic", "funny", "rock"];
+
+function asStyle(raw: unknown): SongStyle {
+  return raw === "funny" ? "funny" : raw === "rock" ? "rock" : "classic";
+}
+
 export default function SongMaker({
   uiStrings: t,
   initialName = "",
@@ -82,7 +89,7 @@ export default function SongMaker({
   initialStyle?: SongStyle;
 }) {
   const [name, setName] = useState(initialName);
-  const [style, setStyle] = useState<SongStyle>(initialStyle === "funny" ? "funny" : "classic");
+  const [style, setStyle] = useState<SongStyle>(asStyle(initialStyle));
   const [phase, setPhase] = useState<Phase | "error">("idle");
   const [song, setSong] = useState<BuiltSong | null>(null);
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -97,9 +104,13 @@ export default function SongMaker({
   const [mp3Busy, setMp3Busy] = useState(false);
   const [mp3Error, setMp3Error] = useState(false);
   const [synthetic, setSynthetic] = useState(false);
+  // Style capsule mini-play: which capsule is previewing (busy = the lane
+  // is preparing it, error = it did not come back).
+  const [stylePreview, setStylePreview] = useState<{ style: SongStyle; busy: boolean; error: boolean } | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const stylePreviewRef = useRef<HTMLAudioElement | null>(null);
 
   // A shared link carries the name and style: /?name=Sam&style=funny
   // restores the song the sender heard.
@@ -108,7 +119,25 @@ export default function SongMaker({
     const sharedName = params.get("name");
     if (sharedName) setName(sharedName.trim().slice(0, 40));
     const sharedStyle = params.get("style");
-    if (sharedStyle === "funny" || sharedStyle === "classic") setStyle(sharedStyle);
+    if (sharedStyle) setStyle(asStyle(sharedStyle));
+  }, []);
+
+  // "Make one like this" on the samples section: back-fill the sample's
+  // name, style and recipient into the form, preserving whatever the
+  // visitor already typed (the button smooth-scrolls back to #song-maker).
+  useEffect(() => {
+    const fill = (event: Event) => {
+      const detail = (event as CustomEvent<{ name?: string; style?: string; relationship?: string }>).detail ?? {};
+      if (detail.name) setName(detail.name.trim().slice(0, 40));
+      if (detail.style) setStyle(asStyle(detail.style));
+      if (detail.relationship) {
+        setRelationship(detail.relationship);
+        setBriefOpen(true);
+      }
+      setError(null);
+    };
+    window.addEventListener("songmaker-fill", fill);
+    return () => window.removeEventListener("songmaker-fill", fill);
   }, []);
 
   const clean = name.trim();
@@ -116,7 +145,7 @@ export default function SongMaker({
   const briefActive = relationship !== "" || about.trim() !== "";
 
   const go = useCallback(
-    async (raw?: string) => {
+    async (raw?: string, styleOverride?: SongStyle) => {
       const value = (raw ?? name).trim();
       if (!value) {
         nameInputRef.current?.focus();
@@ -137,12 +166,12 @@ export default function SongMaker({
         else setShowResultOffer(true);
       };
       try {
-        finish(await requestSungPreview(value, style, relationship.trim()), false);
+        finish(await requestSungPreview(value, styleOverride ?? style, relationship.trim()), false);
       } catch {
         // P45: the singing service is unavailable or slow — keep the tool
         // working with the local synthetic render, honestly labelled.
         try {
-          finish(await renderSong(value, style, "en"), true);
+          finish(await renderSong(value, styleOverride ?? style, "en"), true);
         } catch {
           setPhase("error");
           setError("render");
@@ -178,6 +207,35 @@ export default function SongMaker({
       audio.currentTime = fraction * audio.duration;
     }
   }, []);
+
+  // Style capsules: a small inline play button lets the visitor hear the
+  // style difference before choosing. Each preview is one request to the
+  // server lane for a fixed example name — the lane caches by name and
+  // style, so repeats play the identical file. Pressing again stops it.
+  const playStyle = useCallback(
+    (pick: SongStyle) => {
+      const previous = stylePreviewRef.current;
+      if (previous) {
+        previous.pause();
+        stylePreviewRef.current = null;
+      }
+      if (stylePreview && !stylePreview.busy && stylePreview.style === pick) {
+        setStylePreview(null);
+        return;
+      }
+      setStylePreview({ style: pick, busy: true, error: false });
+      requestSungPreview(EXAMPLE_NAMES[0]!, pick, "")
+        .then((built) => {
+          const audio = new Audio(built.url);
+          audio.onended = () => setStylePreview(null);
+          stylePreviewRef.current = audio;
+          setStylePreview({ style: pick, busy: false, error: false });
+          void audio.play().catch(() => setStylePreview({ style: pick, busy: false, error: true }));
+        })
+        .catch(() => setStylePreview({ style: pick, busy: false, error: true }));
+    },
+    [stylePreview],
+  );
 
   const downloadMp3 = useCallback(async () => {
     const current = song;
@@ -238,6 +296,19 @@ export default function SongMaker({
     [clean, relationship],
   );
 
+  const styleLabel = (pick: SongStyle) =>
+    pick === "classic" ? t.styleClassic : pick === "funny" ? t.styleFunny : t.styleRock;
+
+  // The recipient quick capsules: the four common choices, visible by
+  // default. Each holds the same localized value the "More options" select
+  // lists, so the two stay one field (either can change the other's state).
+  const quickRels: { who: string; label: string }[] = [
+    { who: "mum", label: t.relMum },
+    { who: "dad", label: t.relDad },
+    { who: "friend", label: t.relFriend },
+    { who: "child", label: t.relChild },
+  ];
+
   const rootState =
     phase === "idle" ? "idle" : phase === "error" ? "error" : phase === "working" ? "working" : "result";
   const offer = {
@@ -263,7 +334,7 @@ export default function SongMaker({
         input={
           <>
             <Fields columns={2}>
-              <Field label={t.fieldName} htmlFor="song-name">
+              <Field label={t.fieldNameWho} htmlFor="song-name">
                 <input
                   ref={nameInputRef}
                   id="song-name"
@@ -282,21 +353,75 @@ export default function SongMaker({
                   }}
                 />
                 <p className="ss-prompt">{t.promptLine}</p>
+                {clean && phase === "idle" ? (
+                  <p className="ss-example-lyric" aria-hidden="true">
+                    {formatMessage(t.exampleLyric, { name: clean })}
+                  </p>
+                ) : null}
               </Field>
-              <Field label={t.fieldStyle} htmlFor="song-style">
-                <span className="ss-select-wrap">
-                  <select
-                    id="song-style"
-                    className="ss-field-select"
-                    data-tool-input="style"
-                    value={style}
-                    onChange={(event) => setStyle(event.target.value === "funny" ? "funny" : "classic")}
-                  >
-                    <option value="classic">{t.styleClassic}</option>
-                    <option value="funny">{t.styleFunny}</option>
-                  </select>
-                </span>
-              </Field>
+              <div className="ss-field">
+                <span className="ss-chips-label" id="song-style-label">{t.fieldStyle}</span>
+                <div className="ss-chips" role="radiogroup" aria-labelledby="song-style-label" id="song-style">
+                  {STYLES.map((pick) => (
+                    <label key={pick} className={`ss-chip ss-style-chip${style === pick ? " is-on" : ""}`}>
+                      <input
+                        type="radio"
+                        name="song-style"
+                        className="ss-radio"
+                        data-tool-input="style"
+                        value={pick}
+                        checked={style === pick}
+                        onChange={() => setStyle(pick)}
+                      />
+                      <span>{styleLabel(pick)}</span>
+                      <button
+                        type="button"
+                        className="ss-mini-play"
+                        title={
+                          stylePreview?.style === pick && !stylePreview.busy
+                            ? t.stylePreviewPlaying
+                            : formatMessage(t.stylePreviewAria, { style: styleLabel(pick) })
+                        }
+                        aria-label={
+                          stylePreview?.style === pick && !stylePreview.busy
+                            ? t.stylePreviewPlaying
+                            : formatMessage(t.stylePreviewAria, { style: styleLabel(pick) })
+                        }
+                        onClick={(event) => {
+                          event.preventDefault();
+                          void playStyle(pick);
+                        }}
+                      >
+                        {stylePreview?.busy && stylePreview.style === pick
+                          ? "…"
+                          : stylePreview?.style === pick && !stylePreview.busy
+                            ? "■"
+                            : "▶"}
+                      </button>
+                    </label>
+                  ))}
+                </div>
+                {stylePreview?.error ? <p className="ss-hint">{t.stylePreviewError}</p> : null}
+              </div>
+              <div className="ss-field">
+                <span className="ss-chips-label" id="song-recipient-label">{t.fieldRelationship}</span>
+                <div className="ss-chips" role="radiogroup" aria-labelledby="song-recipient-label" id="song-recipient">
+                  {quickRels.map((option) => (
+                    <label key={option.who} className={`ss-chip${relationship === option.label ? " is-on" : ""}`}>
+                      <input
+                        type="radio"
+                        name="song-recipient"
+                        className="ss-radio"
+                        data-tool-input="recipient"
+                        value={option.who}
+                        checked={relationship === option.label}
+                        onChange={() => setRelationship(option.label)}
+                      />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
             </Fields>
             <div className="capability-actions">
               <PrimaryAction
@@ -305,12 +430,25 @@ export default function SongMaker({
                 aria-busy={phase === "working" || undefined}
                 onClick={() => go()}
               >
-                {phase === "working" ? t.working : ready ? t.singAction : t.singNotReady}
+                {phase === "working" ? (
+                  <span className="ss-working">
+                    <span className="ss-spinner" aria-hidden="true" />
+                    {t.working}
+                  </span>
+                ) : ready ? (
+                  t.singAction
+                ) : (
+                  t.singNotReady
+                )}
               </PrimaryAction>
               <button type="button" className="ss-chip" onClick={loadExample} title={t.exampleCredit}>
                 {t.exampleButton}
               </button>
             </div>
+            {ready && phase === "idle" ? (
+              <p className="ss-tip-card" role="note">{t.tipCard}</p>
+            ) : null}
+            <p className="ss-micro">{t.singMicro}</p>
             <div className="ss-tool-more">
               <button
                 type="button"
@@ -345,6 +483,7 @@ export default function SongMaker({
                           <option value={t.relColleague}>{t.relColleague}</option>
                         </select>
                       </span>
+                      <p className="ss-prompt">{t.relationshipHint}</p>
                     </Field>
                     <Field label={t.fieldAbout} htmlFor="song-about">
                       <textarea
@@ -357,13 +496,21 @@ export default function SongMaker({
                         value={about}
                         onChange={(event) => setAbout(event.target.value.slice(0, 140))}
                       />
+                      <p className="ss-prompt">{t.aboutHint}</p>
                       <p className="ss-prompt">{formatMessage(t.aboutChars, { n: 140 - about.length })}</p>
                     </Field>
                   </Fields>
                 </div>
               ) : null}
             </div>
-            {error === "render" ? <p className="ss-error">{t.errorRender}</p> : null}
+            {error === "render" ? (
+              <div className="ss-error-row">
+                <p className="ss-error">{t.errorRetry}</p>
+                <button type="button" className="ss-secondary" onClick={() => go()}>
+                  {t.retryButton}
+                </button>
+              </div>
+            ) : null}
           </>
         }
         result={
@@ -401,6 +548,29 @@ export default function SongMaker({
                 })}
               </div>
               <div className="ss-actions">
+                <button
+                  type="button"
+                  className="ss-secondary"
+                  onClick={() => {
+                    const audio = audioRef.current;
+                    if (!audio) return;
+                    audio.currentTime = 0;
+                    void audio.play().catch(() => {});
+                  }}
+                >
+                  {t.playAgain}
+                </button>
+                <button
+                  type="button"
+                  className="ss-secondary"
+                  onClick={() => {
+                    const next = STYLES[(STYLES.indexOf(style) + 1) % STYLES.length];
+                    setStyle(next);
+                    void go(undefined, next);
+                  }}
+                >
+                  {t.tryAnotherStyle}
+                </button>
                 <button type="button" className="ss-secondary" aria-busy={mp3Busy} onClick={() => void downloadMp3()}>
                   {mp3Busy ? t.mp3Working : t.downloadMp3}
                 </button>

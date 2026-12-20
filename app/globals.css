@@ -36,7 +36,7 @@
    inherits the ivory ink, and the kit's muted falls back to it. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
 .ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
-.ss-lyric-sheet {
+.ss-lyric-sheet, .ss-sample-card {
   /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
      ink family: root --text follows the page ground, so every painted
      context re-states the ink it sits on. --on-accent is that same berry. */
@@ -972,6 +972,163 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-song-row .capability-actions .ss-primary {
   inline-size: 100%;
   min-inline-size: 160px;
+}
+
+/* --- Hero tool-area redesign (owner-approved merged design) --- */
+
+/* Live example lyric under the name field: the name the visitor types read
+   in light colour inside the verse's own quotation. */
+.ss-example-lyric {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* The style capsules: the shared quiet chip gains a pill shape; the picked
+   chip keeps the kit's checked paint (.ss-chip.is-on). */
+.ss-style-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--control-line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+}
+.ss-style-chip.is-on {
+  text-decoration: none;
+}
+
+/* The per-style mini preview button: hear the style difference before
+   choosing. Small, round, inside its capsule. */
+.ss-mini-play {
+  appearance: none;
+  border: 1px solid var(--control-line);
+  background: var(--surface);
+  color: var(--text);
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+.ss-mini-play:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ss-mini-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Working state: a small spinner beside "Singing your song…". */
+.ss-working {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ss-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+  border-top-color: var(--on-accent);
+  border-radius: 50%;
+  animation: ss-spin 0.8s linear infinite;
+}
+@keyframes ss-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-spinner {
+    animation: none;
+  }
+}
+
+/* The tip card beside the play action: real advice, not decoration. */
+.ss-tip-card {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* The free-preview microcopy under the action. */
+.ss-micro {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Friendly failure with its retry action on one row (wrapping on narrow). */
+.ss-error-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 10px 0 0;
+}
+.ss-error-row .ss-error {
+  margin: 0;
+}
+
+/* Hear-the-difference sample cards. */
+.ss-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.ss-sample-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ss-sample-name {
+  margin: 0;
+  font-weight: 600;
+}
+.ss-sample-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.ss-sample-card .ss-secondary {
+  margin-top: auto;
+  color: var(--accent-press); /* gold reads 1.8:1 on the cream card; the deep berry reads ~7:1 */
+}
+
+/* Mobile first screen: the name field and the play action read one above the
+   other with no dead air, and the capsules wrap in their own rows. */
+@media (max-width: 480px) {
+  .ss-song-row {
+    display: block;
+  }
+  .ss-song-row .ss-field {
+    margin-block-end: 10px;
+  }
+  .ss-song-row .capability-actions .ss-primary {
+    inline-size: 100%;
+  }
+  .ss-chips {
+    display: flex;
+  }
 }
 
 .ss-prompt {

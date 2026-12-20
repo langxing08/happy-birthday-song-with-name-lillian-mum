@@ -59,6 +59,14 @@ function previewLines(name, style, relationship = "") {
       "Cake for breakfast is a meal.",
     ];
   }
+  if (style === "rock") {
+    return [
+      "Happy birthday, turn it loud,",
+      "Another year, and still proud,",
+      `Happy birthday, dear ${who},`,
+      "Rock on — the crowd goes wild.",
+    ];
+  }
   return [
     "Happy birthday to you",
     "Happy birthday to you",
@@ -82,7 +90,9 @@ function submitBody(name, style, lines) {
   const tags =
     style === "funny"
       ? "playful upbeat birthday song, cheerful vocals"
-      : "warm gentle birthday song, clear vocals";
+      : style === "rock"
+        ? "energetic rock birthday song, anthemic vocals"
+        : "warm gentle birthday song, clear vocals";
   return {
     lyrics: lines.join("\n"),
     tags,
@@ -178,7 +188,7 @@ async function settleVocal(env, row) {
 export async function vocalPreviewPost(request, env) {
   const body = (await request.json().catch(() => null)) || {};
   const name = String(body.name || "").trim().slice(0, 40);
-  const style = body.style === "funny" ? "funny" : "classic";
+  const style = body.style === "funny" ? "funny" : body.style === "rock" ? "rock" : "classic";
   const relationship = String(body.relationship || "").trim().slice(0, 24);
   const language = "en";
   if (!name) return json({ error: "name_required" }, 400);

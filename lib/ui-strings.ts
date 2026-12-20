@@ -22,13 +22,29 @@ const primary = {
 
   // Song maker fields (free lane: server sung preview)
   fieldName: "Name or title",
+  fieldNameWho: "Who’s this song for?",
   namePlaceholder: "Lillian, Mum, Uncle Ray…",
   fieldStyle: "Style",
   styleClassic: "Classic",
   styleFunny: "Funny",
-  singAction: "Sing the song",
+  styleRock: "Rock",
+  stylePreviewAria: "Hear the {style} style",
+  stylePreviewPlaying: "Playing…",
+  stylePreviewError: "Style preview unavailable right now — try again in a moment.",
+  singAction: "Play a free 20-second preview",
+  singMicro: "No email. No sign-up. Real singing, made on our server.",
   singNotReady: "Type a name to sing",
-  working: "Building your song…",
+  working: "Singing your song…",
+  tipCard:
+    "Tip: describe a scene, not an adjective — e.g. “loves camping”, “turning 30 next week” works better than “nice and funny”.",
+  errorRetry:
+    "That didn't come back this time — your name and style are still here exactly as you left them. Press retry and we'll sing it again.",
+  retryButton: "Retry",
+  playAgain: "Play again",
+  tryAnotherStyle: "Try another style",
+  makeOneLikeThis: "Make one like this",
+  restoreLink: "Bought it before? Restore your purchase by email",
+  exampleLyric: "“Happy birthday dear {name}…”",
 
   // Result: the lyric sheet and the player
   resultTitle: "Your birthday song",
@@ -71,6 +87,8 @@ const primary = {
   briefFoldHint:
     "Add who it is for and a line about them, and Sing uses a purchased song credit for a full-length song with words fitted to them.",
   fieldRelationship: "Who is it for",
+  relationshipHint: "This is what changes the “dear” line — the song sings who it's for.",
+  aboutHint: "The full song's words come from this line — a hobby, a running joke, anything true.",
   relMum: "Mum",
   relDad: "Dad",
   relGrandma: "Grandma",
@@ -235,6 +253,24 @@ const primary = {
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
+
+// Sample-card helpers: map a sample's language-neutral who/style token to
+// the localized label the tool's capsules and select actually hold. They
+// live here — a "use client" module's plain-function exports cannot be
+// called from the server-rendered samples section, and both sides must
+// share one source so the filled value is always a real select option.
+export function relLabelFor(t: UiStrings, who: string): string {
+  if (who === "dad") return t.relDad;
+  if (who === "friend") return t.relFriend;
+  if (who === "child") return t.relChild;
+  return t.relMum;
+}
+
+export function styleLabelFor(t: UiStrings, style: string): string {
+  if (style === "funny") return t.styleFunny;
+  if (style === "rock") return t.styleRock;
+  return t.styleClassic;
+}
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
  * for that market, not translated word for word: its examples, units and

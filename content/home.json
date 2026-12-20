@@ -36,6 +36,17 @@
       ]
     },
     {
+      "id": "samples",
+      "title": "Hear the difference",
+      "body": "Pick the one closest to your person. “Make one like this” fills the name, the style and who it is for into the tool above, and you press play.",
+      "samples": [
+        { "name": "Lillian", "style": "classic", "who": "mum" },
+        { "name": "Marcus", "style": "rock", "who": "dad" },
+        { "name": "Priya", "style": "funny", "who": "friend" },
+        { "name": "Leo", "style": "funny", "who": "child" }
+      ]
+    },
+    {
       "id": "free-vs-paid",
       "title": "What free gives you",
       "body": "",
