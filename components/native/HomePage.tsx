@@ -152,7 +152,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool title={content.h1} intro={content.heroText}>
+        <HeroTool
+          title={content.h1}
+          // The short answer under the tool: the page's own lede plus the
+          // free-preview microcopy, so the first screen's explanation lives
+          // below the tool, not above it.
+          intro={
+            <>
+              <p>{inline(content.heroText)}</p>
+              <p className="ss-micro">{t.singMicro}</p>
+            </>
+          }
+        >
           {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
           <SongMaker uiStrings={t} initialName="Mateo" initialStyle="classic" />
         </HeroTool>

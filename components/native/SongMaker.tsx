@@ -449,7 +449,7 @@ export default function SongMaker({
             {ready && phase === "idle" ? (
               <p className="ss-tip-card" role="note">{t.tipCard}</p>
             ) : null}
-            <p className="ss-micro">{t.singMicro}</p>
+
             <div className="ss-tool-more">
               <button
                 type="button"
