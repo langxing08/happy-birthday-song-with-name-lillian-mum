@@ -269,6 +269,23 @@ export default {
     if (pathname === "/api/waffo-delete-store") return waffoDeleteStoreDebug(request, env);
     if (pathname === "/api/waffo-create-product") return waffoCreateProductDebug(request, env);
     if (pathname === "/api/waffo-update-product") return waffoUpdateProductDebug(request, env);
+    // The standalone funny-song intro page merged into the generator page:
+    // the old address is a permanent redirect to the merged page. Literal
+    // same-site target, query kept; GET and HEAD move with 301, other
+    // methods with 308.
+    if (pathname === "/funny-birthday-song" || pathname === "/funny-birthday-song/") {
+      const movedTo = "/funny-birthday-song-generator/" + new URL(request.url).search;
+      const movedHeaders = new Headers({
+        Location: movedTo,
+        "Cache-Control": "public, max-age=31536000",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+      });
+      // Previews stay out of search engines, redirects included
+      // (transport rule preview_noindex).
+      if (env.SHIPSITE_ENVIRONMENT === "preview") movedHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: movedHeaders });
+    }
     // The paid-song contract: one render route that queues a sung song on
     // the owner's fal key for a signed-in credit buyer, and buyer-only
     // poll/audio routes for the song it delivers.
