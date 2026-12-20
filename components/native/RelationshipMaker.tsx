@@ -326,10 +326,10 @@ export default function RelationshipMaker({ uiStrings: t, frameId = "verse-maker
                 >
                   {t.downloadWav}
                 </a>
-                <button type="button" className="ss-secondary" aria-busy={mp3Busy} onClick={() => void ensureMp3()}>
+                <button type="button" className="ss-secondary" aria-busy={mp3Busy} data-tool-download="mp3" onClick={() => void ensureMp3()}>
                   {mp3Busy ? t.mp3Working : t.downloadMp3}
                 </button>
-                <button type="button" className="ss-secondary" onClick={saveLyrics}>{t.downloadLyrics}</button>
+                <button type="button" className="ss-secondary" data-tool-download="txt" onClick={saveLyrics}>{t.downloadLyrics}</button>
                 <ShareButton t={t} name={clean} extra={{ who, style, capability: "relationship-song-maker" }} />
               </div>
               <OfferCard moment="result" offer={offer} title={t.offerTitle} bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]} />

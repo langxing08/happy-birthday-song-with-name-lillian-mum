@@ -1164,33 +1164,25 @@ main article p {
   max-width: 78ch;
 }
 
-/* Plan cards separate by tone, not by outline or ring: the kit draws a
-   1px line and the featured card a gold ring; on this ground both read
-   as clutter, so both go and the featured card takes the gold fill.
-   The gold card re-scopes its small print to full berry (the muted ink
-   is tuned for cream) and its check marks and action to inks that read
-   on gold. */
+/* Plan cards separate by tone, not by outline: the kit draws a 1px line,
+   so plain cards lose it and read as ivory panels on the ground. The
+   featured card keeps one strong edge — a gold ring on the berry ground —
+   and the site's one primary button (gold fill) instead of a fourth
+   button look: its ink re-scopes to the ivory family that reads on the
+   berry card, its check marks and bullets to gold. */
 .ss-plan {
   border-color: transparent;
 }
 
-.ss-plan .ss-plan-features > li::before { color: var(--accent-press); }
-
 .ss-plan[data-featured] {
-  border-color: transparent;
+  border-color: var(--gold);
   box-shadow: none;
-  background: var(--gold);
-  --text-muted: var(--text);
-}
-
-.ss-plan[data-featured] .ss-plan-features > li::before { color: var(--on-accent); }
-
-.ss-plan[data-featured] .ss-primary {
   background: var(--background);
-  color: var(--text-on-dark);
+  --text: var(--text-on-dark);
+  --text-muted: var(--ground-muted);
 }
 
-.ss-plan[data-featured] .ss-primary:hover { background: var(--accent-press); }
+.ss-plan[data-featured] .ss-plan-features > li::before { color: var(--gold); }
 
 /* One alignment per plan card: the card's name, price, terms and features
    read left-aligned, so a note inside the card aligns the same way instead
@@ -1412,4 +1404,12 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
   border: 1px solid var(--control-line, #c99bb1);
   border-radius: var(--radius-small);
   text-align: center;
+}
+
+/* The hero's main control stays a normal button on a narrow tool. At phone
+   widths its enlarged label wraps and the button grows to banner height
+   (74px at 390px), so the label drops to the body size there and the
+   control keeps its one-line shape. */
+@container ss-tool (max-inline-size: 26rem) {
+  .ss-hero-tool .ss-primary { font-size: var(--step-0); }
 }

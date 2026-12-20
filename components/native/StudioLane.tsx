@@ -397,7 +397,7 @@ export default function StudioLane({
             </div>
           ) : null}
           <div className="ss-actions">
-            <button type="button" className="ss-secondary" aria-busy={mp3Busy} onClick={() => void downloadMp3()}>
+            <button type="button" className="ss-secondary" aria-busy={mp3Busy} data-tool-download="mp3" onClick={() => void downloadMp3()}>
               {mp3Busy ? t.mp3Working : t.downloadMp3}
             </button>
           </div>
