@@ -69,7 +69,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   name={nameOf(item.title)}
                   price={priceOf(item.title)}
                   period={tier ? "once" : undefined}
-                  terms={t.buyTerms}
                   features={[item.body]}
                   featured={tier === "personalized"}
                   action={
@@ -94,6 +93,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               );
             })}
           </Plans>
+          {/* The one-time terms are a fact about every plan, so they are said
+              once under the cards, not repeated on each one. */}
+          <p className="ss-note">{t.buyTerms}</p>
         </Section>,
       );
       return;
