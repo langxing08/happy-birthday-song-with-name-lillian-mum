@@ -377,6 +377,7 @@ export default function SongMaker({
                       <button
                         type="button"
                         className="ss-mini-play"
+                        data-playing={stylePreview?.style === pick && !stylePreview.busy ? "" : undefined}
                         title={
                           stylePreview?.style === pick && !stylePreview.busy
                             ? t.stylePreviewPlaying

@@ -153,14 +153,17 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   font-size: 14px;
 }
 
-/* The tool card: ivory with the rose rim the brand hangs on. No hairline
-   outline: the card separates by tone (its own ivory ground) and scale
-   (the rose rim); thin rules stay only for tables and form fields. */
+/* The tool card: a clean white card — soft 20px corners, one hairline
+   outline, a gentle berry-tinted shadow, generous kit padding — so the
+   hero tool reads as one composed form. The gold accent is kept for the
+   picked states and the main action only, never as a rim. */
 .ss-tool {
-  background: var(--surface);
-  border: 0;
-  border-top: 4px solid var(--gold);
-  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line));
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--accent-press) 8%, transparent),
+    0 16px 36px -22px color-mix(in srgb, var(--accent-press) 38%, transparent);
 }
 
 /* Same taste rule for the FAQ: the kit's hairline rules above and between
@@ -190,7 +193,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 /* The song maker's inside ----------------------------------- */
 .ss-song {
   display: grid;
-  gap: var(--space-2xs-xs);
+  /* One clear room between the form's sections: name, styles, action. */
+  gap: var(--space-s);
 }
 
 /* Not-ready primary: same shape and hue, quieter fill, label naming what
@@ -213,6 +217,12 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-primary:where(:active:not([data-notready])) {
   background: var(--accent-press);
+}
+/* The main action: one big solid accent button — rounded, with a soft
+   berry shadow that lifts it off the white card; hover deepens above. */
+.ss-primary {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--accent-press) 55%, transparent);
 }
 .ss-primary:focus-visible,
 .ss-plan-checkout:focus-visible,
@@ -409,6 +419,48 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   border-radius: 999px;
   padding: 0.06em 0.45em;
 }
+/* While the song plays: the line being sung carries a brand wash and
+   grows a touch, lines already sung keep full ink, lines still ahead
+   fade — the sheet reads as a lyric video, not a page of text. */
+.ss-lyric {
+  border-radius: 12px;
+  padding: 2px 8px;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.ss-lyric-sheet[data-playing] .ss-lyric.is-now {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  transform: scale(1.04);
+}
+.ss-lyric-sheet[data-playing] .ss-lyric:not(.is-now):not(.is-sung) {
+  color: var(--text-muted);
+}
+/* The result's action group: the five actions sit as an even wrap, each
+   a full-width cell of its row rather than a loose run of links. */
+.ss-result .ss-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 10px 12px;
+}
+.ss-result .ss-actions .ss-secondary {
+  inline-size: 100%;
+}
+/* The result's unlock card: its own room under the sheet, a soft shadow,
+   and a fade-in when it appears after the free listen ends. */
+.ss-result [data-shipsite-paywall] {
+  margin-block-start: var(--space-s);
+  box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--accent-press) 45%, transparent);
+  animation: ss-offer-in 0.5s var(--ease) both;
+}
+@keyframes ss-offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 /* The page's one-line hint: directly under the H1, above the tool. The hint
    sits in the hero tool's text column, so its lines line up with the H1 and
@@ -437,7 +489,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   background: var(--surface);
   color: var(--text);
   padding: var(--space-s);
-  border-radius: var(--radius-small);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--accent-press) 35%, transparent);
 }
 .ss-verse {
   margin: 0;
@@ -884,29 +937,37 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   gap: 4px 14px;
 }
 
+/* Section labels: small caps, so the card's parts read as labelled
+   sections rather than loose lines. */
 .ss-chips-label {
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
+/* Capsules: light tinted pill with a grey edge at rest; hover lifts a
+   touch; the picked one is the solid accent with its own ink. */
 .ss-chip {
   appearance: none;
-  background: none;
-  border: none;
-  padding: 2px 0;
+  background: color-mix(in srgb, var(--accent-soft) 32%, #ffffff);
+  border: 1px solid var(--control-line);
+  border-radius: 999px;
+  padding: 8px 16px;
   min-height: 44px;
   font: inherit;
   font-size: 0.9rem;
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  text-underline-offset: 3px;
+  text-decoration: none;
   cursor: pointer;
+  transition: transform 0.15s var(--ease), border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease), background 0.15s var(--ease);
 }
-
 .ss-chip:hover {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 10px -5px color-mix(in srgb, var(--accent-press) 40%, transparent);
 }
 
 .ss-chip:focus-visible {
@@ -944,9 +1005,10 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 
 .ss-chip.is-on {
   background: var(--accent);
-  color: var(--text);
-  font-weight: 600;
+  color: var(--on-accent); /* the primary button's ink: white on gold would fail contrast */
+  font-weight: 700;
   border-color: var(--accent);
+  box-shadow: 0 4px 12px -5px color-mix(in srgb, var(--accent-press) 50%, transparent);
 }
 
 /* One row of controls on wide screens: the name field flexes, the play
@@ -990,11 +1052,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-style-chip {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px 6px 10px;
-  border: 1px solid var(--control-line);
-  border-radius: 999px;
-  background: var(--surface);
-  text-decoration: none;
+  padding: 8px 14px 8px 12px;
+  background: none; /* the capsule's own tinted pill carries the ground */
 }
 .ss-style-chip.is-on {
   text-decoration: none;
@@ -1007,21 +1066,38 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   border: 1px solid var(--control-line);
   background: var(--surface);
   color: var(--text);
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   margin-inline-start: 8px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   line-height: 1;
   padding: 0;
   cursor: pointer;
+  position: relative;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+/* The circle stays small on screen, but its hit area reaches the 44px
+   touch floor on phones: an invisible 8px skirt around it takes the taps. */
+.ss-mini-play::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
 }
 .ss-mini-play:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+/* Auditioning a style: the little button fills with the accent while it
+   plays, so which style is sounding is always visible. */
+.ss-mini-play[data-playing] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 .ss-mini-play:focus-visible {
   outline: 2px solid var(--accent);
@@ -1049,20 +1125,33 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ss-spinner {
+  .ss-spinner,
+  .ss-result [data-shipsite-paywall] {
     animation: none;
+  }
+  .ss-chip,
+  .ss-mini-play,
+  .ss-lyric {
+    transition: none;
   }
 }
 
 /* The tip card beside the play action: real advice, not decoration. */
+/* The tip card: a quiet always-there note — light ground, a brand bar on
+   its leading edge, one small icon — set a step below the body text. */
 .ss-tip-card {
   margin: 10px 0 0;
-  padding: 10px 14px;
-  border: 1px solid var(--field-line);
-  border-radius: 12px;
-  background: var(--accent-soft);
+  padding: 10px 14px 10px 16px;
+  border: 0;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-soft) 45%, #ffffff);
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.ss-tip-card::before {
+  content: "💡 ";
 }
 
 /* The free-preview microcopy under the action. */
@@ -1070,6 +1159,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   margin: 8px 0 0;
   font-size: 0.8rem;
   color: var(--text-muted);
+  text-align: center;
 }
 
 /* Friendly failure with its retry action on one row (wrapping on narrow). */
@@ -1092,10 +1182,11 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-sample-card {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
   padding: 16px;
+  box-shadow: 0 8px 20px -18px color-mix(in srgb, var(--accent-press) 40%, transparent);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1112,6 +1203,10 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-sample-card .ss-secondary {
   margin-top: auto;
   color: var(--accent-press); /* gold reads 1.8:1 on the cream card; the deep berry reads ~7:1 */
+}
+/* The sample card's action reads as a next step: an arrow on its end. */
+.ss-sample-card .ss-secondary::after {
+  content: " →";
 }
 
 /* Mobile first screen: the name field and the play action read one above the
