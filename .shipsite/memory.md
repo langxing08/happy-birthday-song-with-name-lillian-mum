@@ -24,6 +24,7 @@ _(none yet)_
 - 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
 
 ## Open issues
+- 2026-12-20 · 网站演唱功能（fal.ai）所需的三项站长配置已全部存好并生效，2026-12-18 曾真实出歌验收通过（约45秒真唱、歌词逐句唱出名字）。后续网站每次改版上线后，待浏览器恢复应复测一次线上免费试听是否仍真实出声、唱名正确。 — why: 演唱接入已齐，只剩浏览器恢复后的真唱复测这一项待办。 (from dijiang:turn_2c5c3d934d354503a8a6)
 - 2026-12-19 · 首页首屏草稿已完成源码校验（self_check_draft clear），但 render_draft 连续两轮被 owner_browser_unavailable:cloud_browser_held 阻断，浏览器额度恢复后对存档草稿做一次渲染即可出图，无需重写 HTML。 — why: 2026-12-18 与 2026-12 本轮两次均因站长关闭额外 Cloudflare 浏览器用量被阻断；草稿经 edits 迭代保存在 check_design/render_draft 存档中，空 edits 即可重发。 (from run_62f9cd7c-391-design)
 - 2026-12-18 · 设计阶段渲染（render_draft）被 owner_browser_unavailable 阻断：站长关闭了额外 Cloudflare 浏览器用量，设计首屏只能靠 self_check_draft 源码校验，未出渲染图。 — why: 2026-12 本轮设计实测：render_draft 报 cloud_browser_held；契约已过 check_design，首页草稿含 Play/Pause/Stop 三态主按钮与蜡烛母题，待浏览器可用后补渲染。 (from run_576fef7a-19f-design)
 - 2026-12-18 · 生日歌站演唱版已接线完成并真实验收通过：生成接口返回 configured:true，真实生成一首约 45 秒的演唱版生日歌、歌词逐句唱出名字 Mateo；站点代码侧（backend/vocal.mjs、密钥绑定三个环境）无需再改，密钥只由站长密钥值决定开关。 why: 2026-12-18 实测通过；当前唯一挡发布的是计划文件之间的矛盾——后端契约的外部服务清单没列 fal.ai，而定价计划明确记录站长选用 fal.ai 模型（决策  (from run_198ee85d-941)
