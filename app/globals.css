@@ -1413,3 +1413,11 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
   border-radius: var(--radius-small);
   text-align: center;
 }
+
+/* The hero's main control stays a normal button on a narrow tool. At phone
+   widths its enlarged label wraps and the button grows to banner height
+   (74px at 390px), so the label drops to the body size there and the
+   control keeps its one-line shape. */
+@container ss-tool (max-inline-size: 26rem) {
+  .ss-hero-tool .ss-primary { font-size: var(--step-0); }
+}

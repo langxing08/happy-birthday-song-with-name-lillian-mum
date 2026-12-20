@@ -571,10 +571,10 @@ export default function SongMaker({
                 >
                   {t.tryAnotherStyle}
                 </button>
-                <button type="button" className="ss-secondary" aria-busy={mp3Busy} onClick={() => void downloadMp3()}>
+                <button type="button" className="ss-secondary" aria-busy={mp3Busy} data-tool-download="mp3" onClick={() => void downloadMp3()}>
                   {mp3Busy ? t.mp3Working : t.downloadMp3}
                 </button>
-                <button type="button" className="ss-secondary" onClick={downloadLyrics}>
+                <button type="button" className="ss-secondary" data-tool-download="txt" onClick={downloadLyrics}>
                   {t.downloadLyrics}
                 </button>
                 <ShareButton t={t} name={clean} extra={{ capability: "browser-birthday-song", style }} />
