@@ -45,19 +45,19 @@
         },
         {
           "title": "Personalized Song — $3.99",
-          "body": "A full-length song whose words and greeting change with the relationship you pick — Mum, Dad, Grandpa, Best Friend and more. Classic or funny style."
+          "body": "A full-length song whose words and greeting change with the relationship you pick — Mum, Dad, Grandpa, Best Friend and more. Classic or funny style. Vocals are sung by the ACE-Step model served via fal.ai."
         },
         {
           "title": "Custom Lyrics Song — $9.99",
-          "body": "Original lyrics written from the name, the relationship and one line you add about them, sung over the full-length song. This is the plan most people choose for a real gift."
+          "body": "Original lyrics written from the name, the relationship and one line you add about them, sung over the full-length song. This is the plan most people choose for a real gift. Vocals are sung by the ACE-Step model served via fal.ai."
         },
         {
           "title": "Premium Studio Song — $19.99",
-          "body": "The same full-length custom song, rendered with the best-sounding AI singing voice available. For milestone birthdays you want to sound like a record."
+          "body": "The same full-length custom song, rendered with the best-sounding AI singing voice available. For milestone birthdays you want to sound like a record. Vocals are sung by the ACE-Step model served via fal.ai."
         },
         {
           "title": "Gift Pack – 3 Songs — $24.99",
-          "body": "Sung for each person you choose, bought in one checkout. Works out to about $8.33 a song."
+          "body": "Sung for each person you choose, bought in one checkout. Works out to about $8.33 a song. Vocals are sung by the ACE-Step model served via fal.ai."
         }
       ]
     },
@@ -131,7 +131,7 @@
     {
       "id": "payments",
       "title": "Payment",
-      "body": "Checkout takes card, Apple Pay and Google Pay."
+      "body": "Checkout takes card, Apple Pay and Google Pay. All singing on this site — the free 20-second preview and every paid tier (Personalized $3.99, Custom Lyrics $9.99, Premium Studio $19.99, Gift Pack $24.99) — is generated with the ACE-Step model served via the fal.ai platform."
     },
     {
       "id": "faq",

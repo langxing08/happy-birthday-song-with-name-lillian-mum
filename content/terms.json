@@ -14,7 +14,7 @@
     {
       "id": "the-service",
       "title": "What this service is",
-      "body": "Happy Birthday Song with Name makes birthday songs you can personalise. The free tool sings a real 20-second sung preview: it sends only the name and the style you type to our server, plays a happy birthday song with the name sung in it, in a classic or funny style, and families use it to surprise several people at once with a birthday song with names they choose, and lets you play, download or share the result. The name you type can be in any language, so a birthday song in Hindi, Spanish or any script your keyboard writes works the same way. Paid cloud songs go further: a Personalized Song ($3.99) sings your name in a full arrangement, a Custom Lyrics Song ($9.99) writes lyrics around the name and details in your brief, and a Premium Studio Song ($19.99) uses a stronger cloud model for the finished track. Every purchase is one payment for a set number of songs that never expire; there is no subscription."
+      "body": "Happy Birthday Song with Name makes birthday songs you can personalise. The free tool sings a real 20-second sung preview: it sends only the name and the style you type to our server, plays a happy birthday song with the name sung in it, in a classic or funny style, and families use it to surprise several people at once with a birthday song with names they choose, and lets you play, download or share the result. The name you type can be in any language, so a birthday song in Hindi, Spanish or any script your keyboard writes works the same way. Paid cloud songs go further: a Personalized Song ($3.99) sings your name in a full arrangement, a Custom Lyrics Song ($9.99) writes lyrics around the name and details in your brief, and a Premium Studio Song ($19.99) uses a stronger cloud model for the finished track. Every purchase is one payment for a set number of songs that never expire; there is no subscription. All sung vocals on this site are generated with the ACE-Step model served via the fal.ai platform."
     },
     {
       "id": "acceptable-use",
@@ -25,6 +25,11 @@
       "id": "availability",
       "title": "Availability and changes",
       "body": "The free tool works whenever your browser works, and we aim to deliver each paid song promptly after your order. If a singing service outage delays your song, we will tell you through the email on your order and you can cancel for a full refund. We may change the plans or the styles offered over time; songs you have already bought are never taken away."
+    },
+    {
+      "id": "breaches-termination",
+      "title": "Breaches and termination",
+      "body": "If you breach these terms or our Acceptable Use Policy ([/aup/](/aup/)) — including by submitting any of the prohibited content listed there — we may refuse the order and refund it, remove the content, and suspend or terminate your access to the service. If your account is terminated for a breach you are not entitled to a refund for content already delivered in breach of these terms. You may stop using the service at any time; sections covering refunds, liability and acceptable use survive termination."
     },
     {
       "id": "disclaimers",
