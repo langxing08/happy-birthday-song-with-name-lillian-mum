@@ -16,6 +16,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-20 · 网站真人演唱生成功能的服务账号设置（2026-12-20 复核）已全部接通，端到端真唱验收可以着手：输入名字后人声唱对名字、歌词逐句同步高亮。 — why: 演唱服务的接入配置已齐备，进入真实生成验收准备阶段。 (from dijiang:turn_bb2304bd91c54197820b)
 - 2026-12-20 · 网站的演唱服务（fal）三项设置已全部就位并绑定，真实生成端到端验收可以开跑：验收标准=人声唱对访客输入的名字、歌词逐句与音频同步。目前云浏览器暂不可用，浏览器恢复后立即补测并报站长。 — why: 自动复查确认演唱服务的三项设置全部到位，只差浏览器可用后补真实出歌验收。 (from dijiang:turn_f479cdd8b1034978826d)
 - 2026-12-19 · Tier structure (owner-approved): free = 20s name-only sung preview unchanged (cache key v3 = sha256(v3|name|style|language|relationship), duration:20, audio/wav, same IP rate limit); Tier A "Personalized" = relationship- — why: Owner requests orq_r14lf091ss…orq_r1jsnylzak (2026-12 tier work) fixed the free/A/B/premium structure; minimax v2 chosen after measured comparison (O1: ACE-Step ≈$0.02/song 99.9s, minimax v2 $0.03/gen) so later runs must not re-compare or reuse the retired Min (from run_a0d85364-44e)
 - 2026-12-19 · Free lane is server-side: the fact sheet's "free result made entirely on the visitor's own device / Free tier never calls fal.ai" (tool-specs.json:37, pricing.md:592) is superseded by the owner's later decisions (免费唱短版 v — why: 2026-12 post-launch batch item 2: recheck asked to align lyrics page with the fact sheet, but the owner's O6/O8/O11/O15 asks made the free sung lane server-side and O8 verified it; writing the fact-sheet value would be a false privacy claim about the running p (from run_72fd2a7e-9c0)
