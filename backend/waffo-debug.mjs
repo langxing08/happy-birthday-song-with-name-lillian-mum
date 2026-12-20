@@ -4,6 +4,7 @@
 //   GET  /api/waffo-subscriptions   one store's buyer subscriptions (no PII)
 //   POST /api/waffo-delete-store    soft-delete a whitelisted duplicate store
 //   POST /api/waffo-create-product  create a product/price on a store (idempotent by lookupKey)
+//   POST /api/waffo-update-product  set a test product active/inactive (docs' update-status action)
 // Pure backend JSON the owner uses to diagnose and clean up the duplicate
 // test stores and the checkout 403/product_not_found failures. No page links
 // to any of them and they must be tightened or removed once the store
@@ -88,9 +89,9 @@ function adminTokenOk(request) {
 // The five duplicate IISH test stores the owner may soft-delete — a hardcoded
 // whitelist, nothing outside it is ever passed to Waffo.
 const DELETE_WHITELIST = new Set([
+  "STO_1cE9kXsoh435EQfLR76IgE",
   "STO_6ac6GWkZ2GL6ycqUNKUxas",
   "STO_7JKYm5i1LTnlvETsxeZE9n",
-  "STO_17IFTwfwcDwoLMf9OLndfA",
   "STO_5O4nauY2OPtYQ4RiXXobRI",
   "STO_4OpvvwnvaPn51AKMb5MsR2",
 ]);
@@ -387,6 +388,72 @@ export async function waffoCreateProductDebug(request, env) {
                   : v,
               ])
           )
+        : null,
+    errors: res.data?.errors ?? null,
+  });
+}
+
+// POST /api/waffo-update-product — body {productId, status}. Sets a Waffo
+// test product active/inactive through the docs' product update-status REST
+// action (/v1/actions/{onetime,subscription}-product/update-status) and
+// returns the updated product metadata — never any key material. Same
+// admin-token gate and test-key-only rules as the other diagnostic actions.
+const PRODUCT_ID_RE = /^PROD_[A-Za-z0-9]{10,40}$/;
+
+export async function waffoUpdateProductDebug(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  if (!adminTokenOk(request)) {
+    return json({ ok: false, error: "admin_token_required", note: "temporary diagnostic (WaffoStoresDebug)" }, 403);
+  }
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const productId = String(body?.productId ?? "");
+  const status = String(body?.status ?? "");
+  if (!PRODUCT_ID_RE.test(productId)) return json({ ok: false, error: "bad_product_id" }, 400);
+  if (status !== "active" && status !== "inactive") {
+    return json({ ok: false, error: "bad_status", note: "status must be 'active' or 'inactive'" }, 400);
+  }
+
+  // The docs' update-status action is per product type and the body names no
+  // kind, so try onetime first and subscription when Waffo reports the
+  // product not found on that type. Neither call is retried on failure —
+  // the docs: never retry 4xx.
+  const payload = { id: productId, status };
+  let res = await waffoTestSigned(env, "/v1/actions/onetime-product/update-status", payload);
+  if (res.unbound) return unbound();
+  let kind = "onetime";
+  const notFound = (r) => r.status === 404 || JSON.stringify(r.data ?? {}).includes("not found");
+  if (notFound(res)) {
+    res = await waffoTestSigned(env, "/v1/actions/subscription-product/update-status", payload);
+    if (res.unbound) return unbound();
+    kind = "subscription";
+  }
+  const product = res.data?.data?.product;
+  return json({
+    ok: res.status === 200 && !!product && !res.data?.errors,
+    note: "temporary diagnostic (WaffoStoresDebug) — product status updated via the Waffo update-status action; metadata only, no keys are returned",
+    productId,
+    kind,
+    requestedStatus: status,
+    httpStatus: res.status,
+    product:
+      product && typeof product === "object"
+        ? {
+            id: product.id,
+            storeId: product.storeId ?? null,
+            name: product.name ?? null,
+            description: product.description ?? null,
+            status: product.status ?? null,
+            billingPeriod: product.billingPeriod ?? null,
+            prices: product.prices ?? null,
+            metadata: metaOf(product),
+            createdAt: product.createdAt ?? null,
+            updatedAt: product.updatedAt ?? null,
+          }
         : null,
     errors: res.data?.errors ?? null,
   });
