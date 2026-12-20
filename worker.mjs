@@ -23,7 +23,7 @@ import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
-import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug } from "./backend/waffo-debug.mjs";
+import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug, waffoUpdateProductDebug } from "./backend/waffo-debug.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
@@ -268,6 +268,7 @@ export default {
     if (pathname === "/api/waffo-subscriptions") return waffoSubscriptionsDebug(request, env);
     if (pathname === "/api/waffo-delete-store") return waffoDeleteStoreDebug(request, env);
     if (pathname === "/api/waffo-create-product") return waffoCreateProductDebug(request, env);
+    if (pathname === "/api/waffo-update-product") return waffoUpdateProductDebug(request, env);
     // The paid-song contract: one render route that queues a sung song on
     // the owner's fal key for a signed-in credit buyer, and buyer-only
     // poll/audio routes for the song it delivers.
