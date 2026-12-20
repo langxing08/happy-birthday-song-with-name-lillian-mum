@@ -19,7 +19,7 @@
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const SID_RE = /^[0-9a-f]{16}$/;
-const STORE_SIDE_ONLY = new Set(["checkout_started", "purchase", "refund", "checkout_completed"]);
+const STORE_SIDE_ONLY = new Set(["checkout_started", "purchase", "refund", "checkout_completed", "checkout_open", "checkout_error", "checkout_signin_required"]);
 const PATH_MAX_CHARS = 300;
 const PROPS_MAX_CHARS = 1200;
 const QA_RATE_PER_MINUTE = 120;

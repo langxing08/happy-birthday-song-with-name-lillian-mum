@@ -430,6 +430,24 @@ export async function payDiag(request, env) {
   }
 }
 
+// Funnel instrumentation (owner request, conversion step 7): record every
+// checkout open (attempt), checkout error and sign-in request into
+// shipsite_events under worker-only names (refused from pages in
+// backend/events.mjs, so they cannot be spoofed). Best effort: a storage
+// hiccup must never change the buyer's redirect.
+async function recordCheckoutEvent(env, name, props, path) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')"
+    )
+      .bind("ce_" + randomToken(), name, path || "/", JSON.stringify(props || {}), new Date().toISOString())
+      .run();
+  } catch (e) {
+    console.error(`payCheckout: could not record ${name} event`, e?.message || String(e));
+  }
+}
+
 export async function payCheckout(request, env) {
   const url = new URL(request.url);
   // The backend contract names the parameter `tier`; `sku`/`plan` stay accepted
@@ -445,8 +463,14 @@ export async function payCheckout(request, env) {
   // the Waffo keys unbound (or the store's products missing) the handler
   // answers the same honest redirect the visitor's click gets — never raw
   // JSON and never a 5xx on its own contract sample.
+  // Funnel instrumentation (owner request, conversion step 7): every checkout
+  // open attempt is counted, so the drop between the buy click and the
+  // payment page is visible even when the open then fails.
   const creds = waffoCreds(env);
+  const inlineCheckout = request.headers.get("X-Shipsite-Checkout") === "inline-v1";
+  await recordCheckoutEvent(env, "checkout_open", { tier: tierId, inline: inlineCheckout }, back);
   if (!creds.keysBound) {
+    await recordCheckoutEvent(env, "checkout_error", { tier: tierId, reason: "payments_unbound" }, back);
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
     target.searchParams.set("pay_err", "payments_unbound");
@@ -456,6 +480,7 @@ export async function payCheckout(request, env) {
     const catalog = await fetchStore(env);
     const productId = catalog ? pickProduct(catalog, env.SHIPSITE_PROJECT_ID || "", tierId) : null;
     if (!productId || !env.DB) {
+      await recordCheckoutEvent(env, "checkout_error", { tier: tierId, reason: "product_not_found", store: env.WAFFO_STORE_ID ? "set" : "unset" }, back);
       const target = new URL(back, request.url);
       target.searchParams.set("checkout", "unavailable");
       target.searchParams.set("pay_err", "product_not_found");
@@ -559,6 +584,9 @@ export async function payCheckout(request, env) {
       `payCheckout: waffo create-session failed status=${created.status} pay_err=${payErr} body=${JSON.stringify(created?.data ?? null)} payload=${JSON.stringify(payload)}`,
     );
     await persistPayDiag(env, diag);
+    // Funnel instrumentation: the open failed, so the payment page never
+    // appeared. Counted under checkout_error with the reason.
+    await recordCheckoutEvent(env, "checkout_error", { tier: tierId, reason: payErr, status: created.status }, back);
     if (created.status === 403)
       console.error("payCheckout: 403 from Waffo usually means the store is not approved or its products are not live in the Waffo dashboard — an owner-side step, not a code fault.");
     if (created.status === 401)
@@ -578,6 +606,7 @@ export async function payCheckout(request, env) {
       payload: null,
       error: message,
     });
+    await recordCheckoutEvent(env, "checkout_error", { tier: tierId, reason: "session_create_failed", message: message.slice(0, 120) }, back);
     const target = new URL(back, request.url);
     target.searchParams.set("checkout", "unavailable");
     target.searchParams.set("pay_err", "session_create_failed");
@@ -657,6 +686,8 @@ export async function payPortal(request, env) {
   }
   if (!identity) {
     if (isBrowserNavigation(request)) {
+      // Funnel instrumentation: the buyer was asked to sign in.
+      await recordCheckoutEvent(env, "checkout_signin_required", { reason: "portal" }, "/pricing/");
       const target = new URL("/api/auth/google/start?from=" + encodeURIComponent("/pricing/"), request.url);
       return new Response(null, { status: 302, headers: { location: target.toString(), "cache-control": "no-store" } });
     }
@@ -699,7 +730,11 @@ export async function payPortal(request, env) {
 export async function payRestore(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const session = await sessionAccount(request, env).catch(() => null);
-  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!session) {
+    // Funnel instrumentation: a purchase restore was asked to sign in.
+    await recordCheckoutEvent(env, "checkout_signin_required", { reason: "restore" }, "/pricing/");
+    return json({ error: "sign_in_required" }, 401);
+  }
   if (!env.DB) return json({ error: "payment_not_connected" }, 503);
   const identity = `acct:${session.account_id}`;
   let orders = null;

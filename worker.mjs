@@ -23,6 +23,7 @@ import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
+import { waffoStoresDebug } from "./backend/waffo-debug.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
@@ -254,6 +255,11 @@ export default {
     if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
     if (pathname === "/api/pay/diag") return payDiag(request, env);
+    // TEMPORARY DIAGNOSTIC (WaffoStoresDebug): lists the merchant's Waffo
+    // test stores as JSON, to diagnose the checkout 403/product_not_found
+    // failures. No page links to it; returns no key material. Remove or
+    // tighten once the store diagnosis is closed.
+    if (pathname === "/api/waffo-stores") return waffoStoresDebug(request, env);
     // The paid-song contract: one render route that queues a sung song on
     // the owner's fal key for a signed-in credit buyer, and buyer-only
     // poll/audio routes for the song it delivers.

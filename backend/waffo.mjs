@@ -14,6 +14,9 @@
 // says whether this Worker can actually charge.
 
 const WAFFO_API = "https://api.waffo.ai";
+// Exported for the temporary diagnostic endpoint (backend/waffo-debug.mjs),
+// which reuses this exact signing with the TEST key pair.
+export { WAFFO_API };
 
 // "test" | "live" — decided by the environment the Worker runs in, never by
 // which keys it happens to find.
@@ -24,6 +27,10 @@ export function waffoCreds(env) {
   const keysBound = Boolean(merchantId && privateKeyPem);
   return { mode, merchantId, privateKeyPem, keysBound };
 }
+
+// Exported for the temporary diagnostic endpoint (backend/waffo-debug.mjs),
+// which signs with the TEST pair using this exact signing code.
+export { pemToDer, rsaSign, sha256Base64 };
 
 function pemToDer(pem) {
   const body = String(pem)
