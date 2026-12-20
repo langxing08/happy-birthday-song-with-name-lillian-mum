@@ -1162,6 +1162,17 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   text-align: center;
 }
 
+/* The page lead's calls to action: buttons in one wrapped row with a real
+   gap, not lines of one loose paragraph (the control's own height must not
+   inflate the paragraph's leading). */
+.ss-inline-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0;
+}
+
 /* Friendly failure with its retry action on one row (wrapping on narrow). */
 .ss-error-row {
   display: flex;
