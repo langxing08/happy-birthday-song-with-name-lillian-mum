@@ -268,7 +268,7 @@
       "method": "GET",
       "path": "/api/pay/status",
       "implementation": "handler",
-      "description": "Diagnostics for the owner: { keysBound, mode, project, products } — the mode read from the key checkout charges with, products the ids checkout charges with.",
+      "description": "Diagnostics for the owner: { keysBound, mode, project, products, catalog } — the mode read from the key checkout charges with, products the ids checkout charges with, catalog every product in the Waffo store ({ id, status, price, currency, project, tier, legacy }) so the owner can audit the store in one read.",
       "samples": [
         {
           "request": {
@@ -278,7 +278,18 @@
             "keysBound": true,
             "mode": "test",
             "project": "…",
-            "products": {}
+            "products": {},
+            "catalog": [
+              {
+                "id": "…",
+                "status": "active",
+                "price": "3.99",
+                "currency": "USD",
+                "project": "…",
+                "tier": "personalized",
+                "legacy": false
+              }
+            ]
           }
         }
       ],
@@ -286,7 +297,8 @@
         "keysBound",
         "mode",
         "project",
-        "products"
+        "products",
+        "catalog"
       ]
     },
     {
