@@ -24,6 +24,7 @@ import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
 import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug, waffoUpdateProductDebug } from "./backend/waffo-debug.mjs";
+import { waffoSync } from "./backend/waffo-sync.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
@@ -269,6 +270,7 @@ export default {
     if (pathname === "/api/waffo-delete-store") return waffoDeleteStoreDebug(request, env);
     if (pathname === "/api/waffo-create-product") return waffoCreateProductDebug(request, env);
     if (pathname === "/api/waffo-update-product") return waffoUpdateProductDebug(request, env);
+    if (pathname === "/api/waffo-sync") return waffoSync(request, env);
     // The standalone funny-song intro page merged into the generator page:
     // the old address is a permanent redirect to the merged page. Literal
     // same-site target, query kept; GET and HEAD move with 301, other
