@@ -23,7 +23,7 @@ import { handleContact } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
-import { waffoStoresDebug } from "./backend/waffo-debug.mjs";
+import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug } from "./backend/waffo-debug.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
@@ -260,6 +260,14 @@ export default {
     // failures. No page links to it; returns no key material. Remove or
     // tighten once the store diagnosis is closed.
     if (pathname === "/api/waffo-stores") return waffoStoresDebug(request, env);
+    // TEMPORARY DIAGNOSTIC (WaffoStoresDebug), same rules as above: read-only
+    // store/product/subscription listings (no keys, no buyer personal data)
+    // and admin-token-gated, whitelist-limited cleanup actions for the
+    // duplicate IISH test stores. No page links to any of them.
+    if (pathname === "/api/waffo-products") return waffoProductsDebug(request, env);
+    if (pathname === "/api/waffo-subscriptions") return waffoSubscriptionsDebug(request, env);
+    if (pathname === "/api/waffo-delete-store") return waffoDeleteStoreDebug(request, env);
+    if (pathname === "/api/waffo-create-product") return waffoCreateProductDebug(request, env);
     // The paid-song contract: one render route that queues a sung song on
     // the owner's fal key for a signed-in credit buyer, and buyer-only
     // poll/audio routes for the song it delivers.
