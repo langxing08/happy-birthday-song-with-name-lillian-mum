@@ -102,34 +102,6 @@
       "lastModified": "2026-12-19"
     },
     {
-      "path": "/funny-birthday-song/",
-      "contentKey": "funny-song",
-      "title": "Funny Birthday Song with Name — Free in Your Browser",
-      "description": "A funny birthday song with any name sung in it, free in your browser: kind roast verses over the tune everyone knows. Play, download and share in seconds.",
-      "index": true,
-      "canonical": "/funny-birthday-song/",
-      "navLabel": "Funny Song",
-      "role": "landing_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/funny-birthday-song/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "890a88ee8cb7c5b4de4d0d688cb9e943e23042f3c14264e69cece6d2a3ee04f6",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:df01425770920c05bfb25bb681d62fb82ecfc580355e8baa4308cd12ba5e795c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-19"
-    },
-    {
       "path": "/happy-birthday-song-lyrics-with-name/",
       "contentKey": "lyrics-name",
       "title": "Happy Birthday Song Lyrics with Name — Any Name, Free",
@@ -555,66 +527,6 @@
             "type": "prose",
             "variant": "plain limits column",
             "source": "limits"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/funny-birthday-song/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "cake stage preset Funny: the working tool card at the top of",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "the ivory cake-table card preset Funny, proving the promise",
-            "capability": "relationship-song-maker"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "reading column",
-                    "source": "what-you-get"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "the party-table photograph as an attributed figure at the co",
-                    "source": "good-moments"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "variant": "plain numbered steps",
-            "source": "how-to-use-it"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column listing the moments this song fits",
-            "source": "good-moments"
           },
           {
             "type": "footer"
@@ -1214,7 +1126,7 @@
       "attribution": "Mikhail Nilov via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/funny-birthday-song/",
+      "route": "/funny-birthday-song-generator/",
       "sectionId": "good-moments",
       "recordKey": null,
       "generatedSvg": null,
@@ -1351,7 +1263,7 @@
         },
         {
           "label": "Funny Song",
-          "href": "/funny-birthday-song/"
+          "href": "/funny-birthday-song-generator/"
         },
         {
           "label": "Lyrics + Name",

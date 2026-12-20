@@ -269,8 +269,6 @@ if (MODE === "chromium") {
     const after = await page.locator('section[data-capability="relationship-song-maker"] figure').textContent();
     ok("generator: language change rebuilds the verses", before !== after, "sheet changed");
   }
-  await go(page, "/funny-birthday-song/");
-  await freeLane(page, 'section[data-capability="relationship-song-maker"]', { name: "Grandpa Joe", withWho: 1, full: true, label: "funny-song" });
   await lyricsFlow(page);
   await pricingFlow(page);
   await contactFlow(page);
