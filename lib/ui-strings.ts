@@ -249,6 +249,13 @@ const primary = {
     "Checkout is temporarily unavailable while our payment store finishes approval. The free sung preview still works — please check back soon.",
   checkoutUnavailableGeneric:
     "Checkout is temporarily unavailable right now. The free sung preview still works — please try again soon.",
+
+  // The payment-failure notice (experiment conv-checkout-start-event-1221):
+  // one honest line for every pay_err value the checkout bounce can carry,
+  // known classes and unknown ones alike. Dismissed with dismissNotice.
+  payErrNotice:
+    "Checkout couldn’t start just now — this is a temporary issue on our payment provider’s side. Please try again later.",
+  dismissNotice: "Dismiss",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
