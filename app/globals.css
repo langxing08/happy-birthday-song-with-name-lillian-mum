@@ -36,7 +36,7 @@
    inherits the ivory ink, and the kit's muted falls back to it. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
 .ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
-.ss-lyric-sheet, .ss-sample-card {
+.ss-lyric-sheet, .ss-sample-card, .ss-checkout-notice {
   /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
      ink family: root --text follows the page ground, so every painted
      context re-states the ink it sits on. --on-accent is that same berry. */
@@ -1507,9 +1507,27 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
   max-width: 80ch;
   margin: var(--space-s) auto 0;
   padding: var(--space-s);
-  border: 1px solid var(--control-line, #c99bb1);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-small);
   text-align: center;
+}
+
+.ss-checkout-notice p { margin: 0; }
+
+.ss-checkout-notice .ss-notice-dismiss {
+  appearance: none;
+  margin-top: var(--space-xs);
+  padding: 4px 14px;
+  font: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.ss-checkout-notice .ss-notice-dismiss:hover {
+  border-color: var(--accent-deep, var(--accent));
 }
 
 /* The hero's main control stays a normal button on a narrow tool. At phone
