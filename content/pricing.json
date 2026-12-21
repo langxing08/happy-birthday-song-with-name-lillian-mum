@@ -37,7 +37,7 @@
     {
       "id": "plans",
       "title": "One song at a time",
-      "body": "These plans are for gift buyers who want more than the 20-second free version: a song that runs longer, uses the person's real relationship in its words, or sings lyrics written just for them. Each purchase is one song, delivered once, yours forever.",
+      "body": "These plans are for gift buyers who want more than the free version: a song that runs longer, uses the person's real relationship in its words, or sings lyrics written just for them. Each purchase is one song, delivered once, yours forever.",
       "items": [
         {
           "title": "Free",
@@ -131,7 +131,7 @@
     {
       "id": "payments",
       "title": "Payment",
-      "body": "Checkout takes card, Apple Pay and Google Pay. All singing on this site — the free 20-second preview and every paid tier (Personalized $3.99, Custom Lyrics $9.99, Premium Studio $19.99, Gift Pack $24.99) — is generated with the ACE-Step model served via the fal.ai platform."
+      "body": "Checkout takes card, Apple Pay and Google Pay. Each plan above is a one-time purchase at the price shown on it."
     },
     {
       "id": "faq",
