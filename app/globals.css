@@ -118,6 +118,9 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-header .ss-header-nav a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--background); /* deep berry on the soft chip: ~9:1, the kit's accent gold is 1.8:1 here */
+  /* Size the pill to its words: enough side padding that the label clears the
+     fully-rounded cap (the cap curves in ~13-15px at the label's corner height). */
+  padding: 0.3em 1.1em;
   border-radius: 999px;
   text-decoration: underline;
   text-decoration-thickness: 2px;
