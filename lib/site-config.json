@@ -306,6 +306,17 @@
       "navLabel": "Make a Song with a Name",
       "lastModified": "2026-12-19",
       "canonical": "/how-to-make-a-birthday-song-with-name/"
+    },
+    {
+      "path": "/about-happy-birthday-song-with-name/",
+      "contentKey": "about-happy-birthday-song-with-name",
+      "role": "guide",
+      "title": "What Is a Birthday Song with Name? History & How It Works",
+      "description": "What a birthday song with a name is, who wrote Happy Birthday to You, when it became public domain, and how any name gets sung — with a free example.",
+      "index": true,
+      "navLabel": "About the Song",
+      "lastModified": "2026-12-21",
+      "canonical": "/about-happy-birthday-song-with-name/"
     }
   ],
   "nav": [
@@ -316,6 +327,10 @@
     {
       "label": "Make a Song with a Name",
       "href": "/how-to-make-a-birthday-song-with-name/"
+    },
+    {
+      "label": "About the Song",
+      "href": "/about-happy-birthday-song-with-name/"
     },
     {
       "label": "Pricing",
@@ -337,6 +352,10 @@
         {
           "label": "Make a Song with a Name",
           "href": "/how-to-make-a-birthday-song-with-name/"
+        },
+        {
+          "label": "About the Song",
+          "href": "/about-happy-birthday-song-with-name/"
         }
       ]
     }

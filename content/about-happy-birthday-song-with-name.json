@@ -1,0 +1,73 @@
+{
+  "title": "What Is a Birthday Song with Name? History & How It Works",
+  "description": "What a birthday song with a name is, who wrote Happy Birthday to You, when it became public domain, and how any name gets sung — with a free example.",
+  "h1": "What Is a Birthday Song with Name?",
+  "heroText": "A birthday song with a name is the familiar 'Happy Birthday to You' tune — or an original personalized birthday song — with the birthday person's name actually sung inside it, so the greeting belongs to one person instead of everybody. This page explains where the melody comes from, the two ways sites get a name into the song, and what our own generator does, so you can make one in under a minute. Everything here was last checked and updated December 2026.",
+  "ctas": [
+    {
+      "label": "Make a Song with Any Name — Free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Step-by-Step Guide",
+      "href": "/how-to-make-a-birthday-song-with-name/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-the-song-comes-from",
+      "title": "Where the song comes from, and who owns it now",
+      "body": "The melody almost everyone hears at a birthday party has a history you can check yourself. It was written by two American sisters, Mildred J. Hill and Patty Smith Hill, and first published in 1893 as a classroom greeting song called 'Good Morning to All' — not as a birthday song at all. Over the following decades the words shifted to 'Happy Birthday to You', and a music publisher registered a copyright claim on the song in 1935, which it and its successors enforced for generations. That long enforcement is why the authorship question — who wrote the happy birthday song — was tangled up with a copyright question for so long: the tune clearly traces to the Hill sisters in 1893, while the publishing claim lasted well past the lifetimes of anyone who wrote it. The dispute ended in June 2016, when a US federal court ruled against the publisher's claim to the lyrics and the company settled, putting 'Happy Birthday to You' firmly in the public domain in the United States. In practical terms: the song nobody has to pay to sing at a party is also a song nobody has to pay to build a greeting around — which is exactly why personalized versions exist in such variety today."
+    },
+    {
+      "id": "two-ways-a-name-gets-sung",
+      "title": "Two ways a song gets your name in it",
+      "body": "When you search for a birthday song with a name, sites deliver it in one of two ways, and the difference decides whether your person's name works at all.",
+      "items": [
+        {
+          "title": "Pre-recorded MP3 name libraries",
+          "body": "The older method works like a catalogue: someone records a version of the song for each name on a fixed list — Emma, Rahul, Sofia — and the site serves the matching MP3. How these name birthday songs work is simple to predict once you know that: the list is finished before you arrive, so if your person's name isn't on it, the site has nothing to give you. Unusual names, rare spellings, and nicknames are the ones that fail, and they fail completely — there is no close-enough version to fall back on."
+        },
+        {
+          "title": "Instant generation that sings any name",
+          "body": "The newer method synthesizes the song the moment you type the name. There is no list at all: whatever you enter — a rare first name, a double-barrelled name, even a title like 'Grandpa' — is sung inside the melody the same way a list name would be. This is how a custom birthday song is made on the spot: the name is text the singing engine can pronounce, not a slot that has to exist in advance. Our own generator works this way, and you can hear the difference immediately: a name no library has ever recorded still comes out sung, not skipped."
+        }
+      ]
+    },
+    {
+      "id": "what-our-generator-does",
+      "title": "What our generator does with any name",
+      "body": "On the [home page](/), the whole thing is three moves. You type any name or title, choose a style — classic or funny — and press play. What comes back is a real sung preview, roughly twenty seconds long, with the name you typed actually in the song, not printed on a card next to a generic track. If you like it, you download it and send it; playing and downloading are free, and there's no account to make before any of it happens. Because the song is synthesized on our server the moment you press play, there is no name library to run out of and no queue to wait in — which is the practical consequence of the history above: the song belongs to everyone now, so the only thing that makes it yours is the name, and the name is the only part you have to supply."
+    },
+    {
+      "id": "what-people-use-them-for",
+      "title": "What people use a birthday song with a name for",
+      "body": "The uses cluster around one feeling: the birthday person hears their own name sung, and a generic greeting stops being generic. Most often that happens in a family or friends chat on the day itself — someone generates the song with the name in it and drops the file straight into the group, where it does the job a plain 'happy birthday!!' text can't. It also answers the last-minute gift: the birthday is today, the card is bought, and the song is the personal thing you can still make in the time you have. And for the youngest and oldest people on the list — a child who beams at hearing their name, a grandparent who grew up with the tune — hearing the name sung aloud is often the part that gets replayed."
+    },
+    {
+      "id": "free-instant-vs-paid-studio",
+      "title": "Free instant songs and paid studio custom songs",
+      "body": "It's worth being honest about the whole category, because 'custom birthday song' means two different products. A free instant generator — like ours — gives you the classic tune (or a style variant) with the name sung inside, finished in seconds on our server. A paid studio custom song service is a different thing altogether: writers compose original lyrics about the person, a vocalist records them, and you receive a full-length track made for that one birthday. Neither replaces the other. The free instant version is the right tool for today's group chat and a same-day greeting; the studio version is the right tool when you're commissioning a keepsake weeks in advance. Our page on the [funny birthday song generator](/funny-birthday-song-generator/) shows the same idea within the free side: style changes are instant, but the commission-grade work is a different purchase entirely."
+    },
+    {
+      "id": "try-it-with-your-name",
+      "title": "Try it with your person's name",
+      "body": "The shortest way to understand a birthday song with a name is to hear one with a name you care about. Open the [generator on the home page](/), type the name, pick a style, and press play — it costs nothing and takes seconds. If you want to go further, the [step-by-step guide to making a birthday song with a name](/how-to-make-a-birthday-song-with-name/) walks through the whole process including the names that trip up a singing voice, and the [happy birthday song lyrics with name](/happy-birthday-song-lyrics-with-name/) page has verses you can sing along or write inside a card once the song is sent."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will it work on my phone?",
+      "answer": "Yes. The generator works in your web browser on phones as well as computers, so you can type the name, play the song and download it without installing anything."
+    },
+    {
+      "question": "Can I post the song in a group chat or on social media?",
+      "answer": "Yes. The classic melody has been in the US public domain since the 2016 ruling, so sending your personalized version in a family chat or posting it publicly carries no licensing fee."
+    },
+    {
+      "question": "What if the name is pronounced differently from how it's spelled?",
+      "answer": "Names like Siobhan or Aoife can confuse a singing voice at first. Type a spelling that matches the sound — Shiv-awn, Ee-fa — for the song itself, and keep the correct spelling for the card or the message you send with it."
+    }
+  ]
+}
