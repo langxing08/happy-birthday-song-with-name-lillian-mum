@@ -61,7 +61,8 @@ async function runRender(env, id, ent, recipientName, lyrics, style) {
     await env.DB.prepare("UPDATE renders SET status = 'running' WHERE render_id = ?").bind(id).run();
   } catch { /* the GET's stale guard still resolves it */ }
   try {
-    const base = String(env.FAL_BASE_URL).replace(/\/+$/, "");
+    const base = String(env.FAL_BASE_URL || "").replace(/\/+$/, "");
+    if (!base) throw new Error("fal base url not configured");
     const model = String(env.FAL_MODEL || "").replace(/^\/+/, "");
     const res = await fetch(`${base}/${model}`, {
       method: "POST",
