@@ -1,0 +1,163 @@
+{
+  "title": "How to Make a Birthday Song with a Name – Free in Your Browser",
+  "description": "Make a birthday song with a name in it in under a minute: type the name, pick a style, play and download. A free walkthrough, plus how this compares with AI song makers.",
+  "h1": "How to Make a Birthday Song with a Name",
+  "heroText": "The short answer: type the birthday person's name into the free tool on our home page, pick classic or funny, and press play. The whole song — with the name sung in it — is created in your browser in seconds, and the MP3 download is free.",
+  "ctas": [
+    {
+      "label": "Make the song now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the lyrics first",
+      "href": "/happy-birthday-song-lyrics-with-name/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-steps",
+      "title": "The steps",
+      "body": "Nothing to install and no account to open. The whole job takes about a minute.",
+      "steps": [
+        {
+          "title": "Open the tool",
+          "body": "Go to the home page on any phone or computer browser."
+        },
+        {
+          "title": "Type the name",
+          "body": "The birthday person's name, or a title like Grandma. Spelling it the way it sounds gives the clearest singing."
+        },
+        {
+          "title": "Pick a style",
+          "body": "Classic for the traditional words, funny for the teasing preset verses."
+        },
+        {
+          "title": "Press play",
+          "body": "You get instant playback, so check the name sounds right before you send anything."
+        },
+        {
+          "title": "Download or share",
+          "body": "Save the MP3 free, or share it on WhatsApp straight from the page."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Small things that make it better",
+      "body": "Three habits from people who send these songs every week.",
+      "items": [
+        {
+          "title": "Send it the morning of",
+          "body": "A birthday song lands best as the first message of the day, not buried in evening chats."
+        },
+        {
+          "title": "Test the name out loud",
+          "body": "Play once, listen to the pronunciation, respell if needed, play again. Ten seconds."
+        },
+        {
+          "title": "Pair it with a real wish",
+          "body": "A personal line before the song — what you actually wish them this year — does more than any extra verse."
+        }
+      ]
+    },
+    {
+      "id": "other-ways",
+      "title": "How this compares with other ways",
+      "body": "You have three realistic options, and they differ mostly in what they ask of you first.",
+      "items": [
+        {
+          "title": "Name libraries",
+          "body": "Sites like 1happybirthday list pre-recorded songs by letter — fine for common names, nothing for unusual spellings."
+        },
+        {
+          "title": "AI song makers",
+          "body": "Generators such as Melobytes ask you to register and buy credits before you hear a result, and Suno needs a sign-in too (their pricing pages, as of 13 Dec 2026: [Melobytes pricing](https://melobytes.com/en/pricing), [Suno pricing](https://suno.com/pricing)). They can write whole new songs; they cannot give you a free one in a minute."
+        },
+        {
+          "title": "This tool",
+          "body": "No sign-up, no credits, no waiting: the name goes in, the song comes out on your device."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "What people ask while following the steps."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does the whole thing take?",
+      "answer": "Under a minute from opening the page to a downloaded MP3. The song itself is created in seconds because it runs in your browser, not on a queue somewhere."
+    },
+    {
+      "question": "Does it cost anything?",
+      "answer": "No. The name song is free with no usage cap and a free MP3 download. The only paid thing on this site is the Custom Lyrics plan that sings your own words."
+    },
+    {
+      "question": "Can I make a song with two names?",
+      "answer": "One name sings per song. Make the song twice — once per name — and send both, or play them back to back at the party."
+    },
+    {
+      "question": "Is a personalized birthday song like this okay to post publicly?",
+      "answer": "For personal greetings, yes: the melody is a public domain song and the recording is yours. A commercial use — in an advert, for example — is outside what this tool is for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Make a Birthday Song with a Name",
+        "url": "https://songwithnames.com/how-to-make-a-birthday-song-with-name/",
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does the whole thing take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under a minute from opening the page to a downloaded MP3. The song is created in seconds because it runs in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it cost anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The name song is free with no usage cap and a free MP3 download. Only the Custom Lyrics plan is paid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a song with two names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One name sings per song. Make the song twice and send both, or play them back to back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a personalized birthday song like this okay to post publicly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For personal greetings, yes: the melody is a public domain song and the recording is yours."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,162 +1,136 @@
 {
-  "title": "Funny Birthday Song Maker — Free, Any Name",
-  "description": "Turn any name into a funny birthday song free — silly verses that change with who it's for, sung for you by our singing service in seconds. No account needed.",
-  "h1": "Funny Birthday Song Generator",
-  "heroText": "Pick Funny and the verses turn silly: kind roasts sized to the person, with the name sung where everyone can laugh at it. Type a name, choose who it is for, and the funny birthday song is sung for you on our server — free, no account.",
+  "title": "Funny Birthday Song Generator with Name – Free Online",
+  "description": "A funny birthday song with any name sung in it, free and online. Type the name, pick the funny style, play it and download the MP3 — no sign-up.",
+  "h1": "Funny Birthday Song Generator with Name",
+  "heroText": "Type a name and get a funny birthday song with the name sung in it, free and right here. The tune is the one everyone knows; the words tease the birthday person instead of praising them. Play it, download the MP3, no sign-up.",
   "ctas": [
     {
-      "label": "Generate a funny song",
+      "label": "Make the funny song",
       "href": "/funny-birthday-song-generator/",
       "primary": true
+    },
+    {
+      "label": "See the classic version",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-it-adds",
-      "title": "What the funny version adds",
-      "body": "",
-      "items": [
-        {
-          "title": "Jokes that stay kind",
-          "body": "The verses tease, not roast: one gentle dig at the person's age or habits, then straight back to wishing them well. Safe to play in front of the whole family."
-        },
-        {
-          "title": "Words that fit the relationship",
-          "body": "The funny lines change with who you say it is for — the jokes for Dad are not the jokes for your best friend, and neither is a grandparent's."
-        },
-        {
-          "title": "Still a real song",
-          "body": "It keeps the melody everyone knows, so people can sing along by the second verse — which is exactly what makes the silly lines land."
-        }
-      ]
-    },
-    {
-      "id": "what-you-get",
+      "id": "what-makes-it-funny",
       "title": "What makes it funny",
-      "body": "Not a voice doing a comedy accent — the humour is in the words, sung over the tune, in about twenty seconds. Want to go further and make your own from scratch? [How to make a birthday song with a name](/how-to-make-a-birthday-song-with-name/) is the step-by-step guide, and [What Is a Birthday Song with Name?](/about-happy-birthday-song-with-name/) explains how any name gets sung and where the tune came from.",
+      "body": "The funny birthday song keeps the melody your guests recognise and swaps the preset words for playful verses. The name is sung through the jokes, so it is clearly about them.",
       "items": [
         {
-          "title": "A gentle dig, then the wish",
-          "body": "One light joke at the person's age or habits, then back to the birthday wish, so the room laughs and still sings along."
+          "title": "Gentle teasing, not roast",
+          "body": "The preset verses joke about getting another year older — safe to play in front of the whole family."
         },
         {
-          "title": "Their name in the punchline",
-          "body": "The name is sung where the joke lands, which is why it works better than reading a joke off a card."
+          "title": "Their name in the punchlines",
+          "body": "Hearing their own name sung in a teasing verse is the part people remember."
         },
         {
-          "title": "Jokes sized to who it's for",
-          "body": "Tell the tool the relationship — Dad, best friend, Grandma — and the verses come out suited to that person."
+          "title": "Still downloadable",
+          "body": "Save it as an MP3 like the classic version, free."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How to use it",
-      "body": "",
-      "steps": [
-        {
-          "title": "Type the name",
-          "body": "However you say it at the party: Nicky, Uncle Raj, Grandma Joan."
-        },
-        {
-          "title": "Pick Funny",
-          "body": "Funny is one of the two styles. Classic is there if the room wants the original."
-        },
-        {
-          "title": "Play it at the right moment",
-          "body": "Download the audio and hold it for cake time, or drop it straight into the group chat."
-        }
-      ]
-    },
-    {
-      "id": "how-to-use-it",
-      "title": "How to use one",
-      "body": "",
-      "steps": [
-        {
-          "title": "Make it before the day",
-          "body": "The song takes seconds, so make two versions and keep the better one."
-        },
-        {
-          "title": "Save the audio file",
-          "body": "Download it so it plays even without a signal at the restaurant."
-        },
-        {
-          "title": "Pick your moment",
-          "body": "Cake time, the group chat, or as the ringtone when you call to sing — badly — yourself."
-        }
-      ]
-    },
-    {
-      "id": "good-moments",
-      "title": "Where it lands best",
-      "body": "From real party habits:",
+      "id": "when-to-send-funny",
+      "title": "When the funny version fits",
+      "body": "Style is a judgement about the person, and both are free, so you can try each.",
       "items": [
         {
-          "title": "The birthday group chat",
-          "body": "Beats a long text message, and everyone can play it without asking what the link is."
+          "title": "Friends and siblings",
+          "body": "The funny birthday song lands best with people who laugh at themselves."
         },
         {
-          "title": "Milestone birthdays",
-          "body": "30th, 40th and 50th are where the gentle age jokes get the biggest laugh."
+          "title": "Work parties",
+          "body": "Funny-but-kind is the safe choice for a colleague; the classic version stays formal."
         },
         {
-          "title": "Office desks",
-          "body": "Short, kind and playable out loud — safe for colleagues."
+          "title": "Grandparents and formal toasts",
+          "body": "Go classic — or make both and let the room decide."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "Honest limits",
-      "body": "The free funny song is 20 seconds and sings the name only — it does not improvise about their job, their age or last year's barbecue. If you want jokes written about the actual person, the [Custom Lyrics Song](/pricing/) takes one line about them and turns it into original verses."
+      "id": "faq",
+      "title": "Funny song questions",
+      "body": "What people ask before picking the funny style."
     }
   ],
   "faq": [
     {
-      "question": "Is the funny generator free?",
-      "answer": "Yes. The funny style is part of the free tool: 20 seconds, the name sung in it, download included. Your name and style go to our server and the singing service — no account and no card."
+      "question": "Can I change the jokes in the lyrics?",
+      "answer": "The funny verses are preset, so the free tool plays them as written with your name sung in. To have your own words sung, the Custom Lyrics plan renders your text for $9.99 once."
     },
     {
-      "question": "Will the jokes fit an older relative?",
-      "answer": "Yes. The funny verses tease gently and change with the relationship you pick, so the version for a grandparent is warmer than the version for a flatmate."
+      "question": "Is the funny version really free too?",
+      "answer": "Yes. Like the classic song, it is created in your browser, with no sign-up, no count and a free MP3 download."
     },
     {
-      "question": "Can I write my own jokes into it?",
-      "answer": "Not in the free version. The paid Custom Lyrics Song writes original verses from a line you supply about the person, sung over the full-length song."
+      "question": "Does the funny version work for any name?",
+      "answer": "Any name or title works — nicknames, pet names, or a title like Boss. If the singing sounds off, respell the name the way it sounds and play again."
     },
     {
-      "question": "How long is the funny song?",
-      "answer": "About 20 seconds on the free plan. The paid plans run two to three minutes and can be funny style too."
-    },
-    {
-      "question": "Is it really a song or just a funny voice?",
-      "answer": "It is the Happy Birthday melody, sung, with the person's name in it. The funny part is the verses: light jokes written to fit whoever the song is for."
-    },
-    {
-      "question": "Is it fine for a kid's party?",
-      "answer": "Yes. The jokes are gentle and there is nothing rude in the verses — it was written to be played in front of the whole family."
-    },
-    {
-      "question": "Does the funny birthday song cost anything?",
-      "answer": "No. Like the classic style, the funny version is free: 20 seconds, the name sung in it, download included. Only the name and the style you picked go to our server and the singing service."
-    },
-    {
-      "question": "Where do longer versions come in?",
-      "answer": "If 20 seconds is too short for the party, the paid plans sell full-length songs, including funny style, with words fitted to the person — [see the plans](/pricing/)."
+      "question": "Where do people get funny birthday lyrics from?",
+      "answer": "Sites such as 1happybirthday keep [funny birthday lyrics lists](https://www.1happybirthday.com/funny_birthday_lyrics.php) (as of 22 Dec 2026) — handy for reading, though you still have to sing them yourself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Funny Birthday Song Generator",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "url": "https://songwithnames.com/funny-birthday-song-generator/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Funny Birthday Song Generator with Name",
+        "url": "https://songwithnames.com/funny-birthday-song-generator/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free online generator for a funny birthday song with any name sung in it, with MP3 download.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I change the jokes in the lyrics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The funny verses are preset, so the free tool plays them as written with your name sung in. The Custom Lyrics plan renders your own text for $9.99 once."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the funny version really free too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is created in your browser, with no sign-up, no count and a free MP3 download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the funny version work for any name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any name or title works. If the singing sounds off, respell the name the way it sounds and play again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do people get funny birthday lyrics from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sites such as 1happybirthday keep funny birthday lyrics lists, handy for reading, though you still have to sing them yourself."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

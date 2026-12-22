@@ -1,221 +1,145 @@
 {
-  "title": "Pricing — Personalized Birthday Song Plans",
-  "description": "One-time prices, nothing renews: full-length personalized songs, custom lyrics sung by an AI voice, a premium studio version, or a 3-song gift pack.",
-  "h1": "Pricing for personalized birthday songs",
-  "heroText": "Pay once for the song you need. No membership, no renewal, and every song you buy is yours to use whenever you like. The free 20-second song stays free on this page too — the plans buy length, custom words and a better voice.",
+  "title": "Pricing – Free Name Songs & $9.99 Custom Lyrics",
+  "description": "Name birthday songs are free, always. The $9.99 Custom Lyrics plan renders your own verses sung, once, with 3 renders that never expire.",
+  "h1": "Simple prices",
+  "heroText": "Every name song on this site is free — no account, no count, no watermark. The only thing that costs money is singing your own words: Custom Lyrics at $9.99 once.",
   "ctas": [
     {
-      "label": "Buy the Personalized Song",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "personalized"
-    },
-    {
-      "label": "Buy the Custom Lyrics Song",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "custom-lyrics"
-    },
-    {
-      "label": "Buy the Premium Studio Song",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "premium-studio"
-    },
-    {
-      "label": "Buy the Gift Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "gift-pack-3"
+      "label": "Make a free song",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "One song at a time",
-      "body": "These plans are for gift buyers who want more than the free version: a song that runs longer, uses the person's real relationship in its words, or sings lyrics written just for them. Each purchase is one song, delivered once, yours forever.",
+      "title": "Plans",
+      "body": "One free tool, one paid add-on. Pick by what you want sung.",
       "items": [
         {
           "title": "Free",
-          "body": "The 20-second happy birthday song with any name, really sung on our server — only the name and the style are sent. Play it, download it, share it — [start free on the home page](/)."
+          "body": "What you feel: a finished birthday song in seconds, nothing to pay or sign up for. Includes the classic or funny birthday song with your name sung in it, instant playback, MP3 download, no usage cap on your device."
         },
         {
-          "title": "Personalized Song — $3.99",
-          "body": "A full-length song whose words and greeting change with the relationship you pick — Mum, Dad, Grandpa, Best Friend and more. Classic or funny style. Vocals are sung by the ACE-Step model served via fal.ai."
-        },
-        {
-          "title": "Custom Lyrics Song — $9.99",
-          "body": "Original lyrics written from the name, the relationship and one line you add about them, sung over the full-length song. This is the plan most people choose for a real gift."
-        },
-        {
-          "title": "Premium Studio Song — $19.99",
-          "body": "The same full-length custom song, rendered with the best-sounding AI singing voice available. For milestone birthdays you want to sound like a record."
-        },
-        {
-          "title": "Gift Pack – 3 Songs — $24.99",
-          "body": "Sung for each person you choose, bought in one checkout. Works out to about $8.33 a song."
+          "title": "Custom Lyrics — for your own words, sung",
+          "body": "What you feel: your verses, not ours, rendered with a singing voice on our server. $9.99 once for 3 renders that never expire. Your lyrics text is sent to our server for the render."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "Every difference between the tiers, in one table. Proposed prices — awaiting the owner's typed confirmation; nothing is charged until the owner confirms them.",
+      "title": "Free vs Custom Lyrics",
+      "body": "",
       "table": {
-        "caption": "Plans at a glance — proposed prices, awaiting the owner's typed confirmation",
+        "caption": "What each plan includes",
         "columns": [
           "Free",
-          "Personalized",
-          "Custom Lyrics",
-          "Premium Studio",
-          "Gift Pack"
+          "Custom Lyrics"
         ],
         "rows": [
           {
             "cells": [
               "Price",
-              "$0",
-              "$3.99",
-              "$9.99",
-              "$19.99",
-              "$24.99"
-            ]
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price-row",
+            "observedAt": "2026-12-22"
           },
           {
             "cells": [
-              "Length",
-              "20 seconds",
-              "2 minutes",
-              "3 minutes",
-              "3 minutes",
-              "About 3 minutes each"
-            ]
+              "Lyrics",
+              "Preset classic or funny"
+            ],
+            "status": "working",
+            "recordKey": "pricing-lyrics-row",
+            "observedAt": "2026-12-22"
           },
           {
             "cells": [
-              "The words",
-              "Name only",
-              "Change with the relationship",
-              "Original lyrics from your own line",
-              "Original lyrics from your own line",
-              "Original lyrics from your own line, one brief per song"
-            ]
+              "Where it runs",
+              "Your device, nothing uploaded"
+            ],
+            "status": "working",
+            "recordKey": "pricing-where-row",
+            "observedAt": "2026-12-22"
           },
           {
             "cells": [
-              "The voice",
-              "Real sung preview (20 s)",
-              "AI vocal",
-              "AI vocal",
-              "Best-sounding AI vocal",
-              "AI vocal"
-            ]
+              "Renders",
+              "No usage cap"
+            ],
+            "status": "working",
+            "recordKey": "pricing-renders-row",
+            "observedAt": "2026-12-22"
           },
           {
             "cells": [
-              "Songs per purchase",
-              "1",
-              "1",
-              "1",
-              "1",
-              "3"
-            ]
+              "Download",
+              "MP3"
+            ],
+            "status": "working",
+            "recordKey": "pricing-download-row",
+            "observedAt": "2026-12-22"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "payments",
-      "title": "Payment",
-      "body": "Checkout takes card, Apple Pay and Google Pay. Each plan above is a one-time purchase at the price shown on it."
+      "title": "Payments",
+      "body": "Checkout is handled by a verified payment provider. Refunds and cancellation are on the [refund page](/refund/)."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the one-time plans work."
+      "body": "Short answers about buying, refunds and what the money buys."
     }
   ],
   "faq": [
     {
-      "question": "Do the plans renew?",
-      "answer": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
+      "question": "What exactly do I get for $9.99?",
+      "answer": "Three renders of your own lyrics, sung, as MP3 files. You pay once and the renders never expire — use one now and the other two at the next birthdays."
     },
     {
-      "question": "Do purchased songs expire?",
-      "answer": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
-    },
-    {
-      "question": "What happens after I pay?",
-      "answer": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
+      "question": "Do I need an account to buy?",
+      "answer": "No separate sign-up. Buying Custom Lyrics takes you through checkout, and sign-in comes with the purchase so you can find your renders again."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our [Refund & Cancellation Policy](/refund/)."
+      "answer": "Refunds and cancellation follow our refund policy — see the refund page linked at the bottom of this one."
+    },
+    {
+      "question": "Why is the name song free but lyrics paid?",
+      "answer": "The free song is created on your own device, so it costs us nothing to give away. A Custom Lyrics render runs on our server, so it is sold instead of metered."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Personalized birthday song plans",
-        "url": "https://songwithnames.com/pricing/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Personalized Song",
-            "price": "3.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Custom Lyrics Song",
-            "price": "9.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Premium Studio Song",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Gift Pack – 3 Songs",
-            "price": "24.99",
-            "priceCurrency": "USD"
-          }
-        ]
+        "@type": "WebPage",
+        "name": "Pricing",
+        "url": "https://songwithnames.com/pricing/"
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do the plans renew?",
+            "name": "What exactly do I get for $9.99?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
+              "text": "Three renders of your own lyrics, sung, as MP3 files. You pay once and the renders never expire."
             }
           },
           {
             "@type": "Question",
-            "name": "Do purchased songs expire?",
+            "name": "Do I need an account to buy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens after I pay?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
+              "text": "No separate sign-up. Buying Custom Lyrics takes you through checkout, and sign-in comes with the purchase."
             }
           },
           {
@@ -223,7 +147,15 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our Refund & Cancellation Policy."
+              "text": "Refunds and cancellation follow our refund policy on the refund page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the name song free but lyrics paid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free song is created on your own device, so it costs us nothing to give away. A Custom Lyrics render runs on our server, so it is sold instead of metered."
             }
           }
         ]

@@ -1,0 +1,173 @@
+{
+  "title": "Happy Birthday Song Lyrics with Name – Free, Any Name",
+  "description": "The happy birthday song lyrics with any name in place, plus how to hear them sung with your name for free — instant playback and MP3 download, no sign-up.",
+  "h1": "Happy Birthday Song Lyrics with Name",
+  "heroText": "Here are the happy birthday song lyrics with the name slots marked, and the free tool that sings them with any name you type. Read them, then press play on the tool above to hear the name sung in — no sign-up, MP3 download included.",
+  "ctas": [
+    {
+      "label": "Hear the name sung",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the funny version",
+      "href": "/funny-birthday-song-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-lyrics",
+      "title": "The classic lyrics",
+      "body": "The words are the traditional ones every English-speaking party knows. Swap in the birthday person's name wherever the brackets are.",
+      "table": {
+        "caption": "Happy birthday song lyrics with a name in place",
+        "columns": [
+          "Line",
+          "Words"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-1",
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "2",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-2",
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "3",
+              "Happy birthday, dear [Name]"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-3",
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "4",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-4",
+            "observedAt": "2026-12-22"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "hear-it-sung",
+      "title": "Hear it sung with the name",
+      "body": "Reading the words is step one. The tool on the home page sings them with the name in place, on your device, free.",
+      "steps": [
+        {
+          "title": "Open the tool",
+          "body": "Go to the [home page](/) — it works on phone and computer."
+        },
+        {
+          "title": "Type the name",
+          "body": "Use the spelling that sounds right when spoken."
+        },
+        {
+          "title": "Play and download",
+          "body": "Instant playback, then save the MP3 to send on WhatsApp."
+        }
+      ]
+    },
+    {
+      "id": "public-domain",
+      "title": "A song you may share",
+      "body": "Happy Birthday to You is a public domain song, so the personal greeting you make here — a WhatsApp message, a party video, a phone call — is yours to share. The traditional words themselves have barely changed in a century; [1happybirthday](https://www.1happybirthday.com/traditional_birthday_lyrics.php) keeps the same text on its traditional lyrics page (as of 22 Dec 2026)."
+    },
+    {
+      "id": "faq",
+      "title": "Lyrics questions",
+      "body": "What people ask about the words and the sung version."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the lyrics change for each name?",
+      "answer": "Only the name line changes: the third line carries whatever name you type. The other three lines are the traditional words, sung as written."
+    },
+    {
+      "question": "Are there more verses?",
+      "answer": "A common add-on verse starts May God bless you or counts the candles, but the four-line verse above is the one everyone sings. The free tool sings the four lines."
+    },
+    {
+      "question": "Can I get my own words sung instead?",
+      "answer": "Yes — that is the paid Custom Lyrics plan: $9.99 once for 3 renders of your own verses, sung and downloadable. Details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Does the sung version work with long names?",
+      "answer": "Yes. Longer names simply take more beats in the name line. If the singing rushes a long name, try the nickname the family actually uses."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Happy Birthday Song Lyrics with Name",
+        "url": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/",
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do the lyrics change for each name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the name line changes: the third line carries whatever name you type."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there more verses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A common add-on verse starts May God bless you or counts the candles, but the four-line verse is the one everyone sings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get my own words sung instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — that is the paid Custom Lyrics plan: $9.99 once for 3 renders of your own verses, sung and downloadable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the sung version work with long names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Longer names simply take more beats in the name line; if it rushes, try the nickname the family actually uses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

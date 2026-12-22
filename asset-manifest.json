@@ -2,11 +2,11 @@
   "available": [
     "/images/party-table-candles.png",
     "/images/vision-manifest.json",
-    "/images/entities/price.svg",
-    "/images/entities/length.svg",
-    "/images/entities/the-words.svg",
-    "/images/entities/the-voice.svg",
-    "/images/entities/songs-per-purchase.svg"
+    "/images/entities/pricing-price-row.svg",
+    "/images/entities/pricing-lyrics-row.svg",
+    "/images/entities/pricing-where-row.svg",
+    "/images/entities/pricing-renders-row.svg",
+    "/images/entities/pricing-download-row.svg"
   ],
   "missing": []
 }

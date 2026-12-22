@@ -1,40 +1,45 @@
 {
   "title": "Privacy Policy — Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles the name and details you type, what the free sung preview sends to our server, and what a paid song sends.",
+  "description": "What the free birthday song tool does and does not collect: nothing is uploaded when you make a free song with any name, and paid render inputs go only to the site's server.",
   "h1": "Privacy Policy",
-  "heroText": "",
+  "heroText": "Short version: the free birthday song with the name in it is made on your own device and nothing about it is uploaded. The paid custom version sends your input to this site's server, and this page says exactly what that means.",
   "ctas": [
     {
-      "label": "Contact us about your data",
+      "label": "Read the contact page",
       "href": "/contact/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What the free tool collects",
-      "body": "The free sung preview on our homepage is made for you in the cloud. To make it, the name you type and the style you picked are sent to our server, which passes them to the singing service; if you open \u201cMore options\u201d and pick a relationship (Mum, Dad, Grandpa\u2026) or write a line about them, those words go with them. The short sung file comes back to you, and nothing else about you is sent. The other free players \u2014 the browser song maker and the lyrics pages \u2014 run entirely in your browser and send nothing."
+      "id": "free-lane",
+      "title": "The free tool",
+      "body": "When you make a free song for any name, the browser on your device composes the tune, sings the name and produces the sound. The name you type, the result and any download stay on your device. No account is created and no sign-in is involved."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Paid songs and the free sung preview are the things this site processes in the cloud. A paid song's finished audio file is stored on the operator's own storage so the signed-in buyer can download it again at any time — a purchased song never expires. The details of your brief (the name, the relationship, the optional line and the style) are kept only with the order that made the song — to deliver it and to handle support, refunds and fraud — and you can ask us to delete the song and its brief at any time through the contact form. The free sung preview is kept only to serve it back to you, and you can ask us to delete it at any time through the contact form."
+      "id": "paid-lane",
+      "title": "The paid custom version",
+      "body": "A paid custom render is made on this site's server. Placing the order sends the name, the verse and the style you chose to that server so it can produce the audio. The input is used to make your renders and is not sold or shared for advertising."
     },
     {
-      "id": "paid-songs",
-      "title": "What a paid song sends",
-      "body": "A cloud song is different. When you buy a Personalized Song ($3.99), a Custom Lyrics Song ($9.99), a Premium Studio Song ($19.99) or a Gift Pack of 3 songs ($24.99), we send the details from your brief to our server: your name, your relationship to the birthday person, the style you picked, and the one line about them if you wrote it. Our server then passes those words to the singing service that records the track, and the finished song comes back to you. We do not send your payment details to the singing service; checkout is handled by our payment provider."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by the site's checkout provider, which receives the billing details needed to charge your card. This site never sees or stores your full card number."
     },
     {
-      "id": "how-long-we-keep",
-      "title": "How long we keep things",
-      "body": "We keep the details from a paid song order only as long as we need to make your song and handle support or refund questions about it. Your purchased songs never expire, and you can download them whenever you like. If you ask us to delete your order details, we will, once any open question about the order is settled."
+      "id": "messages-and-requests",
+      "title": "Messages and your choices",
+      "body": "If you write through the contact form, the message is kept so the question can be answered, and it is deleted once it is settled. To ask for a deletion or a correction, send the request through the contact form with the name used for the order."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you keep the songs I make?",
+      "answer": "The free ones never reach this site, so there is nothing to keep. A paid render is produced from the input sent with the order and is not published or shared anywhere."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can use the free tool without an account: only the name you type and the style you pick are sent, and no email, address or payment details are asked for or stored. For a paid song you choose what to write in the optional line about the birthday person, so you can keep the brief as private as you like. To ask what we hold about an order, to correct it, or to have it deleted, use the message form on our contact page and include the email address you paid with. We answer every data request through that form; we do not sell your details and we do not send you marketing unless you asked for it."
+      "question": "Who can I write to about my data?",
+      "answer": "Use the contact form. The site is run by one person, so the message goes straight to the one who can act on it."
     }
   ],
   "schema": {

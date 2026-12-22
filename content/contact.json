@@ -1,59 +1,54 @@
 {
-  "title": "Contact Us",
-  "description": "Write to Happy Birthday Song with Name: a song that came out wrong, a feature you miss, a billing or privacy question. Tell us what you expected and we fix it.",
-  "h1": "Contact Us",
-  "heroText": "Use the form below — messages come straight to us, and we read every one. We usually reply within a couple of days.",
-  "ctas": [
-    {
-      "label": "Write to us",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Contact Happy Birthday Song with Name",
+  "description": "Write to us about a song result, a missing name or style, a payment question, or a privacy request. The message form is the fastest way to reach the owner.",
+  "h1": "Contact us",
+  "heroText": "This site is run by one person, and the message form below reaches them directly. Tell us what happened and we will answer as soon as we can.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to include",
-      "body": "So we can act on your message in one round:",
+      "title": "What to write about",
+      "body": "Anything about the tool, your purchase, or your data. Common reasons:",
       "items": [
         {
-          "title": "A song that came out wrong",
-          "body": "The name and style you chose, and what you expected to hear instead. That is enough for us to reproduce the problem."
+          "title": "A result looks wrong",
+          "body": "A name is mispronounced or the song does not play — tell us the name and what you heard."
         },
         {
-          "title": "A missing feature",
-          "body": "What you were trying to do and where you got stuck. Requests steer what we build next."
+          "title": "A payment question",
+          "body": "A Custom Lyrics purchase, a render that failed, or a refund request."
         },
         {
-          "title": "A billing question",
-          "body": "The plan you bought and roughly when. Screenshots of the checkout help but are not required."
-        },
-        {
-          "title": "A privacy request",
-          "body": "Say you want data deleted and include the name or brief you used, so we can find it."
+          "title": "Privacy or deletion",
+          "body": "Ask what we hold about you or have it deleted."
         }
       ]
     },
     {
-      "id": "not-for",
-      "title": "What we cannot help with",
-      "body": "A few honest limits, so you do not wait on a reply that cannot come:",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more specific the message, the faster it can be fixed.",
       "items": [
         {
-          "title": "Custom songs made by hand",
-          "body": "We do not take song orders by email or make recordings outside the tool. The tool and its paid plans are the whole product."
+          "title": "For a wrong result",
+          "body": "The exact name and settings you used, and what you expected to hear."
         },
         {
-          "title": "Copyrighted recordings",
-          "body": "We cannot help put commercial recordings or a real artist's voice into a birthday song."
+          "title": "For a payment question",
+          "body": "Roughly when you paid and the email you used at checkout."
         }
       ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot write custom lyrics for you by email — that is what the Custom Lyrics plan is for. We also cannot help with other companies' apps or songs."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Us",
+    "name": "Contact",
     "url": "https://songwithnames.com/contact/"
   }
 }

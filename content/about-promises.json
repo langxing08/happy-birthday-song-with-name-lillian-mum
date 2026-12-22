@@ -1,0 +1,80 @@
+{
+  "title": "About This Site — Happy Birthday Song with Name",
+  "description": "Who runs Happy Birthday Song with Name, how each free birthday song with the name in it is made on your own device, and what the site honestly does not do.",
+  "h1": "About This Site",
+  "heroText": "Happy Birthday Song with Name makes a short birthday song with any name sung in it, free, right in your browser. This page tells you who runs it, how a result is made, and where the honest limits sit.",
+  "ctas": [
+    {
+      "label": "Make a birthday song now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid version adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-this-is-for",
+      "title": "Who this site is for",
+      "body": "You want to send a birthday wish that says the person's name, not just the same tune everyone gets. The tool turns a typed name into a sung birthday song with the traditional birthday lyrics, in a classic or a funny style, and it works with free no signup. Nothing to install, nothing to join: open the page, type the name, listen, and download the song if you like it."
+    },
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The song is composed and sung on your own device. Your browser plays the Happy Birthday tune and sings the name in the song with its built-in speech voice, so the sound depends a little on which device and browser you use. On a recent version of Chrome, Edge, Safari or Firefox it works as it should.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "Because the free song for any name is made on your own device, the name you type never leaves it. There is no server step and no file sitting somewhere else."
+        },
+        {
+          "title": "Preview before buying",
+          "body": "You hear the finished song before you pay for anything. The free result and the paid custom version are separate choices, never the same thing twice."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What this site does not do",
+      "body": "Some things are left out on purpose, and it is fair to say them plainly.",
+      "items": [
+        {
+          "title": "Singing your own full lyrics",
+          "body": "The free tool sings a preset classic or funny verse with your name in it. Having the site sing a whole custom verse you wrote yourself is a paid option on the pricing page."
+        },
+        {
+          "title": "Full Hindi singing",
+          "body": "The tool does not sing a complete song in Hindi today. The page will say so honestly if that ever changes."
+        },
+        {
+          "title": "No accounts",
+          "body": "There is no sign-in to manage and no saved songs folder. Each song lives on your device once you download it."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it and how to reach them",
+      "body": "This site is run by one person, and the message form on the contact page reaches them directly. Write there if a result looks wrong, a name will not sing properly, or you have a billing question about the paid version."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the same name sound different on my phone and my laptop?",
+      "answer": "The free song is sung by the speech voice built into your own device, and each device ships different voices. If one device sounds odd, try another browser or another device before writing in about it."
+    },
+    {
+      "question": "Can I use the song in a birthday video or a group message?",
+      "answer": "Yes. Download the song and attach it to a birthday wishes message or drop it into a video. It is made for exactly that kind of sharing, and the tune is in the public domain."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About This Site",
+    "url": "https://songwithnames.com/about-happy-birthday-song-with-name/"
+  }
+}

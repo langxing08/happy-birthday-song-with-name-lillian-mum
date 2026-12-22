@@ -1,40 +1,45 @@
 {
   "title": "Terms of Service — Happy Birthday Song with Name",
-  "description": "The terms for using Happy Birthday Song with Name: what the free tool gives you, what a purchased song includes, and the rules that apply to both.",
+  "description": "The simple terms for using this birthday song with name tool: what the free version gives, what the $9.99 custom lyrics order includes, and what you may not do with it.",
   "h1": "Terms of Service",
-  "heroText": "",
+  "heroText": "These terms cover the free birthday song lyrics tool and the paid custom version. They are written to be read, not to hide anything.",
   "ctas": [
     {
-      "label": "Read the refund policy",
-      "href": "/refund/",
-      "primary": false
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "the-service",
-      "title": "What this service is",
-      "body": "Happy Birthday Song with Name makes birthday songs you can personalise. The free tool sings a real 20-second sung preview: it sends only the name and the style you type to our server, plays a happy birthday song with the name sung in it, in a classic or funny style, and families use it to surprise several people at once with a birthday song with names they choose, and lets you play, download or share the result. The name you type can be in any language, so a birthday song in Hindi, Spanish or any script your keyboard writes works the same way. Paid cloud songs go further: a Personalized Song ($3.99) sings your name in a full arrangement, a Custom Lyrics Song ($9.99) writes lyrics around the name and details in your brief, and a Premium Studio Song ($19.99) uses a stronger cloud model for the finished track. Every purchase is one payment for a set number of songs that never expire; there is no subscription. All sung vocals on this site are generated with the ACE-Step model served via the fal.ai platform."
+      "title": "What the service is",
+      "body": "The site composes a short birthday song with a name sung in it. The free version runs in your browser with free no signup and gives you a classic or funny preset verse with the name in the song, ready to play, download or share."
+    },
+    {
+      "id": "paid-orders",
+      "title": "Paid orders",
+      "body": "The Custom Lyrics version costs $9.99 as a one-time payment and includes 3 renders that never expire. Each render is delivered from the site's server after payment. There is no subscription to cancel and nothing renews."
     },
     {
       "id": "acceptable-use",
-      "title": "How you may use your songs",
-      "body": "The happy birthday lyrics we use are in the public domain, and the songs you receive are for you to enjoy and share with the person you made them for. You may not resell the songs, upload them to a music service as your own work, or use them in a way that suggests we endorse a product. The name and details you submit must be ones you have the right to use; we cannot check every brief, but orders that ask us to impersonate someone or carry abusive content may be refused and refunded."
+      "title": "What you may not do",
+      "body": "Use the tool for real birthday wishes, not for harm. Do not order songs meant to harass or impersonate anyone, do not resell the rendered audio as your own product, and do not attempt to break the site or its payment flow. The Acceptable Use Policy has the full list."
     },
     {
-      "id": "availability",
-      "title": "Availability and changes",
-      "body": "The free tool works whenever your browser works, and we aim to deliver each paid song promptly after your order. If a singing service outage delays your song, we will tell you through the email on your order and you can cancel for a full refund. We may change the plans or the styles offered over time; songs you have already bought are never taken away."
+      "id": "disclaimer",
+      "title": "Provided as it is",
+      "body": "The service is offered as it is. Sound quality depends on your device's built-in voices for the free version, and the site does not promise a particular voice or studio quality."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the 3 paid renders expire?",
+      "answer": "No. The $9.99 Custom Lyrics order includes 3 renders that never expire, and there is no subscription behind them."
     },
     {
-      "id": "breaches-termination",
-      "title": "Breaches and termination",
-      "body": "If you breach these terms or our Acceptable Use Policy ([/aup/](/aup/)) — including by submitting any of the prohibited content listed there — we may refuse the order and refund it, remove the content, and suspend or terminate your access to the service. If your account is terminated for a breach you are not entitled to a refund for content already delivered in breach of these terms. You may stop using the service at any time; sections covering refunds, liability and acceptable use survive termination."
-    },
-    {
-      "id": "disclaimers",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as is. We work hard on quality, but we cannot promise every song will suit every taste, and our responsibility for any problem with the service is limited to what you paid us. This site is independent and is not affiliated with, endorsed by, or connected to any music platform, artist or rights holder. Questions about an order go to the contact page; refunds follow the policy on our refund page."
+      "question": "Can I use the song commercially?",
+      "answer": "The Happy Birthday tune is in the public domain, and the site places no extra restriction on personal uses. Large-scale resale of the audio is not allowed under these terms."
     }
   ],
   "schema": {

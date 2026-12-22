@@ -1,35 +1,36 @@
 {
   "title": "Acceptable Use Policy — Happy Birthday Song with Name",
-  "description": "The content standards for songs made on Happy Birthday Song with Name, how we enforce them, how to report a violation, and how we review content.",
+  "description": "Fair-use rules for the birthday song with name tool: real greetings yes, harassment, impersonation and abuse no.",
   "h1": "Acceptable Use Policy",
-  "heroText": "",
+  "heroText": "This tool exists to make birthday wishes message by birthday wishes message. This policy draws the line around uses that are not welcome here.",
   "ctas": [
     {
-      "label": "Read the terms of service",
-      "href": "/terms/",
-      "primary": false
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "content-standards",
-      "title": "Content standards — what you may not generate",
-      "body": "We do not generate songs that contain any of the following, in the name, brief, lyrics or audio: (1) Pornographic or NSFW content; (2) Violence or gore; (3) Hate speech targeting people or groups; (4) Child-unsafe content, including any sexualisation of minors (CSAM); (5) Deepfakes or impersonation of a real person's identity or voice; (6) Content that infringes copyright or trademark. Orders containing these are blocked."
+      "id": "welcome-uses",
+      "title": "Welcome uses",
+      "body": "Birthday greetings for family, friends and colleagues, a song for any name sung at a party, a joke version for a friend who will laugh with you, and songs attached to a birthday wishes message in chats and videos are what the site is for."
     },
     {
-      "id": "enforcement",
-      "title": "Enforcement",
-      "body": "If an order breaks these rules we refuse to deliver the song and refund the payment in full, may disable the account that placed it, and delete the offending content and any stored brief. Serious violations (especially anything child-unsafe) are escalated to the relevant authorities."
+      "id": "not-welcome",
+      "title": "Not welcome",
+      "body": "Do not use the tool to harass, threaten or demean anyone, to impersonate a real person through a name and message they did not agree to, or to attack the site, its server or its checkout. Abusive orders can be refused and access withdrawn."
     },
     {
-      "id": "reporting-violations",
-      "title": "Reporting violations",
-      "body": "If you see or receive a song that breaks these rules, report it through our [contact form](/contact/) or by email at support@songwithnames.com with the song name and roughly when it was made. We acknowledge every report within 2 business days and remove confirmed violating content immediately once reviewed."
-    },
+      "id": "reporting",
+      "title": "Reporting a problem",
+      "body": "If a song made here is being used against someone, report it through the contact form with the details of what happened. The site is run by one person, so reports are read and acted on directly."
+    }
+  ],
+  "faq": [
     {
-      "id": "content-review",
-      "title": "How we review content",
-      "body": "Every song brief is screened automatically before generation against the standards above, and paid orders get an additional human review of the lyrics before delivery. Reports from users are reviewed by a person within the 2-business-day window, the reporter is told the outcome, and repeat offenders lose access permanently."
+      "question": "Can I make a teasing song for a friend?",
+      "answer": "Yes, if they would laugh with you and not be hurt. The funny style is for affectionate jokes between people who know each other, not for mocking a stranger."
     }
   ],
   "schema": {

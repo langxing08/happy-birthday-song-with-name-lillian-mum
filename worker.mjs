@@ -27,6 +27,7 @@ import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDel
 import { waffoSync } from "./backend/waffo-sync.mjs";
 import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
+import { renderPost, renderGet } from "./backend/renders.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -256,6 +257,13 @@ export default {
     if (pathname === "/api/pay/restore") return payRestore(request, env);
     if (pathname === "/api/pay/status") return payStatus(request, env);
     if (pathname === "/api/pay/diag") return payDiag(request, env);
+    // The custom-lyrics render channel (the 2026-12-22 backend contract):
+    // POST queues the signed-in buyer's own full lyrics on the owner's fal
+    // key, GET /api/renders/:id reports that render's state. Buyer-only;
+    // only the POST is metered.
+    if (pathname === "/api/renders") return renderPost(request, env, ctx);
+    const renderMatch = /^\/api\/renders\/([A-Za-z0-9_-]{1,80})$/.exec(pathname);
+    if (renderMatch) return renderGet(request, env, renderMatch[1]);
     // TEMPORARY DIAGNOSTIC (WaffoStoresDebug): lists the merchant's Waffo
     // test stores as JSON, to diagnose the checkout 403/product_not_found
     // failures. No page links to it; returns no key material. Remove or

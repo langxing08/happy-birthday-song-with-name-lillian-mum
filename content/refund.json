@@ -1,8 +1,8 @@
 {
   "title": "Refund & Cancellation Policy — Happy Birthday Song with Name",
-  "description": "When Happy Birthday Song with Name refunds a purchased song, how to cancel, and what happens to songs that never expire.",
+  "description": "Refunds and cancellation for the $9.99 custom lyrics order: nothing renews, unused renders qualify, and the contact form starts the request.",
   "h1": "Refund & Cancellation Policy",
-  "heroText": "",
+  "heroText": "One-time payments only, so there is nothing to cancel. If a paid order went wrong, this page says how a refund is requested and decided.",
   "ctas": [
     {
       "label": "Request a refund",
@@ -12,24 +12,25 @@
   ],
   "sections": [
     {
-      "id": "one-time-purchases",
-      "title": "One-time purchases, no subscription",
-      "body": "Everything on this site is bought once. A Personalized Song is $3.99, a Custom Lyrics Song is $9.99, a Premium Studio Song is $19.99, and the Gift Pack of 3 songs is $24.99. There is no subscription to cancel: nothing renews, and nothing is charged again after your order. Your songs never expire, so an unused song stays usable for as long as you like."
-    },
-    {
-      "id": "when-we-refund",
-      "title": "When you get a refund",
-      "body": "Tell us within 14 days of your order and we refund it in full if the song was not delivered, arrived broken or will not play, or if the finished track clearly does not match the brief you submitted. Because a custom birthday song is made from the words you gave us, we cannot refund one that came out as ordered simply because you changed your mind after hearing it; that is why the free tool on the homepage lets you hear the style before you pay. If the singing service fails and we cannot deliver, the refund is automatic and we tell you by email."
+      "id": "nothing-renews",
+      "title": "Nothing to cancel",
+      "body": "The Custom Lyrics version is a single $9.99 payment that includes 3 renders which never expire. There is no subscription, no renewal and no recurring charge to stop. Your card is charged once, for one order."
     },
     {
       "id": "how-to-request",
-      "title": "How to ask",
-      "body": "Use the message form on our contact page with the email address you paid with, the order date, and one line about what went wrong; if the song will not play, say what device and browser you used. Refunds go back to the card or account you paid from, usually within a few business days, and we confirm each one by email. A refund removes the songs it covered from your order; songs you already downloaded keep playing, and we ask only that you stop sharing a refunded track."
+      "title": "How to request a refund",
+      "body": "Send the request through the contact form within 14 days of the order, with the name used and roughly what went wrong. Orders whose 3 renders have not been used are refunded in full. If renders were used and the audio failed to play or came out broken, the problem is fixed or the order is refunded, whichever you prefer."
     },
     {
-      "id": "changes",
-      "title": "If plans change",
-      "body": "If we ever retire a song style or a plan, songs already bought are not affected, and we would refund any order we could no longer deliver. Cancellation is only ever a question when an order has not been delivered yet: ask through the contact form before the song is finished and we cancel it for a full refund."
+      "id": "what-is-not-refundable",
+      "title": "What is not refundable",
+      "body": "An order is not refundable when all 3 renders were made and they work as described. A song that plays correctly but is not to your taste, or a device voice you do not like, are honest limits, and the preview before buying exists so you can hear the sound first."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a refund take?",
+      "answer": "Requests are read through the contact form, and an approved refund is sent back through the original payment method once the checkout provider processes it."
     }
   ],
   "schema": {
