@@ -1,133 +1,143 @@
-// /happy-birthday-song-lyrics-with-name/ — the lyrics-with-name guide, the
-// /funny-birthday-song/ family's third editorial page: the full lyric with the
-// name woven through it, verse templates by recipient, how to personalize,
-// then the copyright answer and the questions. The lyric stanzas render their
-// own line breaks (the kit's variant-card grid); the templates keep their
-// inline " / " runs. Copy verbatim from
-// content/happy-birthday-song-lyrics-with-name.json, sections in array order.
+// /happy-birthday-song-lyrics-with-name/ — the lyrics page: the classic
+// verse is the hero content (the name slot marked in the accent) and the real
+// song maker sits beside it, so the reader can hear those exact words sung
+// with the name they type. The lyric sheet leads at a readable size on a
+// phone, with the tool following directly. Then the public-domain answer,
+// the questions, and the closing actions back to the tool on this page.
+// Copy verbatim from content/lyrics-with-name.json.
 
 import type { ReactNode } from "react";
-import { Faq, inline, Points, Section } from "../Layout";
+import { Faq, inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
+import SongMaker from "./SongMaker";
 
-type GuideSection = {
+type LyricSection = {
   id?: string;
   title?: string;
   body?: string;
-  items?: { title?: string; body?: string }[];
+  steps?: { title?: string; body?: string }[];
+  table?: {
+    caption?: string;
+    columns?: string[];
+    rows?: { cells?: string[] }[];
+    lastCheckedAt?: string;
+  };
 };
 
-export default function HappyBirthdaySongLyricsWithNamePage({ content, config, route }: NativeRouteProps) {
+const NAME_SLOT = "[Name]";
+
+export default function HappyBirthdaySongLyricsWithNamePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
-  const sections = (content.sections ?? []) as GuideSection[];
-  const primary = ctas.find((cta) => cta.primary) ?? ctas[0];
-  const updated = route.lastModified;
+  const sections = (content.sections ?? []) as LyricSection[];
 
-  // A section whose items are lyric stanzas (the copy carries real "\n" line
-  // breaks) renders as cards that keep those breaks; every other item list is
-  // the kit's point list.
-  const isLyricSheet = (section: GuideSection) => section.id === "full-lyrics";
+  const sheet = sections.find((section) => section.id === "the-lyrics");
+  const hearIt = sections.find((section) => section.id === "hear-it-sung");
+  const sheetLines = (sheet?.table?.rows ?? []).map((row) => row.cells?.[1] ?? "").filter(Boolean);
+  const lastChecked = sheet?.table?.lastCheckedAt;
 
-  const body: ReactNode[] = [];
-  sections.forEach((section, index) => {
-    const key = section.id ?? `section-${index}`;
-    if (section.items && isLyricSheet(section)) {
-      body.push(
-        <Section key={key} id={section.id} title={section.title} lead={section.body}>
-          <div className="ss-var-grid">
-            {section.items.map((item) => (
-              <article key={item.title} className="ss-var-card">
-                <h3>{item.title}</h3>
-                <p style={{ whiteSpace: "pre-line" }}>{inline(item.body)}</p>
-              </article>
-            ))}
-          </div>
-          <LandingTable
-            caption="Where the name goes — Verse 1, line by line"
-            columns={["Line", "Words"]}
-            rows={[
-              ["1", "Happy birthday to you,"],
-              ["2", "Happy birthday to you,"],
-              ["3", "Happy birthday dear Maya — the name slot"],
-              ["4", "Happy birthday to you!"],
-            ]}
-          />
-        </Section>,
-      );
-      return;
-    }
-    if (section.items) {
-      body.push(
-        <Section key={key} id={section.id} title={section.title} lead={section.body}>
-          <Points items={section.items.map((item) => ({ title: item.title, text: item.body ?? "" }))} />
-          {section.id === "templates-by-recipient" ? (
-            <LandingTable
-              caption="Every template keeps the verse — only the chorus changes"
-              columns={["Recipient", "Name line", "Chorus closes with"]}
-              rows={[
-                ["Mom", "Happy birthday dear Mom,", "The best of them all."],
-                ["A partner", "Happy birthday my love,", "Stay a little while."],
-                ["Friends", "Happy birthday old friend,", "We're glad that you came."],
-                ["Coworkers", "Happy birthday to you, dear colleague,", "The office's jewel."],
-              ]}
-            />
-          ) : null}
-        </Section>,
-      );
-      return;
-    }
-    body.push(
-      <Section key={key} id={section.id} title={section.title} lead={section.body} />,
+  // "[Name]" reads in the accent wherever the slot appears, the same marking
+  // the tool's own verse sheet uses.
+  const markSlot = (line: string, keyBase: string): ReactNode[] => {
+    if (!line.includes(NAME_SLOT)) return [line];
+    return line.split(NAME_SLOT).flatMap((part, i, all) =>
+      i < all.length - 1
+        ? [part, <span key={`${keyBase}-${i}`} className="ss-name-mark">{NAME_SLOT}</span>]
+        : [part],
     );
+  };
+
+  const rest: ReactNode[] = [];
+  sections.forEach((section) => {
+    if (section.id === "the-lyrics" || section.id === "hear-it-sung") return;
+    if (section.id === "faq") {
+      rest.push(
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {faq.length ? <Faq items={faq} /> : null}
+        </Section>,
+      );
+      return;
+    }
+    rest.push(<Section key={section.id} id={section.id} title={section.title} lead={section.body} />);
   });
-
-  // The content's questions render after the sections, under the shared FAQ
-  // heading the other guide pages use.
-  if (faq.length) {
-    body.push(
-      <Section key="faq" title={t.faqTitle}>
-        <Faq items={faq} />
-        <p className="ss-table-note">
-          Making one from scratch? Follow{" "}
-          <a href="/how-to-make-a-birthday-song-with-name/">how to make a birthday song with a name</a> — free, in your browser.
-        </p>
-      </Section>,
-    );
-  }
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="opening" title={content.h1 ?? content.title} level={1} lead={content.heroText}>
-          {ctas.length ? (
-            <div className="ss-cta-row">
+        <article>
+          <header className="ss-lyrics-hero">
+            <h1>{content.h1}</h1>
+            <p>{inline(content.heroText)}</p>
+          </header>
+
+          {/* The comp's row: the verse sheet (5) beside the tool (7), the
+              sheet leading on a phone with the tool directly after it. */}
+          <div className="ss-lyrics-row">
+            {sheet ? (
+              <Section
+                id={sheet.id}
+                title={sheet.title}
+                lead={sheet.body}
+                className="ss-lyrics-sheet-col"
+              >
+                <div className="ss-lyric-sheet ss-lyric-hero">
+                  {sheetLines.map((line, index) => (
+                    <p key={index} className="ss-verse">{markSlot(line, `line-${index}`)}</p>
+                  ))}
+                </div>
+                {sheet.table?.caption ? (
+                  <p className="ss-table-note">{sheet.table.caption}</p>
+                ) : null}
+                {lastChecked ? (
+                  <p className="ss-table-note">
+                    {t.legalUpdated} <time dateTime={lastChecked}>{lastChecked}</time>
+                  </p>
+                ) : null}
+              </Section>
+            ) : null}
+            <div className="ss-lyrics-tool-col">
+              <SongMaker t={t} />
+              {hearIt ? (
+                <Section id={hearIt.id} title={hearIt.title} lead={hearIt.body}>
+                  {hearIt.steps?.length ? (
+                    <ol className="ss-steps">
+                      {hearIt.steps.map((step, index) => (
+                        <li key={step.title}>
+                          <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
+                          <div>
+                            <h3>{step.title}</h3>
+                            <p>{inline(step.body)}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                </Section>
+              ) : null}
+            </div>
+          </div>
+
+          {rest}
+          {/* The closing action is the tool's own verb, back to the maker on
+              this page; the funny variant stays a real link. */}
+          <Section id="actions" className="ss-closing" band>
+            <div className="ss-closing-action">
               {ctas.map((cta) => (
-                <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-quiet-link"} href={cta.href}>
+                <a
+                  key={cta.href}
+                  className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+                  href={cta.primary ? "#song-maker" : cta.href}
+                >
                   {cta.label}
                 </a>
               ))}
             </div>
-          ) : null}
-          {updated ? (
-            <p className="ss-doc-updated">
-              {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-            </p>
-          ) : null}
-        </Section>
-        <article>{body}</article>
-        {primary ? (
-          <Section id="get-yours" className="ss-closing" band>
-            <div className="ss-guide-closing">
-              <a className="ss-primary" href={primary.href}>{primary.label}</a>
-            </div>
           </Section>
-        ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

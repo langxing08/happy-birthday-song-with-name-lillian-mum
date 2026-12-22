@@ -36,21 +36,6 @@
       ]
     },
     {
-      "id": "classic-or-funny",
-      "title": "Classic or funny",
-      "body": "Both styles sing the name you type. Choose by the person, not by the tool.",
-      "items": [
-        {
-          "title": "Classic",
-          "body": "The traditional tune with the name sung in place, for parents, grandparents and anyone who loves the song as it is."
-        },
-        {
-          "title": "Funny birthday song",
-          "body": "Preset verses that gently poke fun at getting older, with the name sung through them. [Make the funny version](/funny-birthday-song-generator/)."
-        }
-      ]
-    },
-    {
       "id": "made-on-your-device",
       "title": "Made on your device",
       "body": "The free song is created in your browser. The name you type never leaves your device, and there is no account and no usage cap.",
@@ -62,6 +47,21 @@
         {
           "title": "Free MP3 download",
           "body": "Keep the file, attach it to a message, or play it at the party."
+        }
+      ]
+    },
+    {
+      "id": "classic-or-funny",
+      "title": "Classic or funny",
+      "body": "Both styles sing the name you type. Choose by the person, not by the tool.",
+      "items": [
+        {
+          "title": "Classic",
+          "body": "The traditional tune with the name sung in place, for parents, grandparents and anyone who loves the song as it is."
+        },
+        {
+          "title": "Funny birthday song",
+          "body": "Preset verses that gently poke fun at getting older, with the name sung through them. [Make the funny version](/funny-birthday-song-generator/)."
         }
       ]
     },

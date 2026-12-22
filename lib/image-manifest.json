@@ -1,1 +1,54 @@
-{}
+{
+  "/images/party-table-candles.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/party-table-candles.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/party-table-candles.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/party-table-candles.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/party-table-candles.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/party-table-candles.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/party-table-candles.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/singalong-candles.png": {
+    "width": 900,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/singalong-candles.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/singalong-candles.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

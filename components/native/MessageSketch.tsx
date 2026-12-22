@@ -15,9 +15,9 @@ export function MessageSketch() {
         {/* the sketch sits on one ivory panel, so every annotation reads
             on one light surface in dark ink — never pale ground ink on
             the cream sheet */}
-        <rect x="0" y="0" width="560" height="240" fill="var(--surface)" />
+        <rect x="0" y="0" width="560" height="240" fill="var(--cream)" />
         {/* the message sheet */}
-        <rect x="150" y="24" width="260" height="180" rx="12" fill="var(--surface-alt)" stroke="var(--control-line)" strokeWidth="3" />
+        <rect x="150" y="24" width="260" height="180" rx="12" fill="var(--cream-step)" stroke="var(--control-line)" strokeWidth="3" />
         {/* fold of an envelope at the top of the sheet */}
         <path d="M150 52 L280 108 L410 52" fill="none" stroke="var(--control-line)" strokeWidth="3" />
         {/* line 1: subject */}

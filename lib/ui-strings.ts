@@ -20,10 +20,10 @@ const primary = {
   mainNavLabel: "Main",
   brandHome: "Happy Birthday Song with Name — home",
 
-  // Song maker fields (free lane: server sung preview)
+  // Song maker fields (the free lane runs in the visitor's browser)
   fieldName: "Name or title",
   fieldNameWho: "Who’s this song for?",
-  namePlaceholder: "Lillian, Mum, Uncle Ray…",
+  namePlaceholder: "e.g. Maria or Grandma",
   fieldStyle: "Style",
   styleClassic: "Classic",
   styleFunny: "Funny",
@@ -32,7 +32,7 @@ const primary = {
   stylePreviewPlaying: "Playing…",
   stylePreviewError: "Style preview unavailable right now — try again in a moment.",
   singAction: "Play a free 20-second preview",
-  singMicro: "No email. No sign-up. Real singing, made on our server.",
+  singMicro: "No email. No sign-up. The song is made right in your browser.",
   singNotReady: "Type a name to sing",
   working: "Singing your song…",
   tipCard:
@@ -47,7 +47,7 @@ const primary = {
   exampleLyric: "“Happy birthday dear {name}…”",
 
   // Result: the lyric sheet and the player
-  resultTitle: "Your birthday song",
+  resultTitle: "Your birthday song for {name}",
   lyricLine1: "Happy birthday to you",
   lyricLine2: "Happy birthday to you",
   lyricLine3: "Happy birthday dear {name}",
@@ -77,7 +77,7 @@ const primary = {
   tryExample: "Try an example:",
   exampleButton: "Try {name}",
   exampleCredit:
-    "Examples are sung fresh by the same singing service as your own name — no sample audio ships with the page.",
+    "Every example is rendered fresh by the same browser engine as your own name — no sample audio ships with the page.",
 
   // The settings most visitors leave alone, folded in one closed row
   moreOptions: "More options",
@@ -119,7 +119,7 @@ const primary = {
   studioCaption: "The full sung song for {name} — every line below is sung in order.",
   promptLine: "Up to 40 characters. The name is sung at the “dear” line.",
   relPick: "Choose…",
-  resultHint: "Press play to hear a real sung preview, made on our server — the name, the style and any relationship you pick are sent.",
+  resultHint: "Your song lands here — about 20 seconds long, with the name sung inside.",
   fileNote: "The MP3 keeps the melody and your name — yours to keep and share.",
   fallbackNote:
     "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",
@@ -131,12 +131,12 @@ const primary = {
   limitWorkaround: "Without a credit, the free 20-second song still sings their name.",
 
   // The result moment's offer — the pricing contract's entry offer
-  offerTitle: "Make it a full gift song",
-  offerBullet1: "Full-length songs, two to three minutes",
-  offerBullet2: "Words that change with Mum, Dad, Grandpa or Best friend",
-  offerBullet3: "Original lyrics from one line you write about them",
-  offerButton: "Get the Personalized Song — $3.99",
-  offerTerms: "One-time $3.99. Your song never expires — no subscription.",
+  offerTitle: "Make it sing your own words",
+  offerBullet1: "Your own lyrics, sung — not our preset verse",
+  offerBullet2: "3 renders on our server — they never expire",
+  offerBullet3: "Each render comes back as an MP3",
+  offerButton: "Unlock Custom Lyrics — $9.99",
+  offerTerms: "One-time $9.99 for 3 renders that never expire. No subscription.",
   offerPack: "Three songs for three people: the Gift Pack, $24.99 (about $8.33 a song).",
   offerNotNow: "Not now",
 
@@ -161,9 +161,10 @@ const primary = {
   whoFamily: "Family member",
   whoChild: "Child",
   whoColleague: "Colleague",
+  whoPartner: "Partner",
   verseTitle: "Your birthday verse",
   salutation: "Dear {name},",
-  verseCaption: "The verse and the words change with who it is for — try another relation and hear the difference.",
+  verseCaption: "The verse changes with who it is for, and the style changes the tune — pick another and see it change.",
   singForName: "Sing for {name}",
   shareText: "A happy birthday song with {name} sung in it — made free on our site:",
   lyricsFooter: "Made free with the birthday-song maker.",
@@ -175,6 +176,8 @@ const primary = {
   verseChildFunny: "Happy birthday, {name}!\nOur little star grew once more —\nThere's more cake on the ceiling now\nThan cake on the floor.",
   verseColleagueClassic: "Happy birthday, {name},\nThe kindest colleague here,\nMay your meetings all be short ones\nAnd your coffee always near.",
   verseColleagueFunny: "Happy birthday, {name}!\nThe office cheers out loud:\nBest colleague in the building —\nAnd the snacks drawer's proud.",
+  versePartnerClassic: "Happy birthday, dear {name},\nThe one who makes the days brighter,\nMay this year hold more laughter\nAnd every wish come true.",
+  versePartnerFunny: "Happy birthday, {name}!\nMy favourite troublemaker:\nYou stole my heart — and now,\nIt seems, my blanket too.",
   lyricsAction: "Show the lyrics",
   lyricsNotReady: "Type a name first",
   lyricsDedication: "Happy birthday to {name}!",

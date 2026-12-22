@@ -40,47 +40,37 @@
           {
             "cells": [
               "Price",
-              "$0"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price-row",
-            "observedAt": "2026-12-22"
+              "$0",
+              "$9.99 once"
+            ]
           },
           {
             "cells": [
               "Lyrics",
-              "Preset classic or funny"
-            ],
-            "status": "working",
-            "recordKey": "pricing-lyrics-row",
-            "observedAt": "2026-12-22"
+              "Preset classic or funny",
+              "Your own words"
+            ]
           },
           {
             "cells": [
               "Where it runs",
-              "Your device, nothing uploaded"
-            ],
-            "status": "working",
-            "recordKey": "pricing-where-row",
-            "observedAt": "2026-12-22"
+              "Your device, nothing uploaded",
+              "Our server, your lyrics text sent"
+            ]
           },
           {
             "cells": [
               "Renders",
-              "No usage cap"
-            ],
-            "status": "working",
-            "recordKey": "pricing-renders-row",
-            "observedAt": "2026-12-22"
+              "No usage cap",
+              "3 renders, never expire"
+            ]
           },
           {
             "cells": [
               "Download",
+              "MP3",
               "MP3"
-            ],
-            "status": "working",
-            "recordKey": "pricing-download-row",
-            "observedAt": "2026-12-22"
+            ]
           }
         ],
         "lastCheckedAt": "2026-12-22"
@@ -112,7 +102,7 @@
     },
     {
       "question": "Why is the name song free but lyrics paid?",
-      "answer": "The free song is created on your own device, so it costs us nothing to give away. A Custom Lyrics render runs on our server, so it is sold instead of metered."
+      "answer": "The free song is made in your browser: no account, no queue, nothing to install. Custom Lyrics is written from your story and sung by our render service, so it is a one-time $9.99 purchase."
     }
   ],
   "schema": {
@@ -155,7 +145,7 @@
             "name": "Why is the name song free but lyrics paid?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free song is created on your own device, so it costs us nothing to give away. A Custom Lyrics render runs on our server, so it is sold instead of metered."
+              "text": "The free song is made in your browser: no account, no queue, nothing to install. Custom Lyrics is written from your story and sung by our render service, so it is a one-time $9.99 purchase."
             }
           }
         ]

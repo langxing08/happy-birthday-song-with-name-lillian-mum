@@ -25,8 +25,6 @@ import { authConfig, authStart, authCallback, authMe, authLogout } from "./backe
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
 import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug, waffoUpdateProductDebug } from "./backend/waffo-debug.mjs";
 import { waffoSync } from "./backend/waffo-sync.mjs";
-import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
-import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 import { renderPost, renderGet } from "./backend/renders.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -296,21 +294,13 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") movedHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: movedHeaders });
     }
-    // The paid-song contract: one render route that queues a sung song on
-    // the owner's fal key for a signed-in credit buyer, and buyer-only
-    // poll/audio routes for the song it delivers.
-    if (pathname === "/api/songs/render" && request.method === "POST") return songsRenderPost(request, env, ctx);
-    const songMatch = /^\/api\/songs\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
-    // The free sung preview: the home tool's free lane (server-side, 20 s,
-    // name only; cached per name×style, per-IP capped).
-    if (pathname === "/api/vocal" && request.method === "POST") return vocalPreviewPost(request, env);
-    if (pathname === "/api/vocal") return vocalPreviewGet(request, env);
-    const vocalMatch = /^\/api\/vocal\/audio\/([A-Za-z0-9._-]{1,120})$/.exec(pathname);
-    if (vocalMatch) return vocalAudio(request, env, vocalMatch[1]);
-    if (songMatch) {
-      const songId = decodeURIComponent(songMatch[1]);
-      return songMatch[2] ? songsAudio(request, env, songId) : songsGet(request, env, songId);
-    }
+    // The paid Custom Lyrics contract: POST /api/renders queues a sung
+    // song on the owner's fal key for a signed-in credit buyer, and
+    // buyer-only poll/audio routes deliver the song it renders.
+    // The free tool runs entirely in the visitor's browser, so there is
+    // no free-lane render route: the contract keeps this Worker to the
+    // paid renders only.
+
     // An environment without the assets binding (the backend contract
     // smoke's miniflare, a bare run of this file alone) has no dist to
     // serve. Its page request gets a minimal honest page instead of a

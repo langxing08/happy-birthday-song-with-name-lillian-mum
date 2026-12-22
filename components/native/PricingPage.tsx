@@ -1,10 +1,9 @@
 // /pricing/ — the plans and the one honest comparison. The visitor deciding
-// whether to pay lands on prices first: three plan cards side by side — the
-// free browser song ($0), the AI Vocal Song ($2.99 once, the pricing
-// contract's entry tier, featured) and the five-song vocal pack ($9.99 once)
-// — each paid card carrying its own checkout link (data-shipsite-checkout)
-// that charges that card's tier through /api/pay/checkout. One-time buys:
-// no billing toggle and no subscription, so nothing on this page renews.
+// whether to pay lands on prices first: two plan cards — the free browser
+// song ($0) and the Custom Lyrics render ($9.99 once, the pricing contract's
+// entry tier, featured) — the paid card carrying its own checkout link
+// (data-shipsite-checkout) that charges that tier through /api/pay/checkout.
+// One-time buy: no billing toggle and no subscription, nothing renews.
 // Copy verbatim from content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
@@ -39,24 +38,23 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = doc.sections ?? [];
   const faq = content.faq ?? [];
 
-  // The cards read the way buyers expect: three plans side by side, each led
-  // by its real price — the contract's number, the amount checkout charges.
-  // The $2.99 single is the entry tier, so its card takes the gold fill and
-  // its button names the price; the pack stands beside it as the comparison.
-  // Every price on the page is said once, on its card, and equals
-  // /api/pay/plan's number.
+  // The cards read the way buyers expect: the free plan and the one paid
+  // tier side by side, each led by its real price — the contract's number,
+  // the amount checkout charges. Custom Lyrics is the entry tier, so its
+  // card takes the gold ring and its button names the price. Every price on
+  // the page is said once, on its card, and equals /api/pay/plan's number.
   const body: ReactNode[] = [];
   sections.forEach((section) => {
     if (section.id === "plans") {
       const items = section.items ?? [];
-      // The tiers behind each content item, in the content's own order: the
-      // free browser song first, then the four one-time buys, the contract's
-      // entry price ($3.99 Personalized) featured. Every card's checkout
-      // link charges that card's tier; prices come from the content titles,
+      // The tier behind each content item, in the content's own order: the
+      // free browser song, then the one paid tier. Every card's checkout
+      // link charges that card's tier; prices come from the content copy,
       // which must equal /api/pay/plan's numbers.
-      const tiers: (string | null)[] = [null, "personalized", "custom-lyrics", "premium-studio", "gift-pack-3"];
-      const buys = [t.planFreeAction, t.buyPersonalized, t.buyCustomLyrics, t.buyPremiumStudio, t.buyGiftPack];
-      const priceOf = (title: string) => (title.match(/\$\d+(?:\.\d{2})?/) ?? ["$0"])[0];
+      const tiers: (string | null)[] = [null, "custom-lyrics"];
+      const buys = [t.planFreeAction, t.buyCustomLyrics];
+      const priceOf = (title: string, body: string) =>
+        (`${title} ${body}`.match(/\$\d+(?:\.\d{2})?/) ?? ["$0"])[0];
       const nameOf = (title: string) => title.replace(/\s*—\s*\$\d+(?:\.\d{2})?\s*$/, "").trim();
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
@@ -67,10 +65,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <PlanCard
                   key={tier ?? "free"}
                   name={nameOf(item.title)}
-                  price={priceOf(item.title)}
+                  price={priceOf(item.title, item.body)}
                   period={tier ? "once" : undefined}
                   features={[item.body]}
-                  featured={tier === "personalized"}
+                  featured={tier === "custom-lyrics"}
                   action={
                     tier ? (
                       <a
@@ -80,7 +78,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         data-product={tier}
                         data-shipsite-cta=""
                         data-shipsite-moment="page"
-                        data-shipsite-offer={tier}
+                        data-shipsite-offer={tier === "custom-lyrics" ? "custom-lyrics-intro" : tier}
                         rel="nofollow"
                       >
                         {buys[index]}

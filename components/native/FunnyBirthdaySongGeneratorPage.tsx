@@ -1,7 +1,8 @@
-// /funny-birthday-song-generator/: the home's real song card, preset to the
-// Funny style (the comp's drawing), with the variant's own copy — the preset
-// steps, then when funny fits, then the questions, and the closing actions
-// back to the card. Copy comes verbatim from
+// /funny-birthday-song-generator/ — the funny variant of the maker: the same
+// song card as the home's, opened with the Funny style already lit and a
+// placeholder that speaks the variant. Below the tool the two explanations
+// sit side by side (the comp's row), then the questions and the closing
+// actions back to the tool on this page. Copy verbatim from
 // content/funny-generator.json.
 
 import type { ReactNode } from "react";
@@ -9,45 +10,27 @@ import { Faq, HeroTool, inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import SongMaker from "./SongMaker";
 
 export default function FunnyBirthdaySongGeneratorPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
-  // The strategy commits to showing when the page was last checked and
-  // refreshed: the date the content was last reviewed, from the page's own
-  // schema (top level, or the graph's main entity), reads next to the tool.
-  const schema = (content as {
-    schema?: { dateModified?: string; "@graph"?: Array<{ "@type"?: string | string[]; dateModified?: string }> };
-  }).schema;
-  const updated = schema?.dateModified
-    ?? schema?.["@graph"]?.find((node) => (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).includes("SoftwareApplication"))?.dateModified;
 
-  const body: ReactNode[] = [];
+  const row: ReactNode[] = [];
+  let faqNode: ReactNode = null;
   content.sections.forEach((section) => {
-    // The preset's steps: how the funny setting changes the same tool.
-    if (section.steps) {
-      body.push(
+    if (section.id === "faq") {
+      faqNode = (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <ol className="ss-steps">
-            {section.steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{inline(step.body)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Section>,
+          {faq.length ? <Faq items={faq} /> : null}
+        </Section>
       );
       return;
     }
-    // When-funny: three plain cards (great for, skip it for, make it land).
-    if (section.items) {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+    row.push(
+      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+        {section.items?.length ? (
           <div className="ss-var-grid">
             {section.items.map((item) => (
               <article key={item.title} className="ss-var-card">
@@ -56,12 +39,9 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
               </article>
             ))}
           </div>
-        </Section>,
-      );
-      return;
-    }
-    // Any other approved section renders in place, so copy is never dropped.
-    body.push(<Section key={section.id} id={section.id} title={section.title} lead={section.body} />);
+        ) : null}
+      </Section>,
+    );
   });
 
   return (
@@ -69,34 +49,34 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
       <SiteHeader config={config} />
       <main id="main">
         <article>
-          <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
-            {/* The tool lives on the home page (/#song-maker); this guide
-                teaches the task and hands the reader there with one CTA. */}
-            <div className="ss-closing-action">
-              <a className="ss-primary" href="/#song-maker">
-                {ctas.find((cta) => cta.primary)?.label}
-              </a>
-            </div>
+          <HeroTool
+            title={content.h1}
+            // The short answer sits under the tool, with the home's own
+            // first screen kept tool-first.
+            intro={<p>{inline(content.heroText)}</p>}
+          >
+            {/* The same instrument as the home's, opened on the funny
+                variant: the Funny chip already lit, Sam/family loaded, and a
+                placeholder that speaks this page's job. */}
+            <SongMaker
+              t={t}
+              initialName="Sam"
+              initialStyle="funny"
+              initialWho="family"
+              namePlaceholder="e.g. Sam, Dad or your roommate"
+            />
           </HeroTool>
-          {updated ? (
-            <p className="ss-doc-updated ss-home-updated">
-              {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-            </p>
-          ) : null}
-          {body}
-          {faq.length ? (
-            <Section id="faq" title="Questions about the funny generator">
-              <Faq items={faq} />
-            </Section>
-          ) : null}
-          {/* The comp's closing actions: one path to the tool's own page. */}
+          {row.length ? <div className="ss-duo-row">{row}</div> : null}
+          {faqNode}
+          {/* The comp's closing actions: the tool's own verb, back to the
+              card on this page; the classic version stays a real link. */}
           <Section id="actions" className="ss-closing" band>
             <div className="ss-closing-action">
               {ctas.map((cta) => (
                 <a
                   key={cta.href}
                   className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-                  href={cta.href === "/funny-birthday-song-generator/" ? "/#song-maker" : cta.href}
+                  href={cta.primary ? "#song-maker" : cta.href}
                 >
                   {cta.label}
                 </a>

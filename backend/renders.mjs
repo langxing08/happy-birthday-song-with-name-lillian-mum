@@ -47,13 +47,13 @@ function songPrompt(recipientName, lyrics) {
 function falReady(env) {
   return Boolean(
     env?.FAL_KEY && String(env.FAL_KEY).trim() &&
-    String(env?.FAL_BASE_URL || "https://fal.run").startsWith("https://") &&
+    String(env?.FAL_BASE_URL || "").startsWith("https://") &&
     String(env?.FAL_MODEL || "").trim(),
   );
 }
 
 // The provider call, run through waitUntil so the POST answers at once with
-// the queued render. fal.run is the sync endpoint: it answers when the
+// the queued render. The bound endpoint is the sync form: it answers when the
 // render is done, and the audio URL is read with fal-shape's helpers (the
 // queue shape's source of truth). The credit is spent after success.
 async function runRender(env, id, ent, recipientName, lyrics, style) {
@@ -61,7 +61,7 @@ async function runRender(env, id, ent, recipientName, lyrics, style) {
     await env.DB.prepare("UPDATE renders SET status = 'running' WHERE render_id = ?").bind(id).run();
   } catch { /* the GET's stale guard still resolves it */ }
   try {
-    const base = String(env.FAL_BASE_URL || "https://fal.run").replace(/\/+$/, "");
+    const base = String(env.FAL_BASE_URL).replace(/\/+$/, "");
     const model = String(env.FAL_MODEL || "").replace(/^\/+/, "");
     const res = await fetch(`${base}/${model}`, {
       method: "POST",
