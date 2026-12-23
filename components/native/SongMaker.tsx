@@ -359,7 +359,8 @@ export default function SongMaker({
                   </p>
                 ) : null}
               </Field>
-              <div className="ss-field">
+              <div className="ss-field ss-maker-side">
+              <div className="ss-maker-group">
                 <span className="ss-chips-label" id="song-style-label">{t.fieldStyle}</span>
                 <div className="ss-chips" role="radiogroup" aria-labelledby="song-style-label" id="song-style">
                   {STYLES.map((pick) => (
@@ -404,7 +405,7 @@ export default function SongMaker({
                 </div>
                 {stylePreview?.error ? <p className="ss-hint">{t.stylePreviewError}</p> : null}
               </div>
-              <div className="ss-field">
+              <div className="ss-maker-group">
                 <span className="ss-chips-label" id="song-recipient-label">{t.fieldRelationship}</span>
                 <div className="ss-chips" role="radiogroup" aria-labelledby="song-recipient-label" id="song-recipient">
                   {quickRels.map((option) => (
@@ -422,6 +423,7 @@ export default function SongMaker({
                     </label>
                   ))}
                 </div>
+              </div>
               </div>
             </Fields>
             <div className="capability-actions">

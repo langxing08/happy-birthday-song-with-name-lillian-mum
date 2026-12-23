@@ -933,6 +933,24 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   outline-offset: 2px;
 }
 
+/* Header: a link keeps its words whole and the one row; the account actions
+   stack tidily on the end edge instead of squeezing into the links. */
+.ss-header-row > .ss-header-nav {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.ss-header-nav a,
+.ss-header-nav summary {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.ss-header-actions > [data-shipsite-account] {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 8px;
+}
+
 .ss-chips {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1037,6 +1055,33 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-song-row .capability-actions .ss-primary {
   inline-size: 100%;
   min-inline-size: 160px;
+}
+
+/* Hero input, progressive disclosure: the name (with its live example line)
+   on the left; on the right STYLE and WHO IS IT FOR stacked, each label
+   directly above its capsules, so the two columns sit close together. */
+.ss-maker-group {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.ss-fields > .ss-maker-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+/* The free-preview button closes the left column, so it lines up with the
+   bottom of the card that stands beside the tool. */
+.ss-song-row {
+  display: flex;
+  flex-direction: column;
+}
+.ss-song-row .capability-actions {
+  order: 10;
+  margin-top: auto;
 }
 
 /* --- Hero tool-area redesign (owner-approved merged design) --- */
