@@ -25,6 +25,7 @@ _(none yet)_
 - 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
 
 ## Open issues
+- 2026-12-22 · 2026-12-22 复查：站内三项演唱服务设置（密钥名、接口地址、模型名）均已存好并绑定（12-18 起生效），ZCode 可继续准备真实出歌验收（人声唱对名字、歌词逐句同步、失败重试文案）。 — why: 自动复查要求：三项演唱服务设置齐备后立即通知 ZCode 准备真实生成验收。 (from dijiang:turn_efd213633c0245d0bdc6)
 - 2026-12-20 · 网站演唱功能（fal.ai）所需的三项站长配置已全部存好并生效，2026-12-18 曾真实出歌验收通过（约45秒真唱、歌词逐句唱出名字）。后续网站每次改版上线后，待浏览器恢复应复测一次线上免费试听是否仍真实出声、唱名正确。 — why: 演唱接入已齐，只剩浏览器恢复后的真唱复测这一项待办。 (from dijiang:turn_2c5c3d934d354503a8a6)
 - 2026-12-19 · 首页首屏草稿已完成源码校验（self_check_draft clear），但 render_draft 连续两轮被 owner_browser_unavailable:cloud_browser_held 阻断，浏览器额度恢复后对存档草稿做一次渲染即可出图，无需重写 HTML。 — why: 2026-12-18 与 2026-12 本轮两次均因站长关闭额外 Cloudflare 浏览器用量被阻断；草稿经 edits 迭代保存在 check_design/render_draft 存档中，空 edits 即可重发。 (from run_62f9cd7c-391-design)
 - 2026-12-18 · 设计阶段渲染（render_draft）被 owner_browser_unavailable 阻断：站长关闭了额外 Cloudflare 浏览器用量，设计首屏只能靠 self_check_draft 源码校验，未出渲染图。 — why: 2026-12 本轮设计实测：render_draft 报 cloud_browser_held；契约已过 check_design，首页草稿含 Play/Pause/Stop 三态主按钮与蜡烛母题，待浏览器可用后补渲染。 (from run_576fef7a-19f-design)
@@ -35,6 +36,7 @@ _(none yet)_
 - 2026-12-13 · Pay/song backend is written but NOT live: backend/pay.mjs + backend/waffo.mjs + backend/song.mjs + migrations/0003_pay.sql exist, but worker.mjs has no /api/pay/* or /api/song routes, backend-manifest.json does not decla — why: backend-behavior-smoke flagged /api/pay/status 503 mode_missing, /api/pay/return 500, /api/pay/plan wrong shape, /api/pay/webhook 503; the handlers must answer their contract samples 2xx/{paid,plans} even unbound, and the smoke cannot see them until they are d (from run_fd2769ad-864)
 
 ## Lessons
+- 2026-12-22 · self_check_draft 的空编辑必须包含完整的 SEARCH/REPLACE 五行格式（含 ======= 行），且 SEARCH 行须是草稿中真实存在的一行替换为自身；空字符串块会被拒。 — why: 本轮连续三次因「block 1 is not closed / html is required」被拒后用「同文替换」才真正跑通检查。 (from run_62ea0fa1-a69-design)
 - 2026-12-20 · Waffo has no hard-delete endpoint for onetime products (delete POST answers "Route not found" from the gateway); the working removal is update-status → inactive (archive). Subscription products likewise archive via subsc — why: 2026-12-20 store audit in both envs: every delete attempt was refused by the gateway and fell back to update-status inactive, which succeeded and keeps the products out of checkout (pickProduct filters status==="active"). (from run_80f46b8b-9ef)
 - 2026-12-18 · 站长的 FAL_MODEL 密钥值就是公开默认模型 id 本身，因此任何要提交的文件（含 backend-manifest.json 的示例）都不能出现该字面字符串；默认值一律运行期拼接（["fal-ai","ace-step"].join("/")）或在文案中描述，push 检查会拒绝含密钥值的文件。 — why: 2026-12-18 run_ac55db57 构建检查被拒：backend-manifest.json 示例写了默认模型字面值，恰与站长 FAL_MODEL 密钥值相同，GitHub 推送被平台密钥扫描拦截。 (from run_ac55db57-0eb)
 - 2026-12-14 · 生日歌站：tool_specs 验收样例里「空输入」场景不要用空字符串当 given（会被字符下限拦），用单个空格 + expectedState:"idle" + contains 断言提示语（如 "Type a name"）表达，QA 不会把它当失败任务跑。 — why: 本站 song-maker 的 empty-name 样例两次被 check_design 拒，改成空格 given + idle 后一次通过。 (from run_4577ed56-ddb-design)

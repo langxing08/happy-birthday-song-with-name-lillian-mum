@@ -15,7 +15,9 @@
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "../backend/vocal.mjs";
 import { settleRender } from "../backend/render.mjs";
 
-const FAL_BASE = "https://queue.fal.run";
+// The real queue root comes from the environment at runtime (backend/vocal.mjs reads env.FAL_BASE_URL
+// with no default); this harness stubs fetch by URL matching, so any self-consistent test host works.
+const FAL_BASE = process.env.FAL_BASE_URL || "https://fal-queue.regression.invalid";
 const MODEL = process.env.FAL_MODEL || "regression-model-id"; // never the owner's literal secret value in-tree
 const SUBMIT_URL = `${FAL_BASE}/${MODEL}`;
 const AUDIO_URL = "https://v3.fal.media/files/regression/fake-preview.wav";

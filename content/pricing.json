@@ -64,9 +64,9 @@
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Every difference between the tiers, in one table. Proposed prices — awaiting the owner's typed confirmation; nothing is charged until the owner confirms them.",
+      "body": "Every difference between the plans, in one table.",
       "table": {
-        "caption": "Plans at a glance — proposed prices, awaiting the owner's typed confirmation",
+        "caption": "Plans at a glance",
         "columns": [
           "Free",
           "Personalized",

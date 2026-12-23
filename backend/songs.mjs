@@ -78,11 +78,16 @@ function falSubmitBody(model, prompt, lyricsText) {
 }
 
 function llmReady(env) {
-  return Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim());
+  // The key and the endpoint both come from the owner's Worker vars
+  // (LLM_API_KEY, LLM_BASE_URL); neither has a default in source.
+  return Boolean(
+    env?.LLM_API_KEY && String(env.LLM_API_KEY).trim() &&
+    env?.LLM_BASE_URL && String(env.LLM_BASE_URL).trim(),
+  );
 }
 
 function llmUrl(env) {
-  const base = String(env?.LLM_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
+  const base = String(env?.LLM_BASE_URL || "").replace(/\/+$/, "");
   const model = String(env?.LLM_MODEL || "gemini-2.5-flash").trim();
   return `${base}/v1beta/models/${model}:generateContent`;
 }
