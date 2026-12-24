@@ -7,11 +7,11 @@
 // never presented as "made in your browser"). If the singing service is
 // unreachable, P45 keeps the tool working: a synthetic preview renders
 // locally, honestly labelled as a placeholder, so legal input always sings.
-// The brief fold ("who it is for + one line about them") is the paid path:
-// pressing sing with the brief filled also fires the studio lane
-// (StudioLane.tsx), which renders the full sung song on the caller's song
-// credit. The free path never blocks: paid answers appear in the lane
-// below the result, not on the button.
+// The free ~20-second preview is custom and free for every visitor: the
+// name, the picked relationship ("dear Mum") and the line about them are
+// sung in it, with no sign-in or credit prompt. The full-length song is the
+// optional upsell: the studio lane (StudioLane.tsx) renders it on the
+// caller's song credit only when the visitor asks for it.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
@@ -32,13 +32,13 @@ import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
 const POLL_STEP_MS = 3_000;
 const POLL_BUDGET_MS = 90_000;
 
-async function requestSungPreview(name: string, style: SongStyle, relationship: string): Promise<BuiltSong> {
+async function requestSungPreview(name: string, style: SongStyle, relationship: string, about = ""): Promise<BuiltSong> {
   const post = await fetch("/api/vocal", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    // Tier A identity: the relationship rides along when given; the name-only
-    // request (the free tier as-is) sends relationship: "".
-    body: JSON.stringify({ name, style, relationship, language: "en" }),
+    // The relationship and the line about them ride along when given and are
+    // woven into the free short preview; the name-only request sends "".
+    body: JSON.stringify({ name, style, relationship, about: about.slice(0, 140), language: "en" }),
   });
   const posted = (await post.json().catch(() => null)) || null;
   if (!post.ok || !posted?.vocal_id) throw new Error("vocal_unavailable");
@@ -58,6 +58,7 @@ async function requestSungPreview(name: string, style: SongStyle, relationship: 
         thresholds,
         speechAt: thresholds[0] ?? 0,
         name,
+        lyricLines: Array.isArray(state.lyric_lines) && state.lyric_lines.length ? state.lyric_lines.map(String) : undefined,
         style,
         language: "en",
       };
@@ -154,24 +155,24 @@ export default function SongMaker({
       if (phase === "working") return;
       setError(null);
       setMp3Error(false);
-      setShowResultOffer(false);
       setPhase("working");
-      const active = relationship !== "" || about.trim() !== "";
       const finish = (built: BuiltSong, fellBack: boolean) => {
         setSynthetic(fellBack);
         setSong(built);
         setPhase("playing");
         setPlaying(true);
-        if (active) setStartToken((token) => token + 1);
-        else setShowResultOffer(true);
+        // The short preview is free for every visitor: no credit, no sign-in
+        // prompt. The full-length song stays the optional upsell on the card.
+        setShowResultOffer(true);
       };
       try {
-        finish(await requestSungPreview(value, styleOverride ?? style, relationship.trim()), false);
+        finish(await requestSungPreview(value, styleOverride ?? style, relationship.trim(), about.trim()), false);
       } catch {
         // P45: the singing service is unavailable or slow — keep the tool
-        // working with the local synthetic render, honestly labelled.
+        // working with the local synthetic render, honestly labelled. The
+        // relationship still sits at the dear line, as the server lane does.
         try {
-          finish(await renderSong(value, styleOverride ?? style, "en"), true);
+          finish(await renderSong(value, styleOverride ?? style, "en", relationship.trim()), true);
         } catch {
           setPhase("error");
           setError("render");
@@ -270,7 +271,9 @@ export default function SongMaker({
   // Tier A identity: the dear line follows the chosen relationship when one
   // is picked ("Happy birthday dear Mum"); without it the name sits there,
   // exactly the free tier as it ships today.
+  const sungLines = song?.lyricLines;
   const lines = useMemo(() => {
+    if (sungLines && sungLines.length >= 4) return sungLines;
     const rel = relationship.trim();
     return [
       formatMessage(t.lyricLine1, { name: clean }),
@@ -278,7 +281,7 @@ export default function SongMaker({
       formatMessage(t.lyricLine3, { name: rel || clean }),
       formatMessage(t.lyricLine4, { name: clean }),
     ];
-  }, [clean, relationship, t]);
+  }, [clean, relationship, sungLines, t]);
 
   const withNameMark = useCallback(
     (line: string) => {
@@ -353,9 +356,30 @@ export default function SongMaker({
                   }}
                 />
                 <p className="ss-prompt">{t.promptLine}</p>
+                <div className="ss-maker-group ss-maker-who">
+                  <span className="ss-chips-label" id="song-recipient-label">{t.fieldRelationship}</span>
+                  <div className="ss-chips" role="radiogroup" aria-labelledby="song-recipient-label" id="song-recipient">
+                    {quickRels.map((option) => (
+                      <label key={option.who} className={`ss-chip${relationship === option.label ? " is-on" : ""}`}>
+                        <input
+                          type="radio"
+                          name="song-recipient"
+                          className="ss-radio"
+                          data-tool-input="recipient"
+                          value={option.who}
+                          checked={relationship === option.label}
+                          // Clicking the picked chip again deselects it (name only sung).
+                          onClick={() => setRelationship(relationship === option.label ? "" : option.label)}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <p className="ss-caption">{t.whoCaption}</p>
+                </div>
                 {clean && phase === "idle" ? (
                   <p className="ss-example-lyric" aria-hidden="true">
-                    {formatMessage(t.exampleLyric, { name: clean })}
+                    {formatMessage(t.exampleLyric, { name: relationship.trim() || clean })}
                   </p>
                 ) : null}
               </Field>
@@ -404,25 +428,6 @@ export default function SongMaker({
                   ))}
                 </div>
                 {stylePreview?.error ? <p className="ss-hint">{t.stylePreviewError}</p> : null}
-              </div>
-              <div className="ss-maker-group">
-                <span className="ss-chips-label" id="song-recipient-label">{t.fieldRelationship}</span>
-                <div className="ss-chips" role="radiogroup" aria-labelledby="song-recipient-label" id="song-recipient">
-                  {quickRels.map((option) => (
-                    <label key={option.who} className={`ss-chip${relationship === option.label ? " is-on" : ""}`}>
-                      <input
-                        type="radio"
-                        name="song-recipient"
-                        className="ss-radio"
-                        data-tool-input="recipient"
-                        value={option.who}
-                        checked={relationship === option.label}
-                        onChange={() => setRelationship(option.label)}
-                      />
-                      <span>{option.label}</span>
-                    </label>
-                  ))}
-                </div>
               </div>
               </div>
             </Fields>

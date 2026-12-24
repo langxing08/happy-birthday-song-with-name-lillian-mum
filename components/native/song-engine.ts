@@ -202,11 +202,13 @@ async function bufferToMp3(buffer: AudioBuffer): Promise<Blob> {
 }
 
 /** Render the whole song offline and hand back its WAV and its timeline. */
-async function renderSong(rawName: string, style: SongStyle, language: LanguageCode): Promise<BuiltSong> {
+async function renderSong(rawName: string, style: SongStyle, language: LanguageCode, relationship = ""): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
   const beat = style === "classic" ? 0.5 : 0.46;
-  const syls = syllabify(name);
+  // The fallback sings the picked relationship ("dear Mum") where the server lane
+  // does; otherwise it sings the name.
+  const syls = syllabify(relationship.trim() || name);
   const nameNotes: Note[] = syls.map((_, index) => [
     NAME_PITCHES[Math.min(index, NAME_PITCHES.length - 1)],
     index === syls.length - 1 ? 2 : 1,
@@ -328,6 +330,9 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
     language,
     buffer,
     source: "browser",
+    lyricLines: relationship.trim()
+      ? [`Happy birthday, dear ${relationship.trim()},`, "Happy birthday to you"]
+      : undefined,
   };
 }
 

@@ -960,6 +960,14 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 
 /* Section labels: small caps, so the card's parts read as labelled
    sections rather than loose lines. */
+.ss-caption {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ss-ink-soft, #5b5560);
+  text-align: left;
+}
+
 .ss-chips-label {
   font-size: 0.78rem;
   font-weight: 700;
