@@ -3,6 +3,7 @@
 // palette — so they share this one document renderer, and each route's own
 // file passes its approved copy. Sections render in the content's order.
 
+import type { ReactNode } from "react";
 import { Section } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -15,7 +16,7 @@ type DocContent = {
   schema?: { dateModified?: string };
 };
 
-export function LegalDoc({ content, language }: { content: PageContent; language: string }) {
+export function LegalDoc({ content, language, children }: { content: PageContent; language: string; children?: ReactNode }) {
   const t = uiStringsFor(language);
   const doc = content as unknown as DocContent;
   const updated = doc.schema?.dateModified;
@@ -38,6 +39,7 @@ export function LegalDoc({ content, language }: { content: PageContent; language
       {(doc.sections ?? []).map((section) => (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body} />
       ))}
+      {children}
       <p className="ss-doc-back">
         <a href="/">{t.backToTool}</a>
       </p>

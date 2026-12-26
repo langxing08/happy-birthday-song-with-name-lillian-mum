@@ -75,6 +75,7 @@ export default function AboutHappyBirthdaySongWithNamePage({ content, config, ro
           <Section id="get-yours" className="ss-closing" band>
             <div className="ss-guide-closing">
               <a className="ss-primary" href={primary.href}>{primary.label}</a>
+              <a className="ss-quiet-link" href="/happy-birthday-song-download-with-name/">Download the song with the name sung in it</a>
             </div>
           </Section>
         ) : null}

@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import FunnyBirthdaySongGeneratorPage from "./FunnyBirthdaySongGeneratorPage";
 import HappyBirthdaySongLyricsWithNamePage from "./HappyBirthdaySongLyricsWithNamePage";
+import HappyBirthdaySongDownloadWithNamePage from "./HappyBirthdaySongDownloadWithNamePage";
 import AboutHappyBirthdaySongWithNamePage from "./AboutHappyBirthdaySongWithNamePage";
 import HowToMakeABirthdaySongWithNamePage from "./HowToMakeABirthdaySongWithNamePage";
 import PricingPage from "./PricingPage";
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/funny-birthday-song-generator/": FunnyBirthdaySongGeneratorPage,
   "/happy-birthday-song-lyrics-with-name/": HappyBirthdaySongLyricsWithNamePage,
+  "/happy-birthday-song-download-with-name/": HappyBirthdaySongDownloadWithNamePage,
   "/how-to-make-a-birthday-song-with-name/": HowToMakeABirthdaySongWithNamePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
