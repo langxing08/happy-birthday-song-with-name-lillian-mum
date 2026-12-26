@@ -144,17 +144,27 @@ async function storeAudio(env, row, audioUrl, payload) {
     httpMetadata: { contentType: ext === "wav" ? "audio/wav" : "audio/mpeg" },
   });
   const durationMs = falPayloadDurationMs(payload) ?? FALLBACK_DURATION_MS;
+  // previewLines defaults undefined relationship/about to "", so a job row
+  // stored before migrations 0011/0012 delivered still renders correctly.
   const lines = previewLines(row.name, row.style, row.relationship, row.about);
+  // Schema-tolerant (production incident 2026-12-26): the production D1 may
+  // not have migrations 0011/0012 applied yet, so a column-missing error
+  // here must not turn a finished render into a bare 500. The audio file is
+  // already in R2 and the preview row is the cache — skip the bookkeeping
+  // write and still deliver the song; the cache fills on the next full
+  // schema (or the next run of this row's lookup path).
   await env.DB.prepare(
     "UPDATE vocal_jobs SET status = 'delivered', audio_key = ?1, settled_at = ?2 WHERE vocal_id = ?3",
   )
     .bind(audioKey, new Date().toISOString(), row.vocal_id)
-    .run();
+    .run()
+    .catch(() => null);
   await env.DB.prepare(
     "INSERT INTO vocal_previews (cache_key, audio_key, lyric_lines, line_fractions, duration_ms) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(cache_key) DO UPDATE SET audio_key = excluded.audio_key, duration_ms = excluded.duration_ms",
   )
     .bind(row.cache_key, audioKey, JSON.stringify(lines), JSON.stringify(previewFractions()), durationMs)
-    .run();
+    .run()
+    .catch(() => null);
   return { ...row, status: "delivered", audio_key: audioKey };
 }
 
@@ -251,23 +261,34 @@ export async function vocalPreviewPost(request, env) {
   }
   const ticket = (await submit.json().catch(() => null)) || {};
   const vocalId = newVocalId();
-  await env.DB.prepare(
-    "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, relationship, about, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?11, ?7, ?8, ?9, ?10)",
-  )
-    .bind(
-      vocalId,
-      key,
-      name,
-      style,
-      language,
-      relationship,
-      about,
-      "queued",
-      ticket.request_id ?? ticket.requestId ?? "",
-      ticket.status_url ?? ticket.statusUrl ?? "",
-      ticket.response_url ?? ticket.responseUrl ?? "",
+  // Bindings map positionally: ?1..?11 in column order (relationship, about,
+  // status, …). The old ?11-in-the-about-slot put fal_response_url into the
+  // about column and left fal_response_url NULL, breaking every later poll.
+  const ticketBind = [
+    ticket.request_id ?? ticket.requestId ?? "",
+    ticket.status_url ?? ticket.statusUrl ?? "",
+    ticket.response_url ?? ticket.responseUrl ?? "",
+  ];
+  try {
+    await env.DB.prepare(
+      "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, relationship, about, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
     )
-    .run();
+      .bind(vocalId, key, name, style, language, relationship, about, "queued", ...ticketBind)
+      .run();
+  } catch {
+    // Schema-tolerant fallback (production incident 2026-12-26): the
+    // production D1 may not have migrations 0011/0012 applied yet, so the
+    // relationship/about columns are missing. Queue the job with the old
+    // columns only — the free preview still renders and delivers. The
+    // cache key stays v4 (it already includes relationship/about), so once
+    // the migration is applied the same combination upgrades to the full
+    // cached answer automatically.
+    await env.DB.prepare(
+      "INSERT INTO vocal_jobs (vocal_id, cache_key, name, style, language, status, fal_request_id, fal_status_url, fal_response_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+    )
+      .bind(vocalId, key, name, style, language, "queued", ...ticketBind)
+      .run();
+  }
   return json({ configured: true, status: "queued", cached: false, vocal_id: vocalId });
 }
 
