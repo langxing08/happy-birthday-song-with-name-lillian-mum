@@ -1077,7 +1077,9 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-fields > .ss-maker-side {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Top-aligned with the name field in the left column: centring here left
+     a blank gap and set the STYLE label 51px below the name input. */
+  justify-content: flex-start;
   gap: var(--space-s);
 }
 
@@ -1190,6 +1192,41 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   .ss-lyric {
     transition: none;
   }
+}
+
+/* Staged generation feedback: writing → queued → singing → mixing, the
+   same lane vocabulary the paid lane uses. Small wrapping pill list under
+   the main action; the current stage carries the accent fill. */
+.ss-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-stage-chip {
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--field-line) 80%, var(--text-muted));
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: transparent;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.ss-stage-chip.is-now {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ss-stage-chip.is-done {
+  color: var(--text);
+  border-color: var(--field-line);
+}
+.ss-stage-chip.is-done::before {
+  content: "✓ ";
 }
 
 /* The tip card beside the play action: real advice, not decoration. */

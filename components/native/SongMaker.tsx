@@ -32,7 +32,24 @@ import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
 const POLL_STEP_MS = 3_000;
 const POLL_BUDGET_MS = 90_000;
 
-async function requestSungPreview(name: string, style: SongStyle, relationship: string, about = ""): Promise<BuiltSong> {
+type Stage = "writing" | "queued" | "singing" | "mixing";
+const STAGE_ORDER: Stage[] = ["writing", "queued", "singing", "mixing"];
+
+// The honest stage map for the free lane: the lyrics are written while the
+// POST is in flight, the job sits in the queue once the POST answers, the
+// singing service works through the first half of the poll budget and the
+// remaining waits are the mix/finishing pass. Bounded and derived from the
+// same polling the result itself comes from — never invented progress.
+const MIXING_FROM_POLL = 5;
+
+async function requestSungPreview(
+  name: string,
+  style: SongStyle,
+  relationship: string,
+  about = "",
+  onStage?: (stage: Stage) => void,
+): Promise<BuiltSong> {
+  onStage?.("writing");
   const post = await fetch("/api/vocal", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -42,9 +59,13 @@ async function requestSungPreview(name: string, style: SongStyle, relationship: 
   });
   const posted = (await post.json().catch(() => null)) || null;
   if (!post.ok || !posted?.vocal_id) throw new Error("vocal_unavailable");
+  onStage?.("queued");
   const deadline = Date.now() + POLL_BUDGET_MS;
+  let poll = 0;
   while (Date.now() < deadline) {
     await new Promise((resolve) => setTimeout(resolve, POLL_STEP_MS));
+    poll += 1;
+    onStage?.(poll < MIXING_FROM_POLL ? "singing" : "mixing");
     const get = await fetch(`/api/vocal?vocal_id=${encodeURIComponent(posted.vocal_id)}`);
     const state = (await get.json().catch(() => null)) || null;
     if (state?.status === "delivered" && state.audio_url) {
@@ -92,6 +113,9 @@ export default function SongMaker({
   const [name, setName] = useState(initialName);
   const [style, setStyle] = useState<SongStyle>(asStyle(initialStyle));
   const [phase, setPhase] = useState<Phase | "error">("idle");
+  // Staged generation feedback: which lane stage the free preview is in
+  // (writing → queued → singing → mixing), reported by requestSungPreview.
+  const [stage, setStage] = useState<Stage | null>(null);
   const [song, setSong] = useState<BuiltSong | null>(null);
   const [error, setError] = useState<ErrorCode | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -102,6 +126,15 @@ export default function SongMaker({
   const [startToken, setStartToken] = useState(0);
   const [studioOfferVisible, setStudioOfferVisible] = useState(false);
   const [showResultOffer, setShowResultOffer] = useState(false);
+  // One shared source for the stage words (same lane vocabulary the paid
+  // lane uses), plus the index the stepper derives its states from.
+  const stageLabels: Record<Stage, string> = {
+    writing: t.paidStageLyrics,
+    queued: t.paidStageQueue,
+    singing: t.paidStageSing,
+    mixing: t.paidStageMix,
+  };
+  const stageIndex = stage ? STAGE_ORDER.indexOf(stage) : -1;
   const [mp3Busy, setMp3Busy] = useState(false);
   const [mp3Error, setMp3Error] = useState(false);
   const [synthetic, setSynthetic] = useState(false);
@@ -156,7 +189,9 @@ export default function SongMaker({
       setError(null);
       setMp3Error(false);
       setPhase("working");
+      setStage("writing");
       const finish = (built: BuiltSong, fellBack: boolean) => {
+        setStage(null);
         setSynthetic(fellBack);
         setSong(built);
         setPhase("playing");
@@ -166,8 +201,18 @@ export default function SongMaker({
         setShowResultOffer(true);
       };
       try {
-        finish(await requestSungPreview(value, styleOverride ?? style, relationship.trim(), about.trim()), false);
+        finish(
+          await requestSungPreview(
+            value,
+            styleOverride ?? style,
+            relationship.trim(),
+            about.trim(),
+            (s) => setStage(s),
+          ),
+          false,
+        );
       } catch {
+        setStage(null);
         // P45: the singing service is unavailable or slow — keep the tool
         // working with the local synthetic render, honestly labelled. The
         // relationship still sits at the dear line, as the server lane does.
@@ -184,13 +229,15 @@ export default function SongMaker({
 
   // P53: the example stays enabled after a run and restarts the flow
   // with the sample name.
-  const loadExample = useCallback(() => {
+  const nextExample = useMemo(() => {
     const current = name.trim();
     const index = EXAMPLE_NAMES.indexOf(current);
-    const pick = EXAMPLE_NAMES[(index + 1) % EXAMPLE_NAMES.length] ?? EXAMPLE_NAMES[0]!;
-    setName(pick);
-    go(pick);
-  }, [go, name]);
+    return EXAMPLE_NAMES[(index + 1) % EXAMPLE_NAMES.length] ?? EXAMPLE_NAMES[0]!;
+  }, [name]);
+  const loadExample = useCallback(() => {
+    setName(nextExample);
+    go(nextExample);
+  }, [go, nextExample]);
 
   const onToggle = useCallback(() => {
     const audio = audioRef.current;
@@ -441,7 +488,7 @@ export default function SongMaker({
                 {phase === "working" ? (
                   <span className="ss-working">
                     <span className="ss-spinner" aria-hidden="true" />
-                    {t.working}
+                    {stage ? stageLabels[stage] : t.working}
                   </span>
                 ) : ready ? (
                   t.singAction
@@ -450,9 +497,28 @@ export default function SongMaker({
                 )}
               </PrimaryAction>
               <button type="button" className="ss-chip" onClick={loadExample} title={t.exampleCredit}>
-                {t.exampleButton}
+                {formatMessage(t.exampleButton, { name: nextExample })}
               </button>
             </div>
+            {phase === "working" && stage ? (
+              <ol className="ss-stages" aria-live="polite">
+                {STAGE_ORDER.map((s, i) => (
+                  <li
+                    key={s}
+                    className={
+                      s === stage
+                        ? "ss-stage-chip is-now"
+                        : i < stageIndex
+                          ? "ss-stage-chip is-done"
+                          : "ss-stage-chip"
+                    }
+                    aria-current={s === stage ? "step" : undefined}
+                  >
+                    {stageLabels[s]}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
             {ready && phase === "idle" ? (
               <p className="ss-tip-card" role="note">{t.tipCard}</p>
             ) : null}
