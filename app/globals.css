@@ -934,13 +934,28 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 
 /* Header: a link keeps its words whole and the one row; the account actions
-   stack tidily on the end edge instead of squeezing into the links. */
-.ss-header-row > .ss-header-nav {
+   stack tidily on the end edge instead of squeezing into the links. The kit's
+   .ss-header-row > .ss-header-nav rule sets text-wrap: balance and
+   overflow-wrap: anywhere (header labels broke mid-word and collided), so
+   these overrides carry the header's own class to out-rank it in the cascade
+   regardless of stylesheet order. The nav itself never shrinks, so a nowrap
+   label can never overflow its box and collide with the next one; the brand
+   keeps its natural size; the deficit goes to the account actions (they wrap
+   into two tidy lines) — and when even that does not fit, the whole nav
+   collapses to the header menu before any label can touch another. */
+.ss-header .ss-header-row > .ss-header-nav {
+  text-wrap: wrap;
   overflow-wrap: normal;
   word-break: keep-all;
+  flex-shrink: 0;
+  gap: max(12px, calc(var(--space-xs-s, 1.15rem) - 4px));
 }
-.ss-header-nav a,
-.ss-header-nav summary {
+.ss-header .ss-header-row > .ss-header-actions {
+  flex-shrink: 100;
+  min-inline-size: 0;
+}
+.ss-header .ss-header-nav > a,
+.ss-header .ss-header-nav > summary {
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: keep-all;
@@ -949,6 +964,17 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px 8px;
+}
+/* When the row gets too narrow for four whole labels plus brand plus actions,
+   the whole nav collapses to the header menu — the kit's own overflow path for
+   a five-child nav, extended to this site's four plain links. This nav's
+   content fits the 1200px container, so the threshold is just below it: the
+   px unit keeps the query immune to the fluid root font-size (75rem is 1275px
+   at the kit's 17px root and would hide the nav on every desktop width). */
+@container ss-nav (width < 1199px) {
+  .ss-header-row > .ss-header-nav:not(:has(> :nth-child(5))) { display: none; }
+  .ss-header-row > .ss-header-nav:not(:has(> :nth-child(5))) + .ss-header-actions { margin-inline-start: auto; }
+  .ss-header-row > .ss-header-nav:not(:has(> :nth-child(5))) + .ss-header-actions .ss-header-menu { display: block; }
 }
 
 .ss-chips {
