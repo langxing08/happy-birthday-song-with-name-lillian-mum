@@ -35,8 +35,7 @@ const primary = {
   singMicro: "No email. No sign-up. Real singing, made on our server.",
   singNotReady: "Type a name to sing",
   working: "Singing your song…",
-  tipCard:
-    "Tip: describe a scene, not an adjective — e.g. “loves camping”, “turning 30 next week” works better than “nice and funny”.",
+  tipCard: "Tip: a scene like “loves camping” beats “nice and funny”.",
   errorRetry:
     "That didn't come back this time — your name and style are still here exactly as you left them. Press retry and we'll sing it again.",
   retryButton: "Retry",
@@ -89,7 +88,7 @@ const primary = {
   fieldRelationship: "Who is it for",
   relationshipHint: "This is what changes the “dear” line — the free preview sings who it's for.",
   aboutHint: "A short line about them goes into the free preview's last line — a hobby, a running joke, anything true.",
-  whoCaption: "Pick who it’s for and hear their name sung — free 20-second preview.",
+  whoCaption: "Pick who it’s for — optional.",
   relMum: "Mum",
   relDad: "Dad",
   relGrandma: "Grandma",
@@ -118,9 +117,9 @@ const primary = {
   errRender: "The song studio didn't answer — nothing was charged. Try again in a moment.",
   signInLink: "Sign in with Google",
   studioCaption: "The full sung song for {name} — every line below is sung in order.",
-  promptLine: "Up to 40 characters. The name is sung at the “dear” line.",
+  promptLine: "Up to 40 characters.",
   relPick: "Choose…",
-  resultHint: "Press play to hear a real sung preview, made on our server — the name, the style and any relationship you pick are sent.",
+  resultHint: "Press play to hear a real sung preview.",
   fileNote: "The MP3 keeps the melody and your name — yours to keep and share.",
   fallbackNote:
     "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",
