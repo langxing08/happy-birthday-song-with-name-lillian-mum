@@ -944,6 +944,9 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: keep-all;
+  /* 19px links leave the four labels ~136px wider than the room the brand and
+     the account actions leave in the 1200px row; 14px fits them with margin. */
+  font-size: 0.875rem;
 }
 .ss-header-actions > [data-shipsite-account] {
   flex-wrap: wrap;
@@ -973,7 +976,9 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  /* The chips row sits on the tinted tool-card surface; the plain muted ink
+     reads 4.14:1 there, so this label carries its own darker berry ink. */
+  color: #4a2c42;
 }
 
 /* Capsules: light tinted pill with a grey edge at rest; hover lifts a
