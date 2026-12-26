@@ -32,7 +32,7 @@ function watch(page) {
   page.on("requestfailed", (r) => {
     const u = r.url();
     if (u.startsWith(SITE) && !/ERR_ABORTED/i.test(r.failure()?.errorText ?? ""))
-      failed.push(`${r.request().method()} ${r.status()} ${u.slice(SITE.length)}`.trim());
+      failed.push(`${r.method()} ${u.slice(SITE.length)}`.trim());
   });
   page.on("response", (r) => {
     const u = r.url();
@@ -84,18 +84,25 @@ async function playPauseSeek(page, root, total, label) {
 async function freeLane(page, rootSel, { name, style, withWho, language, full, label }) {
   const root = page.locator(rootSel);
   const primary = root.locator(".ss-primary");
-  const nameInput = root.locator('[data-tool-input="name"]');
+  await root.first().waitFor({ state: "visible", timeout: 20000 }); // a streamed section renders after load
+  const nameInput = root.locator('[data-tool-input="name"], #verse-name').first();
   if ((await nameInput.count()) === 0) throw new Error(`${label}: no name input`);
   // Empty state: not ready, the hint says what it waits for, a press does not start.
   await nameInput.fill("");
   ok(`${label} not ready when empty`, (await primary.getAttribute("aria-disabled")) === "true", "aria-disabled");
-  await primary.click();
+  await primary.click({ force: true }); // aria-disabled: the press is attempted, it must not start
   const hintShown = await root.locator(".ss-hint").first().isVisible().catch(() => false);
   const state = await root.getAttribute("data-state");
   ok(`${label} empty press does not start`, hintShown || state === "idle", `hint=${hintShown} state=${state}`);
   await nameInput.fill(name);
-  if (withWho) await root.locator('[data-tool-input="who"]').selectOption({ index: withWho });
-  if (style) await root.locator('[data-tool-input="style"]').selectOption(style);
+  if (label === "home") {
+    // Home hero: who-it-is-for chips sit under the name (owner orq_r8nadvj1hn); style capsules are radios.
+    if (withWho) await root.locator('[data-tool-input="recipient"]').nth(withWho - 1).check();
+    if (style) await root.locator(`[data-tool-input="style"][value="${style}"]`).check();
+  } else {
+    if (withWho) await root.locator('[data-tool-input="who"], [data-tool-input="relationship"]').first().selectOption({ index: withWho });
+    if (style) await root.locator('[data-tool-input="style"]').first().selectOption(style);
+  }
   ok(`${label} ready with a name`, (await primary.getAttribute("aria-disabled")) !== "true", "aria-disabled cleared");
   const total = expectedTotal(name, style ?? "classic");
   await primary.click();
@@ -109,8 +116,12 @@ async function freeLane(page, rootSel, { name, style, withWho, language, full, l
   ok(`${label} sheet sings the name`, (await root.locator("mark").first().textContent())?.includes(name.split(" ")[0]), "name mark");
   await playPauseSeek(page, root, dur, label);
   if (full) {
-    const wav = await takeDownload(page, () => root.locator('a:has-text("Download WAV")').click(), `${label} wav`,
-      (b) => b.subarray(0, 4).toString("ascii") === "RIFF" && b.length > 40000);
+    // The server lane's button saves the .wav it fetched; a buffer-lane song has no WAV link.
+    const wavLink = root.locator('a:has-text("Download WAV")');
+    if (await wavLink.count()) {
+      const wav = await takeDownload(page, () => wavLink.click(), `${label} wav`,
+        (b) => b.subarray(0, 4).toString("ascii") === "RIFF" && b.length > 40000);
+    }
     const txt = await takeDownload(page, () => root.locator('button:has-text("Download lyrics")').click(), `${label} lyrics`,
       (b, f) => f.endsWith(".txt") && b.toString("utf8").includes(name.split(" ")[0]));
     ok(`${label} lyrics carry the name`, txt.toString("utf8").includes(name.split(" ")[0]), "txt content");
@@ -145,33 +156,40 @@ async function homeFlow(page, { brief, full }) {
     ok("home result fits one screen", geom.resultBottom <= geom.vh + 4, `bottom ${Math.round(geom.resultBottom)} vh ${geom.vh}`);
   }
   if (brief) {
-    // The gift brief: fold opens, relationship + a line about them, sing ->
-    // the studio lane reports exactly one visible state.
+    // The custom free preview: a relationship chip under the name, a line about
+    // them in "More options", Play -> the free short preview carries both and
+    // no sign-in, credit or checkout prompt stands in the way.
+    const chips = page.locator('#song-maker .ss-maker-who [data-tool-input="recipient"]');
+    const chipCount = await chips.count();
+    ok("home relationship chips sit under the name", chipCount >= 4 && await page.locator("#song-maker .ss-caption").first().isVisible(), `${chipCount} chips`);
+    await chips.first().click();
+    ok("home chip selects", (await chips.first().isChecked()) === true, "checked");
     await page.locator('#song-maker [aria-controls="song-brief"]').click();
     const briefBox = page.locator("#song-brief");
     ok("home brief fold opens", await briefBox.isVisible(), "visible");
-    await briefBox.locator('[data-tool-input="relationship"]').selectOption({ index: 1 }).catch(async () => {
-      await briefBox.locator("select").first().selectOption({ index: 1 });
-    });
-    await briefBox.locator('textarea, input[type="text"]').last().fill("Loves trains and lemon cake");
+    await briefBox.locator('[data-tool-input="about"]').fill("Loves trains and lemon cake");
     await page.locator('#song-maker .ss-primary').click();
-    await page.locator(".ss-studio").waitFor({ timeout: 10000, state: "visible" });
-    let studio = "none";
-    for (let i = 0; i < 85; i++) {
+    await page.locator('figure[data-tool-output] .ss-lyric-sheet').waitFor({ timeout: 15000, state: "visible" });
+    for (let i = 0; i < 90; i++) {
+      const busy = await page.evaluate(() => document.querySelector('#song-maker [aria-busy="true"]') !== null);
+      if (!busy) break;
       await page.waitForTimeout(2000);
-      studio = await page.locator(".ss-studio[data-state]").first().getAttribute("data-state");
-      if (studio === "result" || studio === "error" || (await page.locator('[data-tool-blocker="songs_not_connected"]').count()) > 0) break;
-      if (studio === "working" && (await page.locator(".ss-stage-line").first().textContent().catch(() => ""))) continue;
     }
-    const blocker = (await page.locator('[data-tool-blocker="songs_not_connected"]').count()) > 0;
-    const paywalls = await page.locator('[data-shipsite-paywall]:visible').count();
-    ok("home brief asks the studio and reports one state", ["result", "error"].includes(studio) || blocker, `studio=${studio} blocker=${blocker}`);
-    if (studio === "result") {
-      const sd = await page.locator(".ss-studio audio").first().evaluate((el) => el.duration);
-      ok("home studio song is a full sung song", sd > 30, `${sd.toFixed(1)}s`);
-    }
-    ok("at most one paywall card at a time", paywalls <= 1, `${paywalls} visible`);
+    const out = await page.evaluate(() => {
+      const m = document.querySelector("#song-maker");
+      const sheet = [...m.querySelectorAll(".ss-lyric-sheet li, .ss-lyric-sheet p")].map((el) => el.textContent || "").join(" | ");
+      return {
+        sheet,
+        prompt: [...m.querySelectorAll("h2, h3, p, button, a")].map((el) => el.textContent || "").filter((x) => /sign in|song credit|use a credit|checkout|buy/i.test(x)),
+        studio: m.querySelector(".ss-studio") !== null,
+      };
+    });
+    ok("home free preview carries the relationship", /dear mum/i.test(out.sheet), out.sheet.slice(0, 120));
+    ok("home free preview weaves the line about them", /trains|lemon/i.test(out.sheet), out.sheet.slice(0, 120));
+    ok("home free preview asks for no sign-in or credit", out.prompt.length === 0 && out.studio === false, out.prompt.join(" / ") || "none");
+    await page.screenshot({ path: "shots/home-free-custom.png" });
   }
+
   // Example chip restarts the flow with a real name (P53).
   const example = page.locator('#song-maker button:has-text("Try ")').first();
   if ((await example.count()) > 0) {
@@ -258,17 +276,8 @@ if (MODE === "chromium") {
   const page = await ctx.newPage();
   watch(page);
   await homeFlow(page, { brief: true, full: true });
-  await go(page, "/funny-birthday-song-generator/");
-  await freeLane(page, 'section[data-capability="relationship-song-maker"]', { name: "Ravi", withWho: 1, full: true, label: "generator" });
-  const opts = page.locator('section[data-capability="relationship-song-maker"] button:has-text("More options")');
-  if ((await opts.count()) > 0) {
-    await opts.click();
-    const before = await page.locator('section[data-capability="relationship-song-maker"] figure').textContent();
-    await page.locator('section[data-capability="relationship-song-maker"] [data-tool-input="language"]').selectOption("es");
-    await page.waitForTimeout(1200);
-    const after = await page.locator('section[data-capability="relationship-song-maker"] figure').textContent();
-    ok("generator: language change rebuilds the verses", before !== after, "sheet changed");
-  }
+  // The funny generator page carries copy only; its tool is the home maker with Funny picked.
+  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Ravi", withWho: 0, full: false, label: "generator" });
   await lyricsFlow(page);
   await pricingFlow(page);
   await contactFlow(page);
@@ -305,7 +314,7 @@ if (MODE === "chromium") {
   watch(page);
   await homeFlow(page, { brief: false, full: false });
   await go(page, "/funny-birthday-song-generator/");
-  await freeLane(page, 'section[data-capability="relationship-song-maker"]', { name: "Emma", withWho: 1, full: false, label: "webkit generator" });
+  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Emma", withWho: 1, full: false, label: "webkit generator" });
   await browser.close();
 }
 

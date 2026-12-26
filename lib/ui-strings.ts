@@ -83,12 +83,13 @@ const primary = {
   moreOptions: "More options",
 
   // The full gift-song brief (the paid lane's fields, optional)
-  briefFold: "More options — who it’s for and a line about them",
+  briefFold: "More options — a line about them",
   briefFoldHint:
-    "Add who it is for and a line about them, and Sing uses a purchased song credit for a full-length song with words fitted to them.",
+    "A line about them is woven into the free 20-second preview. A song credit, if you want one, turns it into a full-length song.",
   fieldRelationship: "Who is it for",
-  relationshipHint: "This is what changes the “dear” line — the song sings who it's for.",
-  aboutHint: "The full song's words come from this line — a hobby, a running joke, anything true.",
+  relationshipHint: "This is what changes the “dear” line — the free preview sings who it's for.",
+  aboutHint: "A short line about them goes into the free preview's last line — a hobby, a running joke, anything true.",
+  whoCaption: "Pick who it’s for and hear their name sung — free 20-second preview.",
   relMum: "Mum",
   relDad: "Dad",
   relGrandma: "Grandma",
@@ -124,11 +125,11 @@ const primary = {
   fallbackNote:
     "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",
 
-  // The limit moment (a brief that needs a credit, met where it happened)
-  limitTitle: "That brief needs a song credit",
-  limitFreeLine: "Free sung preview: 20 seconds, the name sung in it",
-  limitPaidLine: "With a credit: a full song, words fitted to them",
-  limitWorkaround: "Without a credit, the free 20-second song still sings their name.",
+  // The limit moment (the free lane's daily cap, met where it happened)
+  limitTitle: "That’s today’s free previews used",
+  limitFreeLine: "Free preview: 20 seconds, their name, who it’s for and your line, sung",
+  limitPaidLine: "With a credit: a full-length song, words fitted to them",
+  limitWorkaround: "Come back tomorrow for another free preview, or use a song credit for the full song now.",
 
   // The result moment's offer — the pricing contract's entry offer
   offerTitle: "Make it a full gift song",
