@@ -950,9 +950,49 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   flex-shrink: 0;
   gap: max(12px, calc(var(--space-xs-s, 1.15rem) - 4px));
 }
-.ss-header .ss-header-row > .ss-header-actions {
-  flex-shrink: 100;
-  min-inline-size: 0;
+/* Narrow rows only — the kit's own <60rem fold, where the finding lives.
+   At desktop the area keeps the kit's flex:none content width, so its
+   controls stay on one line and the bar stays one row (64px); the brand's
+   ellipsis takes whatever the desktop row cannot fit. */
+@container ss-nav (width < 60rem) {
+  .ss-header .ss-header-row > .ss-header-actions {
+    flex-shrink: 100;
+    /* The area floors at its children's true minimum (min-content), never at 0
+       and never at its one-line width: the row's shrink then lands on the
+       collapsible account area (and the brand's ellipsis), and the children
+       can never spill past the bar's edge. The kit's <60rem fold also caps
+       the area at 65% of the row and lets words break anywhere inside it;
+       both squeeze the account labels into unreadable slivers (a 13px-wide,
+       sixteen-line "Sign-in coming soon" at 390px), so the cap goes and the
+       words keep whole — the brand's own ellipsis takes the deficit instead. */
+    min-inline-size: min-content;
+    max-inline-size: none;
+    overflow-wrap: normal;
+  }
+  .ss-header-actions > [data-shipsite-account] {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 8px;
+    /* The area itself may shrink below its one-line width: its controls then
+       fold into tidy right-aligned lines (their labels may wrap — the Account
+       Area styles set that) instead of sticking out of the viewport. */
+    flex: 0 1 auto;
+    /* The account area floors at a readable column (~10rem): its controls wrap
+       into whole words on tidy right-aligned lines instead of collapsing into a
+       13px sliver when the row is tight (min-content with wrap-able children is
+       one word wide — useless as a floor). */
+    min-inline-size: 10rem;
+  }
+}
+/* A page with no account area holds only the menu button, whose display
+   comes from a container query the browser cannot resolve while sizing this
+   row's contents (the row is the query's own container), so during the flex
+   intrinsic pass the button contributes 0 and it rendered 3px past the
+   bar's edge (the 404 header at phone widths). Floor the area at the
+   button's own width: a DOM-only :has() test, so the floor holds during
+   that pass too. */
+.ss-header .ss-header-row > .ss-header-actions:has(> .ss-header-menu):not(:has(> [data-shipsite-account])) {
+  min-inline-size: 20px;
 }
 .ss-header .ss-header-nav > a,
 .ss-header .ss-header-nav > summary {
@@ -960,10 +1000,35 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   overflow-wrap: normal;
   word-break: keep-all;
 }
+/* The brand takes the squeeze at every width, not only below the kit's
+   60rem fold. .ss-header-row > * sets flex: none, so above the fold the
+   row's deficit landed on the account controls, wrapping them onto a
+   second line (a 116px-tall header at 1440). The brand is the right
+   place for it: its name span already ellipsizes (.ss-brand-name), the
+   kit gives the same shrink below the fold, and the mark never shrinks. */
+.ss-header .ss-header-row > .ss-brand {
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+.ss-header .ss-header-row > .ss-brand > span:not(.ss-brand-mark) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ss-header-actions > [data-shipsite-account] {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px 8px;
+  /* The area itself may shrink below its one-line width: its controls then
+     fold into tidy right-aligned lines (their labels may wrap — the Account
+     Area styles set that) instead of sticking out of the viewport. */
+  flex: 0 1 auto;
+  /* The account area floors at a readable column (~10rem): its controls wrap
+     into whole words on tidy right-aligned lines instead of collapsing into a
+     13px sliver when the row is tight (min-content with wrap-able children is
+     one word wide — useless as a floor). */
+  min-inline-size: 10rem;
 }
 /* When the row gets too narrow for four whole labels plus brand plus actions,
    the whole nav collapses to the header menu — the kit's own overflow path for

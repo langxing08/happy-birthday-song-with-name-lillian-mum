@@ -147,7 +147,7 @@ export type AccountAreaProps = {
 const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
-  signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
+  signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "normal", textWrap: "balance", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
@@ -155,7 +155,7 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
-  restoreLink: { display: "inline-flex", alignItems: "center", padding: "4px 2px", color: "var(--text-muted, inherit)", font: "inherit", fontSize: "0.875rem", textDecoration: "underline", cursor: "pointer", whiteSpace: "nowrap" },
+  restoreLink: { display: "inline-flex", alignItems: "center", padding: "4px 2px", color: "var(--text-muted, inherit)", font: "inherit", fontSize: "0.875rem", textDecoration: "underline", cursor: "pointer", whiteSpace: "normal", textWrap: "balance" },
   restoreNote: { margin: 0, maxWidth: "260px", fontSize: "0.8125rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
 };
 
