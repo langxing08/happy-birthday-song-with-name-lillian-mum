@@ -1,0 +1,70 @@
+{
+  "title": "Happy Birthday Song Download with Name — Free MP3",
+  "description": "Download a free personalized happy birthday song with any name as a 20-second MP3 — no sign-up. Type a name, press play and save it in seconds.",
+  "h1": "Happy Birthday Song Download with Name",
+  "heroText": "Yes — you can download a personalized happy birthday song with any name as a free 20-second MP3, with no account, no email and no card. This page hands you straight to the generator on the homepage to do exactly that.",
+  "ctas": [
+    {
+      "label": "Generate and download your song",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what's free and what's paid",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-download",
+      "title": "How to download your song with a name in it",
+      "body": "The generator lives on the homepage, and it takes under a minute:",
+      "items": [
+        {
+          "title": "Type the name",
+          "body": "Any name works, spelled exactly as you want it sung."
+        },
+        {
+          "title": "Pick who it is for",
+          "body": "Mum, Dad, Friend or Child — the words of the song change with the relationship."
+        },
+        {
+          "title": "Pick a style",
+          "body": "Classic for the tune everyone knows, funny for a birthday laugh."
+        },
+        {
+          "title": "Press Play, then save",
+          "body": "The sung preview plays right away — press save to keep the short version."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What's free and what's paid",
+      "body": "The free ~20-second sung preview — with the name in it — plays in seconds, and the download is free. Full-length personalized songs, original lyrics written about the person, and the studio-grade voice are one-time purchases. The [pricing page](/pricing/) sets out the plans."
+    },
+    {
+      "id": "get-your-song",
+      "title": "Download your song now",
+      "body": "Open the [free happy birthday song download with name](/) on the homepage, type the name, and press play. Want the playful version instead? The [funny birthday song generator](/funny-birthday-song-generator/) is the same tool with the style already set. And if you're curious why a name makes the song land better, [what a birthday song with a name actually is](/about-happy-birthday-song-with-name/) tells the story."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I actually download the song?",
+      "answer": "Yes — the sung preview plays in your browser in seconds, and the download of that short version is free, with no sign-in."
+    },
+    {
+      "question": "What format does the download come in?",
+      "answer": "The free preview saves as an MP3 audio file, ready to send or play anywhere."
+    },
+    {
+      "question": "Can I use the downloaded song in a video?",
+      "answer": "What you can do with a downloaded song is set out in our [Acceptable Use Policy](/aup/) — please check it there rather than assuming."
+    },
+    {
+      "question": "Is the song sung in English?",
+      "answer": "Yes — the free download in English is what the generator sings, whichever name you type."
+    }
+  ]
+}
