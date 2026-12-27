@@ -277,7 +277,7 @@ if (MODE === "chromium") {
   watch(page);
   await homeFlow(page, { brief: true, full: true });
   // The funny generator page carries copy only; its tool is the home maker with Funny picked.
-  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Ravi", withWho: 0, full: false, label: "generator" });
+  await freeLane(page, 'section[data-capability="browser-name-song"]', { name: "Ravi", withWho: 0, full: false, label: "generator" });
   await lyricsFlow(page);
   await pricingFlow(page);
   await contactFlow(page);
@@ -314,7 +314,7 @@ if (MODE === "chromium") {
   watch(page);
   await homeFlow(page, { brief: false, full: false });
   await go(page, "/funny-birthday-song-generator/");
-  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Emma", withWho: 1, full: false, label: "webkit generator" });
+  await freeLane(page, 'section[data-capability="browser-name-song"]', { name: "Emma", withWho: 1, full: false, label: "webkit generator" });
   await browser.close();
 }
 

@@ -373,7 +373,9 @@ export default function SongMaker({
     <section
       className="ss-song"
       id="song-maker"
-      data-capability="browser-birthday-song"
+      // The spec id the plan's frozen toolSpecs and lib/site-config.json declare
+      // for this tool (QA binds its sample by it).
+      data-capability="browser-name-song"
       data-operation="tool-spec"
       data-state={rootState}
     >
@@ -480,6 +482,7 @@ export default function SongMaker({
             </Fields>
             <div className="capability-actions">
               <PrimaryAction
+                data-jtbd-action={t.singAction}
                 aria-disabled={!ready || phase === "working"}
                 hint={ready ? undefined : t.singNotReady}
                 aria-busy={phase === "working" || undefined}
@@ -651,7 +654,7 @@ export default function SongMaker({
                 <button type="button" className="ss-secondary" data-tool-download="txt" onClick={downloadLyrics}>
                   {t.downloadLyrics}
                 </button>
-                <ShareButton t={t} name={clean} extra={{ capability: "browser-birthday-song", style }} />
+                <ShareButton t={t} name={clean} extra={{ capability: "browser-name-song", style }} />
               </div>
               <p className="ss-note">{t.fileNote}</p>
               {synthetic ? <p className="ss-note">{t.fallbackNote}</p> : null}
