@@ -1167,6 +1167,16 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   flex: 1 1 260px;
 }
 
+/* A tool's action row holds its primary action and its example button: a
+   flex row that wraps with a real gap, so when the controls stack on a
+   narrow tool they never touch at their rounded edges. */
+.capability-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+
 .ss-song-row .capability-actions {
   margin: 0;
   flex: 1 1 220px;
