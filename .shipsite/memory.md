@@ -16,6 +16,8 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-27 · 网站生成歌曲所用的三项服务设置（生成密钥、服务地址、模型名）已于 2026-12-18 全部绑定，2026-12-27 复查确认齐备。可开展真实生成验收：人声唱对名字、歌词逐句同步；验收路径为未登录访客的免费 20 秒定制短版（纯名字缓存 / 名字+身份 / 名字+身份+细节走一次写词）。 — why: 复查确认生成服务三项设置齐备，真实生成验收可以开始，不必再等设置。 (from dijiang:turn_926df1b476ba4f809a41)
+- 2026-12-26 · 2026-12-26 21:06 UTC 复查：写歌生成服务所需的名称、地址、型号三项设置在站点后台均已声明并绑定，生成功能的接入条件齐备。线上版本已于当天部署并通过冒烟检查；正式站首页已能看到身份芯片（Mum/Dad/Friend/Child）、More options 折叠、三个风格 ▶ 试听键与贴士卡。待办：云浏览器恢复后做三路径真实生成验收（纯名字、名字+Mum 称呼、名字+细节），并复查导航断行与正式站购买流程。 — why: 自动复查结论：真实生成验收的前置条件已满足，可以通知执行方开始逐路径验收。 (from dijiang:turn_ed38b942bcd5470d8bd5)
 - 2026-12-26 · 网站唱歌功能的歌唱服务三项设置（接口密钥、服务地址、模型）已全部配置并生效，真实生成验收可以开始：验收点是听人声唱对名字、歌词逐句同步高亮。 — why: 每小时自动复查确认这项准备已就绪，后续验收不用再等配置。 (from dijiang:turn_492f9c0f90ad4752ab34)
 - 2026-12-26 · 首页工具区新布局已在正式站上线：身份一排芯片（Mum/Dad/Friend/Child）、Classic/Funny/Rock 风格试听、More options 收纳、贴士卡文案齐全。演唱服务所需的三项站点密钥均由站长添加完毕，真实生成验收（人声唱对名字、歌词逐句同步、失败文案）可由站长本地浏览器开始。 — why: 密钥配置缺口已消除，真实生成验收不再被配置挡住，避免重复检查与上报。 (from dijiang:turn_9cfc028aa81b4dee8fc1)
 - 2026-12-25 · 2026-12-25 22:21 UTC 复查：网站演唱服务的三项接入设置（密钥、接口地址、模型）均已配齐且绑定，真实生成验收的前置条件已满足；验收标准为人声唱对名字、歌词逐句同步，覆盖三条免费路径（只填名字／填身份／填身份+细节）；浏览器实测由站长和 ZCode 在本地 Chrome 完成。 — why: 自动化复查确认演唱服务接入设置已齐，可开始真实生成端到端验收。 (from dijiang:turn_12119c7e8a1e433e8902)
@@ -29,6 +31,9 @@ _(none yet)_
 - 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
 
 ## Open issues
+- 2026-12-27 · 首页歌曲生成用的外部演唱服务（FAL）三项密钥与设置已全部就位（12-18 起生效），ZCode 可随时开始真实生成验收：人声唱对名字、歌词逐句同步；云浏览器仍被占用，机器点播验证保持挂起 — why: 自动复查确认生成功能具备真实验收条件，验收不再被密钥阻塞 (from dijiang:turn_36ce0cc97b6f46a684ea)
+- 2026-12-27 · 正式站真实生成功能（人声唱歌）所需的 FAL 服务配置（密钥、地址、模型）已全部接好并绑定，可以开始真人声生成验收（唱对名字、歌词逐句同步）。 — why: 自动复查闭环：配置此前缺失，现已就绪。 (from dijiang:turn_64e5c5cbaa2949518c53)
+- 2026-12-27 · 唱歌服务要用的三项账号设置（服务地址、账号钥匙、模型）2026-12-27 05:16 全部配置到位，真实生成验收可以着手：验收要点是人声唱对名字、歌词逐句同步、填身份后短版含称呼。 — why: 真实生成验收的前置条件已满足，避免重复每小时的就绪检查。 (from dijiang:turn_9021053d46bd45b38015)
 - 2026-12-26 · 网站的 AI 演唱功能所需的三项生成配置已全部接入并生效（复查 2026-12-26 00:11 UTC）。可以开始真实生成端到端验收：人声唱对名字、歌词逐句同步。 — why: 复查确认演唱功能依赖的配置已全部配好，真实生成验收可以开始，后续不用再复查配置是否接入。 (from dijiang:turn_50fd77ffdfba4e5e9c81)
 - 2026-12-25 · 网站演唱服务的三项设置（密钥、服务地址、模型名）已在网站密钥面板里全部保存，真实生成验收可以开始：人声唱对名字、歌词逐句同步。 — why: 例行复查确认网站后台的演唱服务设置已就位。 (from dijiang:turn_9c34b7ba89044438bac2)
 - 2026-12-25 · 正式发布卡点持续：ver_66e7b8d2-82f 全部 7 项检查通过、获准上线，但生产部署被托管守卫 missing_pin（生产绑定未核验）连续拒绝（12-22 至少 6 次、12-25 run_3cb60975-2a6 再发）；重试被 production_baseline_changed / repeated_action_blocked 拒；平台问题报告当日 3 次已满，跟进名额 6 个已满。只能等平台修复或跨日重报。 — why: 避免后续重复消耗重试与报告额度；hero 修复已过检未上线，验收等正式上线后再做。 (from dijiang:turn_da4981bd83b0450abe5a)
@@ -41,11 +46,9 @@ _(none yet)_
 - 2026-12-24 · 真唱验收待做：演唱服务三项设置（密钥、接口地址、模型名）已存好并生效，可开始验收人声唱对名字、歌词逐句同步、失败重试文案。 — why: 自动复查确认三项设置已就位；站内没有给协作方发消息的通道，由站长转告。 (from dijiang:turn_fa930e049ccb43698dd1)
 - 2026-12-23 · 免费 20 秒真唱的真实出歌验收（名字 Mateo、人声唱名、逐句高亮、失败重试文案）至今没有任何一方实测过：云浏览器已被站长关闭（仅本地浏览器），协调侧也没有终端可直接调站点后端。 — why: 2026-12-23 多次重试均无浏览器可用；验收只能由站长在本地 Chrome 完成，不能再报成“自动重试中”。 (from dijiang:turn_47287c2f3cc14224a94a)
 - 2026-12-22 · 2026-12-22 复查：站内三项演唱服务设置（密钥名、接口地址、模型名）均已存好并绑定（12-18 起生效），ZCode 可继续准备真实出歌验收（人声唱对名字、歌词逐句同步、失败重试文案）。 — why: 自动复查要求：三项演唱服务设置齐备后立即通知 ZCode 准备真实生成验收。 (from dijiang:turn_efd213633c0245d0bdc6)
-- 2026-12-20 · 网站演唱功能（fal.ai）所需的三项站长配置已全部存好并生效，2026-12-18 曾真实出歌验收通过（约45秒真唱、歌词逐句唱出名字）。后续网站每次改版上线后，待浏览器恢复应复测一次线上免费试听是否仍真实出声、唱名正确。 — why: 演唱接入已齐，只剩浏览器恢复后的真唱复测这一项待办。 (from dijiang:turn_2c5c3d934d354503a8a6)
-- 2026-12-19 · 首页首屏草稿已完成源码校验（self_check_draft clear），但 render_draft 连续两轮被 owner_browser_unavailable:cloud_browser_held 阻断，浏览器额度恢复后对存档草稿做一次渲染即可出图，无需重写 HTML。 — why: 2026-12-18 与 2026-12 本轮两次均因站长关闭额外 Cloudflare 浏览器用量被阻断；草稿经 edits 迭代保存在 check_design/render_draft 存档中，空 edits 即可重发。 (from run_62f9cd7c-391-design)
-- 2026-12-18 · 设计阶段渲染（render_draft）被 owner_browser_unavailable 阻断：站长关闭了额外 Cloudflare 浏览器用量，设计首屏只能靠 self_check_draft 源码校验，未出渲染图。 — why: 2026-12 本轮设计实测：render_draft 报 cloud_browser_held；契约已过 check_design，首页草稿含 Play/Pause/Stop 三态主按钮与蜡烛母题，待浏览器可用后补渲染。 (from run_576fef7a-19f-design)
 
 ## Lessons
+- 2026-12-26 · 2026-12-26 复查：网站人声生成服务所需的三项接入设置全部绑定就绪（12-18 起已接入）。三路径真实生成验收（未登录访客：只填名字、加身份、加身份和一句话，唱对名字、歌词逐句同步）的前置条件已全部满足，可以随时开始，不再因缺设置等待或上报。 — why: 避免后续每次复查重复检查生成服务接入状态。 (from dijiang:turn_b8bc2196f1024a60941b)
 - 2026-12-26 · New D1 columns on this site must be written schema-tolerantly: backend/vocal.mjs inserts try the full-column INSERT and fall back to the old-column INSERT on failure, with storeAudio writes .catch(()=>null); never assume — why: 2026-12-26 production incident: migrations 0011/0012 were never applied to remote production D1, so vocal_jobs lacked relationship/about and a mis-ordered ?11 placeholder turned every POST /api/vocal into a bare 500; fixed by positional bindings + try/catch 9- (from run_3f7005f5-d37)
 - 2026-12-26 · 2026-12-26 核验：ver_66e7b8d2-82f（hero 工具区重排+身份芯片+定制免费短版+三项后端修复）已真实上线 songwithnames.com，生产 fetch_page 抓到新 hero 文本结构（Who is it for 芯片 Mum/Dad/Friend/Child、More options、Tip: describe a scene…、Style Classic/Funny/Rock ▶），定价 $3 — why: 避免重复核查 hero 上线状态；k4/k5 剩余项只在浏览器可用时补做 (from dijiang:turn_4e544d6469964c86bb31)
 - 2026-12-22 · self_check_draft 的空编辑必须包含完整的 SEARCH/REPLACE 五行格式（含 ======= 行），且 SEARCH 行须是草稿中真实存在的一行替换为自身；空字符串块会被拒。 — why: 本轮连续三次因「block 1 is not closed / html is required」被拒后用「同文替换」才真正跑通检查。 (from run_62ea0fa1-a69-design)

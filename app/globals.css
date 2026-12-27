@@ -1016,6 +1016,18 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* When the row is too narrow to hold the whole name beside the account
+   area's 10rem floor (a 320px phone), the name wraps into whole lines
+   instead of ellipsizing to a few letters: the brand stays legible, the
+   row grows one or two lines tall and nothing overflows. */
+@container ss-nav (width < 560px) {
+  .ss-header .ss-header-row > .ss-brand > span:not(.ss-brand-mark) {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: none;
+  }
+}
 .ss-header-actions > [data-shipsite-account] {
   flex-wrap: wrap;
   justify-content: flex-end;
