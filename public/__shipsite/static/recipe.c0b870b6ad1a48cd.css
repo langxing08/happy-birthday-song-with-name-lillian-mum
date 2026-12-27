@@ -6,7 +6,7 @@ h1,h2,h3{font-family:'Grandstander',system-ui,sans-serif;font-weight:700;letter-
 .ss-primary:active{transform:scale(.98)}
 .ss-primary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .ss-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}
-.ss-field input,.ss-field select{border:2px solid var(--line);border-radius:var(--radius-small);background:var(--surface);min-height:48px;font:inherit;color:var(--on-accent);padding:0 14px}
+.ss-field input,.ss-field select{border:2px solid var(--field-line);border-radius:var(--radius-small);background:var(--surface);min-height:48px;font:inherit;color:var(--on-accent);padding:0 14px}
 .ss-field select{appearance:none}
 .ss-field input:focus-visible,.ss-field select:focus-visible{border-color:var(--accent);outline:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

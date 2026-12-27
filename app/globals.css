@@ -632,7 +632,11 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 0;
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  /* Reading measure: a step's body reads at 45-90 characters a line. The kit
+     floor of 13rem auto-fills 200px tiles at desktop, which squeezed each
+     body to ~20 characters a line; a 28rem floor keeps one column on phones
+     and two readable columns beside each other from tablet up. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
 }
 .ss-steps li {
   display: grid;
@@ -877,11 +881,12 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   font-size: 15px;
   line-height: 1.55;
 }
-/* Reading measure: FAQ answers and the hero's intro never run wider than
-   the kit's 80ch column, wherever the frame does not already cap them. */
+/* Reading measure: FAQ answers and the hero's intro stay in the 45-90
+   characters-a-line band. 80ch resolves to 880px in this font (93 characters
+   a line at 19px), so cap at 72ch (~84 characters). */
 .ss-faq-item p,
 .ss-hero-intro p {
-  max-width: 80ch;
+  max-width: 72ch;
 }
 
 @media (max-width: 900px) {
@@ -1053,6 +1058,12 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   .ss-header-row > .ss-header-nav:not(:has(> :nth-child(5))) + .ss-header-actions { margin-inline-start: auto; }
   .ss-header-row > .ss-header-nav:not(:has(> :nth-child(5))) + .ss-header-actions .ss-header-menu { display: block; }
 }
+/* The kit styles .ss-header-drawer with display:flex, an author rule that
+   outranks the UA's hiding of a closed <details>, so the closed drawer's
+   links kept real boxes and sat under the page content (a phone's
+   "Make a Song with a Name" link was covered by the hero). Hide the drawer
+   while its menu is closed; the kit's flex rule still shows it when open. */
+.ss-header-menu:not([open]) .ss-header-drawer { display: none; }
 
 .ss-chips {
   display: inline-flex;
