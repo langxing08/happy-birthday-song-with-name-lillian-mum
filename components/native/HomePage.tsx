@@ -40,7 +40,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   content.sections.forEach((section) => {
     if (section.steps) {
       body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}
+          // Landing point for the scanning eye: the same three steps at a
+          // glance, drawn as a small flow card. Duplicated content, so it
+          // stays out of the accessibility tree; the list below is the real
+          // one.
+          aside={
+            <div className="ss-aside-card" aria-hidden="true">
+              <ol className="ss-glance">
+                {section.steps.map((step, index) => (
+                  <li key={step.title}>
+                    <span className="ss-glance-num">{index + 1}</span>
+                    <span>{step.title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          }>
           <ol className="ss-steps">
             {section.steps.map((step, index) => (
               <li key={step.title}>

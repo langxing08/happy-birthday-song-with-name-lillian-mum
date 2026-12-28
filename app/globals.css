@@ -653,6 +653,36 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   border-radius: 999px;
   padding: 3px 0.6em;
 }
+/* Glance card: the same steps at a glance, beside the prose (aria-hidden
+   duplicate of the steps list, so it is decoration only). */
+.ss-glance {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.ss-glance li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  font-weight: 600;
+}
+.ss-glance li:first-child { border-top: 0; }
+.ss-glance-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-press);
+  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
 .ss-steps h3 {
   font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
   font-weight: 700;

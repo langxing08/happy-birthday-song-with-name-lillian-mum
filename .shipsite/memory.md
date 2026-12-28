@@ -29,6 +29,7 @@ _(none yet)_
 - 2026-12-15 · 生日歌成品必须是人声演唱（名字融进歌词、逐句同步），纯音乐配朗读不达标。歌唱生成方案已定：用歌唱生成模型 ACE-Step（fal.ai，每秒约 0.0002 美元，一首 45-60 秒约 0.01 美元），需要站长在 fal.ai 的密钥页创建 API 密钥并经安全卡片绑定；密钥未绑时页面必须如实标注"合成音试听，非人声演唱"，绝不冒充歌曲。 — why: 站长 2026-12-15 拍板：网站卖的就是生日歌，试听与付费下载都必须是演唱版；此方案与成本边界是后续所有工作的依据。 (from dijiang:turn_c6588589eaaa41cf92f8)
 
 ## Open issues
+- 2026-12-28 · QA keeps finding: real-use-run:browser-name-song: no tool surface [data-capability="browser-name-song"] on /, in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0a34b8c6-300-infra-qa)
 - 2026-12-28 · 2026-12-28 复查：定制生日歌工具依赖的语音生成服务三项配置均已就位，真实生成验收（人声唱对名字、歌词逐句同步）已解锁，可开始执行。 — why: 自动复查确认接入齐备，通知继续执行真实生成验收。 (from dijiang:turn_7cc19fc59ab5448b85c8)
 
 ## Lessons

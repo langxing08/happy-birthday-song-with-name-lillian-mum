@@ -375,7 +375,7 @@ export default function SongMaker({
     <section
       className="ss-song"
       id="song-maker"
-      data-capability="browser-birthday-song"
+      data-capability="browser-name-song"
       data-operation="tool-spec"
       data-state={rootState}
     >
@@ -495,6 +495,7 @@ export default function SongMaker({
             </Fields>
             <div className="capability-actions">
               <PrimaryAction
+                data-jtbd-action="sing-free-preview"
                 aria-disabled={!ready || phase === "working"}
                 hint={ready ? undefined : t.singNotReady}
                 aria-busy={phase === "working" || undefined}
