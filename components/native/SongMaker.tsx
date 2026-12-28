@@ -625,14 +625,21 @@ export default function SongMaker({
                 <button
                   type="button"
                   className="ss-secondary"
+                  aria-pressed={playing}
+                  aria-label={playing ? t.stylePreviewPlaying : t.playAgain}
                   onClick={() => {
                     const audio = audioRef.current;
                     if (!audio) return;
-                    audio.currentTime = 0;
-                    void audio.play().catch(() => {});
+                    if (audio.paused) {
+                      // A fresh press restarts from the top only once playback has run to the end.
+                      if (audio.ended) audio.currentTime = 0;
+                      void audio.play().catch(() => {});
+                    } else {
+                      audio.pause();
+                    }
                   }}
                 >
-                  {t.playAgain}
+                  {playing ? t.stylePreviewPlaying : t.playAgain}
                 </button>
                 <button
                   type="button"
