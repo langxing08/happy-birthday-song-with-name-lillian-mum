@@ -96,9 +96,9 @@ async function freeLane(page, rootSel, { name, style, withWho, language, full, l
   ok(`${label} empty press does not start`, hintShown || state === "idle", `hint=${hintShown} state=${state}`);
   await nameInput.fill(name);
   if (label === "home") {
-    // Home hero: who-it-is-for chips sit under the name (owner orq_r8nadvj1hn); style capsules are radios.
+    // Home hero: who-it-is-for chips sit under the name (owner orq_r8nadvj1hn); style is one hidden native select mirroring the visible chips.
     if (withWho) await root.locator('[data-tool-input="recipient"]').nth(withWho - 1).check();
-    if (style) await root.locator(`[data-tool-input="style"][value="${style}"]`).check();
+    if (style) await root.locator('[data-tool-input="style"]').first().selectOption(style);
   } else {
     if (withWho) await root.locator('[data-tool-input="who"], [data-tool-input="relationship"]').first().selectOption({ index: withWho });
     if (style) await root.locator('[data-tool-input="style"]').first().selectOption(style);

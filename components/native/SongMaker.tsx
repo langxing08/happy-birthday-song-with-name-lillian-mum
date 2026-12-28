@@ -25,21 +25,23 @@ import { bufferToMp3, EXAMPLE_NAMES, renderSong, songFileStem } from "./song-eng
 import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
 
 // One sung preview from the site's own server lane: POST /api/vocal,
-// then poll until the job delivers (bounded, ~90 s). Resolves with a
-// BuiltSong whose url is the site's own audio route; throws when the
+// then poll until the job delivers (bounded to a short budget, so the
+// visitor always gets a terminal state quickly — a slower lane falls
+// through to the local synthetic render instead of hanging). Resolves
+// with a BuiltSong whose url is the site's own audio route; throws when
 // lane is unconfigured, rate-limited, failed or too slow, so the caller
 // can fall back to the local synthetic render.
 const POLL_STEP_MS = 3_000;
-const POLL_BUDGET_MS = 90_000;
+const POLL_BUDGET_MS = 10_000;
 
 type Stage = "writing" | "queued" | "singing" | "mixing";
 const STAGE_ORDER: Stage[] = ["writing", "queued", "singing", "mixing"];
 
 // The honest stage map for the free lane: the lyrics are written while the
 // POST is in flight, the job sits in the queue once the POST answers, the
-// singing service works through the first half of the poll budget and the
-// remaining waits are the mix/finishing pass. Bounded and derived from the
-// same polling the result itself comes from — never invented progress.
+// singing service works through the first polls and the remaining waits
+// are the mix/finishing pass. Bounded and derived from the same polling
+// the result itself comes from — never invented progress.
 const MIXING_FROM_POLL = 5;
 
 async function requestSungPreview(
@@ -433,6 +435,20 @@ export default function SongMaker({
               <div className="ss-field ss-maker-side">
               <div className="ss-maker-group">
                 <span className="ss-chips-label" id="song-style-label">{t.fieldStyle}</span>
+                {/* One accessible select mirrors the visible chips two ways:
+                    the chips set it through the style state, it sets the chips
+                    on change. The chips stay the primary UI. */}
+                <select
+                  className="ss-visually-hidden"
+                  data-tool-input="style"
+                  aria-label={t.fieldStyle}
+                  value={style}
+                  onChange={(event) => setStyle(asStyle(event.target.value))}
+                >
+                  {STYLES.map((pick) => (
+                    <option key={pick} value={pick}>{styleLabel(pick)}</option>
+                  ))}
+                </select>
                 <div className="ss-chips" role="radiogroup" aria-labelledby="song-style-label" id="song-style">
                   {STYLES.map((pick) => (
                     <label key={pick} className={`ss-chip ss-style-chip${style === pick ? " is-on" : ""}`}>
@@ -440,7 +456,6 @@ export default function SongMaker({
                         type="radio"
                         name="song-style"
                         className="ss-radio"
-                        data-tool-input="style"
                         value={pick}
                         checked={style === pick}
                         onChange={() => setStyle(pick)}
