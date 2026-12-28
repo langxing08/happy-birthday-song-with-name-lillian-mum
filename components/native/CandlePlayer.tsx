@@ -40,18 +40,25 @@ export default function CandlePlayer({
     <div className="ss-player">
       <div className="ss-candles" aria-hidden="true">
         {fractions.map((fraction, index) => (
-          <span key={`${fraction}-${index}`} className={`ss-candle${progress >= fraction ? " is-lit" : ""}`}>
-            <span className="ss-candle-flame" />
-            <span className="ss-candle-stick" />
+          <span key={`${fraction}-${index}`} className="ss-candle" data-lit={progress >= fraction ? "" : undefined}>
+            <span className="ss-flame" />
+            <span className="ss-stick" />
           </span>
         ))}
       </div>
-      <div className="ss-player-row">
-        <button type="button" className="ss-play" onClick={onToggle} aria-label={playing ? t.pause : t.play}>
+      <div className="ss-seek">
+        <button
+          type="button"
+          className="ss-play"
+          data-playing={playing ? "" : undefined}
+          aria-pressed={playing}
+          onClick={onToggle}
+          aria-label={playing ? t.pause : t.play}
+        >
           <span aria-hidden="true">{playing ? "❙❙" : "▶"}</span>
         </button>
         <input
-          className="ss-seek"
+          className="ss-seek-range"
           type="range"
           min={0}
           max={1000}

@@ -195,7 +195,6 @@ export default function SongMaker({
         setSynthetic(fellBack);
         setSong(built);
         setPhase("playing");
-        setPlaying(true);
         // The short preview is free for every visitor: no credit, no sign-in
         // prompt. The full-length song stays the optional upsell on the card.
         setShowResultOffer(true);
@@ -255,6 +254,18 @@ export default function SongMaker({
       audio.currentTime = fraction * audio.duration;
     }
   }, []);
+
+  // A fresh preview starts playing at once; the play/pause state itself is
+  // owned by the audio element's events, so the button never claims a state
+  // the sound is not in (play toggles pause, pause toggles play).
+  useEffect(() => {
+    if (!song) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    setPosition(0);
+    void audio.play().catch(() => setPlaying(false));
+  }, [song]);
 
   // Style capsules: a small inline play button lets the visitor hear the
   // style difference before choosing. Each preview is one request to the
@@ -648,10 +659,10 @@ export default function SongMaker({
                 <button type="button" className="ss-secondary" aria-busy={mp3Busy} data-tool-download="mp3" onClick={() => void downloadMp3()}>
                   {mp3Busy ? t.mp3Working : t.downloadMp3}
                 </button>
-                <button type="button" className="ss-secondary" data-tool-download="txt" onClick={downloadLyrics}>
+                <button type="button" className="ss-quiet-link" data-tool-download="txt" onClick={downloadLyrics}>
                   {t.downloadLyrics}
                 </button>
-                <ShareButton t={t} name={clean} extra={{ capability: "browser-birthday-song", style }} />
+                <ShareButton t={t} name={clean} className="ss-quiet-link" extra={{ capability: "browser-birthday-song", style }} />
               </div>
               <p className="ss-note">{t.fileNote}</p>
               {synthetic ? <p className="ss-note">{t.fallbackNote}</p> : null}

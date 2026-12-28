@@ -279,6 +279,28 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   color: var(--accent-deep);
 }
 
+/* Touch floor: on coarse pointers the quiet text links and the seek thumb
+   reach the 44px touch target while keeping their quiet text look. */
+@media (pointer: coarse) {
+  .ss-quiet-link {
+    min-block-size: 44px;
+    padding-block: 10px;
+  }
+  .ss-seek-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -6px;
+  }
+  .ss-seek-range::-moz-range-track {
+    height: 14px;
+    border-radius: 7px;
+  }
+  .ss-seek-range::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 /* Fields share one family — a deeper well fill and a control-line edge,
    so the name box and both selects read as operable controls, not text.
    Hover answers with both fill and edge moving (not a 1px tone alone). */
@@ -437,15 +459,18 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-lyric-sheet[data-playing] .ss-lyric:not(.is-now):not(.is-sung) {
   color: var(--text-muted);
 }
-/* The result's action group: the five actions sit as an even wrap, each
-   a full-width cell of its row rather than a loose run of links. */
+/* The result's action group: the two real operations (play again, another
+   style, the mp3) stay as buttons; the escape hatches (lyrics file, share)
+   sit beside them as quiet text links, so the row reads as one tier of
+   actions with two lesser ones at its end, not five equal buttons. */
 .ss-result .ss-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
 }
-.ss-result .ss-actions .ss-secondary {
-  inline-size: 100%;
+.ss-result .ss-actions .ss-quiet-link {
+  font-weight: 600;
 }
 /* The result's unlock card: its own room under the sheet, a soft shadow,
    and a fade-in when it appears after the free listen ends. */
@@ -530,6 +555,45 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 
 /* Player row: the seek slider in the site's colours ---------- */
+.ss-player {
+  display: grid;
+  gap: 14px;
+}
+/* The one play control: a full round accent button, plainly the biggest
+   control in the result card. While the song plays it deepens and holds
+   the pause glyph, so its state is legible without reading the label. */
+.ss-play {
+  appearance: none;
+  inline-size: 48px;
+  block-size: 48px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent-press);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent-press) 60%, transparent);
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.ss-play:hover {
+  background: var(--accent-press);
+  border-color: var(--accent-press);
+}
+.ss-play[data-playing] {
+  background: var(--accent-press);
+}
+.ss-play:active {
+  transform: scale(0.96);
+}
+.ss-play:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
 .ss-seek {
   display: flex;
   align-items: center;
@@ -574,6 +638,27 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-seek-range:disabled {
   opacity: 0.55;
+}
+/* Touch floor: on coarse pointers the slider input itself is a 44px target;
+   the 14px webkit track stays centred in it (44/2 - 14/2 = 15px). */
+@media (pointer: coarse) {
+  .ss-seek-range {
+    height: 44px;
+  }
+  .ss-seek-range::-webkit-slider-runnable-track {
+    height: 14px;
+    border-radius: 7px;
+    margin-top: 15px;
+  }
+  .ss-seek-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -6px;
+  }
+  .ss-seek-range::-moz-range-track {
+    height: 14px;
+    border-radius: 7px;
+  }
 }
 .ss-time {
   font-size: 14px;
