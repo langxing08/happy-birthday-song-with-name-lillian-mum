@@ -138,7 +138,7 @@ const primary = {
   // The result moment's offer — the pricing contract's entry offer
   offerTitle: "Make it a full gift song",
   offerBullet1: "Full-length songs, two to three minutes",
-  offerBullet2: "Words that change with Mum, Dad, Grandma or Brother",
+  offerBullet2: "Words that change with who it is for",
   offerBullet3: "Original lyrics from one line you write about them",
   offerButton: "Get the Personalized Song — $6",
   offerTerms: "One-time $6. Your song never expires — no subscription.",

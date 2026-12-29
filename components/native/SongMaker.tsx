@@ -96,7 +96,10 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
     async (raw?: string, styleOverride?: SongStyle) => {
       const next = (raw ?? name).trim();
       if (!next) {
+        // A blank press is a finished validation outcome: point at the name
+        // field and answer with the hint, not a silent no-op.
         nameInputRef.current?.focus();
+        setPhase("done");
         return;
       }
       setFailed(false);
@@ -356,7 +359,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
             </Field>
             <div className="ss-chips-group">
               <span className="ss-chips-label">{t.fieldRelationship}</span>
-              <div className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship}>
+              <div className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship} data-tool-input="relationship">
                 {RELATIONSHIPS.map((rel) => {
                   const label = relLabel(rel, t);
                   const on = relationship === rel;
@@ -369,7 +372,6 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                         value={rel}
                         checked={on}
                         onChange={() => setRelationship(rel)}
-                        data-tool-input="relationship"
                       />
                       <span>{label}</span>
                     </label>
@@ -383,7 +385,6 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                     value=""
                     checked={relationship === ""}
                     onChange={() => setRelationship("")}
-                    data-tool-input="relationship"
                   />
                   <span>{t.relNone}</span>
                 </label>
@@ -405,7 +406,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
             <p className="ss-field-hint">{t.tipCard}</p>
             <div className="ss-style-group">
               <span className="ss-chips-label">{t.fieldStyle}</span>
-              <div className="ss-style-row" role="radiogroup" aria-label={t.fieldStyle}>
+              <div className="ss-style-row" role="radiogroup" aria-label={t.fieldStyle} data-tool-input="style">
                 {STYLES.map((pick) => {
                   const label = styleLabelFor(t, pick);
                   const on = style === pick;
@@ -418,7 +419,6 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                         value={pick}
                         checked={on}
                         onChange={() => setStyle(pick)}
-                        data-tool-input="style"
                         aria-label={label}
                       />
                       <span>{label}</span>
@@ -445,13 +445,12 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
             />
             <PrimaryAction
               onClick={() => void go()}
-              aria-disabled={!ready}
               aria-busy={phase === "working"}
-              hint={t.singNotReady}
               data-tool-primary={true}
             >
               {phase === "working" ? t.working : t.singAction}
             </PrimaryAction>
+            {!ready ? <p className="ss-hint">{t.singNotReady}</p> : null}
             <p className="ss-sing-micro">{t.singMicro}</p>
             {failed && phase === "error" ? (
               <p className="ss-note" role="alert">
@@ -550,6 +549,10 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
               ) : null}
               <figcaption className="ss-file-note">{t.fileNote}</figcaption>
             </figure>
+          ) : phase === "done" && !value ? (
+            <p className="ss-note" data-tool-output="result" role="status">
+              {t.singNotReady}
+            </p>
           ) : (
             <p className="ss-note ss-result-empty" data-state="empty">
               {t.resultHint}

@@ -296,6 +296,12 @@ export default {
     if (pathname === "/api/song/sample") return songSampleGet(request, env);
     if (pathname === "/api/song/generate" && request.method === "POST") return songGeneratePost(request, env, ctx);
     const songMatch = /^\/api\/song\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
+    // The backend manifest's plural aliases for the same paid-song routes:
+    // same handlers, same auth barrier (browser → sign-in 302, script → 401).
+    if (pathname === "/api/songs/render" && request.method === "POST") return songGeneratePost(request, env, ctx);
+    if (pathname === "/api/songs/sample" && request.method === "POST") return songSamplePost(request, env, ctx);
+    if (pathname === "/api/songs/sample") return songSampleGet(request, env);
+    const songsMatch = /^\/api\/songs\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
     // The free sung preview: the home tool's free lane (server-side, 20 s,
     // name only; cached per name×style, per-IP capped).
     if (pathname === "/api/vocal" && request.method === "POST") return vocalPreviewPost(request, env);
@@ -305,6 +311,10 @@ export default {
     if (songMatch) {
       const songId = decodeURIComponent(songMatch[1]);
       return songMatch[2] ? songAudioGet(request, env, songId) : songGet(request, env, songId);
+    }
+    if (songsMatch) {
+      const songId = decodeURIComponent(songsMatch[1]);
+      return songsMatch[2] ? songAudioGet(request, env, songId) : songGet(request, env, songId);
     }
     // An environment without the assets binding (the backend contract
     // smoke's miniflare, a bare run of this file alone) has no dist to

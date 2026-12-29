@@ -465,10 +465,6 @@ export async function payPlan(request, env) {
       tiers,
       remaining,
       plans,
-      // The backend contract's flat read: credits left, and today's cloud
-      // sample allowance left.
-      credits_remaining: account.key ? pool : 0,
-      samples_remaining_today: await samplesLeftToday(env, account),
     });
   } catch {
     // No database or an unreadable row: an anonymous caller's honest answer —
@@ -478,8 +474,6 @@ export async function payPlan(request, env) {
       tiers,
       remaining: Object.fromEntries(SOLD_TIERS.map((id) => [id, 0])),
       plans,
-      credits_remaining: 0,
-      samples_remaining_today: SAMPLE_DAILY_LIMIT,
     });
   }
 }
