@@ -456,23 +456,24 @@ export async function payPlan(request, env) {
     // every sold tier of the lane they own — 0 for the lanes they did not
     // buy, 0 everywhere once the credits are spent.
     const pool = await meteredUnitsRemaining(env, account).catch(() => 0);
-    const lane = SONG_LANES[account.tier] ?? null;
-    const remaining = Object.fromEntries(
-      SOLD_TIERS.map((id) => [id, lane && SONG_LANES[id] === lane ? pool : 0]),
-    );
+    // The caller's own numbers live inside `remaining` (the contract's
+    // credits / samples-left-today); the tiers and plans above stay per-tier.
     return json({
       tier: account.tier,
       tiers,
-      remaining,
+      remaining: {
+        credits: pool,
+        samplesToday: await samplesLeftToday(env, account).catch(() => SAMPLE_DAILY_LIMIT),
+      },
       plans,
     });
   } catch {
     // No database or an unreadable row: an anonymous caller's honest answer —
-    // the contract's tiers with nothing owned and nothing remaining.
+    // the contract's free tier with nothing owned and 2 samples left today.
     return json({
       tier: "free",
       tiers,
-      remaining: Object.fromEntries(SOLD_TIERS.map((id) => [id, 0])),
+      remaining: { credits: 0, samplesToday: SAMPLE_DAILY_LIMIT },
       plans,
     });
   }

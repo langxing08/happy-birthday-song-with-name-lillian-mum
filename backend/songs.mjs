@@ -668,7 +668,7 @@ export async function songSamplePost(request, env, ctx) {
     /* best effort */
   }
   if (dayCount > SAMPLE_DAILY_LIMIT) {
-    return json({ error: "sample_limit_reached", samples_remaining_today: 0 }, 429, sampleHeaders(env, dayCount));
+    return json({ error: "sample_limit_reached" }, 429, sampleHeaders(env, dayCount));
   }
   const relationship = String(body?.relationship ?? "").slice(0, REL_MAX).trim();
   const detail = String(body?.detail ?? "").slice(0, ABOUT_MAX).trim();

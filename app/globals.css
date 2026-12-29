@@ -1179,10 +1179,9 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 
 /* The chips carry a real radio input: the input keeps its own visible
    checked paint (filled accent ring) and the label paints the picked chip so
-   a click is always seen, on every screen size. The ring only paints with
-   the label's is-on state, so the "just the name" default stays quiet at
-   rest (the owner's approved state: no identity chip highlighted until
-   the visitor picks one). */
+   a click is always seen, on every screen size. The ring paints whenever
+   the input is checked — including the "just the name" default, whose label
+   stays quiet at rest — so a checked control never reads as unchecked. */
 .ss-chip input.ss-radio,
 .ss-style-chip input.ss-radio {
   appearance: none;
@@ -1205,6 +1204,16 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 
 .ss-chip.is-on input.ss-radio:checked,
 .ss-style-chip.is-on input.ss-radio:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+/* The checked state paints on its own, ahead of any label state: this rule
+   out-specifies the plain `.ss-chip input.ss-radio` rest paint, so a checked
+   ring is the accent fill on every chip variant (QA: [checked=true] looked
+   exactly like [checked=false] wherever no modifier also applied). */
+input.ss-radio:checked {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow: inset 0 0 0 3px var(--surface);

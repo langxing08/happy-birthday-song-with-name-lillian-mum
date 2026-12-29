@@ -98,13 +98,18 @@ export default function StudioLane({
   const refreshPlan = useCallback(() => {
     return fetch("/api/pay/plan", { headers: { accept: "application/json" } })
       .then((res) => (res.ok ? res.json() : null))
-      .then((plan: { remaining?: Record<string, number> } | null) => {
-        if (!plan?.remaining) return;
-        const remaining = plan.remaining;
-        const owned = TIERS_BY_PRIORITY.find((id) => Number(remaining[id]) > 0) ?? "song-1";
-        setOwnedTier(owned);
-        setCredits(Math.max(0, Math.floor(Number(remaining[owned]) || 0)));
-      })
+      .then(
+        (plan: { tier?: string; remaining?: { credits?: number } } | null) => {
+          if (!plan?.remaining) return;
+          // The caller's own numbers live inside `remaining.credits`; the
+          // owned tier is the response's `tier` (free → the song-1 lane).
+          const owned = TIERS_BY_PRIORITY.includes(plan.tier as never)
+            ? (plan.tier as (typeof TIERS_BY_PRIORITY)[number])
+            : "song-1";
+          setOwnedTier(owned);
+          setCredits(Math.max(0, Math.floor(Number(plan.remaining.credits) || 0)));
+        },
+      )
       .catch(() => undefined);
   }, []);
   const ownedTierRef = useRef("song-1");
