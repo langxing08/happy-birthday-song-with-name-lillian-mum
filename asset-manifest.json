@@ -2,11 +2,23 @@
   "available": [
     "/images/party-table-candles.png",
     "/images/vision-manifest.json",
+    "/images/entities/opening.svg",
+    "/images/entities/second-verse-the-wish.svg",
+    "/images/entities/third-verse-from-me.svg",
     "/images/entities/price.svg",
-    "/images/entities/length.svg",
-    "/images/entities/the-words.svg",
-    "/images/entities/the-voice.svg",
-    "/images/entities/songs-per-purchase.svg"
+    "/images/entities/songs.svg",
+    "/images/entities/vocals.svg",
+    "/images/entities/lyrics.svg",
+    "/images/entities/audio-file.svg",
+    "/images/entities/delivery.svg",
+    "/images/entities/account.svg",
+    "/images/entities/expiry.svg",
+    "/images/entities/funny-free-vs-paid-price.svg",
+    "/images/entities/funny-free-vs-paid-lyrics.svg",
+    "/images/entities/funny-free-vs-paid-where.svg",
+    "/images/entities/funny-free-vs-paid-expiry.svg",
+    "/images/entities/pack-1-song.svg",
+    "/images/entities/pack-3-songs.svg"
   ],
   "missing": []
 }

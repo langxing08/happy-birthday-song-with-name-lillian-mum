@@ -1,221 +1,219 @@
 {
-  "title": "Pricing — Personalized Birthday Song Plans",
-  "description": "One-time prices, nothing renews: full-length personalized songs, custom lyrics sung by an AI voice, a premium studio version, or a 3-song gift pack.",
-  "h1": "Pricing for personalized birthday songs",
-  "heroText": "Pay once for the song you need. No membership, no renewal, and every song you buy is yours to use whenever you like. The free 20-second song stays free on this page too — the plans buy length, custom words and a better voice.",
+  "title": "Personalized Birthday Song Pricing & Plans",
+  "description": "Free in-browser birthday songs, or a studio AI vocal singing a full personalized song. One-time prices from $6 per song — no subscription, credits never expire.",
+  "h1": "Personalized Birthday Song Pricing & Plans",
+  "heroText": "You are buying one gift, not a service: every paid plan here is a one-time purchase, and the free browser song never expires or asks for an account.",
   "ctas": [
     {
-      "label": "Buy the Personalized Song",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "personalized"
-    },
-    {
-      "label": "Buy the Custom Lyrics Song",
+      "label": "Get 1 Custom Song – $6",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "custom-lyrics"
+      "product": "song-1"
     },
     {
-      "label": "Buy the Premium Studio Song",
+      "label": "Get 3 Custom Songs – $12",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "premium-studio"
-    },
-    {
-      "label": "Buy the Gift Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "gift-pack-3"
+      "product": "song-3"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "One song at a time",
-      "body": "These plans are for gift buyers who want more than the free version: a song that runs longer, uses the person's real relationship in its words, or sings lyrics written just for them. Each purchase is one song, delivered once, yours forever.",
+      "title": "Plans",
+      "body": "Pick by how many people you are celebrating this month.",
       "items": [
         {
           "title": "Free",
-          "body": "The 20-second happy birthday song with any name, really sung on our server — only the name and the style are sent. Play it, download it, share it — [start free on the home page](/)."
+          "body": "$0. An instant birthday song with any name, made in your browser. Classic or funny style, lyrics change with the relationship. Play, download and share free — no account, no watermark, no daily limit. Runs entirely on your device."
         },
         {
-          "title": "Personalized Song — $3.99",
-          "body": "A full-length song whose words and greeting change with the relationship you pick — Mum, Dad, Grandpa, Best Friend and more. Classic or funny style. Vocals are sung by the ACE-Step model served via fal.ai."
+          "title": "1 Custom Song",
+          "body": "$6 once. A studio-grade AI vocal performs your full custom song — real singing, not a device voice. Full custom lyrics from the name, relationship and your one-line detail, MP3 download yours to keep and send, delivered in minutes after payment is verified. This is the plan most gifts need."
         },
         {
-          "title": "Custom Lyrics Song — $9.99",
-          "body": "Original lyrics written from the name, the relationship and one line you add about them, sung over the full-length song. This is the plan most people choose for a real gift."
-        },
-        {
-          "title": "Premium Studio Song — $19.99",
-          "body": "The same full-length custom song, rendered with the best-sounding AI singing voice available. For milestone birthdays you want to sound like a record."
-        },
-        {
-          "title": "Gift Pack – 3 Songs — $24.99",
-          "body": "Sung for each person you choose, bought in one checkout. Works out to about $8.33 a song."
+          "title": "3 Custom Songs",
+          "body": "$12 once. Three full AI-sung custom songs for three different people, same studio vocals, custom lyrics and MP3 downloads as the single. $4 per song instead of $6, and the credits never expire."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Every difference between the plans, in one table.",
+      "body": "The melody is the same on every plan; what changes is the voice, the lyrics and the file you keep.",
       "table": {
-        "caption": "Plans at a glance",
+        "caption": "Free vs 1 Custom Song vs 3 Custom Songs",
         "columns": [
           "Free",
-          "Personalized",
-          "Custom Lyrics",
-          "Premium Studio",
-          "Gift Pack"
+          "1 Custom Song",
+          "3 Custom Songs"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$3.99",
-              "$9.99",
-              "$19.99",
-              "$24.99"
-            ]
+              "$6 once"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Length",
-              "20 seconds",
-              "2 minutes",
-              "3 minutes",
-              "3 minutes",
-              "About 3 minutes each"
-            ]
+              "Songs",
+              "No stated cap on browser songs",
+              "1 song"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "The words",
-              "Name only",
-              "Change with the relationship",
-              "Original lyrics from your own line",
-              "Original lyrics from your own line",
-              "Original lyrics from your own line, one brief per song"
-            ]
+              "Vocals",
+              "Your device's speech voice",
+              "Studio AI vocal"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "The voice",
-              "Real sung preview (20 s)",
-              "AI vocal",
-              "AI vocal",
-              "Best-sounding AI vocal",
-              "AI vocal"
-            ]
+              "Lyrics",
+              "Standard verses by relationship",
+              "Custom, incl. your one-line detail"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Songs per purchase",
-              "1",
-              "1",
-              "1",
-              "1",
-              "3"
-            ]
+              "Audio file",
+              "Browser download",
+              "MP3 download"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Delivery",
+              "Instant, on your device",
+              "Minutes after payment verified"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Account",
+              "None",
+              "Sign-in comes with buying"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Expiry",
+              "Never",
+              "Never expires"
+            ],
+            "status": "working"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-29"
       }
-    },
-    {
-      "id": "payments",
-      "title": "Payment",
-      "body": "Checkout takes card, Apple Pay and Google Pay. Each plan above is a one-time purchase at the price shown on it."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the one-time plans work."
+      "body": "Answers to what buyers ask before they pay, from how the charge works to what happens if a song sounds wrong."
     }
   ],
   "faq": [
     {
-      "question": "Do the plans renew?",
-      "answer": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
+      "question": "How do I pay, and is it really one-time?",
+      "answer": "Card, Apple Pay or Google Pay through the hosted checkout. You are charged the plan price once — $6 or $12 — with no recurring charges and nothing to cancel later."
     },
     {
-      "question": "Do purchased songs expire?",
-      "answer": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
-    },
-    {
-      "question": "What happens after I pay?",
-      "answer": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
+      "question": "When do I get my song?",
+      "answer": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free browser song is instant."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our [Refund & Cancellation Policy](/refund/)."
+      "answer": "These are one-time purchases: there is no subscription to cancel. If your paid song fails to deliver or sounds wrong, write to us through the [contact page](/contact/) with what you ordered and we will make it right. Full terms are on the [refund policy](/refund/)."
+    },
+    {
+      "question": "Do the 3-song credits run out?",
+      "answer": "No. The three credits never expire — use all three this week for three family birthdays, or spread them over the year."
+    },
+    {
+      "question": "What if the song does not say the name right?",
+      "answer": "The song sings exactly the text you type, so check spelling and try the name as it is usually said. If a paid song still does not sound right, tell us the input and the result you expected via the contact page and we will redo it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Personalized birthday song plans",
-        "url": "https://songwithnames.com/pricing/",
+        "@type": "SoftwareApplication",
+        "@id": "https://songwithnames.com/#app",
+        "name": "Happy Birthday Song with Name",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "url": "https://songwithnames.com/",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Personalized Song",
-            "price": "3.99",
+            "name": "Free",
+            "price": "0",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Custom Lyrics Song",
-            "price": "9.99",
+            "name": "1 Custom Song",
+            "price": "6",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Premium Studio Song",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Gift Pack – 3 Songs",
-            "price": "24.99",
+            "name": "3 Custom Songs",
+            "price": "12",
             "priceCurrency": "USD"
           }
         ]
       },
       {
+        "@type": "BreadcrumbList",
+        "@id": "https://songwithnames.com/pricing/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://songwithnames.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://songwithnames.com/pricing/"
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
+        "@id": "https://songwithnames.com/pricing/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do the plans renew?",
+            "name": "How do I pay, and is it really one-time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Every plan is a one-time purchase: you buy songs, not a membership. There is no subscription and nothing to cancel."
+              "text": "Card, Apple Pay or Google Pay through the hosted checkout. You are charged the plan price once — $6 or $12 — with no recurring charges and nothing to cancel later."
             }
           },
           {
             "@type": "Question",
-            "name": "Do purchased songs expire?",
+            "name": "When do I get my song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A song you buy is yours to use whenever you like and never expires. Buy it in March for a September birthday and it will still be waiting."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens after I pay?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Checkout takes your payment, then your purchased song credit is ready in the tool: come back, fill in the brief, and your song is rendered and delivered on the page."
+              "text": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free browser song is instant."
             }
           },
           {
@@ -223,7 +221,23 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — if a song fails to render or does not match the brief you entered, write to us through the contact form and we refund the purchase. The details live on our Refund & Cancellation Policy."
+              "text": "These are one-time purchases: there is no subscription to cancel. If your paid song fails to deliver or sounds wrong, write to us through the contact page with what you ordered and we will make it right. Full terms are on the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the 3-song credits run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The three credits never expire — use all three this week for three family birthdays, or spread them over the year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the song does not say the name right?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The song sings exactly the text you type, so check spelling and try the name as it is usually said. If a paid song still does not sound right, tell us the input and the result you expected via the contact page and we will redo it."
             }
           }
         ]

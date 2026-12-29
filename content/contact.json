@@ -1,59 +1,57 @@
 {
-  "title": "Contact Us",
-  "description": "Write to Happy Birthday Song with Name: a song that came out wrong, a feature you miss, a billing or privacy question. Tell us what you expected and we fix it.",
-  "h1": "Contact Us",
-  "heroText": "Use the form below — messages come straight to us, and we read every one. We usually reply within a couple of days.",
+  "title": "Contact Happy Birthday Song with Name",
+  "description": "Write to the owner of Happy Birthday Song with Name through the message form: wrong results, missing names, paid song questions or privacy requests.",
+  "h1": "Contact Happy Birthday Song with Name",
+  "heroText": "The message form on this page goes straight to the site's owner. Say what you were making and what went wrong or what you need, and you will get a personal reply.",
   "ctas": [
     {
-      "label": "Write to us",
-      "href": "/contact/",
+      "label": "Back to the song maker",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include",
-      "body": "So we can act on your message in one round:",
+      "id": "what-to-write-about",
+      "title": "What visitors write about",
+      "body": "Every message is read. Pick the kind that matches yours and include what is listed, so it can be acted on in one reply.",
       "items": [
         {
-          "title": "A song that came out wrong",
-          "body": "The name and style you chose, and what you expected to hear instead. That is enough for us to reproduce the problem."
+          "title": "A result that sounds wrong",
+          "body": "A name sung badly, a tune that breaks, a download that fails. Include the name you typed, the style you picked, and what you expected to hear."
         },
         {
-          "title": "A missing feature",
-          "body": "What you were trying to do and where you got stuck. Requests steer what we build next."
+          "title": "A missing name, language or feature",
+          "body": "Say what you tried to type and what happened. Requests for languages and styles shape what gets built next."
         },
         {
-          "title": "A billing question",
-          "body": "The plan you bought and roughly when. Screenshots of the checkout help but are not required."
+          "title": "A paid song or billing question",
+          "body": "For a custom song order, include what you ordered, when, and the email on the order. Refund and cancellation questions are answered on the [refund page](/refund/) first."
         },
         {
-          "title": "A privacy request",
-          "body": "Say you want data deleted and include the name or brief you used, so we can find it."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the input it came from. The [privacy policy](/privacy/) explains what is and is not stored."
         }
       ]
     },
     {
-      "id": "not-for",
-      "title": "What we cannot help with",
-      "body": "A few honest limits, so you do not wait on a reply that cannot come:",
-      "items": [
-        {
-          "title": "Custom songs made by hand",
-          "body": "We do not take song orders by email or make recordings outside the tool. The tool and its paid plans are the whole product."
-        },
-        {
-          "title": "Copyrighted recordings",
-          "body": "We cannot help put commercial recordings or a real artist's voice into a birthday song."
-        }
-      ]
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two things, said once: recordings of real artists' songs, which this site does not make or sell, and questions about songs ordered on another website. Everything else about this site, the form reaches the right person."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Us",
-    "url": "https://songwithnames.com/contact/"
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact Happy Birthday Song with Name",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      }
+    ]
   }
 }

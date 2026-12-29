@@ -1,41 +1,80 @@
 {
-  "title": "Refund & Cancellation Policy — Happy Birthday Song with Name",
-  "description": "When Happy Birthday Song with Name refunds a purchased song, how to cancel, and what happens to songs that never expire.",
+  "title": "Refund & Cancellation Policy – Custom Birthday Songs",
+  "description": "When a $6 custom birthday song can be refunded or remade, how to cancel, and why the free tool never needs a payment at all.",
   "h1": "Refund & Cancellation Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page explains when a paid custom song is refunded or remade, and how to cancel. One line up front: the free birthday song maker on the [homepage](/) costs nothing, so nothing on that path can ever need a refund.",
+  "ctas": [],
   "sections": [
     {
-      "id": "one-time-purchases",
-      "title": "One-time purchases, no subscription",
-      "body": "Everything on this site is bought once. A Personalized Song is $3.99, a Custom Lyrics Song is $9.99, a Premium Studio Song is $19.99, and the Gift Pack of 3 songs is $24.99. There is no subscription to cancel: nothing renews, and nothing is charged again after your order. Your songs never expire, so an unused song stays usable for as long as you like."
+      "id": "what-you-buy",
+      "title": "What you buy",
+      "body": "Paid songs are one-time purchases, not subscriptions, so there is nothing recurring to cancel. Each song credit never expires: buy it now, use it whenever the birthday comes.",
+      "table": {
+        "caption": "One-time song packs",
+        "columns": [
+          "Pack",
+          "Price",
+          "You get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1 Custom Song",
+              "$6 once",
+              "1 song, never expires"
+            ],
+            "status": "working",
+            "recordKey": "pack-1-song",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "3 Custom Songs",
+              "$12 once",
+              "3 songs, never expire"
+            ],
+            "status": "working",
+            "recordKey": "pack-3-songs",
+            "observedAt": "2026-12-29"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
     },
     {
       "id": "when-we-refund",
-      "title": "When you get a refund",
-      "body": "Tell us within 14 days of your order and we refund it in full if the song was not delivered, arrived broken or will not play, or if the finished track clearly does not match the brief you submitted. Because a custom birthday song is made from the words you gave us, we cannot refund one that came out as ordered simply because you changed your mind after hearing it; that is why the free tool on the homepage lets you hear the style before you pay. If the singing service fails and we cannot deliver, the refund is automatic and we tell you by email."
+      "title": "When we refund",
+      "body": "Every paid song is made to your order and delivered once payment is verified, so refunds are limited to when the product itself fails.",
+      "items": [
+        {
+          "title": "Full refund",
+          "body": "If a song never renders, cannot be downloaded, or plainly does not match the name and details you entered, you get a full refund. Tell us through the [contact form](/contact/) with the name you entered and what went wrong."
+        },
+        {
+          "title": "Free remake first",
+          "body": "For a small mistake, like a misspelled name, we will usually remake the song free instead. Say which fix you prefer when you write; a remake needs the corrected spelling."
+        },
+        {
+          "title": "Change of mind",
+          "body": "Once a song has been made and delivered as ordered, the sale is final, because the goods are custom-made digital files. An unused song credit, though, can be refunded within 14 days of purchase."
+        }
+      ]
     },
     {
-      "id": "how-to-request",
-      "title": "How to ask",
-      "body": "Use the message form on our contact page with the email address you paid with, the order date, and one line about what went wrong; if the song will not play, say what device and browser you used. Refunds go back to the card or account you paid from, usually within a few business days, and we confirm each one by email. A refund removes the songs it covered from your order; songs you already downloaded keep playing, and we ask only that you stop sharing a refunded track."
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "There is no subscription to cancel and no auto-renewal. If you bought a song by mistake before it was made, contact us through the [contact form](/contact/) and we will cancel it and refund you. Prices and what each pack includes are on the [pricing page](/pricing/), and the general legal terms live in the [Terms of Service](/terms/)."
     },
     {
-      "id": "changes",
-      "title": "If plans change",
-      "body": "If we ever retire a song style or a plan, songs already bought are not affected, and we would refund any order we could no longer deliver. Cancellation is only ever a question when an order has not been delivered yet: ask through the contact form before the song is finished and we cancel it for a full refund."
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "Not sure a paid song is right for you? Try the free maker on the [homepage](/) first, and see what each pack includes on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
+    "name": "Refund & Cancellation Policy – Custom Birthday Songs",
     "url": "https://songwithnames.com/refund/"
   }
 }

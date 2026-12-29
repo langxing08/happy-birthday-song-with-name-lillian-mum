@@ -1,0 +1,68 @@
+{
+  "title": "About Happy Birthday Song with Name",
+  "description": "Who runs Happy Birthday Song with Name, how each song is made, what the tool does not do, and how to reach the site's owner.",
+  "h1": "About Happy Birthday Song with Name",
+  "heroText": "Happy Birthday Song with Name is an independent site, run by its owner, that makes short birthday songs with a name sung in them. You type a name, pick a style, and get a song you can play, download and share.",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-song-is-made",
+      "title": "How a song is made here",
+      "body": "There are two ways a song comes out of this site, and they work differently.",
+      "items": [
+        {
+          "title": "The free browser song",
+          "body": "The tune is composed and the name is sung entirely on your own device, by your browser. The audio file is never uploaded to us. It needs a browser with speech voices, which every current phone and laptop has."
+        },
+        {
+          "title": "The custom song",
+          "body": "Full lyrics are written from the name, relationship and one detail you give, then sung by a cloud vocal engine. Because that happens off your device, a custom song sends your typed input to the site's server. Custom songs are sold one-time, from $6."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What this site does not do",
+      "body": "Said plainly, so you know what you are getting.",
+      "items": [
+        {
+          "title": "No videos or slideshows",
+          "body": "This site makes songs and MP3 files only. It does not attach photos or produce birthday videos."
+        },
+        {
+          "title": "No artists' recordings",
+          "body": "Songs here are composed from the classic birthday tune or written fresh. No real artist's recording is used or sold."
+        },
+        {
+          "title": "No free cloud songs",
+          "body": "The browser song is free because your device does the work. Songs made on our servers are paid products, always."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Happy Birthday Song with Name is an independent site run by its owner, with no team and no company behind it. If a result sounds wrong, a name is missing, or you have a question about a paid song, write through the [contact form](/contact/) — it is read by the person who runs the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "About Happy Birthday Song with Name",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      }
+    ]
+  }
+}

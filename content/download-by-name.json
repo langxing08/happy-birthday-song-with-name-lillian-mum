@@ -1,0 +1,121 @@
+{
+  "title": "Happy Birthday Song Download with Name – Free MP3 Maker",
+  "description": "Get a happy birthday song download with a name in it. Type the name, let your browser sing it, and save the MP3 free — no sign-up needed.",
+  "h1": "Happy Birthday Song Download with Name – Free MP3",
+  "heroText": "Type the birthday person's name and the song is sung with it right on this page, then saved as an MP3 to your device. The happy birthday song download with a name is free here because it is made on your own device: nothing is uploaded and there is no sign-up. A studio-style custom song with lyrics written for your person starts at $6.",
+  "ctas": [
+    {
+      "label": "Download my MP3",
+      "href": "/happy-birthday-song-download-with-name/",
+      "primary": true
+    },
+    {
+      "label": "See custom songs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "get-your-mp3",
+      "title": "Get your MP3 in three steps",
+      "body": "From typing to a saved file takes under a minute. The song is made locally, so there is nothing to wait for.",
+      "steps": [
+        {
+          "title": "Type the name",
+          "body": "Any name or title works: Emma, Rohan, Mom, Dad, Grandma, the whole office alias. Spell it the way you want it sung."
+        },
+        {
+          "title": "Pick a style and play",
+          "body": "Classic plays the tune straight. Funny bends it for laughs. Press play and listen once before you keep it."
+        },
+        {
+          "title": "Save the file",
+          "body": "Use the download button on the result. The MP3 lands in your device's files, ready to send or play."
+        }
+      ]
+    },
+    {
+      "id": "names-to-try",
+      "title": "Names ready to type in",
+      "body": "The tool takes any spelling, so you never need to wait for your name to be added. These are the ones people type most, straight in.",
+      "items": [
+        {
+          "title": "Family",
+          "body": "Mom, Dad, Grandma, Grandpa, Sister, Brother, and first names like Emma, Liam, Sofia or Noah."
+        },
+        {
+          "title": "Friends",
+          "body": "Buddy, Bestie, Champ, or the nickname only your group uses. Spell it phonetically and the voice gets it."
+        },
+        {
+          "title": "Work and school",
+          "body": "Boss, Team, Mr. Rivera, Ms. Patel. A title works as well as a name, which is handy when the card is signed by everyone."
+        }
+      ]
+    },
+    {
+      "id": "file-details",
+      "title": "What the file is",
+      "body": "A short birthday song in MP3 format, saved on your device. It plays in any chat app, any phone and any laptop, and the free download has no daily count and no sign-up. If you want a longer song with birthday song lyrics written around your person — their name, their relationship to you, one detail you type in — that is the custom song, sold from $6 once."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the birthday song download with a name free?",
+      "answer": "Yes. The song is composed and sung on your own device, so it costs nothing and there is no daily count. The only paid products on this site are custom songs with lyrics written for your person, from $6 once."
+    },
+    {
+      "question": "What format is the download?",
+      "answer": "MP3. It plays in WhatsApp, iMessage, Instagram, or any music player, and it works on phones and laptops alike. Save it from the download button under the player."
+    },
+    {
+      "question": "Why does the voice sound like my phone's screen reader?",
+      "answer": "Because it is your device's own speech voice, reading the name inside the tune. That is why the song is free and instant: nothing is sent to a server. For a produced singer's voice, order a custom song."
+    },
+    {
+      "question": "Can I send the MP3 straight to the birthday person?",
+      "answer": "Yes. The share button on the result hands the file to your phone's share sheet, so you can drop it in a chat or email the way you send anything else. The song is yours to share."
+    },
+    {
+      "question": "Can I get a birthday song in hindi or another language?",
+      "answer": "The free version sings with the voices installed on your device, so a name in Hindi comes out in Hindi if your device has a Hindi voice. Type the name in its own script or spelling and listen once to check."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Happy Birthday Song Download with Name",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free browser song and MP3 download"
+          },
+          {
+            "@type": "Offer",
+            "price": "6",
+            "priceCurrency": "USD",
+            "description": "1 Custom Song, one-time"
+          },
+          {
+            "@type": "Offer",
+            "price": "12",
+            "priceCurrency": "USD",
+            "description": "3 Custom Songs, one-time"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      }
+    ]
+  }
+}

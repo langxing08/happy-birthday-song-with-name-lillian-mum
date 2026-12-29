@@ -1,41 +1,63 @@
 {
-  "title": "Acceptable Use Policy — Happy Birthday Song with Name",
-  "description": "The content standards for songs made on Happy Birthday Song with Name, how we enforce them, how to report a violation, and how we review content.",
+  "title": "Acceptable Use Policy – Happy Birthday Song with Name",
+  "description": "Rules for names, messages and details you enter in the birthday song maker: what is welcome, what is not, and what happens if a rule is broken.",
   "h1": "Acceptable Use Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Read the terms of service",
-      "href": "/terms/",
-      "primary": false
-    }
-  ],
+  "heroText": "This page sets the rules for what you may type into the song maker on this site. They are short on purpose: type a name, pick an occasion, and the tool turns your words into a personalized birthday song.",
+  "ctas": [],
   "sections": [
     {
-      "id": "content-standards",
-      "title": "Content standards — what you may not generate",
-      "body": "We do not generate songs that contain any of the following, in the name, brief, lyrics or audio: (1) Pornographic or NSFW content; (2) Violence or gore; (3) Hate speech targeting people or groups; (4) Child-unsafe content, including any sexualisation of minors (CSAM); (5) Deepfakes or impersonation of a real person's identity or voice; (6) Content that infringes copyright or trademark. Orders containing these are blocked."
+      "id": "what-you-may-enter",
+      "title": "What you may enter",
+      "body": "The tool takes a name, a relationship, an optional one-line detail of up to 140 characters, and a style. Everything you type should be something you have the right to use.",
+      "items": [
+        {
+          "title": "Names and greetings",
+          "body": "Type your own name, a friend's, a family member's, or a title like “Grandma”. A birthday wishes message should be yours to send: do not enter a name to impersonate a public figure, a brand, or someone who would not want the song."
+        },
+        {
+          "title": "The one-line detail",
+          "body": "The optional detail line is for a true, kind touch: “loves gardening”, “turns 40 on Saturday”. Do not use it for insults, slurs, sexual content, harassment, or anything hateful toward a person or group."
+        },
+        {
+          "title": "Languages",
+          "body": "You can type a name in any script the tool supports, including a birthday song in Gujarati, Hindi or English. Enter text you understand; the song sings whatever you typed back."
+        }
+      ]
     },
     {
-      "id": "enforcement",
-      "title": "Enforcement",
-      "body": "If an order breaks these rules we refuse to deliver the song and refund the payment in full, may disable the account that placed it, and delete the offending content and any stored brief. Serious violations (especially anything child-unsafe) are escalated to the relevant authorities."
+      "id": "what-you-may-not-do",
+      "title": "What you may not do",
+      "body": "A few uses are off limits, and accounts or purchases that break them can be ended.",
+      "items": [
+        {
+          "title": "No unlawful or harmful content",
+          "body": "Do not enter content that is defamatory, threatening, or that targets someone's race, religion, gender, sexuality or disability. Do not use the tool to bully or embarrass a real person."
+        },
+        {
+          "title": "No false affiliation",
+          "body": "Do not present a song made here as officially produced by a celebrity, brand, or rights holder. The site is independent and is not affiliated with any named person or company."
+        },
+        {
+          "title": "No abuse of the service",
+          "body": "Do not attempt to overload, reverse engineer, or resell the service, and do not enter automated mass requests."
+        }
+      ]
     },
     {
-      "id": "reporting-violations",
-      "title": "Reporting violations",
-      "body": "If you see or receive a song that breaks these rules, report it through our [contact form](/contact/) or by email at support@songwithnames.com with the song name and roughly when it was made. We acknowledge every report within 2 business days and remove confirmed violating content immediately once reviewed."
+      "id": "if-a-rule-is-broken",
+      "title": "If a rule is broken",
+      "body": "We can decline a purchase, refuse to deliver a song, or end access for someone who breaks these rules. If you believe a song made here misuses your name, tell us through the [contact form](/contact/) and say which name and detail were entered. For the full legal terms, see the [Terms of Service](/terms/)."
     },
     {
-      "id": "content-review",
-      "title": "How we review content",
-      "body": "Every song brief is screened automatically before generation against the standards above, and paid orders get an additional human review of the lyrics before delivery. Reports from users are reviewed by a person within the 2-business-day window, the reporter is told the outcome, and repeat offenders lose access permanently. The same standards apply to the free personalized songs you make and save yourself — see our [happy birthday song download with name](/happy-birthday-song-download-with-name/) page for what that free download includes."
+      "id": "questions",
+      "title": "Questions about these rules",
+      "body": "If you are unsure whether an idea fits these rules, ask before you buy: write through the [contact form](/contact/). The full legal terms live in the [Terms of Service](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Acceptable Use Policy",
+    "name": "Acceptable Use Policy – Happy Birthday Song with Name",
     "url": "https://songwithnames.com/aup/"
   }
 }

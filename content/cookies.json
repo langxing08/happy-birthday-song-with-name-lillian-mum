@@ -1,36 +1,45 @@
 {
-  "title": "Cookie Policy — Happy Birthday Song with Name",
-  "description": "Which cookies Happy Birthday Song with Name sets, why each one exists, and how to control them in your browser.",
+  "title": "Cookie Policy – Happy Birthday Song with Name",
+  "description": "How this site uses cookies and local storage: what the free birthday song maker keeps on your device and what we never store.",
   "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "heroText": "This page explains what this site stores on your device and why. The short answer: the free birthday song maker runs in your browser and keeps almost nothing, and we use no advertising trackers.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "Cookies we use",
-      "body": "This site keeps cookies to a minimum. A free visit needs no cookie at all: the free sung preview sends the name and style you type — and, if you open “More options”, the relationship and the optional one line about them — to our server to make the song, and nothing about you is stored there. When you buy a song, our payment provider sets the cookies it needs to run checkout securely and remember your cart during payment. Those cookies belong to the payment provider and follow its own policy."
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "The site keeps two kinds of data on your device, and neither leaves it.",
+      "items": [
+        {
+          "title": "Tool preferences",
+          "body": "The song maker may remember small choices, like the style you picked, in your browser's local storage so the tool feels the same when you come back. Clearing your browser's site data removes them."
+        },
+        {
+          "title": "Analytics",
+          "body": "We use a privacy-focused analytics tool to see which pages are visited and where visitors get stuck, so we can fix them. It does not build advertising profiles and we do not sell this data."
+        }
+      ]
     },
     {
-      "id": "analytics",
-      "title": "Analytics",
-      "body": "We measure how visitors use the site so we can fix what confuses them: which pages are read, where a song gets made, where a visit ends. These measurement cookies are set by our analytics provider, they record behaviour on the site rather than your identity, and we never use them to build advertising profiles. If you prefer, you can block them in your browser without losing any feature of the site."
+      "id": "what-we-never-store",
+      "title": "What we never store",
+      "body": "Nothing you type into the free tool is uploaded, so no name, detail line or wish from the browser path ever reaches a server or a cookie. Paid custom songs are different: making one requires sending your input to our server, and that is covered by the [Privacy Policy](/privacy/), not this page."
     },
     {
-      "id": "control",
+      "id": "controlling-cookies",
       "title": "Controlling cookies",
-      "body": "Every browser lets you delete cookies or refuse new ones, usually in its privacy settings. Blocking the payment provider's cookies may stop checkout from completing; blocking our measurement cookies changes nothing else. Questions about this policy go through the message form on our contact page."
+      "body": "You can block or delete cookies and site data in your browser settings at any time. The free tool keeps working without them; only your saved preferences are lost. If a question about your data is not answered here, write to us through the [contact form](/contact/)."
+    },
+    {
+      "id": "questions",
+      "title": "Questions about your data",
+      "body": "If this page does not answer a question about your data, write through the [contact form](/contact/) and say which page you were on."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
+    "name": "Cookie Policy – Happy Birthday Song with Name",
     "url": "https://songwithnames.com/cookies/"
   }
 }

@@ -1,46 +1,54 @@
 {
-  "title": "Privacy Policy — Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles the name and details you type, what the free sung preview sends to our server, and what a paid song sends.",
+  "title": "Privacy Policy – Happy Birthday Song with Name",
+  "description": "What Happy Birthday Song with Name collects and stores: nothing for the free browser song, your typed input for a custom song, payment details never.",
   "h1": "Privacy Policy",
-  "heroText": "",
+  "heroText": "This site is built to collect as little as possible. The free birthday song runs on your device, and the only data that ever reaches our server is what you type into a paid custom song.",
   "ctas": [
     {
-      "label": "Contact us about your data",
+      "label": "Contact about your data",
       "href": "/contact/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What the free tool collects",
-      "body": "The free sung preview on our homepage is made for you in the cloud. To make it, the name you type and the style you picked are sent to our server, which passes them to the singing service; if you open \u201cMore options\u201d and pick a relationship (Mum, Dad, Grandpa\u2026) or write a line about them, those words go with them. The short sung file comes back to you, and nothing else about you is sent. The other free players \u2014 the browser song maker and the lyrics pages \u2014 run entirely in your browser and send nothing."
+      "id": "free-song",
+      "title": "The free browser song",
+      "body": "The free song is composed and sung entirely in your browser. The name you type, the audio it produces and the MP3 you download never leave your device. We receive nothing from a free use — no name, no file, no counter, and no account is created."
+    },
+    {
+      "id": "custom-songs",
+      "title": "Custom songs",
+      "body": "A custom song is made on our servers, so the input you type there — the name, the relationship and your one detail line — is sent to the site's server to produce the lyrics and vocals. It is used to make your song and is not sold or shared with advertisers."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Paid songs and the free sung preview are the things this site processes in the cloud. A paid song's finished audio file is stored on the operator's own storage so the signed-in buyer can download it again at any time — a purchased song never expires. The details of your brief (the name, the relationship, the optional line and the style) are kept only with the order that made the song — to deliver it and to handle support, refunds and fraud — and you can ask us to delete the song and its brief at any time through the contact form. The free sung preview is kept only to serve it back to you, and you can ask us to delete it at any time through the contact form."
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device (the free browser song) never sends your files anywhere: they stay in your browser's memory and are gone when you close the tab. A finished custom song is kept just long enough for you to play and download it, then removed; order records are kept as described below."
     },
     {
-      "id": "paid-songs",
-      "title": "What a paid song sends",
-      "body": "A cloud song is different. When you buy a Personalized Song ($3.99), a Custom Lyrics Song ($9.99), a Premium Studio Song ($19.99) or a Gift Pack of 3 songs ($24.99), we send the details from your brief to our server: your name, your relationship to the birthday person, the style you picked, and the one line about them if you wrote it. Our server then passes those words to the singing service that records the track, and the finished song comes back to you. We do not send your payment details to the singing service; checkout is handled by our payment provider."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments for custom songs are handled by our payment provider. Card details go to the provider, not to this site; we keep the order record needed to deliver your song and handle refunds under the [refund policy](/refund/)."
     },
     {
-      "id": "how-long-we-keep",
-      "title": "How long we keep things",
-      "body": "We keep the details from a paid song order only as long as we need to make your song and handle support or refund questions about it. Your purchased songs never expire, and you can download them whenever you like. If you ask us to delete your order details, we will, once any open question about the order is settled."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can use the free tool without an account: only the name you type and the style you pick are sent, and no email, address or payment details are asked for or stored. For a paid song you choose what to write in the optional line about the birthday person, so you can keep the brief as private as you like. To ask what we hold about an order, to correct it, or to have it deleted, use the message form on our contact page and include the email address you paid with. We answer every data request through that form; we do not sell your details and we do not send you marketing unless you asked for it."
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can use the whole free tool without giving any personal data. To ask what is stored about a custom song order, or to have it deleted, write through the [contact form](/contact/) and say which order it concerns."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://songwithnames.com/privacy/"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      }
+    ]
   }
 }
