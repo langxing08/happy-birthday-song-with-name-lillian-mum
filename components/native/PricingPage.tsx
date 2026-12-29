@@ -1,10 +1,11 @@
 // /pricing/ — the plans and the one honest comparison. The visitor deciding
 // whether to pay lands on prices first: three plan cards side by side — the
-// free browser song ($0), the AI Vocal Song ($2.99 once, the pricing
-// contract's entry tier, featured) and the five-song vocal pack ($9.99 once)
-// — each paid card carrying its own checkout link (data-shipsite-checkout)
-// that charges that card's tier through /api/pay/checkout. One-time buys:
-// no billing toggle and no subscription, so nothing on this page renews.
+// free browser song ($0), 1 Custom Song ($6 once, the pricing contract's
+// entry offer) and 3 Custom Songs ($12 once, the value pick, carrying the
+// site's gold band) — each paid card carrying its own checkout link
+// (data-shipsite-checkout) that charges that card's tier through
+// /api/pay/checkout. One-time buys: no billing toggle and no subscription,
+// so nothing on this page renews.
 // Copy verbatim from content/pricing.json; sections render in the content's order.
 
 import type { ReactNode } from "react";
@@ -50,13 +51,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     if (section.id === "plans") {
       const items = section.items ?? [];
       // The tiers behind each content item, in the content's own order: the
-      // free browser song first, then the four one-time buys, the contract's
-      // entry price ($3.99 Personalized) featured. Every card's checkout
-      // link charges that card's tier; prices come from the content titles,
-      // which must equal /api/pay/plan's numbers.
-      const tiers: (string | null)[] = [null, "personalized", "custom-lyrics", "premium-studio", "gift-pack-3"];
-      const buys = [t.planFreeAction, t.buyPersonalized, t.buyCustomLyrics, t.buyPremiumStudio, t.buyGiftPack];
-      const priceOf = (title: string) => (title.match(/\$\d+(?:\.\d{2})?/) ?? ["$0"])[0];
+      // free browser song first, then the contract's two one-time tiers.
+      // The $12 triple is the value pick, so its card carries the gold band;
+      // the $6 single beside it is the pricing contract's entry offer. Every
+      // card's checkout link charges that card's tier, and every price on
+      // the page is the contract's number — the same /api/pay/plan answers.
+      const tiers: (string | null)[] = [null, "song-1", "song-3"];
+      const buys = [t.planFreeAction, t.buySong1, t.buySong3];
+      const priceOf: Record<string, string> = { "song-1": "$6", "song-3": "$12" };
+      const price = (tier: string | null) => (tier ? (priceOf[tier] ?? "$0") : "$0");
       const nameOf = (title: string) => title.replace(/\s*—\s*\$\d+(?:\.\d{2})?\s*$/, "").trim();
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
@@ -67,10 +70,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <PlanCard
                   key={tier ?? "free"}
                   name={nameOf(item.title)}
-                  price={priceOf(item.title)}
+                  price={price(tier)}
                   period={tier ? "once" : undefined}
                   features={[item.body]}
-                  featured={tier === "personalized"}
+                  featured={tier === "song-3"}
                   action={
                     tier ? (
                       <a

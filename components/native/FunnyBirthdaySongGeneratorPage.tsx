@@ -1,109 +1,127 @@
-// /funny-birthday-song-generator/: the home's real song card, preset to the
-// Funny style (the comp's drawing), with the variant's own copy — the preset
-// steps, then when funny fits, then the questions, and the closing actions
-// back to the card. Copy comes verbatim from
-// content/funny-generator.json.
+// /funny-birthday-song-generator/ — the same workbench card preset to the
+// funny style, with the tool's own funny lyric sheet right under it as the
+// labelled sample, then what the generator needs, where the funny version
+// lands, free song or custom song (the checked table), the questions, and
+// one closing action back to the tool. Copy verbatim from
+// content/funny-generator.json, sections in array order.
 
-import type { ReactNode } from "react";
-import { Faq, HeroTool, inline, Section } from "../Layout";
+import { Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import SongMaker from "./SongMaker";
+import { SampleFillButton } from "./SampleFillButton";
+import { lyricSheet } from "./lyric-sheet";
+
+type GuideSection = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: { title?: string; body?: string }[];
+  table?: {
+    caption?: string;
+    columns?: string[];
+    rows?: { cells?: string[] }[];
+    lastCheckedAt?: string;
+  };
+};
+
+// The sample this page proves: the tool's own sheet for Sam in the funny
+// style, labelled as a sample, one tap filling the tool above and playing.
+const SAMPLE_NAME = "Sam";
 
 export default function FunnyBirthdaySongGeneratorPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
-  // The strategy commits to showing when the page was last checked and
-  // refreshed: the date the content was last reviewed, from the page's own
-  // schema (top level, or the graph's main entity), reads next to the tool.
-  const schema = (content as {
-    schema?: { dateModified?: string; "@graph"?: Array<{ "@type"?: string | string[]; dateModified?: string }> };
-  }).schema;
-  const updated = schema?.dateModified
-    ?? schema?.["@graph"]?.find((node) => (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).includes("SoftwareApplication"))?.dateModified;
-
-  const body: ReactNode[] = [];
-  content.sections.forEach((section) => {
-    // The preset's steps: how the funny setting changes the same tool.
-    if (section.steps) {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <ol className="ss-steps">
-            {section.steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="ss-step-num" aria-hidden="true">{index + 1}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{inline(step.body)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Section>,
-      );
-      return;
-    }
-    // When-funny: three plain cards (great for, skip it for, make it land).
-    if (section.items) {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <div className="ss-var-grid">
-            {section.items.map((item) => (
-              <article key={item.title} className="ss-var-card">
-                <h3>{item.title}</h3>
-                <p>{inline(item.body)}</p>
-              </article>
-            ))}
-          </div>
-        </Section>,
-      );
-      return;
-    }
-    // Any other approved section renders in place, so copy is never dropped.
-    body.push(<Section key={section.id} id={section.id} title={section.title} lead={section.body} />);
-  });
+  const sections = (content.sections ?? []) as GuideSection[];
+  const sheet = lyricSheet(SAMPLE_NAME, "funny", "", "", t);
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <article>
-          <HeroTool id="song-maker" title={content.h1} intro={content.heroText}>
-            {/* The tool lives on the home page (/#song-maker); this guide
-                teaches the task and hands the reader there with one CTA. */}
-            <div className="ss-closing-action">
-              <a className="ss-primary" href="/#song-maker">
-                {ctas.find((cta) => cta.primary)?.label}
-              </a>
-            </div>
-          </HeroTool>
-          {updated ? (
-            <p className="ss-doc-updated ss-home-updated">
-              {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-            </p>
-          ) : null}
-          {body}
-          {faq.length ? (
-            <Section id="faq" title="Questions about the funny generator">
-              <Faq items={faq} />
-            </Section>
-          ) : null}
-          {/* The comp's closing actions: one path to the tool's own page. */}
-          <Section id="actions" className="ss-closing" band>
-            <div className="ss-closing-action">
-              {ctas.map((cta) => (
-                <a
-                  key={cta.href}
-                  className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-                  href={cta.href === "/funny-birthday-song-generator/" ? "/#song-maker" : cta.href}
-                >
-                  {cta.label}
-                </a>
+        <HeroTool
+          title={content.h1}
+          intro={<p>{inline(content.heroText)}</p>}
+          examples={
+            <div className="ss-sample" data-shipsite-sample="">
+              <p className="ss-sample-label">{t.tryExample}</p>
+              {sheet.map((line) => (
+                <p key={line} className="ss-sample-line">{line}</p>
               ))}
+              <SampleFillButton t={t} name={SAMPLE_NAME} style="funny" who="" />
             </div>
+          }
+        >
+          <SongMaker uiStrings={t} initialName={SAMPLE_NAME} initialStyle="funny" />
+        </HeroTool>
+
+        {sections.map((section) => {
+          if (section.table) {
+            const table = section.table;
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <table>
+                  {table.caption ? <caption>{table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      <th scope="col"></th>
+                      {(table.columns ?? []).map((column) => (
+                        <th key={column} scope="col">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(table.rows ?? []).map((row) => (
+                      <tr key={row.cells?.[0]}>
+                        <th scope="row">{row.cells?.[0]}</th>
+                        {(row.cells ?? []).slice(1).map((cell) => (
+                          <td key={cell}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {table.lastCheckedAt ? (
+                  <p className="ss-micro">
+                    {t.legalUpdated}: <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+                  </p>
+                ) : null}
+              </Section>
+            );
+          }
+          if (section.items) {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+              </Section>
+            );
+          }
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body} />
+          );
+        })}
+
+        {faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq items={faq} />
           </Section>
-        </article>
+        ) : null}
+
+        <Section className="ss-closing" band>
+          <div className="ss-closing-action">
+            {ctas.map((cta) => (
+              <a
+                key={cta.href}
+                className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+                href={cta.primary ? "#song-maker" : cta.href}
+              >
+                {cta.label}
+              </a>
+            ))}
+          </div>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

@@ -1,14 +1,14 @@
-// /about-happy-birthday-song-with-name/ — the explainer guide, the
-// /how-to-make-a-birthday-song-with-name/ family's newest editorial page:
-// where the song comes from, who owns it now, the two ways a name gets
-// sung, what our generator does, the uses, free vs paid studio and the
-// questions. Copy verbatim from
-// content/about-happy-birthday-song-with-name.json, sections in array
-// order; bodies carry inline markdown links, which Section's lead and the
-// point list keep as links (inline()).
+// /about-happy-birthday-song-with-name/ — the explainer. The visitor who
+// wants to know what this site actually does lands here: a compact opening
+// (headline, lead, one "Write to us" action — the contact link this page
+// exists to show, on the first screen at every width), then the reading
+// column in the content's own order: how a song is made, what it honestly
+// does not do, and who is behind it. The page ends on the people; the
+// footer, not the body, is the map. Copy verbatim from content/about.json,
+// sections in array order.
 
 import type { ReactNode } from "react";
-import { Faq, Points, Section } from "../Layout";
+import { Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -20,64 +20,74 @@ type GuideSection = {
   items?: { title?: string; body?: string }[];
 };
 
-export default function AboutHappyBirthdaySongWithNamePage({ content, config, route }: NativeRouteProps) {
+/** Body prose as real paragraphs — a section with no list has no reason to
+ *  print as one long lead line. Markdown links stay links via inline(). */
+function Prose({ text }: { text?: string }) {
+  if (!text) return null;
+  const paras = text.split(/\n{2,}/).filter((part) => part.trim());
+  return (
+    <>
+      {paras.map((part, index) => (
+        <p key={index}>{inline(part)}</p>
+      ))}
+    </>
+  );
+}
+
+export default function AboutHappyBirthdaySongWithNamePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const ctas = content.ctas ?? [];
-  const faq = content.faq ?? [];
+  const faq = (content.faq ?? []) as { question: string; answer: string }[];
   const sections = (content.sections ?? []) as GuideSection[];
-  const primary = ctas.find((cta) => cta.primary) ?? ctas[0];
-  const updated = route.lastModified;
-
-  const body: ReactNode[] = [];
-  sections.forEach((section, index) => {
-    const key = section.id ?? `section-${index}`;
-    body.push(
-      <Section key={key} id={section.id} title={section.title} lead={section.body}>
-        {section.items ? (
-          <Points items={section.items.map((item) => ({ title: item.title, text: item.body ?? "" }))} />
-        ) : null}
-      </Section>,
-    );
-  });
-
-  // The content's questions render after the sections, under the shared FAQ
-  // heading the other guide pages use.
-  if (faq.length) {
-    body.push(
-      <Section key="faq" title={t.faqTitle}>
-        <Faq items={faq} />
-      </Section>,
-    );
-  }
+  const ctas = (content.ctas ?? []) as { label: string; href: string; primary?: boolean }[];
+  const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="opening" title={content.h1 ?? content.title} level={1} lead={content.heroText}>
-          {ctas.length ? (
-            <div className="ss-cta-row">
-              {ctas.map((cta) => (
-                <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-quiet-link"} href={cta.href}>
-                  {cta.label}
+        <header className="ss-article-hero">
+          <div className="ss-article-hero-inner">
+            <h1>{content.h1}</h1>
+            <p className="ss-article-lead">{inline(content.heroText)}</p>
+            {primaryCta ? (
+              <p className="ss-article-cta">
+                <a className="ss-primary" href={primaryCta.href}>
+                  {primaryCta.label}
                 </a>
-              ))}
-            </div>
+              </p>
+            ) : null}
+          </div>
+        </header>
+
+        <article>
+          {sections.map((section, index) => {
+            const key = section.id ?? `section-${index}`;
+            const hasItems = Boolean(section.items?.length);
+            return (
+              <Section
+                key={key}
+                id={section.id}
+                title={section.title}
+                lead={hasItems ? section.body : undefined}
+                className="ss-narrow"
+              >
+                {section.items?.length ? (
+                  <Points
+                    items={section.items.map((item) => ({ title: item.title, text: item.body }))}
+                  />
+                ) : (
+                  <Prose text={section.body} />
+                )}
+              </Section>
+            );
+          })}
+
+          {faq.length ? (
+            <Section id="faq" title={t.faqTitle} className="ss-narrow">
+              <Faq items={faq} />
+            </Section>
           ) : null}
-          {updated ? (
-            <p className="ss-doc-updated">
-              {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-            </p>
-          ) : null}
-        </Section>
-        <article>{body}</article>
-        {primary ? (
-          <Section id="get-yours" className="ss-closing" band>
-            <div className="ss-guide-closing">
-              <a className="ss-primary" href={primary.href}>{primary.label}</a>
-            </div>
-          </Section>
-        ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

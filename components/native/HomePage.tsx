@@ -1,45 +1,50 @@
-// The home page: the tool's own page. First screen = the h1 and the song
-// maker (the comp's drawing); below it the short answer, then the questions
-// a visitor asks in order — what it is, how it works, the answers, and the
-// way back to the tool. Copy comes verbatim from content/home.json.
+// The home page, drawn to the comp: the tool first (h1 + the song maker
+// card on the berry ground), the short answer right under the card, then
+// the three questions the copy answers — how it works, any name / one tune
+// beside the quiet upgrade panel — the FAQ, and one closing action back to
+// the tool. Copy comes verbatim from content/home.json.
 
-import type { ReactNode } from "react";
 import { Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { LandingTable } from "./LandingTable";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
-import { SampleFillButton } from "./SampleFillButton";
-import { relLabelFor, styleLabelFor } from "../../lib/ui-strings";
-import { CandlesFigure } from "./CandlesFigure";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas ?? [];
-  // The strategy commits to showing when the page was last checked and
-  // refreshed: the date the content was last reviewed, from the page's own
-  // schema (top level, or the graph's main entity), reads next to the tool.
-  const schema = (content as {
-    schema?: { dateModified?: string; "@graph"?: Array<{ "@type"?: string | string[]; dateModified?: string }> };
-  }).schema;
-  const updated = schema?.dateModified
-    ?? schema?.["@graph"]?.find((node) => (Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]]).includes("SoftwareApplication"))?.dateModified;
   const faq = content.faq ?? [];
+  // The when-to-upgrade copy is the quiet panel beside the languages column
+  // (the row's narrow share). It is read from the same sections array, so if
+  // the owner reorders the array the panel keeps travelling with its slot.
+  const upgrade = content.sections.find((section) => section.id === "when-to-upgrade");
 
-  // Sections render in the content array's order. Steps become the numbered
-  // steps, items become points with the candle figure beside them, the faq
-  // section carries the page's FAQ items, and the remaining (last) section
-  // is the closing band with the content's own call-to-action links.
-  const body: ReactNode[] = [];
-  let closingNode: ReactNode = null;
-  // The candle figure illustrates one items section, not each of them: the
-  // first keeps it, the rest read beside their own tables and points (the
-  // page stays one screen shorter for it).
-  let figureUsed = false;
-  content.sections.forEach((section) => {
+  // Sections render in the content array's order; each drawing slot is a
+  // treatment on that slot's own section.
+  const body = content.sections.map((section) => {
+    if (section.id === "when-to-upgrade") return null;
+    if (section.id === "languages") {
+      return (
+        <Section
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          lead={section.body}
+          aside={
+            upgrade ? (
+              <div className="ss-upgrade-panel" id={upgrade.id}>
+                <h3>{upgrade.title}</h3>
+                <p>{inline(upgrade.body)}</p>
+              </div>
+            ) : undefined
+          }
+        >
+          <Points items={section.items?.map((item) => ({ title: item.title, text: item.body })) ?? []} />
+        </Section>
+      );
+    }
     if (section.steps) {
-      body.push(
+      return (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
           <ol className="ss-steps">
             {section.steps.map((step, index) => (
@@ -52,100 +57,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </li>
             ))}
           </ol>
-        </Section>,
+        </Section>
       );
-      return;
-    }
-    if (section.lyricLines) {
-      // Verification example: the verse one line per row; the typed name
-      // reads in the accent pill wherever it appears.
-      const name = section.exampleName ?? "";
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <div className="ss-lyric-sheet">
-            {section.lyricLines.map((line, index) => {
-              const parts = name && line.includes(name)
-                ? line.split(name).flatMap((part, i, all) =>
-                    i < all.length - 1
-                      ? [part, <span key={i} className="ss-lyric-name">{name}</span>]
-                      : [part],
-                  )
-                : [line];
-              return (
-                <p key={index} className="ss-verse">
-                  <span>{parts}</span>
-                </p>
-              );
-            })}
-          </div>
-        </Section>,
-      );
-      return;
     }
     if (section.items) {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body} className={figureUsed ? "ss-narrow" : undefined} aside={figureUsed ? undefined : <CandlesFigure />}>
+      return (
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
           <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-          {section.items.some((item) => item.title.startsWith("One tune")) ? (
-            <LandingTable
-              caption="The four lines — the name takes the third"
-              columns={["Line", "Words"]}
-              rows={[
-                ["1", "Happy birthday to you"],
-                ["2", "Happy birthday to you"],
-                ["3", "Happy birthday dear [name]"],
-                ["4", "Happy birthday to you"],
-              ]}
-            />
-          ) : null}
-        </Section>,
+        </Section>
       );
-      figureUsed = true;
-      return;
     }
-    if (section.samples) {
-      // Hear-the-difference cards: each sample shows its style and who it is
-      // for, and "Make one like this" back-fills both into the tool above.
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <div className="ss-sample-grid">
-            {section.samples.map((sample) => (
-              <div key={sample.name} className="ss-sample-card">
-                <p className="ss-sample-name">{sample.name}</p>
-                <p className="ss-sample-meta">
-                  {styleLabelFor(t, sample.style)} · {relLabelFor(t, sample.who)}
-                </p>
-                <SampleFillButton t={t} name={sample.name} style={sample.style} who={sample.who} />
-              </div>
-            ))}
-          </div>
-        </Section>,
-      );
-      return;
-    }
-    if (section.id === "faq") {
-      body.push(
-        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          {faq.length ? <Faq items={faq} /> : null}
-        </Section>,
-      );
-      return;
-    }
-    closingNode = (
-      <Section key={section.id} id={section.id} className="ss-closing" band title={section.title} lead={section.body}>
-        <div className="ss-closing-action">
-          {ctas.map((cta) => (
-            <a
-              key={cta.href}
-              className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-              href={cta.href}
-            >
-              {cta.label}
-            </a>
-          ))}
-        </div>
-      </Section>
-    );
+    return null;
   });
 
   return (
@@ -154,26 +76,34 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <HeroTool
           title={content.h1}
-          // The short answer under the tool: the page's own lede plus the
-          // free-preview microcopy, so the first screen's explanation lives
-          // below the tool, not above it.
+          // The short answer under the tool card: the page's own lede, so
+          // the first screen's explanation lives below the tool, not above
+          // it. The free-preview microcopy is inside the tool card itself.
           intro={
-            <>
-              <p>{inline(content.heroText)}</p>
-              <p className="ss-micro">{t.singMicro}</p>
-            </>
+            <p>{inline(content.heroText)}</p>
           }
         >
-          {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
           <SongMaker uiStrings={t} initialName="Mateo" initialStyle="classic" />
         </HeroTool>
-        {updated ? (
-          <p className="ss-doc-updated ss-home-updated">
-            {t.legalUpdated} <time dateTime={updated}>{updated}</time>
-          </p>
-        ) : null}
         {body}
-        {closingNode}
+        {faq.length ? (
+          <Section id="faq" title="FAQ">
+            <Faq items={faq} />
+          </Section>
+        ) : null}
+        <Section className="ss-closing" band>
+          <div className="ss-closing-action">
+            {ctas.map((cta) => (
+              <a
+                key={cta.href}
+                className={cta.primary ? "ss-primary" : "ss-quiet-link"}
+                href={cta.href}
+              >
+                {cta.label}
+              </a>
+            ))}
+          </div>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

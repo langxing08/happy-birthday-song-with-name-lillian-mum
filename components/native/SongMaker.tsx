@@ -1,340 +1,84 @@
 "use client";
 
 // The home tool: the birthday-song maker. The visitor types a name, picks
-// a style, and the free sung preview is made on our server (the name and
-// style go to /api/vocal and the singing service; a ~20-second sung file
-// comes back — the owner's decision 2026-12: the free lane is server-side,
-// never presented as "made in your browser"). If the singing service is
-// unreachable, P45 keeps the tool working: a synthetic preview renders
-// locally, honestly labelled as a placeholder, so legal input always sings.
-// The free ~20-second preview is custom and free for every visitor: the
-// name, the picked relationship ("dear Mum") and the line about them are
-// sung in it, with no sign-in or credit prompt. The full-length song is the
-// optional upsell: the studio lane (StudioLane.tsx) renders it on the
-// caller's song credit only when the visitor asks for it.
+// who it sings to and a style, and the song is rendered right here in the
+// browser — the free lane never touches a server, so there is nothing to
+// sign in for and nothing to wait for. The paid lanes mount around it: the
+// studio lane (full songs, bought credits) and the 10-second real-voice
+// sample (/api/song/sample, 2 a day, sign-in). Every word comes from
+// lib/ui-strings.ts.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
+import { Field, PrimaryAction, ToolFrame } from "../Layout";
 import { OfferCard } from "../Paywall";
-import { formatMessage } from "../../lib/ui-strings";
+import { formatMessage, styleLabelFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import CandlePlayer from "./CandlePlayer";
 import StudioLane from "./StudioLane";
 import { downloadBlob, lyricText, ShareButton } from "./song-actions";
 import { bufferToMp3, EXAMPLE_NAMES, renderSong, songFileStem } from "./song-engine";
-import type { BuiltSong, ErrorCode, Phase, SongStyle } from "./song-engine";
+import type { BuiltSong, SongStyle } from "./song-engine";
+import { asRelationship, lyricSheet, relLabel, RELATIONSHIPS } from "./lyric-sheet";
+import { useChunkBroken } from "./useChunkBroken";
 
-// One sung preview from the site's own server lane: POST /api/vocal,
-// then poll until the job delivers (bounded, ~90 s). Resolves with a
-// BuiltSong whose url is the site's own audio route; throws when the
-// lane is unconfigured, rate-limited, failed or too slow, so the caller
-// can fall back to the local synthetic render.
-const POLL_STEP_MS = 3_000;
-const POLL_BUDGET_MS = 90_000;
-
-type Stage = "writing" | "queued" | "singing" | "mixing";
-const STAGE_ORDER: Stage[] = ["writing", "queued", "singing", "mixing"];
-
-// The honest stage map for the free lane: the lyrics are written while the
-// POST is in flight, the job sits in the queue once the POST answers, the
-// singing service works through the first half of the poll budget and the
-// remaining waits are the mix/finishing pass. Bounded and derived from the
-// same polling the result itself comes from — never invented progress.
-const MIXING_FROM_POLL = 5;
-
-async function requestSungPreview(
-  name: string,
-  style: SongStyle,
-  relationship: string,
-  about = "",
-  onStage?: (stage: Stage) => void,
-): Promise<BuiltSong> {
-  onStage?.("writing");
-  const post = await fetch("/api/vocal", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    // The relationship and the line about them ride along when given and are
-    // woven into the free short preview; the name-only request sends "".
-    body: JSON.stringify({ name, style, relationship, about: about.slice(0, 140), language: "en" }),
-  });
-  const posted = (await post.json().catch(() => null)) || null;
-  if (!post.ok || !posted?.vocal_id) throw new Error("vocal_unavailable");
-  onStage?.("queued");
-  const deadline = Date.now() + POLL_BUDGET_MS;
-  let poll = 0;
-  while (Date.now() < deadline) {
-    await new Promise((resolve) => setTimeout(resolve, POLL_STEP_MS));
-    poll += 1;
-    onStage?.(poll < MIXING_FROM_POLL ? "singing" : "mixing");
-    const get = await fetch(`/api/vocal?vocal_id=${encodeURIComponent(posted.vocal_id)}`);
-    const state = (await get.json().catch(() => null)) || null;
-    if (state?.status === "delivered" && state.audio_url) {
-      const total = Math.max(1, (Number(state.durationMs) || 20_000) / 1000);
-      const fractions: number[] = Array.isArray(state.line_fractions) ? state.line_fractions : [];
-      const thresholds = fractions.length ? fractions.map((f) => Math.min(total, Math.max(0, Number(f) * total))) : [0];
-      return {
-        url: String(state.audio_url),
-        duration: total,
-        totalDuration: total,
-        thresholds,
-        speechAt: thresholds[0] ?? 0,
-        name,
-        lyricLines: Array.isArray(state.lyric_lines) && state.lyric_lines.length ? state.lyric_lines.map(String) : undefined,
-        style,
-        language: "en",
-      };
-    }
-    if (state?.status === "failed") throw new Error("vocal_failed");
-  }
-  throw new Error("vocal_timeout");
-}
-
-// The pricing contract's entry offer: one full personalized song at
-// $3.99, straight to its checkout. The pack is the offer's comparison
-// line, never a second card at this moment.
-const ENTRY_OFFER = { id: "personalized-intro", tierId: "personalized", href: "/api/pay/checkout?plan=personalized" };
-
-// The three style capsules, in the order the visitor meets them.
+// The three styles the tool offers; each has its own verse in the lyric sheet.
 const STYLES: SongStyle[] = ["classic", "funny", "rock"];
 
-function asStyle(raw: unknown): SongStyle {
-  return raw === "funny" ? "funny" : raw === "rock" ? "rock" : "classic";
-}
-
-export default function SongMaker({
-  uiStrings: t,
-  initialName = "",
-  initialStyle = "classic",
-}: {
+type Props = {
   uiStrings: UiStrings;
   initialName?: string;
-  initialStyle?: SongStyle;
-}) {
+  initialStyle?: string;
+};
+
+type Phase = "idle" | "working" | "done" | "error";
+
+export default function SongMaker({ uiStrings: t, initialName = "", initialStyle = "classic" }: Props) {
   const [name, setName] = useState(initialName);
-  const [style, setStyle] = useState<SongStyle>(asStyle(initialStyle));
-  const [phase, setPhase] = useState<Phase | "error">("idle");
-  // Staged generation feedback: which lane stage the free preview is in
-  // (writing → queued → singing → mixing), reported by requestSungPreview.
-  const [stage, setStage] = useState<Stage | null>(null);
+  const [relationship, setRelationship] = useState("");
+  const [style, setStyle] = useState<SongStyle>(initialStyle === "funny" ? "funny" : "classic");
+  const [detail, setDetail] = useState("");
+  const [phase, setPhase] = useState<Phase>("idle");
   const [song, setSong] = useState<BuiltSong | null>(null);
-  const [error, setError] = useState<ErrorCode | null>(null);
+  const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [briefOpen, setBriefOpen] = useState(false);
-  const [relationship, setRelationship] = useState("");
-  const [about, setAbout] = useState("");
   const [startToken, setStartToken] = useState(0);
   const [studioOfferVisible, setStudioOfferVisible] = useState(false);
-  const [showResultOffer, setShowResultOffer] = useState(false);
-  // One shared source for the stage words (same lane vocabulary the paid
-  // lane uses), plus the index the stepper derives its states from.
-  const stageLabels: Record<Stage, string> = {
-    writing: t.paidStageLyrics,
-    queued: t.paidStageQueue,
-    singing: t.paidStageSing,
-    mixing: t.paidStageMix,
-  };
-  const stageIndex = stage ? STAGE_ORDER.indexOf(stage) : -1;
   const [mp3Busy, setMp3Busy] = useState(false);
   const [mp3Error, setMp3Error] = useState(false);
-  const [synthetic, setSynthetic] = useState(false);
-  // Style capsule mini-play: which capsule is previewing (busy = the lane
-  // is preparing it, error = it did not come back).
-  const [stylePreview, setStylePreview] = useState<{ style: SongStyle; busy: boolean; error: boolean } | null>(null);
+  const [stylePreview, setStylePreview] = useState<SongStyle | null>(null);
+  const [sample, setSample] = useState<"idle" | "working" | "playing" | "auth" | "limit" | "error">("idle");
+  const chunkBroken = useChunkBroken();
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
-  const stylePreviewRef = useRef<HTMLAudioElement | null>(null);
+  const styleAudioRef = useRef<HTMLAudioElement | null>(null);
+  const sampleAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  // A shared link carries the name and style: /?name=Sam&style=funny
-  // restores the song the sender heard.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const sharedName = params.get("name");
-    if (sharedName) setName(sharedName.trim().slice(0, 40));
-    const sharedStyle = params.get("style");
-    if (sharedStyle) setStyle(asStyle(sharedStyle));
-  }, []);
-
-  // "Make one like this" on the samples section: back-fill the sample's
-  // name, style and recipient into the form, preserving whatever the
-  // visitor already typed (the button smooth-scrolls back to #song-maker).
-  useEffect(() => {
-    const fill = (event: Event) => {
-      const detail = (event as CustomEvent<{ name?: string; style?: string; relationship?: string }>).detail ?? {};
-      if (detail.name) setName(detail.name.trim().slice(0, 40));
-      if (detail.style) setStyle(asStyle(detail.style));
-      if (detail.relationship) {
-        setRelationship(detail.relationship);
-        setBriefOpen(true);
-      }
-      setError(null);
-    };
-    window.addEventListener("songmaker-fill", fill);
-    return () => window.removeEventListener("songmaker-fill", fill);
-  }, []);
-
-  const clean = name.trim();
-  const ready = clean.length > 0;
-  const briefActive = relationship !== "" || about.trim() !== "";
-
-  const go = useCallback(
-    async (raw?: string, styleOverride?: SongStyle) => {
-      const value = (raw ?? name).trim();
-      if (!value) {
-        nameInputRef.current?.focus();
-        return;
-      }
-      if (phase === "working") return;
-      setError(null);
-      setMp3Error(false);
-      setPhase("working");
-      setStage("writing");
-      const finish = (built: BuiltSong, fellBack: boolean) => {
-        setStage(null);
-        setSynthetic(fellBack);
-        setSong(built);
-        setPhase("playing");
-        setPlaying(true);
-        // The short preview is free for every visitor: no credit, no sign-in
-        // prompt. The full-length song stays the optional upsell on the card.
-        setShowResultOffer(true);
-      };
-      try {
-        finish(
-          await requestSungPreview(
-            value,
-            styleOverride ?? style,
-            relationship.trim(),
-            about.trim(),
-            (s) => setStage(s),
-          ),
-          false,
-        );
-      } catch {
-        setStage(null);
-        // P45: the singing service is unavailable or slow — keep the tool
-        // working with the local synthetic render, honestly labelled. The
-        // relationship still sits at the dear line, as the server lane does.
-        try {
-          finish(await renderSong(value, styleOverride ?? style, "en", relationship.trim()), true);
-        } catch {
-          setPhase("error");
-          setError("render");
-        }
-      }
-    },
-    [about, name, phase, relationship, style],
+  const value = name.trim();
+  const clean = useMemo(
+    () => (value ? value.charAt(0).toUpperCase() + value.slice(1) : ""),
+    [value],
   );
+  const relSalutation = relationship ? relLabel(relationship, t) : "";
 
-  // P53: the example stays enabled after a run and restarts the flow
-  // with the sample name.
-  const nextExample = useMemo(() => {
-    const current = name.trim();
-    const index = EXAMPLE_NAMES.indexOf(current);
-    return EXAMPLE_NAMES[(index + 1) % EXAMPLE_NAMES.length] ?? EXAMPLE_NAMES[0]!;
-  }, [name]);
-  const loadExample = useCallback(() => {
-    setName(nextExample);
-    go(nextExample);
-  }, [go, nextExample]);
-
-  const onToggle = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      audio.play().catch(() => undefined);
-    } else {
-      audio.pause();
-    }
-  }, []);
-
-  const onSeek = useCallback((fraction: number) => {
-    const audio = audioRef.current;
-    if (audio && Number.isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = fraction * audio.duration;
-    }
-  }, []);
-
-  // Style capsules: a small inline play button lets the visitor hear the
-  // style difference before choosing. Each preview is one request to the
-  // server lane for a fixed example name — the lane caches by name and
-  // style, so repeats play the identical file. Pressing again stops it.
-  const playStyle = useCallback(
-    (pick: SongStyle) => {
-      const previous = stylePreviewRef.current;
-      if (previous) {
-        previous.pause();
-        stylePreviewRef.current = null;
-      }
-      if (stylePreview && !stylePreview.busy && stylePreview.style === pick) {
-        setStylePreview(null);
-        return;
-      }
-      setStylePreview({ style: pick, busy: true, error: false });
-      requestSungPreview(EXAMPLE_NAMES[0]!, pick, "")
-        .then((built) => {
-          const audio = new Audio(built.url);
-          audio.onended = () => setStylePreview(null);
-          stylePreviewRef.current = audio;
-          setStylePreview({ style: pick, busy: false, error: false });
-          void audio.play().catch(() => setStylePreview({ style: pick, busy: false, error: true }));
-        })
-        .catch(() => setStylePreview({ style: pick, busy: false, error: true }));
-    },
-    [stylePreview],
+  // The words the sheet sings: the shared lyric sheet, so this tool and the
+  // lyrics page always agree on what the song says.
+  const lines = useMemo(
+    () => (clean ? lyricSheet(clean, style, relationship, detail, t) : []),
+    [clean, detail, relationship, style, t],
   );
-
-  const downloadMp3 = useCallback(async () => {
-    const current = song;
-    if (!current || mp3Busy) return;
-    setMp3Busy(true);
-    setMp3Error(false);
-    try {
-      if (current.buffer) {
-        const mp3 = await bufferToMp3(current.buffer);
-        downloadBlob(mp3, `${songFileStem(current.name)}-birthday-song.mp3`);
-      } else {
-        // The server lane's file is already encoded (audio/wav) — save it
-        // as delivered instead of re-encoding in the browser.
-        const res = await fetch(current.url);
-        if (!res.ok) throw new Error("audio_fetch_failed");
-        const audio = await res.blob();
-        downloadBlob(audio, `${songFileStem(current.name)}-birthday-song.wav`);
-      }
-    } catch {
-      setMp3Error(true);
-    }
-    setMp3Busy(false);
-  }, [mp3Busy, song]);
-
-  const downloadLyrics = useCallback(() => {
-    if (!clean) return;
-    const text = lyricText(t, lines);
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    downloadBlob(blob, `${songFileStem(clean)}-lyrics.txt`);
-  }, [clean, t]);
-
-  // Tier A identity: the dear line follows the chosen relationship when one
-  // is picked ("Happy birthday dear Mum"); without it the name sits there,
-  // exactly the free tier as it ships today.
-  const sungLines = song?.lyricLines;
-  const lines = useMemo(() => {
-    if (sungLines && sungLines.length >= 4) return sungLines;
-    const rel = relationship.trim();
-    return [
-      formatMessage(t.lyricLine1, { name: clean }),
-      formatMessage(t.lyricLine2, { name: clean }),
-      formatMessage(t.lyricLine3, { name: rel || clean }),
-      formatMessage(t.lyricLine4, { name: clean }),
-    ];
-  }, [clean, relationship, sungLines, t]);
 
   const withNameMark = useCallback(
     (line: string) => {
-      const token = relationship.trim() || clean;
+      const token =
+        clean && line.includes(clean)
+          ? clean
+          : relSalutation && line.includes(relSalutation)
+            ? relSalutation
+            : "";
+      if (!token) return line;
       const at = line.indexOf(token);
-      if (at < 0 || !token) return line;
       return (
         <>
           {line.slice(0, at)}
@@ -343,320 +87,460 @@ export default function SongMaker({
         </>
       );
     },
-    [clean, relationship],
+    [clean, relSalutation],
   );
 
-  const styleLabel = (pick: SongStyle) =>
-    pick === "classic" ? t.styleClassic : pick === "funny" ? t.styleFunny : t.styleRock;
+  // The one primary: renders the song in the browser. Not ready, a press
+  // still answers by pointing at the name field.
+  const go = useCallback(
+    async (raw?: string, styleOverride?: SongStyle) => {
+      const next = (raw ?? name).trim();
+      if (!next) {
+        nameInputRef.current?.focus();
+        return;
+      }
+      setFailed(false);
+      setMp3Error(false);
+      setPhase("working");
+      try {
+        const built = await renderSong(next, styleOverride ?? style, "en");
+        setSong(built);
+        setPosition(0);
+        setPhase("done");
+      } catch {
+        setSong(null);
+        setFailed(true);
+        setPhase("error");
+      }
+    },
+    [name, style],
+  );
 
-  // The recipient quick capsules: the four common choices, visible by
-  // default. Each holds the same localized value the "More options" select
-  // lists, so the two stay one field (either can change the other's state).
-  const quickRels: { who: string; label: string }[] = [
-    { who: "mum", label: t.relMum },
-    { who: "dad", label: t.relDad },
-    { who: "friend", label: t.relFriend },
-    { who: "child", label: t.relChild },
-  ];
+  const goRef = useRef(go);
+  useEffect(() => {
+    goRef.current = go;
+  }, [go]);
+  const styleRef = useRef(style);
+  useEffect(() => {
+    styleRef.current = style;
+  }, [style]);
 
+  // When a song lands we load it and start it — the press was the play request.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !song) return;
+    audio.src = song.url;
+    void audio.play().catch(() => setPlaying(false));
+  }, [song]);
+
+  const onToggle = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !song) return;
+    if (audio.paused) void audio.play().catch(() => undefined);
+    else audio.pause();
+  }, [song]);
+
+  const onSeek = useCallback(
+    (fraction: number) => {
+      const audio = audioRef.current;
+      if (!audio || !song || !(song.totalDuration > 0)) return;
+      audio.currentTime = Math.min(Math.max(fraction, 0), 1) * song.totalDuration;
+    },
+    [song],
+  );
+
+  // Style audition: a short local render of that style with a sample name —
+  // instant, and it never leaves the browser.
+  const playStyle = useCallback(
+    (pick: SongStyle) => {
+      const audio = styleAudioRef.current;
+      if (!audio) return;
+      if (stylePreview === pick && !audio.paused) {
+        audio.pause();
+        return;
+      }
+      setStylePreview(pick);
+      renderSong(EXAMPLE_NAMES[0] ?? "Mateo", pick, "en")
+        .then((built) => {
+          audio.src = built.url;
+          return audio.play();
+        })
+        .then(() => undefined)
+        .catch(() => setStylePreview(null));
+    },
+    [stylePreview],
+  );
+
+  const tryAnotherStyle = useCallback(() => {
+    const pick: SongStyle = style === "funny" ? "classic" : "funny";
+    setStyle(pick);
+    void goRef.current(undefined, pick);
+  }, [style]);
+
+  // The free MP3: encode what the browser just rendered.
+  const downloadMp3 = useCallback(async () => {
+    const current = song;
+    if (!current || !current.buffer || mp3Busy) return;
+    setMp3Busy(true);
+    setMp3Error(false);
+    try {
+      const mp3 = await bufferToMp3(current.buffer);
+      downloadBlob(mp3, `${songFileStem(value)}-birthday-song.mp3`);
+    } catch {
+      setMp3Error(true);
+    } finally {
+      setMp3Busy(false);
+    }
+  }, [mp3Busy, song, value]);
+
+  const downloadLyrics = useCallback(() => {
+    if (!clean || lines.length === 0) return;
+    const dedication = formatMessage(t.lyricsDedication, { name: clean });
+    downloadBlob(
+      new Blob([lyricText(t, lines, dedication)], { type: "text/plain;charset=utf-8" }),
+      `${songFileStem(value)}-lyrics.txt`,
+    );
+  }, [clean, lines, t, value]);
+
+  // The 10-second real-voice sample: the cloud lane, 2 a day, sign-in.
+  const runSample = useCallback(async () => {
+    const audio = sampleAudioRef.current;
+    if (!audio || sample === "working") return;
+    if (sample === "playing") {
+      audio.pause();
+      return;
+    }
+    if (!clean) {
+      nameInputRef.current?.focus();
+      return;
+    }
+    setSample("working");
+    try {
+      const response = await fetch("/api/song/sample", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: clean,
+          style,
+          relationship,
+          detail: detail.trim(),
+          language: "en",
+        }),
+      });
+      if (response.status === 401) {
+        setSample("auth");
+        return;
+      }
+      if (response.status === 429) {
+        setSample("limit");
+        return;
+      }
+      if (!response.ok) {
+        setSample("error");
+        return;
+      }
+      const data = (await response.json()) as { audio_url?: string };
+      if (!data.audio_url) {
+        setSample("error");
+        return;
+      }
+      audio.src = data.audio_url;
+      setSample("playing");
+      await audio.play();
+    } catch {
+      setSample("error");
+    }
+  }, [clean, detail, relationship, sample, style]);
+
+  // A sample card (P53) fills the form with its name and sings at once.
+  useEffect(() => {
+    const onFill = (event: Event) => {
+      const fill = (event as CustomEvent<{ name?: string; style?: string; relationship?: string }>).detail;
+      if (!fill || typeof fill.name !== "string") return;
+      // A card that names no style keeps the visitor's own pick: a chip
+      // never resets a style the visitor chose.
+      const pick =
+        fill.style === "funny" ? "funny"
+          : fill.style === "classic" ? "classic"
+            : styleRef.current;
+      if (typeof fill.style === "string") setStyle(pick);
+      setName(fill.name);
+      const rel = asRelationship(fill.relationship);
+      if (rel) setRelationship(rel);
+      void goRef.current(fill.name, pick);
+    };
+    window.addEventListener("songmaker-fill", onFill);
+    return () => window.removeEventListener("songmaker-fill", onFill);
+  }, []);
+
+  // A shared link restores the name, style and who; a credit return starts
+  // the studio lane.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("credit")) setStartToken((token) => token + 1);
+    const shared = params.get("name");
+    if (!shared) return;
+    const pick = params.get("style") === "funny" ? "funny" : "classic";
+    setName(shared);
+    setStyle(pick);
+    const who = asRelationship(params.get("who"));
+    if (who) setRelationship(who);
+    void goRef.current(shared, pick);
+  }, []);
+
+  const ready = value.length > 0;
   const rootState =
-    phase === "idle" ? "idle" : phase === "error" ? "error" : phase === "working" ? "working" : "result";
+    phase === "idle" ? "idle" : phase === "working" ? "working" : phase === "error" ? "error" : "success";
+  const showOffer = Boolean(song) && !studioOfferVisible;
+
   const offer = {
-    id: ENTRY_OFFER.id,
-    tierId: ENTRY_OFFER.tierId,
+    id: "song-1-result",
+    tierId: "song-1",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: ENTRY_OFFER.href,
+    href: "/api/pay/checkout?plan=song-1",
+  };
+
+  // The sheet's lines light as the song passes them, on the same scale the
+  // player's candles use.
+  const lineClass = (index: number) => {
+    if (!song || !(song.totalDuration > 0)) return undefined;
+    const share = 1 / Math.max(lines.length, 1);
+    const progress = position / song.totalDuration;
+    if (progress >= (index + 1) * share) return "is-sung";
+    if (progress >= index * share) return "is-now";
+    return undefined;
   };
 
   return (
     <section
-      className="ss-song"
       id="song-maker"
-      data-capability="browser-birthday-song"
+      className="ss-song-maker"
+      data-capability="free-browser-birthday-song"
       data-operation="tool-spec"
       data-state={rootState}
     >
       <ToolFrame
-        id="birthday-song"
+        id="song-maker-tool"
         label={t.resultTitle}
         state={rootState}
         input={
-          <>
-            <Fields columns={2}>
-              <Field label={t.fieldNameWho} htmlFor="song-name">
-                <input
-                  ref={nameInputRef}
-                  id="song-name"
-                  className="ss-field-input"
-                  data-tool-input="name"
-                  maxLength={40}
-                  autoComplete="off"
-                  placeholder={t.namePlaceholder}
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      go();
-                    }
-                  }}
-                />
-                <p className="ss-prompt">{t.promptLine}</p>
-                <div className="ss-maker-group ss-maker-who">
-                  <span className="ss-chips-label" id="song-recipient-label">{t.fieldRelationship}</span>
-                  <div className="ss-chips" role="radiogroup" aria-labelledby="song-recipient-label" id="song-recipient">
-                    {quickRels.map((option) => (
-                      <label key={option.who} className={`ss-chip${relationship === option.label ? " is-on" : ""}`}>
-                        <input
-                          type="radio"
-                          name="song-recipient"
-                          className="ss-radio"
-                          data-tool-input="recipient"
-                          value={option.who}
-                          checked={relationship === option.label}
-                          // Clicking the picked chip again deselects it (name only sung).
-                          onClick={() => setRelationship(relationship === option.label ? "" : option.label)}
-                        />
-                        <span>{option.label}</span>
-                      </label>
-                    ))}
-                  </div>
-                  <p className="ss-caption">{t.whoCaption}</p>
-                </div>
-                {clean && phase === "idle" ? (
-                  <p className="ss-example-lyric" aria-hidden="true">
-                    {formatMessage(t.exampleLyric, { name: relationship.trim() || clean })}
-                  </p>
-                ) : null}
-              </Field>
-              <div className="ss-field ss-maker-side">
-              <div className="ss-maker-group">
-                <span className="ss-chips-label" id="song-style-label">{t.fieldStyle}</span>
-                <div className="ss-chips" role="radiogroup" aria-labelledby="song-style-label" id="song-style">
-                  {STYLES.map((pick) => (
-                    <label key={pick} className={`ss-chip ss-style-chip${style === pick ? " is-on" : ""}`}>
+          <div className="ss-song-form">
+            {chunkBroken ? (
+              <p className="ss-note" role="alert">
+                {t.chunkBrokenNote}{" "}
+                <button
+                  type="button"
+                  className="ss-quiet-link"
+                  onClick={() => window.location.reload()}
+                >
+                  {t.chunkReload}
+                </button>
+              </p>
+            ) : null}
+            <Field label={t.fieldNameWho} htmlFor="song-name">
+              <input
+                ref={nameInputRef}
+                id="song-name"
+                className="ss-input"
+                type="text"
+                value={name}
+                maxLength={40}
+                placeholder={t.namePlaceholder}
+                onChange={(event) => setName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") void go();
+                }}
+                data-tool-input="name"
+              />
+            </Field>
+            <div className="ss-chips-group">
+              <span className="ss-chips-label">{t.fieldRelationship}</span>
+              <div className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship}>
+                {RELATIONSHIPS.map((rel) => {
+                  const label = relLabel(rel, t);
+                  const on = relationship === rel;
+                  return (
+                    <label key={rel} className={`ss-chip${on ? " is-on" : ""}`}>
                       <input
+                        className="ss-radio"
+                        type="radio"
+                        name="song-relationship"
+                        value={rel}
+                        checked={on}
+                        onChange={() => setRelationship(rel)}
+                        data-tool-input="relationship"
+                      />
+                      <span>{label}</span>
+                    </label>
+                  );
+                })}
+                <label className="ss-chip">
+                  <input
+                    className="ss-radio"
+                    type="radio"
+                    name="song-relationship"
+                    value=""
+                    checked={relationship === ""}
+                    onChange={() => setRelationship("")}
+                    data-tool-input="relationship"
+                  />
+                  <span>{t.relNone}</span>
+                </label>
+              </div>
+              <p className="ss-field-hint">{t.relationshipHint}</p>
+            </div>
+            <Field label={t.fieldAbout} htmlFor="song-detail">
+              <input
+                id="song-detail"
+                className="ss-input"
+                type="text"
+                value={detail}
+                maxLength={140}
+                placeholder={t.briefFoldHint}
+                onChange={(event) => setDetail(event.target.value)}
+                data-tool-input="detail"
+              />
+            </Field>
+            <p className="ss-field-hint">{t.tipCard}</p>
+            <div className="ss-style-group">
+              <span className="ss-chips-label">{t.fieldStyle}</span>
+              <div className="ss-style-row" role="radiogroup" aria-label={t.fieldStyle}>
+                {STYLES.map((pick) => {
+                  const label = styleLabelFor(t, pick);
+                  const on = style === pick;
+                  return (
+                    <label key={pick} className={`ss-style-chip${on ? " is-on" : ""}`}>
+                      <input
+                        className="ss-radio"
                         type="radio"
                         name="song-style"
-                        className="ss-radio"
-                        data-tool-input="style"
                         value={pick}
-                        checked={style === pick}
+                        checked={on}
                         onChange={() => setStyle(pick)}
+                        data-tool-input="style"
+                        aria-label={label}
                       />
-                      <span>{styleLabel(pick)}</span>
+                      <span>{label}</span>
                       <button
                         type="button"
                         className="ss-mini-play"
-                        data-playing={stylePreview?.style === pick && !stylePreview.busy ? "" : undefined}
-                        title={
-                          stylePreview?.style === pick && !stylePreview.busy
-                            ? t.stylePreviewPlaying
-                            : formatMessage(t.stylePreviewAria, { style: styleLabel(pick) })
-                        }
-                        aria-label={
-                          stylePreview?.style === pick && !stylePreview.busy
-                            ? t.stylePreviewPlaying
-                            : formatMessage(t.stylePreviewAria, { style: styleLabel(pick) })
-                        }
-                        onClick={(event) => {
-                          event.preventDefault();
-                          void playStyle(pick);
-                        }}
+                        data-playing={stylePreview === pick ? "" : undefined}
+                        aria-label={formatMessage(t.stylePreviewAria, { style: label })}
+                        onClick={() => playStyle(pick)}
                       >
-                        {stylePreview?.busy && stylePreview.style === pick
-                          ? "…"
-                          : stylePreview?.style === pick && !stylePreview.busy
-                            ? "■"
-                            : "▶"}
+                        <span aria-hidden="true">{stylePreview === pick ? "■" : "▶"}</span>
                       </button>
                     </label>
-                  ))}
-                </div>
-                {stylePreview?.error ? <p className="ss-hint">{t.stylePreviewError}</p> : null}
+                  );
+                })}
               </div>
-              </div>
-            </Fields>
-            <div className="capability-actions">
-              <PrimaryAction
-                aria-disabled={!ready || phase === "working"}
-                hint={ready ? undefined : t.singNotReady}
-                aria-busy={phase === "working" || undefined}
-                onClick={() => go()}
-              >
-                {phase === "working" ? (
-                  <span className="ss-working">
-                    <span className="ss-spinner" aria-hidden="true" />
-                    {stage ? stageLabels[stage] : t.working}
-                  </span>
-                ) : ready ? (
-                  t.singAction
-                ) : (
-                  t.singNotReady
-                )}
-              </PrimaryAction>
-              <button type="button" className="ss-chip" onClick={loadExample} title={t.exampleCredit}>
-                {formatMessage(t.exampleButton, { name: nextExample })}
-              </button>
             </div>
-            {phase === "working" && stage ? (
-              <ol className="ss-stages" aria-live="polite">
-                {STAGE_ORDER.map((s, i) => (
-                  <li
-                    key={s}
-                    className={
-                      s === stage
-                        ? "ss-stage-chip is-now"
-                        : i < stageIndex
-                          ? "ss-stage-chip is-done"
-                          : "ss-stage-chip"
-                    }
-                    aria-current={s === stage ? "step" : undefined}
-                  >
-                    {stageLabels[s]}
-                  </li>
-                ))}
-              </ol>
+            <audio
+              ref={styleAudioRef}
+              preload="none"
+              hidden={true}
+              onEnded={() => setStylePreview(null)}
+              onPause={() => setStylePreview(null)}
+            />
+            <PrimaryAction
+              onClick={() => void go()}
+              aria-disabled={!ready}
+              aria-busy={phase === "working"}
+              hint={t.singNotReady}
+              data-tool-primary={true}
+            >
+              {phase === "working" ? t.working : t.singAction}
+            </PrimaryAction>
+            <p className="ss-sing-micro">{t.singMicro}</p>
+            {failed && phase === "error" ? (
+              <p className="ss-note" role="alert">
+                {t.singError}
+              </p>
             ) : null}
-            {ready && phase === "idle" ? (
-              <p className="ss-tip-card" role="note">{t.tipCard}</p>
-            ) : null}
-
-            <div className="ss-tool-more">
-              <button
-                type="button"
-                className="ss-quiet-link"
-                aria-expanded={briefOpen}
-                aria-controls="song-brief"
-                onClick={() => setBriefOpen((open) => !open)}
-              >
-                {t.briefFold}
-              </button>
-              {briefOpen ? (
-                <div className="ss-brief" id="song-brief">
-                  <p className="ss-note">{t.briefFoldHint}</p>
-                  <Fields columns={2}>
-                    <Field label={t.fieldRelationship} htmlFor="song-relationship">
-                      <span className="ss-select-wrap">
-                        <select
-                          id="song-relationship"
-                          className="ss-field-select"
-                          data-tool-input="relationship"
-                          value={relationship}
-                          onChange={(event) => setRelationship(event.target.value)}
-                        >
-                          <option value="">{t.relPick}</option>
-                          <option value={t.relMum}>{t.relMum}</option>
-                          <option value={t.relDad}>{t.relDad}</option>
-                          <option value={t.relGrandma}>{t.relGrandma}</option>
-                          <option value={t.relGrandpa}>{t.relGrandpa}</option>
-                          <option value={t.relFriend}>{t.relFriend}</option>
-                          <option value={t.relFamily}>{t.relFamily}</option>
-                          <option value={t.relChild}>{t.relChild}</option>
-                          <option value={t.relColleague}>{t.relColleague}</option>
-                        </select>
-                      </span>
-                      <p className="ss-prompt">{t.relationshipHint}</p>
-                    </Field>
-                    <Field label={t.fieldAbout} htmlFor="song-about">
-                      <textarea
-                        id="song-about"
-                        className="ss-field-input"
-                        data-tool-input="about"
-                        maxLength={140}
-                        rows={2}
-                        placeholder={t.aboutPlaceholder}
-                        value={about}
-                        onChange={(event) => setAbout(event.target.value.slice(0, 140))}
-                      />
-                      <p className="ss-prompt">{t.aboutHint}</p>
-                      <p className="ss-prompt">{formatMessage(t.aboutChars, { n: 140 - about.length })}</p>
-                    </Field>
-                  </Fields>
-                </div>
-              ) : null}
-            </div>
-            {error === "render" ? (
-              <div className="ss-error-row">
-                <p className="ss-error">{t.errorRetry}</p>
-                <button type="button" className="ss-secondary" onClick={() => go()}>
-                  {t.retryButton}
-                </button>
-              </div>
-            ) : null}
-          </>
+          </div>
         }
         result={
           song ? (
-            <figure className="ss-result" data-tool-output="">
+            <figure className="ss-result" data-tool-output="result">
               <audio
                 ref={audioRef}
                 src={song.url}
-                preload="metadata"
+                preload="auto"
+                hidden={true}
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
-                onEnded={() => setPlaying(false)}
                 onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}
+                onEnded={() => {
+                  setPlaying(false);
+                  setPosition(0);
+                }}
               />
               <CandlePlayer
                 uiStrings={t}
                 playing={playing}
                 position={position}
                 duration={song.totalDuration}
-                fractions={song.thresholds.map((second) => second / song.totalDuration)}
+                fractions={song.thresholds}
                 onToggle={onToggle}
                 onSeek={onSeek}
               />
-              <div className="ss-lyric-sheet" data-lyrics="">
-                {lines.map((line, index) => {
-                  const startAt = song.thresholds[index];
-                  const endAt = song.thresholds[index + 1] ?? song.totalDuration + 1;
-                  const now = position >= startAt && position < endAt;
-                  const sung = position >= startAt;
-                  return (
-                    <p key={`${line}-${index}`} className={`ss-lyric${now ? " is-now" : sung ? " is-sung" : ""}`}>
-                      {withNameMark(line)}
-                    </p>
-                  );
-                })}
-              </div>
-              <div className="ss-actions">
-                <button
-                  type="button"
-                  className="ss-secondary"
-                  onClick={() => {
-                    const audio = audioRef.current;
-                    if (!audio) return;
-                    audio.currentTime = 0;
-                    void audio.play().catch(() => {});
-                  }}
-                >
-                  {t.playAgain}
-                </button>
-                <button
-                  type="button"
-                  className="ss-secondary"
-                  onClick={() => {
-                    const next = STYLES[(STYLES.indexOf(style) + 1) % STYLES.length];
-                    setStyle(next);
-                    void go(undefined, next);
-                  }}
-                >
+              <ol className="ss-lyric-sheet">
+                {lines.map((line, index) => (
+                  <li key={`${index}-${line.slice(0, 12)}`} className={lineClass(index)}>
+                    {withNameMark(line)}
+                  </li>
+                ))}
+              </ol>
+              <div className="ss-result-actions">
+                <button type="button" className="ss-secondary" onClick={tryAnotherStyle}>
                   {t.tryAnotherStyle}
                 </button>
-                <button type="button" className="ss-secondary" aria-busy={mp3Busy} data-tool-download="mp3" onClick={() => void downloadMp3()}>
+                <button
+                  type="button"
+                  className="ss-secondary"
+                  onClick={() => void downloadMp3()}
+                  aria-busy={mp3Busy}
+                  data-tool-download="mp3"
+                >
                   {mp3Busy ? t.mp3Working : t.downloadMp3}
                 </button>
-                <button type="button" className="ss-secondary" data-tool-download="txt" onClick={downloadLyrics}>
+                <button type="button" className="ss-secondary" onClick={downloadLyrics} data-tool-download="txt">
                   {t.downloadLyrics}
                 </button>
-                <ShareButton t={t} name={clean} extra={{ capability: "browser-birthday-song", style }} />
+                <ShareButton t={t} name={clean} extra={{ capability: "free-browser-birthday-song", style, who: relationship }} />
               </div>
-              <p className="ss-note">{t.fileNote}</p>
-              {synthetic ? <p className="ss-note">{t.fallbackNote}</p> : null}
-              {mp3Error ? <p className="ss-error">{t.mp3Error}</p> : null}
-              {!briefActive && showResultOffer && !studioOfferVisible ? (
+              {mp3Error ? (
+                <p className="ss-note" role="alert">
+                  {t.mp3Error}
+                </p>
+              ) : null}
+              <div className="ss-sample-row" data-sample-state={sample}>
+                <button
+                  type="button"
+                  className="ss-secondary ss-sample-button"
+                  onClick={() => void runSample()}
+                  aria-busy={sample === "working"}
+                  data-tool-action="sample"
+                >
+                  {sample === "working" ? t.sampleWorking : sample === "playing" ? t.sampleStop : t.sampleButton}
+                </button>
+                <audio
+                  ref={sampleAudioRef}
+                  preload="none"
+                  hidden={true}
+                  onEnded={() => setSample("idle")}
+                  onPause={() => setSample((current) => (current === "playing" ? "idle" : current))}
+                />
+                {sample === "auth" ? <p className="ss-note">{t.sampleAuth}</p> : null}
+                {sample === "limit" ? <p className="ss-note">{t.sampleLimit}</p> : null}
+                {sample === "error" ? (
+                  <p className="ss-note" role="alert">
+                    {t.sampleError}
+                  </p>
+                ) : null}
+              </div>
+              {showOffer ? (
                 <OfferCard
                   moment="result"
                   offer={offer}
@@ -664,9 +548,12 @@ export default function SongMaker({
                   bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
                 />
               ) : null}
+              <figcaption className="ss-file-note">{t.fileNote}</figcaption>
             </figure>
           ) : (
-            <p className="ss-note ss-result-empty">{t.resultHint}</p>
+            <p className="ss-note ss-result-empty" data-state="empty">
+              {t.resultHint}
+            </p>
           )
         }
       />
@@ -675,7 +562,7 @@ export default function SongMaker({
         name={clean}
         style={style}
         relationship={relationship}
-        about={about}
+        about={detail}
         startToken={startToken}
         onOfferVisible={setStudioOfferVisible}
       />

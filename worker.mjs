@@ -25,7 +25,7 @@ import { authConfig, authStart, authCallback, authMe, authLogout } from "./backe
 import { payPlan, payCheckout, payReturn, payWebhook, payPortal, payRestore, payStatus, payDiag } from "./backend/pay.mjs";
 import { waffoStoresDebug, waffoProductsDebug, waffoSubscriptionsDebug, waffoDeleteStoreDebug, waffoCreateProductDebug, waffoUpdateProductDebug } from "./backend/waffo-debug.mjs";
 import { waffoSync } from "./backend/waffo-sync.mjs";
-import { songsRenderPost, songsGet, songsAudio } from "./backend/songs.mjs";
+import { songGeneratePost, songSamplePost, songSampleGet, songGet, songAudioGet } from "./backend/songs.mjs";
 import { vocalPreviewPost, vocalPreviewGet, vocalAudio } from "./backend/vocal.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -288,11 +288,14 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") movedHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: movedHeaders });
     }
-    // The paid-song contract: one render route that queues a sung song on
-    // the owner's fal key for a signed-in credit buyer, and buyer-only
-    // poll/audio routes for the song it delivers.
-    if (pathname === "/api/songs/render" && request.method === "POST") return songsRenderPost(request, env, ctx);
-    const songMatch = /^\/api\/songs\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
+    // The paid-song contract: POST /api/song/sample renders the 10-second
+    // sung preview (2 per account per day), POST /api/song/generate spends
+    // one credit on the full song, and the buyer-only poll/audio routes
+    // deliver it. GET /api/song/sample continues a queued clip.
+    if (pathname === "/api/song/sample" && request.method === "POST") return songSamplePost(request, env, ctx);
+    if (pathname === "/api/song/sample") return songSampleGet(request, env);
+    if (pathname === "/api/song/generate" && request.method === "POST") return songGeneratePost(request, env, ctx);
+    const songMatch = /^\/api\/song\/([A-Za-z0-9_-]{1,80})(\/audio)?$/.exec(pathname);
     // The free sung preview: the home tool's free lane (server-side, 20 s,
     // name only; cached per name×style, per-IP capped).
     if (pathname === "/api/vocal" && request.method === "POST") return vocalPreviewPost(request, env);
@@ -301,7 +304,7 @@ export default {
     if (vocalMatch) return vocalAudio(request, env, vocalMatch[1]);
     if (songMatch) {
       const songId = decodeURIComponent(songMatch[1]);
-      return songMatch[2] ? songsAudio(request, env, songId) : songsGet(request, env, songId);
+      return songMatch[2] ? songAudioGet(request, env, songId) : songGet(request, env, songId);
     }
     // An environment without the assets binding (the backend contract
     // smoke's miniflare, a bare run of this file alone) has no dist to

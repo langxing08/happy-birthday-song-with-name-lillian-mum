@@ -14,7 +14,7 @@
     {
       "id": "the-service",
       "title": "The service",
-      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is composed and sung in your own browser and is provided as is, with no promise of a particular voice quality, since it uses your device's speech voices."
+      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is composed and sung in your own browser and is provided as is, with no promise of a particular voice quality, since it uses your device's speech voices. Paid custom songs are sung by the ACE-Step model served via the fal.ai platform."
     },
     {
       "id": "orders-and-payment",
@@ -35,6 +35,11 @@
       "id": "liability",
       "title": "Liability",
       "body": "The site is provided without warranties to the extent permitted by law, and the owner is not liable for losses arising from its use. If a law where you live gives you rights these terms cannot waive, those rights apply."
+    },
+    {
+      "id": "breaches-termination",
+      "title": "Breaches and termination",
+      "body": "If you breach these terms or our [Acceptable Use Policy](/aup/) — including by submitting any of the prohibited content listed there — we may refuse the order and refund it, remove the content, and suspend or terminate your access to the service. If your access ends for a breach you are not entitled to a refund for songs already delivered in breach of these terms. You may stop using the site at any time; sections covering refunds, liability and acceptable use survive termination."
     }
   ],
   "schema": {

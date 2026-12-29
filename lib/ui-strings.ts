@@ -31,14 +31,18 @@ const primary = {
   stylePreviewAria: "Hear the {style} style",
   stylePreviewPlaying: "Playing…",
   stylePreviewError: "Style preview unavailable right now — try again in a moment.",
-  singAction: "Play a free 20-second preview",
-  singMicro: "No email. No sign-up. Real singing, made on our server.",
+  singAction: "Sing the free preview",
+  singMicro: "No email. No sign-up. Sung right here in your browser.",
   singNotReady: "Type a name to sing",
+  singError: "The song didn't come out this time — try again in a moment.",
   working: "Singing your song…",
   tipCard: "Tip: a scene like “loves camping” beats “nice and funny”.",
   errorRetry:
     "That didn't come back this time — your name and style are still here exactly as you left them. Press retry and we'll sing it again.",
   retryButton: "Retry",
+  chunkBrokenNote:
+    "The page updated in the background while you were working. Nothing you typed or picked is lost — reload to keep going.",
+  chunkReload: "Reload the page",
   playAgain: "Play again",
   tryAnotherStyle: "Try another style",
   makeOneLikeThis: "Make one like this",
@@ -74,6 +78,7 @@ const primary = {
 
   // Example controls (a real run of the same engine, no sample file ships)
   tryExample: "Try an example:",
+  chipTap: "Tap a name to hear it",
   exampleButton: "Try {name}",
   exampleCredit:
     "Examples are sung fresh by the same singing service as your own name — no sample audio ships with the page.",
@@ -86,7 +91,7 @@ const primary = {
   briefFoldHint:
     "A line about them is woven into the free 20-second preview. A song credit, if you want one, turns it into a full-length song.",
   fieldRelationship: "Who is it for",
-  relationshipHint: "This is what changes the “dear” line — the free preview sings who it's for.",
+  relationshipHint: "This is what changes the “dear” line.",
   aboutHint: "A short line about them goes into the free preview's last line — a hobby, a running joke, anything true.",
   whoCaption: "Pick who it’s for — optional.",
   relMum: "Mum",
@@ -133,11 +138,11 @@ const primary = {
   // The result moment's offer — the pricing contract's entry offer
   offerTitle: "Make it a full gift song",
   offerBullet1: "Full-length songs, two to three minutes",
-  offerBullet2: "Words that change with Mum, Dad, Grandpa or Best friend",
+  offerBullet2: "Words that change with Mum, Dad, Grandma or Brother",
   offerBullet3: "Original lyrics from one line you write about them",
-  offerButton: "Get the Personalized Song — $3.99",
-  offerTerms: "One-time $3.99. Your song never expires — no subscription.",
-  offerPack: "Three songs for three people: the Gift Pack, $24.99 (about $8.33 a song).",
+  offerButton: "Get the Personalized Song — $6",
+  offerTerms: "One-time $6. Your song never expires — no subscription.",
+  offerPack: "Three songs for three people: the Gift Pack, $12 (about $4 a song).",
   offerNotNow: "Not now",
 
   // Voice language — the browser voice that sings the name line
@@ -183,10 +188,33 @@ const primary = {
   // Lyrics-with-name tool
   lyricsTitle: "Lyrics with your name",
   lyricsCaption: "The name slots into the melody line — the tune carries up to six sung notes, so long names still fit.",
+  relSister: "Sister",
+  relBrother: "Brother",
+  relDaughter: "Daughter",
+  relSon: "Son",
+  relNone: "Just the name",
+  lyricLine3Rel: "Happy birthday dear {who}, sweet {name}",
+  lyricFunny1: "Happy birthday to {name}, you absolute legend",
+  lyricFunny2: "Another trip around the sun and still going strong",
+  lyricFunny4: "Make a wish, blow them out, then pass the cake",
+  lyricRock1: "Happy birthday, hey {name}, rock with me",
+  lyricRock2: "Loudest birthday song in history",
+  lyricRock4: "Blow out the candles, one two three",
+  lyricDetailLine: "Here's to {name}, who {detail}!",
+  sampleButton: "Hear a real voice sing it (10s)",
+  sampleWorking: "Warming up the singer…",
+  sampleStop: "Stop the sample",
+  sampleAuth: "Sign in free to hear a real voice sing your sample — 2 a day.",
+  sampleLimit: "Both of today's real-voice samples are used. Come back tomorrow.",
+  sampleError: "The real-voice sample did not load — try again in a moment.",
   copyLine: "Copy this line",
   copyAll: "Copy all four lines",
 
-  // Pricing page — the four sold plans, prices straight from the contract
+  // Pricing page — the two sold tiers, prices straight from the contract.
+  // The four legacy labels below stay: orders granted under the earlier
+  // plan still show their own names in the purchases list.
+  buySong1: "Get 1 Custom Song — $6",
+  buySong3: "Get 3 Custom Songs — $12",
   buyPersonalized: "Get the Personalized Song — $3.99",
   buyCustomLyrics: "Get the Custom Lyrics Song — $9.99",
   buyPremiumStudio: "Get the Premium Studio Song — $19.99",
@@ -213,6 +241,8 @@ const primary = {
   purchasesRestoreNone: "Nothing to restore — no past order is waiting on this identity.",
   purchasesRestoreError: "Restore failed. Try again, or write to us through the contact page.",
   purchasesLookupFailed: "Purchases could not be loaded right now — try the manage link above.",
+  purchasesSkuSong1: "1 Custom Song",
+  purchasesSkuSong3: "3 Custom Songs",
   purchasesSkuPersonalized: "Personalized Song",
   purchasesSkuCustomLyrics: "Custom Lyrics Song",
   purchasesSkuPremiumStudio: "Premium Studio Song",
@@ -224,18 +254,19 @@ const primary = {
 
   // Contact form
   contactFormTitle: "Send a message",
-  contactFormLead: "Write to the site's owner. A reply goes to the email you give.",
+  contactFormLead: "Write to the site's owner. A reply goes to the email you give, usually within two working days.",
   contactName: "Your name (optional)",
   contactEmail: "Your email",
   contactMessage: "Your message",
   contactSend: "Send message",
   contactSending: "Sending…",
-  contactOk: "Message stored — thank you. The owner reads every message.",
+  contactOk: "Message stored — thank you. The owner replies within two working days.",
   contactError: "The message could not be stored. Check the fields and try again.",
   contactRateLimited: "Too many messages from this connection right now — try again in a few minutes.",
 
   // Legal pages
   legalUpdated: "Last updated",
+  docTableChecked: "Checked working on",
   tableChecked: "Angles checked",
   guideAsideTitle: "Ready to hear yours?",
   guideAsideBody:

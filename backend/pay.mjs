@@ -18,18 +18,20 @@ const LEGACY_TIERS = {
   "full-mp3": { id: "full-mp3", name: "Full MP3 download", period: "one_time", price_usd: 3.99 },
 };
 
-// The 2026-12-20 pricing contract: the numbers the Worker enforces and the
+// The 2026-12-29 pricing contract: the numbers the Worker enforces and the
 // pages read back from /api/pay/plan — one source of truth. The metered unit
-// is one song: a full-length birthday song for the visitor's brief, sung on
-// the owner's fal.ai key (ACE-Step; Premium Studio on the pro model), the
-// tier price covering the model cost. Entry offer: the $3.99 personalized
-// song.
+// is one song: a full-length birthday song for the visitor's brief — the
+// site's text model writes the lyric sheet, the owner's fal.ai key sings
+// it. Entry offer: the $6 song-1.
 export const TIERS = {
   free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0 },
-  personalized: { id: "personalized", name: "Personalized song", period: "one_time", price_usd: 3.99, vocal_credits: 1, credits_never_expire: true },
-  "custom-lyrics": { id: "custom-lyrics", name: "Custom Lyrics song", period: "one_time", price_usd: 9.99, vocal_credits: 1, credits_never_expire: true },
-  "premium-studio": { id: "premium-studio", name: "Premium Studio song", period: "one_time", price_usd: 19.99, vocal_credits: 1, credits_never_expire: true },
-  "gift-pack-3": { id: "gift-pack-3", name: "Gift Pack", period: "one_time", price_usd: 24.99, vocal_credits: 3, credits_never_expire: true },
+  "song-1": { id: "song-1", name: "One custom song", period: "one_time", price_usd: 6, vocal_credits: 1, credits_never_expire: true },
+  "song-3": { id: "song-3", name: "Three custom songs", period: "one_time", price_usd: 12, vocal_credits: 3, credits_never_expire: true },
+  // Retired for the song-1/song-3 contract — grants kept, not sold.
+  personalized: { id: "personalized", name: "Personalized song", period: "one_time", price_usd: 3.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "custom-lyrics": { id: "custom-lyrics", name: "Custom Lyrics song", period: "one_time", price_usd: 9.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "premium-studio": { id: "premium-studio", name: "Premium Studio song", period: "one_time", price_usd: 19.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "gift-pack-3": { id: "gift-pack-3", name: "Gift Pack", period: "one_time", price_usd: 24.99, vocal_credits: 3, credits_never_expire: true, legacy: true },
   "vocal-single": { id: "vocal-single", name: "Studio vocal song", period: "one_time", price_usd: 2.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
   "vocal-pack": { id: "vocal-pack", name: "Studio vocal pack", period: "one_time", price_usd: 9.99, vocal_credits: 5, credits_never_expire: true, legacy: true },
   // Legacy tiers — granted before 2026-12-18, kept so every earlier buyer
@@ -41,36 +43,64 @@ export const TIERS = {
 // Checkout accepts the contract's sku spelling and a few long-hand
 // spellings of the two sold tiers; legacy ids are grants, not sales.
 export const PLAN_ALIASES = {
+  "song-1": "song-1", song_1: "song-1", song1: "song-1", one: "song-1", single: "song-1",
+  "song-3": "song-3", song_3: "song-3", song3: "song-3", three: "song-3",
   personalized: "personalized", identity: "personalized", song: "personalized",
   "custom-lyrics": "custom-lyrics", custom_lyrics: "custom-lyrics", lyrics: "custom-lyrics",
   "premium-studio": "premium-studio", premium: "premium-studio", premium_studio: "premium-studio",
   "gift-pack-3": "gift-pack-3", gift_pack: "gift-pack-3", gift_pack_3: "gift-pack-3", gift: "gift-pack-3",
 };
-// The tiers checkout is allowed to charge, entry offer first.
-export const SOLD_TIERS = ["personalized", "custom-lyrics", "premium-studio", "gift-pack-3"];
-export const ENTRY_TIER = "personalized";
-// Which render lane each owned tier buys: the sold tier is its own lane and
-// the gift pack's three songs are personalized songs; a legacy credit
-// buyer's grant maps to the personalized lane — what they paid for, kept
-// whole. A tier absent here renders no cloud song (free, full-mp3, subs).
+// The tiers checkout is allowed to charge, entry offer first. The retired
+// tiers stay in PLAN_ALIASES and TIERS so every earlier buyer's grant
+// resolves — checkout itself no longer accepts them.
+export const SOLD_TIERS = ["song-1", "song-3"];
+export const ENTRY_TIER = "song-1";
+// Which render lane each owned tier buys: the 2026-12 contract has one
+// product and one lane — the studio lane, where the owner's LLM key writes
+// the lyric sheet and the owner's fal.ai key sings it. A legacy credit
+// buyer's grant maps to the same lane — what they paid for, kept whole. A
+// tier absent here renders no cloud song (free, full-mp3, subs).
 export const SONG_LANES = {
-  personalized: "personalized",
-  "gift-pack-3": "personalized",
-  "custom-lyrics": "custom-lyrics",
-  "premium-studio": "premium-studio",
-  "vocal-single": "personalized",
-  "vocal-pack": "personalized",
-  pack: "personalized",
+  "song-1": "studio",
+  "song-3": "studio",
+  personalized: "studio",
+  "gift-pack-3": "studio",
+  "custom-lyrics": "studio",
+  "premium-studio": "studio",
+  "vocal-single": "studio",
+  "vocal-pack": "studio",
+  pack: "studio",
 };
-// The paid lanes' connection state, from the env alone: the personalized
-// lane needs the fal key; the custom-lyrics lanes need the fal key and the
-// LLM key. A lane whose key is missing is not buyable — the pages hide its
-// purchase entry and say so honestly (the PRD's not-connected state), the
-// route answers 503 fal_not_connected / llm_not_connected.
+// The paid lane's connection state, from the env alone: the studio lane
+// needs the fal key and the owner's LLM key (it writes the lyrics). A lane
+// whose key is missing is not buyable — the pages hide its purchase entry
+// and say so honestly (the PRD's not-connected state), the route answers
+// 503 fal_not_connected / llm_not_connected.
 export function laneConnected(env, lane) {
   const fal = Boolean(env?.FAL_KEY && String(env.FAL_KEY).trim() && String(env?.FAL_BASE_URL || "").startsWith("https://"));
-  if (lane === "personalized") return fal;
-  return fal && Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim());
+  if (lane === "studio") {
+    return fal && Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim() && env?.LLM_BASE_URL && String(env.LLM_BASE_URL).trim());
+  }
+  return fal;
+}
+
+// The cloud sample allowance: 2 renders per account per day, counted on
+// the contract's usage_counts table (UTC day window). An anonymous caller
+// reads 0 credits / 2 samples — the contract's free-tier answer.
+export const SAMPLE_DAILY_LIMIT = 2;
+export async function samplesLeftToday(env, account) {
+  if (!account?.key || !env.DB) return SAMPLE_DAILY_LIMIT;
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const row = await env.DB.prepare(
+      "SELECT count FROM usage_counts WHERE key = ? AND route = 'song_sample' AND day = ?",
+    )
+      .bind(account.key, day)
+      .first("count");
+    return Math.max(0, SAMPLE_DAILY_LIMIT - Number(row ?? 0));
+  } catch {
+    return SAMPLE_DAILY_LIMIT;
+  }
 }
 
 function json(obj, status = 200, headers = {}) {
@@ -430,7 +460,16 @@ export async function payPlan(request, env) {
     const remaining = Object.fromEntries(
       SOLD_TIERS.map((id) => [id, lane && SONG_LANES[id] === lane ? pool : 0]),
     );
-    return json({ tier: account.tier, tiers, remaining, plans });
+    return json({
+      tier: account.tier,
+      tiers,
+      remaining,
+      plans,
+      // The backend contract's flat read: credits left, and today's cloud
+      // sample allowance left.
+      credits_remaining: account.key ? pool : 0,
+      samples_remaining_today: await samplesLeftToday(env, account),
+    });
   } catch {
     // No database or an unreadable row: an anonymous caller's honest answer —
     // the contract's tiers with nothing owned and nothing remaining.
@@ -439,6 +478,8 @@ export async function payPlan(request, env) {
       tiers,
       remaining: Object.fromEntries(SOLD_TIERS.map((id) => [id, 0])),
       plans,
+      credits_remaining: 0,
+      samples_remaining_today: SAMPLE_DAILY_LIMIT,
     });
   }
 }
@@ -516,7 +557,7 @@ export async function payCheckout(request, env) {
   const url = new URL(request.url);
   // The backend contract names the parameter `tier`; `sku`/`plan` stay accepted
   // for the older links already printed on pages. No tier given: the entry offer.
-  const raw = url.searchParams.get("tier") || url.searchParams.get("sku") || url.searchParams.get("plan") || "personalized";
+  const raw = url.searchParams.get("tier") || url.searchParams.get("sku") || url.searchParams.get("plan") || ENTRY_TIER;
   const tierId = PLAN_ALIASES[raw] || raw;
   const back = backFrom(request, url);
   if (!TIERS[tierId] || tierId === "free" || TIERS[tierId].legacy) {

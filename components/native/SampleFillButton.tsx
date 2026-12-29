@@ -4,12 +4,21 @@
 // recipient into the song maker (window event — the maker is the one client
 // component listening) and hands the visitor back to the input area with a
 // smooth scroll. The recipient token (mum/dad/friend/child) is content-side
-// and language-neutral; it maps to the localized relationship value the
-// maker's select actually holds, so what lands in the form is what the
-// visitor's language shows.
+// and language-neutral; it maps to the spec's relationship value the maker's
+// chips hold, so the filled form sings the same dear line the sample shows.
 
-import { formatMessage, relLabelFor, styleLabelFor } from "../../lib/ui-strings";
+import { formatMessage, styleLabelFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
+
+// The sample's recipient token to the maker's spec value; unknown tokens
+// leave the dear line on the plain name.
+const WHO_TO_REL: Record<string, string> = {
+  mum: "mother",
+  dad: "father",
+  friend: "friend",
+  child: "daughter",
+  grandma: "grandmother",
+};
 
 export function SampleFillButton({
   t,
@@ -26,11 +35,12 @@ export function SampleFillButton({
     <button
       type="button"
       className="ss-secondary"
+      data-shipsite-sample=""
       data-sample-fill={`${style}:${who}`}
       onClick={() => {
         window.dispatchEvent(
           new CustomEvent("songmaker-fill", {
-            detail: { name, style, relationship: relLabelFor(t, who) },
+            detail: { name, style, relationship: WHO_TO_REL[who] ?? "" },
           }),
         );
         document.getElementById("song-maker")?.scrollIntoView({ behavior: "smooth", block: "start" });

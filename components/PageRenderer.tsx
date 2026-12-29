@@ -11,8 +11,13 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One reload when a hashed chunk from the page's deploy is gone — but only
+// while the tab is untouched: capture-phase listeners mark tool actions
+// (input, change, paste, drop) before any handler sees them, and once the
+// visitor has worked, a reload would throw away their files, edits and
+// result. Then the script only reports `shipsite:chunk-failed`, so the
+// tools on the page show a visible error and let the visitor retry in place.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname,acted=false;["input","change","paste","drop"].forEach(function(t){addEventListener(t,function(){acted=true},true)});function fail(){try{window.dispatchEvent(new CustomEvent("shipsite:chunk-failed"))}catch(e){}}function once(){try{if(sessionStorage.getItem(k))return fail();sessionStorage.setItem(k,"1")}catch(e){return fail()}if(acted)fail();else location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

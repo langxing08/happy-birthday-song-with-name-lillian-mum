@@ -17,10 +17,8 @@
 // metadata only, and errors verbatim as Waffo sent them.
 //
 // Baseline (fixed by the approved pricing; prices are never changed here):
-//   personalized    "Personalized Song"      $3.99
-//   custom-lyrics   "Custom Lyrics Song"     $9.99
-//   premium-studio  "Premium Studio Song"   $19.99
-//   gift-pack-3     "Gift Pack – 3 Songs"   $24.99
+//   song-1    "One custom song"     $6.00
+//   song-3    "Three custom songs"  $12.00
 // all one-time, USD, metadata shipsite_project_id=<this project> +
 // shipsite_tier_id=<tier>, so GET /api/pay/status and checkout resolve them.
 // Products tagged with another shipsite_project_id are never touched.
@@ -37,10 +35,8 @@ const STORE_QUERY_AUDIT = {
 const ADMIN_TOKEN = "9f3c1b7a-4d2e-4f8a-b6c5-2e8d7a1c4f90";
 
 const BASELINE_TIERS = [
-  { tier: "personalized", name: "Personalized Song", amount: "3.99" },
-  { tier: "custom-lyrics", name: "Custom Lyrics Song", amount: "9.99" },
-  { tier: "premium-studio", name: "Premium Studio Song", amount: "19.99" },
-  { tier: "gift-pack-3", name: "Gift Pack – 3 Songs", amount: "24.99" },
+  { tier: "song-1", name: "One custom song", amount: "6.00" },
+  { tier: "song-3", name: "Three custom songs", amount: "12.00" },
 ];
 
 function json(obj, status = 200) {

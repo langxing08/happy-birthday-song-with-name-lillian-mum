@@ -1,17 +1,17 @@
 "use client";
 
-// The paid lane under the free browser tool: for a visitor who filled the
-// brief (who the song is for + one line about them) and owns a song
-// credit. It probes GET /api/pay/plan for the caller's credits, POSTs
-// /api/songs/render (the contract's one metered route), polls
-// GET /api/songs/:id until the sung MP3 is delivered, and when the caller
-// has no credit — or is not signed in — it shows the honest limit line
-// with the entry checkout offer, never a fake progress. The delivered MP3
-// plays in the candle player and downloads and shares like the free song.
+// The paid lane under the free browser tool: for a visitor who owns a
+// song credit (song-1 or song-3). It probes GET /api/pay/plan for the
+// caller's credits, POSTs /api/song/generate (the contract's one metered
+// route) and polls GET /api/song/:id until the sung MP3 is delivered. A
+// press without a credit goes quietly back to idle: the free song plays
+// and the single OfferCard beside the free player (SongMaker, the
+// contract's result moment) is that state's one paid choice. Real errors
+// get the honest line, never a fake progress. The delivered MP3 plays in
+// the candle player and downloads and shares like the free song.
 // Every word comes from lib/ui-strings.ts.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LimitCard, OfferCard } from "../Paywall";
 import { track } from "../../lib/shipsite-events";
 import { formatMessage } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -20,13 +20,12 @@ import { downloadBlob } from "./song-actions";
 import { songFileStem } from "./song-engine";
 import type { SongStyle } from "./song-engine";
 
-// The pricing contract's entry offer: one full personalized song, $3.99,
-// credited to the account. The pack stays a comparison line, never a
-// second button at this moment.
-const ENTRY_OFFER = { id: "personalized-intro", tierId: "personalized", href: "/api/pay/checkout?plan=personalized" };
+// The contract's credit tiers, higher first — the ladder reads down. The
+// lane draws no paid card of its own, so no entry-offer const is typed
+// here: the result moment's OfferCard lives in SongMaker.
 const POLL_MS = 2500;
 const DEADLINE_MS = 6 * 60 * 1000;
-const TIERS_BY_PRIORITY = ["gift-pack-3", "premium-studio", "custom-lyrics", "personalized"] as const;
+const TIERS_BY_PRIORITY = ["song-3", "song-1"] as const;
 
 type StudioPhase = "idle" | "scheduling" | "singing" | "mixing" | "done" | "error";
 type StudioSong = {
@@ -57,7 +56,6 @@ export default function StudioLane({
 }) {
   const [phase, setPhase] = useState<StudioPhase>("idle");
   const [errorCode, setErrorCode] = useState<string | null>(null);
-  const [showOffer, setShowOffer] = useState(false);
   const [song, setSong] = useState<StudioSong | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
@@ -73,11 +71,12 @@ export default function StudioLane({
   const briefRef = useRef({ name, style, relationship, about });
   briefRef.current = { name, style, relationship, about };
 
-  // One paid choice per state: the free song's result card hides while
-  // this lane's limit or sign-in offer is up.
+  // The lane never draws a paid card of its own: the result moment's one
+  // OfferCard lives beside the free player in SongMaker. The callback
+  // keeps that contract explicit for the caller.
   useEffect(() => {
-    onOfferVisible?.(showOffer);
-  }, [showOffer, onOfferVisible]);
+    onOfferVisible?.(false);
+  }, [onOfferVisible]);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) {
@@ -102,14 +101,14 @@ export default function StudioLane({
       .then((plan: { remaining?: Record<string, number> } | null) => {
         if (!plan?.remaining) return;
         const remaining = plan.remaining;
-        const owned = TIERS_BY_PRIORITY.find((id) => Number(remaining[id]) > 0) ?? "personalized";
+        const owned = TIERS_BY_PRIORITY.find((id) => Number(remaining[id]) > 0) ?? "song-1";
         setOwnedTier(owned);
         setCredits(Math.max(0, Math.floor(Number(remaining[owned]) || 0)));
       })
       .catch(() => undefined);
   }, []);
-  const ownedTierRef = useRef("personalized");
-  const [ownedTier, setOwnedTier] = useState<string>("personalized");
+  const ownedTierRef = useRef("song-1");
+  const [ownedTier, setOwnedTier] = useState<string>("song-1");
   useEffect(() => {
     ownedTierRef.current = ownedTier;
   }, [ownedTier]);
@@ -118,10 +117,9 @@ export default function StudioLane({
   }, [refreshPlan]);
 
   const fail = useCallback(
-    (code: string, offer: boolean) => {
+    (code: string) => {
       stopPolling();
       setErrorCode(code);
-      setShowOffer(offer);
       setPhase("error");
     },
     [stopPolling],
@@ -131,9 +129,9 @@ export default function StudioLane({
     async (songId: string): Promise<boolean> => {
       let payload: { status?: string; audio_url?: string; name?: string; lyrics?: string } | null = null;
       try {
-        const res = await fetch(`/api/songs/${encodeURIComponent(songId)}`, { headers: { accept: "application/json" } });
+        const res = await fetch(`/api/song/${encodeURIComponent(songId)}`, { headers: { accept: "application/json" } });
         if (res.status === 404 || res.status === 403) {
-          fail("render", false);
+          fail("render");
           return true;
         }
         if (res.ok) payload = await res.json();
@@ -168,11 +166,11 @@ export default function StudioLane({
         return true;
       }
       if (payload?.status === "failed") {
-        fail("render", false);
+        fail("render");
         return true;
       }
       if (Date.now() - startedAtRef.current > DEADLINE_MS) {
-        fail("render", false);
+        fail("render");
         return true;
       }
       return false;
@@ -184,7 +182,6 @@ export default function StudioLane({
     const trimmed = briefRef.current.name.trim();
     if (!trimmed) return;
     setErrorCode(null);
-    setShowOffer(false);
     setSong(null);
     setPlaying(false);
     setPosition(0);
@@ -192,7 +189,7 @@ export default function StudioLane({
     startedAtRef.current = Date.now();
     let res: Response | null = null;
     try {
-      res = await fetch("/api/songs/render", {
+      res = await fetch("/api/song/generate", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -205,7 +202,7 @@ export default function StudioLane({
         }),
       });
     } catch {
-      fail("render", false);
+      fail("render");
       return;
     }
     if (res.ok) {
@@ -218,15 +215,22 @@ export default function StudioLane({
         void collect(payload.song_id);
         return;
       }
-      fail("render", false);
+      fail("render");
       return;
     }
-    if (res.status === 401) fail("not_signed_in", true);
-    else if (res.status === 403) fail("no_credits", true);
-    else if (res.status === 429) fail("rate_limited", false);
-    else if (res.status === 503) fail("not_connected", false);
-    else fail("render", false);
-  }, [collect, fail]);
+    if (res.status === 401 || res.status === 402) {
+      // No credit (or not signed in): quietly back to idle — the free song
+      // plays and the OfferCard beside it is this state's single paid
+      // choice (the contract's result moment, drawn once in SongMaker).
+      stopPolling();
+      setErrorCode(null);
+      setPhase("idle");
+      return;
+    }
+    if (res.status === 429) fail("rate_limited");
+    else if (res.status === 503) fail("not_connected");
+    else fail("render");
+  }, [collect, fail, stopPolling]);
 
   // The maker fires the lane: one increment per press with a filled brief.
   useEffect(() => {
@@ -266,30 +270,22 @@ export default function StudioLane({
   }, [song, mp3Busy]);
 
   const rootState = phase === "idle" ? "idle" : phase === "done" ? "result" : phase === "error" ? "error" : "working";
-  // The custom lanes run the LLM inside the submit POST: the honest stage
-  // line for that window is "Writing your lyrics…", the queue line only
-  // for the personalized lane's quick template + submit.
-  const llmLane = ownedTier === "custom-lyrics" || ownedTier === "premium-studio";
+  // The studio lane writes its lyric sheet with the owner's text model
+  // inside the submit POST: the honest stage line for that window is
+  // "Writing your lyrics…".
   const stageLine =
     phase === "scheduling"
-      ? llmLane
-        ? t.paidStageLyrics
-        : t.paidStageQueue
+      ? t.paidStageLyrics
       : phase === "singing"
         ? t.paidStageSing
         : phase === "mixing"
           ? t.paidStageMix
           : "";
-  const offer = { id: ENTRY_OFFER.id, tierId: ENTRY_OFFER.tierId, button: t.offerButton, terms: t.offerTerms, href: ENTRY_OFFER.href };
-  // A signed-out press goes to sign-in first; the return address carries
-  // the checkout for the same tier, so after signing in the purchase
-  // continues instead of dropping the buyer back with nothing to buy.
-  const signInHref = `/api/auth/google/start?from=${encodeURIComponent(`/api/pay/checkout?plan=${ownedTier}`)}`;
   const fractions = song && song.lines.length ? song.lines.map((_, index) => index / song.lines.length) : [0, 0.25, 0.5, 0.75];
 
   if (phase === "idle") {
     return credits !== null && credits > 0 ? (
-      <div className="ss-studio" data-capability="ai-sung-song" data-operation="tool-spec" data-state="idle">
+      <div className="ss-studio" data-capability="studio-custom-song" data-operation="tool-spec" data-state="idle">
         <p className="ss-note ss-credits-note">
           {credits === 1 ? t.creditsLeftOne : formatMessage(t.creditsLeftMany, { n: credits })}
         </p>
@@ -300,7 +296,7 @@ export default function StudioLane({
   return (
     <div
       className="ss-studio"
-      data-capability="ai-sung-song"
+      data-capability="studio-custom-song"
       data-operation="tool-spec"
       data-state={rootState}
       data-studio-state={phase === "done" ? "sung" : undefined}
@@ -322,36 +318,12 @@ export default function StudioLane({
       {phase === "error" ? (
         <div className="ss-lane-error" role="alert">
           <p className="ss-note">
-            {errorCode === "no_credits"
-              ? t.errNoCredits
-              : errorCode === "not_signed_in"
-                ? t.errNotSignedIn
-                : errorCode === "not_connected"
-                  ? t.errNotConnected
-                  : errorCode === "rate_limited"
-                    ? t.errRateLimited
-                    : t.errRender}
+            {errorCode === "not_connected"
+              ? t.errNotConnected
+              : errorCode === "rate_limited"
+                ? t.errRateLimited
+                : t.errRender}
           </p>
-          {errorCode === "not_signed_in" ? (
-            <p className="ss-note">
-              <a className="ss-quiet-link" href={signInHref}>
-                {t.signInLink}
-              </a>
-            </p>
-          ) : null}
-          {showOffer && errorCode === "no_credits" ? (
-            <LimitCard
-              offer={offer}
-              title={t.limitTitle}
-              limit={{ free: 20, paid: 60, unit: "second" }}
-              freeLabel={t.limitFreeLine}
-              paidLabel={t.limitPaidLine}
-              workaround={t.limitWorkaround}
-            />
-          ) : null}
-          {showOffer && errorCode === "not_signed_in" ? (
-            <OfferCard moment="result" offer={offer} title={t.offerTitle} bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]} workaround={t.limitWorkaround} />
-          ) : null}
         </div>
       ) : null}
 

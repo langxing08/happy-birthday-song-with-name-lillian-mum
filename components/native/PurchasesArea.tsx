@@ -68,15 +68,19 @@ export function PurchasesArea({ t }: { t: UiStrings }) {
   }
 
   const label = (tier: string) =>
-    tier === "personalized"
-      ? t.purchasesSkuPersonalized
-      : tier === "custom-lyrics"
-        ? t.purchasesSkuCustomLyrics
-        : tier === "premium-studio"
-          ? t.purchasesSkuPremiumStudio
-          : tier === "gift-pack-3"
-            ? t.purchasesSkuGiftPack
-            : t.purchasesSkuEarlier;
+    tier === "song-1"
+      ? t.purchasesSkuSong1
+      : tier === "song-3"
+        ? t.purchasesSkuSong3
+        : tier === "personalized"
+          ? t.purchasesSkuPersonalized
+          : tier === "custom-lyrics"
+            ? t.purchasesSkuCustomLyrics
+            : tier === "premium-studio"
+              ? t.purchasesSkuPremiumStudio
+              : tier === "gift-pack-3"
+                ? t.purchasesSkuGiftPack
+                : t.purchasesSkuEarlier;
 
   return (
     <div className="ss-purchases" data-shipsite-purchases="">

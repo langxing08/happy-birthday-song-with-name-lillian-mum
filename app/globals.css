@@ -3,32 +3,40 @@
 
 /* ============================================================
    Happy Birthday Song with Name — the site's own look.
-   Deep berry from the candle world: ivory type, one candle-gold
-   accent, party-pink secondary. Geometry (container, spacing,
-   type scale, control sizes) stays the layout kit's; this
-   sheet carries the palette and the site's own parts.
+   Candlelight Stage: deep berry ground, ivory type, one
+   candle-gold accent, teal secondary. Geometry (container,
+   spacing, type scale, control sizes) stays the layout kit's;
+   this sheet carries the palette and the site's own parts.
    ============================================================ */
 
 :root {
   /* Derived + site-specific tokens. The base palette is the recipe's
-     (components/native/recipe-styles.ts): ribbon-red ground with ivory ink,
-     berry ink inside painted cards and bands. */
+     (components/native/recipe-styles.ts): Candlelight Stage — berry
+     ground, ivory ink, candle-gold accent, teal secondary. */
   --gold: var(--accent);
-  --accent-press: #8C0B30;
-  --accent-soft: #F8D9E0;
+  --accent-press: #6e1d4f;
+  --accent-soft: #fdeccd;
+  /* Deep gold for link ink on white cards: gold itself fails 4.5:1. */
+  --accent-deep: #9c6405;
 --ink-muted: color-mix(in srgb, var(--on-accent) 72%, var(--surface));
   --text-on-dark: var(--text-on-ground); /* ink painted directly on the plum ground */
   --ground-muted: color-mix(in srgb, var(--text-on-dark) 72%, var(--background));
-  --secondary: var(--gold);
-  --control-line: var(--line);
-  /* Field edges are read against the warm well fill (#FDF3E7), not the page
-     ground, and a control's edge must hold 3:1 there (WCAG 1.4.11): a deep
-     gold-brown of the same family, darkened one step more on hover. */
-  --field-line: #9C7132;
-  --field-line-deep: #8A6428;
+  /* Control edges sit on the white tool card and must hold 3:1 there
+     (WCAG 1.4.11): a dusty candle-rose for quiet edges, a deeper
+     berry-rose for fields, deepening to the brand berry on hover. */
+  --control-line: #ad7b96;
+  --field-line: #8a4f70;
+  --field-line-deep: #6e1d4f;
   --flame: var(--gold);
   --flame-core: #FFE29A;
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* The page ground. The recipe paints the ink (body color) and leaves the
+   ground to the site: this is the deep berry every page sits on, with the
+   ivory cards and bands laid over it. */
+body {
+  background: var(--background);
 }
 
 /* Painted contexts re-scope the ink: inside a card or band the ink is berry
@@ -36,7 +44,8 @@
    inherits the ivory ink, and the kit's muted falls back to it. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
 .ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
-.ss-lyric-sheet, .ss-sample-card, .ss-checkout-notice {
+.ss-upgrade-panel, .ss-lyric-sheet, .ss-sample-card, .ss-checkout-notice,
+.ss-song-sheet, .ss-gift-note {
   /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
      ink family: root --text follows the page ground, so every painted
      context re-states the ink it sits on. --on-accent is that same berry. */
@@ -94,7 +103,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-header .ss-brand {
   color: var(--text);
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 17px;
   line-height: 1.15;
@@ -131,7 +140,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   background: var(--surface);
 }
 .ss-footer .ss-footer-col h3 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 16px;
   color: var(--text);
@@ -156,17 +165,14 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   font-size: 14px;
 }
 
-/* The tool card: a clean white card — soft 20px corners, one hairline
-   outline, a gentle berry-tinted shadow, generous kit padding — so the
-   hero tool reads as one composed form. The gold accent is kept for the
-   picked states and the main action only, never as a rim. */
+/* The tool card: a clean white card — soft 20px corners, generous kit
+   padding — so the hero tool reads as one composed form. On the berry
+   ground the white fill is the lift; the card carries no border or
+   shadow at rest. The gold accent is kept for the picked states and
+   the main action only, never as a rim. */
 .ss-tool {
   background: #ffffff;
-  border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line));
   border-radius: 20px;
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--accent-press) 8%, transparent),
-    0 16px 36px -22px color-mix(in srgb, var(--accent-press) 38%, transparent);
 }
 
 /* Same taste rule for the FAQ: the kit's hairline rules above and between
@@ -211,21 +217,12 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   opacity: 0.65;
 }
 
-/* Buttons answer: hover deepens the accent fill (never paler — paler reads
-   as disabled), pressed deepens further, keyboard gets a visible ring.
-   The pricing checkout anchors and quiet text links sit in the same
-   family, so the whole site keeps one button shape. */
-.ss-primary:where(:hover:not([data-notready])) {
-  background: var(--accent-deep);
-}
-.ss-primary:where(:active:not([data-notready])) {
-  background: var(--accent-press);
-}
-/* The main action: one big solid accent button — rounded, with a soft
-   berry shadow that lifts it off the white card; hover deepens above. */
+/* Buttons answer through the recipe: hover brightens the gold fill one
+   step, pressing deepens it; keyboard gets a visible ring here. The
+   pricing checkout anchors and quiet text links sit in the same
+   family, so the whole site keeps one flat button shape. */
 .ss-primary {
   border-radius: 12px;
-  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--accent-press) 55%, transparent);
 }
 .ss-primary:focus-visible,
 .ss-plan-checkout:focus-visible,
@@ -409,7 +406,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 
 .ss-lyric {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: clamp(22px, 2.9vw, 27px);
   line-height: 1.25;
@@ -447,11 +444,10 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-result .ss-actions .ss-secondary {
   inline-size: 100%;
 }
-/* The result's unlock card: its own room under the sheet, a soft shadow,
-   and a fade-in when it appears after the free listen ends. */
+/* The result's unlock card: its own room under the sheet, and a fade-in
+   when it appears after the free listen ends. */
 .ss-result [data-shipsite-paywall] {
   margin-block-start: var(--space-s);
-  box-shadow: 0 12px 28px -20px color-mix(in srgb, var(--accent-press) 45%, transparent);
   animation: ss-offer-in 0.5s var(--ease) both;
 }
 @keyframes ss-offer-in {
@@ -490,14 +486,13 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   /* The sheet carries its own light ground: verses read in dark ink on it,
      wherever the sheet sits (dark page ground or inside the tool card). */
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   padding: var(--space-s);
   border-radius: 16px;
-  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--accent-press) 35%, transparent);
 }
 .ss-verse {
   margin: 0;
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 17px;
   line-height: 1.35;
@@ -644,7 +639,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 16px 18px;
 }
 .ss-step-num {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 19px;
   line-height: 1.3;
@@ -654,7 +649,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 3px 0.6em;
 }
 .ss-steps h3 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 18px;
   margin: 0 0 4px;
@@ -737,6 +732,53 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   margin: 0;
   padding: 10px 0 34px;
 }
+/* The refund document's one packs table: caption above, one line under the
+   header row, space between rows — lines only where a real table needs them.
+   The checked date sits once beside the table, in a <time>. */
+.ss-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 0;
+}
+.ss-doc-table caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.ss-doc-table th,
+.ss-doc-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 18px 10px 0;
+}
+.ss-doc-table thead th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
+}
+.ss-doc-checked {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+/* The how-to's "bigger gift" note: the paid lane's quiet panel inside the
+   guide — ivory one tone step from the page, one gold rim on top. */
+.ss-gift-note {
+  display: grid;
+  gap: 10px;
+  background: var(--surface-alt);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 20px 0 0;
+}
+.ss-gift-note p {
+  margin: 0;
+}
 /* The home's own last-updated line: the same muted style, centred under the
    hero (frame.css puts children of main on the feature line already). */
 .ss-home-updated {
@@ -773,7 +815,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   gap: 12px;
 }
 .ss-contact-card h2 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 21px;
   line-height: 1.25;
@@ -841,7 +883,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   gap: 32px;
 }
 .ss-contact-topic h2 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 22px;
   line-height: 1.3;
@@ -865,7 +907,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 14px 16px;
 }
 .ss-contact-points h3 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 16px;
   line-height: 1.35;
@@ -1061,6 +1103,34 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   gap: 4px 14px;
 }
 
+/* The tool's chip rows: real flex rows, so every chip keeps its 44px
+   height and the row wraps with a gap at any width. */
+.ss-chips-row,
+.ss-style-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+/* A labelled chip section: label above its row, hint below it. */
+.ss-chips-group,
+.ss-style-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* A hint under its field: small, muted, left with its field's edge. */
+.ss-field-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: left;
+}
+
 /* Section labels: small caps, so the card's parts read as labelled
    sections rather than loose lines. */
 .ss-caption {
@@ -1082,6 +1152,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 /* Capsules: light tinted pill with a grey edge at rest; hover lifts a
    touch; the picked one is the solid accent with its own ink. */
 .ss-chip {
+  display: inline-flex;
+  align-items: center;
   appearance: none;
   background: color-mix(in srgb, var(--accent-soft) 32%, #ffffff);
   border: 1px solid var(--control-line);
@@ -1097,9 +1169,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
     box-shadow 0.15s var(--ease), background 0.15s var(--ease);
 }
 .ss-chip:hover {
-  transform: translateY(-1px);
   border-color: var(--accent);
-  box-shadow: 0 4px 10px -5px color-mix(in srgb, var(--accent-press) 40%, transparent);
 }
 
 .ss-chip:focus-visible {
@@ -1107,10 +1177,14 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   outline-offset: 2px;
 }
 
-/* The style chips carry a real radio input: the input keeps its own visible
+/* The chips carry a real radio input: the input keeps its own visible
    checked paint (filled accent ring) and the label paints the picked chip so
-   a click is always seen, on every screen size. */
-.ss-chip input.ss-radio {
+   a click is always seen, on every screen size. The ring only paints with
+   the label's is-on state, so the "just the name" default stays quiet at
+   rest (the owner's approved state: no identity chip highlighted until
+   the visitor picks one). */
+.ss-chip input.ss-radio,
+.ss-style-chip input.ss-radio {
   appearance: none;
   -webkit-appearance: none;
   /* Reset the field kit's padding and min-height, which would otherwise
@@ -1129,7 +1203,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   vertical-align: middle;
 }
 
-.ss-chip input.ss-radio:checked {
+.ss-chip.is-on input.ss-radio:checked,
+.ss-style-chip.is-on input.ss-radio:checked {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow: inset 0 0 0 3px var(--surface);
@@ -1140,7 +1215,6 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   color: var(--on-accent); /* the primary button's ink: white on gold would fail contrast */
   font-weight: 700;
   border-color: var(--accent);
-  box-shadow: 0 4px 12px -5px color-mix(in srgb, var(--accent-press) 50%, transparent);
 }
 
 /* One row of controls on wide screens: the name field flexes, the play
@@ -1210,14 +1284,29 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 
 /* The style capsules: the shared quiet chip gains a pill shape; the picked
    chip keeps the kit's checked paint (.ss-chip.is-on). */
+/* Style chips share the identity chip's quiet pill; the picked style is the
+   solid accent, same as .ss-chip.is-on, so one click is seen everywhere. */
 .ss-style-chip {
   display: inline-flex;
   align-items: center;
   padding: 8px 14px 8px 12px;
-  background: none; /* the capsule's own tinted pill carries the ground */
+  min-height: 44px;
+  background: color-mix(in srgb, var(--accent-soft) 32%, #ffffff);
+  border: 1px solid var(--control-line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.ss-style-chip:hover {
+  border-color: var(--accent);
 }
 .ss-style-chip.is-on {
-  text-decoration: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  border-color: var(--accent);
 }
 
 /* The per-style mini preview button: hear the style difference before
@@ -1388,12 +1477,10 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   gap: 16px;
 }
 .ss-sample-card {
-  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   padding: 16px;
-  box-shadow: 0 8px 20px -18px color-mix(in srgb, var(--accent-press) 40%, transparent);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1410,10 +1497,6 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-sample-card .ss-secondary {
   margin-top: auto;
   color: var(--accent-press); /* gold reads 1.8:1 on the cream card; the deep berry reads ~7:1 */
-}
-/* The sample card's action reads as a next step: an arrow on its end. */
-.ss-sample-card .ss-secondary::after {
-  content: " →";
 }
 
 /* Mobile first screen: the name field and the play action read one above the
@@ -1531,7 +1614,7 @@ main article p {
 }
 
 .ss-var-card h3 {
-  font-family: var(--font-display, "Fredoka", "Public Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "Baloo 2", "Public Sans", system-ui, sans-serif);
   font-weight: 700;
   font-size: 16px;
   line-height: 1.35;
@@ -1543,6 +1626,125 @@ main article p {
   color: var(--text-muted);
   font-size: 15px;
   line-height: 1.55;
+}
+
+/* The lyrics page's song sheet: the three verses as a labelled table set
+   like the tool's lyric card — the words in the display face, the {Name}
+   slots as the gold pill the tool sings. */
+.ss-song-sheet {
+  margin: 0 0 24px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.ss-song-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ss-song-sheet caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.ss-song-sheet thead th {
+  text-align: left;
+  padding: 0 16px 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ss-song-sheet tbody th {
+  text-align: left;
+  vertical-align: top;
+  width: 11em;
+  padding: 16px 16px 16px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ss-song-sheet td {
+  vertical-align: top;
+  padding: 16px 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.ss-song-sheet .ss-lyric-name {
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.ss-song-sheet figcaption {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .ss-song-sheet {
+    padding: 20px 18px;
+  }
+
+  .ss-song-sheet thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .ss-song-sheet tbody th,
+  .ss-song-sheet tbody td {
+    display: block;
+    width: auto;
+  }
+
+  .ss-song-sheet tbody th {
+    padding: 14px 0 2px;
+  }
+
+  .ss-song-sheet tbody td {
+    padding: 0 0 4px;
+  }
+}
+
+/* The article opening for pages without the tool: headline, lead, one
+   action, all on the page ground. */
+.ss-article-hero {
+  padding: 8px 0 0;
+}
+
+.ss-article-hero-inner {
+  max-width: 47rem;
+  display: grid;
+  gap: 16px;
+}
+
+.ss-article-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3rem);
+  line-height: 1.15;
+}
+
+.ss-article-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.ss-article-cta {
+  margin: 4px 0 0;
 }
 
 /* /funny-birthday-song/ — the guide's grid, sticky aside card, record-table
@@ -1726,6 +1928,19 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
   border-color: var(--accent-deep, var(--accent));
 }
 
+/* The free preview's primary is the tool's strongest control, at the scale
+   the hero batch was accepted at: 56px tall, 411px wide on a desktop, full
+   width on a phone. globals.css loads after frame.css, so this stands over
+   the kit's container-sized button rules. */
+@container ss-tool (min-inline-size: 27rem) {
+  #song-maker .ss-song-form > .ss-action > .ss-primary {
+    min-block-size: 3.5rem;
+    min-inline-size: min(25.6875rem, 100%);
+    font-size: 1.475rem;
+    padding-inline: var(--space-l);
+  }
+}
+
 /* The hero's main control stays a normal button on a narrow tool. At phone
    widths its enlarged label wraps and the button grows to banner height
    (74px at 390px), so the label drops to the body size there and the
@@ -1733,3 +1948,53 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
 @container ss-tool (max-inline-size: 26rem) {
   .ss-hero-tool .ss-primary { font-size: var(--step-0); }
 }
+
+/* The home's 7/5 row (languages : when-to-upgrade): the flow column is the
+   reading column, so its three points read one column wide, and the narrow
+   share holds the quiet upgrade panel — one tone step above the ground, no
+   shadow at rest. */
+.ss-body[data-aside] .ss-points[data-columns="3"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ss-upgrade-panel {
+  background: var(--surface-alt);
+  border-radius: var(--radius-small);
+  padding: var(--space-m);
+}
+.ss-upgrade-panel h3 {
+  margin: 0 0 var(--space-2xs);
+}
+.ss-upgrade-panel p:last-child {
+  margin-block-end: 0;
+}
+
+/* Control edges hold 3:1 against the white card (WCAG 1.4.11): the
+   recipe's pale rose --line stays for hairlines between content; real
+   fields, chips, sliders and the drop zone take the deeper roses. */
+body .ss-field input,
+body .ss-field select,
+body .ss-field textarea { border-color: var(--field-line); }
+body .ss-chip { border-color: var(--control-line); }
+body .ss-slider { border-color: var(--control-line); }
+body .ss-drop { border-color: var(--field-line); }
+
+/* The brand name is long ("Happy Birthday Song with Name"): on phones it
+   wraps to two balanced lines instead of ending in an ellipsis, so the full
+   name stays readable beside the drawer button and the account. globals.css
+   loads after frame.css, so these equal-specificity rules win on phones;
+   at desktop widths the kit's one-line rule still applies. */
+@media (max-width: 479px) {
+  .ss-header-row > .ss-brand { max-inline-size: 48%; white-space: normal; }
+  .ss-header-row .ss-brand-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 359px) {
+  .ss-header-row > .ss-brand { font-size: 0.8125rem; }
+}
+
