@@ -29,6 +29,11 @@ export default function ContactForm({ t }: { t: UiStrings }) {
           name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          // One key per submission. If the connection drops before the response
+          // arrives, the browser's automatic retry of this same POST carries
+          // the same key; the Worker's dedup check answers it with the
+          // original success, so a retried submit is never counted twice.
+          dedup: globalThis.crypto?.randomUUID?.() ?? `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
         }),
       });
       if (response.ok) {

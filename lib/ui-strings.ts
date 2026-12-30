@@ -216,7 +216,7 @@ const primary = {
   lyricDetailLine: "Here's to {name}, who {detail}!",
   styleFunnyNote: "The Funny style sings in the full version — the free preview plays your song in the Classic style.",
   styleRockNote: "The Rock style sings in the full version — the free preview plays your song in the Classic style.",
-  salutationLockedNote: "Your greeting for {who} sings in the full version.",
+  salutationSungNote: "The full version sings a greeting for {who}.",
   stageCompose: "Composing the tune…",
   stageVoice: "Singing the name…",
   stageMix: "Finishing the mix…",

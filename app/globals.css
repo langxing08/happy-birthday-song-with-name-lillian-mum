@@ -177,6 +177,19 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   border-radius: 20px;
 }
 
+/* The hero tool on every tool page: the same white card — the tool reads
+   as one composed form on the pale rose ground instead of bare controls.
+   It is also the ss-tool inline-size container, so the accepted control
+   sizes (the 56px primary, the phone label step) hold here too. */
+.ss-hero-tool {
+  background: #ffffff;
+  border-radius: 20px;
+  inline-size: min(100%, 42rem);
+  justify-self: center;
+  padding: var(--space-s-l);
+  container: ss-tool / inline-size;
+}
+
 /* Same taste rule for the FAQ: the kit's hairline rules above and between
    the items are gone — the questions separate by space and the summary's
    weight, not by lines. */
@@ -527,12 +540,12 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 
 /* Player row: the seek slider in the site's colours ---------- */
-.ss-seek {
+.ss-player-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.ss-seek-range {
+.ss-seek {
   flex: 1;
   min-width: 0;
   appearance: none;
@@ -541,13 +554,13 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   background: transparent;
   cursor: pointer;
 }
-.ss-seek-range::-webkit-slider-runnable-track {
+.ss-seek::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: 5px;
   background: var(--surface);
   border: 2px solid var(--control-line);
 }
-.ss-seek-range::-webkit-slider-thumb {
+.ss-seek::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
@@ -556,21 +569,55 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   background: var(--accent);
   border: 2px solid var(--control-line);
 }
-.ss-seek-range::-moz-range-track {
+.ss-seek::-moz-range-track {
   height: 10px;
   border-radius: 5px;
   background: var(--surface);
   border: 2px solid var(--control-line);
 }
-.ss-seek-range::-moz-range-thumb {
+.ss-seek::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--control-line);
 }
-.ss-seek-range:disabled {
+.ss-seek:disabled {
   opacity: 0.55;
+}
+
+/* The play control: a 44px gold circle — the result area's one strong
+   control. Playing deepens the fill (the glyph reads Pause there); hover
+   deepens it too, pressing dips it, keyboard keeps the site's ring. */
+.ss-play {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), transform 0.12s var(--ease);
+}
+.ss-play:hover {
+  background: var(--accent-press);
+}
+.ss-play:active {
+  transform: scale(0.94);
+}
+.ss-play:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.ss-play[data-playing] {
+  background: var(--accent-press);
 }
 .ss-time {
   font-size: 14px;
@@ -716,7 +763,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   .ss-result-zone {
     padding: 16px;
   }
-  .ss-seek {
+  .ss-player-row {
     flex-wrap: wrap;
   }
 }
@@ -1947,13 +1994,32 @@ details.ss-tool-more:not([open]) > .ss-tool-part { display: none; }
    width on a phone. globals.css loads after frame.css, so this stands over
    the kit's container-sized button rules. */
 @container ss-tool (min-inline-size: 27rem) {
-  #song-maker .ss-song-form > .ss-action > .ss-primary {
+  #song-maker .ss-song-form > .ss-action .ss-primary {
     min-block-size: 3.5rem;
-    min-inline-size: min(25.6875rem, 100%);
+    min-inline-size: min(25.6875rem, 100cqi - 4.6rem);
     font-size: 1.475rem;
     padding-inline: var(--space-l);
   }
 }
+
+/* Below the wide-card breakpoint the primary takes the row: the one main
+   path is full-width under the inputs, easiest for a thumb. The kit's
+   PrimaryAction wraps the button in an inner .ss-action sized by content,
+   so the percentage on the button collapses against it (184px at 390):
+   the wrapper itself must stretch too, then the button fills it. */
+@container ss-tool (max-inline-size: 26.99rem) {
+  #song-maker .ss-song-form > .ss-action { inline-size: 100%; }
+  #song-maker .ss-song-form > .ss-action > .ss-action { inline-size: 100%; }
+  #song-maker .ss-song-form > .ss-action .ss-primary {
+    inline-size: 100%;
+    min-block-size: 3.25rem;
+  }
+}
+
+/* The action row is the form's second block, a sibling of the input group:
+   it keeps the breathing room a group gets from another group. Without it
+   the 0px sibling gap put the button flush against the STYLE capsules. */
+#song-maker .ss-song-form > .ss-action { margin-block-start: 18px; }
 
 /* The hero's main control stays a normal button on a narrow tool. At phone
    widths its enlarged label wraps and the button grows to banner height
@@ -1998,14 +2064,23 @@ body .ss-drop { border-color: var(--field-line); }
    loads after frame.css, so these equal-specificity rules win on phones;
    at desktop widths the kit's one-line rule still applies. */
 @media (max-width: 479px) {
-  .ss-header-row > .ss-brand { max-inline-size: 48%; white-space: normal; }
-  .ss-header-row .ss-brand-name {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+  body .ss-header-row > .ss-brand { max-inline-size: 46%; white-space: normal; }
+  /* The kit clamps the name to 2 lines with an ellipsis; at the width the
+     account actions leave (about 98px here) this name needs its 13px face
+     to hold "Happy Birthday" / "Song with Name" whole, no ellipsis. */
+  body .ss-header-row > .ss-brand:first-child > .ss-brand-name {
+    display: block;
     white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
     overflow-wrap: anywhere;
     text-wrap: balance;
+    line-height: 1.18;
+    font-size: 0.78125rem;
+  }
+  body .ss-header-row > a:first-child > span:not(.ss-brand-mark) {
+    overflow: visible;
+    text-overflow: clip;
   }
 }
 @media (max-width: 359px) {

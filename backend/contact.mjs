@@ -42,6 +42,23 @@ export async function handleContact(request, env) {
   if (!EMAIL_RE.test(email)) return json(400, { error: "invalid_email" });
   if (!message) return json(400, { error: "empty_message" });
 
+  // Idempotency: the browser retries a POST whose connection dropped before
+  // the response arrived, with the same body and key. Answer that retry with
+  // the original success instead of counting it as a second message.
+  const dedupKey = String(body?.dedup ?? "").slice(0, 64) || null;
+  if (dedupKey) {
+    try {
+      const seen = await env.DB.prepare(
+        `SELECT id FROM shipsite_contact_messages WHERE dedup_key = ?1`
+      )
+        .bind(dedupKey)
+        .first();
+      if (seen) return json(200, { ok: true, sent: true });
+    } catch {
+      // The key column may not exist yet (migration pending); store without it.
+    }
+  }
+
   // Burst limit per connection: a hash of the visitor IP, never the IP itself.
   const ip = request.headers.get("cf-connecting-ip") ?? "";
   const ipHash = ip ? await sha256Hex(`${ip}::happy-birthday-song-contact`) : "";
@@ -55,15 +72,36 @@ export async function handleContact(request, env) {
       .first();
     if ((recent?.n ?? 0) >= RATE_MAX_PER_WINDOW) return json(429, { error: "rate_limited" });
 
-    await env.DB.prepare(
-      `INSERT INTO shipsite_contact_messages (name, email, message, ip_hash, created_at)
-       VALUES (?1, ?2, ?3, ?4, datetime('now'))`
-    )
-      .bind(name, email, message, ipHash)
-      .run();
+    // Bind the dedup key (migration 0014). A raced browser retry of the same
+    // key hits the UNIQUE index; the first attempt's row exists, so the retry
+    // is answered with the original success — never a second message or a 429.
+    const withKey = `INSERT INTO shipsite_contact_messages (name, email, message, ip_hash, dedup_key, created_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5, datetime('now'))`;
+    const withoutKey = `INSERT INTO shipsite_contact_messages (name, email, message, ip_hash, created_at)
+                        VALUES (?1, ?2, ?3, ?4, datetime('now'))`;
+    try {
+      if (dedupKey) await env.DB.prepare(withKey).bind(name, email, message, ipHash, dedupKey).run();
+      else await env.DB.prepare(withoutKey).bind(name, email, message, ipHash).run();
+    } catch (insertError) {
+      const msg = insertError?.message ?? "";
+      if (dedupKey && /UNIQUE/i.test(msg)) {
+        const seen = await env.DB.prepare(`SELECT id FROM shipsite_contact_messages WHERE dedup_key = ?1`)
+          .bind(dedupKey)
+          .first()
+          .catch(() => null);
+        if (seen) return json(200, { ok: true, sent: true });
+        throw insertError;
+      }
+      if (dedupKey && /no such column/i.test(msg)) {
+        // Migration not applied on this database yet: store without the key
+        // so the visitor's message still lands (degrades, never fails).
+        await env.DB.prepare(withoutKey).bind(name, email, message, ipHash).run();
+      } else throw insertError;
+    }
   } catch (error) {
     console.error(`contact-store-failed:${error?.message ?? "unknown"}`);
     return json(500, { error: "storage_failed" });
   }
-  return json(200, { ok: true });
+  // Contract sample: { "sent": true } (ok kept for the page's own client).
+  return json(200, { ok: true, sent: true });
 }

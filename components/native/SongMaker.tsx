@@ -136,7 +136,7 @@ export default function SongMaker({
   }, []);
 
   const run = useCallback(
-    async (singName: string, singRel: string) => {
+    async (singName: string) => {
       const trimmed = singName.trim();
       if (!trimmed) {
         nameRef.current?.focus();
@@ -150,10 +150,11 @@ export default function SongMaker({
       setPct(0);
       tickFrom(1400, true);
       try {
-        // The free lane is classic-only by contract: the Funny chip sings in
-        // the full version, so the preview always renders the classic style
-        // and the sheet matches what is sung.
-        const built = await renderSong(trimmed, "classic", "en");
+        // The free lane is name-only by contract: the preview always renders
+        // the classic style and the dear line sings the NAME — the chosen
+        // greeting (dear Mum) is the paid entitlement the full version sings.
+        // The sheet matches what is sung, line for line.
+        const built = await renderSong(trimmed, "classic", "en", "");
         cancelAnimationFrame(rafRef.current);
         setPct(100);
         setStage(2);
@@ -421,7 +422,7 @@ export default function SongMaker({
         className="ss-song-form"
         onSubmit={(event) => {
           event.preventDefault();
-          void run(name, relationship);
+          void run(name);
         }}
       >
         <div className="ss-maker-group">
@@ -500,7 +501,7 @@ export default function SongMaker({
         {who || style !== "classic" ? (
           <p className="ss-micro ss-live-note" aria-live="polite">
             {[
-              who ? formatMessage(t.salutationLockedNote, { who }) : "",
+              who ? formatMessage(t.salutationSungNote, { who }) : "",
               style !== "classic" ? (style === "funny" ? t.styleFunnyNote : t.styleRockNote) : "",
             ]
               .filter(Boolean)
@@ -552,7 +553,7 @@ export default function SongMaker({
           <button
             type="button"
             className="ss-secondary"
-            onClick={() => (errorKind === "full" ? void renderFull() : void run(name, relationship))}
+            onClick={() => (errorKind === "full" ? void renderFull() : void run(name))}
           >
             {errorKind === "full" ? t.fullAction : t.singAction}
           </button>
@@ -586,7 +587,7 @@ export default function SongMaker({
           {style !== "classic" && songMode === "preview" ? (
             <p className="ss-micro">{style === "rock" ? t.styleRockNote : t.styleFunnyNote}</p>
           ) : null}
-          {who && songMode === "preview" ? <p className="ss-micro">{formatMessage(t.salutationLockedNote, { who })}</p> : null}
+          {who && songMode === "preview" ? <p className="ss-micro">{formatMessage(t.salutationSungNote, { who })}</p> : null}
           <div className="ss-actions">
             <button type="button" className="ss-secondary" onClick={() => void downloadMp3()}>
               {mp3 === "working" ? t.mp3Working : t.downloadMp3}

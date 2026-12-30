@@ -244,13 +244,19 @@ function scheduleBackbeat(ctx: OfflineAudioContext, out: AudioNode, t: number) {
 }
 
 /** Render the whole song offline and hand back its WAV and its timeline. */
-async function renderSong(rawName: string, style: SongStyle, language: LanguageCode): Promise<BuiltSong> {
+async function renderSong(
+  rawName: string,
+  style: SongStyle,
+  language: LanguageCode,
+  salutation = "",
+): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
   const beat = style === "classic" ? 0.5 : style === "rock" ? 0.42 : 0.46;
-  // The fallback sings the picked relationship ("dear Mum") where the server lane
-  // does; otherwise it sings the name.
-  const syls = syllabify(name);
+  // With a greeting picked, the dear line sings it ahead of the name ("Mum
+  // Leo"), the way the full song sings it, so the sheet matches what is sung.
+  const salSyls = salutation ? syllabify(salutation).slice(0, 2) : [];
+  const syls = [...salSyls, ...syllabify(name)].slice(0, 6);
   const nameNotes: Note[] = syls.map((_, index) => [
     NAME_PITCHES[Math.min(index, NAME_PITCHES.length - 1)],
     index === syls.length - 1 ? 2 : 1,
