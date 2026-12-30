@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy – Happy Birthday Song with Name",
-  "description": "How Happy Birthday Song with Name handles your data: previews are made in your browser, accounts hold only an email address, and payments run through Stripe.",
+  "description": "How Happy Birthday Song with Name handles your data: previews are made in your browser, accounts hold only an email address, and payments run through Waffo's hosted checkout.",
   "h1": "Privacy policy",
   "heroText": "This page says what data this site holds and why. The short version: your free preview never leaves your browser.",
   "ctas": [
@@ -22,7 +22,7 @@
         },
         {
           "title": "Payment details",
-          "body": "Card details go to Stripe, our payment processor, and never touch our servers. We see only the payment status and the email attached to the charge."
+          "body": "Card details go to Waffo, our payment processor, and never touch our servers. We see only the payment status and the email attached to the charge."
         }
       ]
     },

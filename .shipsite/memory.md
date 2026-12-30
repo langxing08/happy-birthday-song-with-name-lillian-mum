@@ -27,6 +27,7 @@ _(none yet)_
 - 2026-12-16 · 域名可注册性实测（站长 2026-12-15 在 namebeta 核对）：birthsong.app、namebirthday.com、songwithnames.com、songwithyourname.com 可注册；songwithname.com、namedgift.com、birthdaysong.app 已被注册。域名购买决策由站长做，我们只调研不购买。 — why: 后续域名购买、绑定与品牌决策都要用这份实测事实，避免重复查询或推荐已被注册的域名。 (from dijiang:turn_0744918d421b4ab6bad7)
 
 ## Open issues
+- 2026-12-30 · 2026-12-30 复查：网站演唱服务的三项接入配置（fal.ai 密钥/服务地址/模型）在站点配置记录里显示为"未登记"，但 12-27/12-28 多次复核确认三项均已绑定且真实生成验收已通过——这是记录状态与实际不符，非站长可修；今日平台侧故障报告已达当日上限，结论已在案，无需再报。站长已决定 fal.ai 自购自配（"晚点自己购买和配置，不用等我，不要催、不要重复提醒"），后续运行不得把这项当新问题反复上报或向站长索要。 — why: 避免每小时自动复查把同一记录不一致反复当新故障上报或催站长配置 fal.ai，尊重站长"不催、不重复提醒"的决定。 (from dijiang:turn_f1a6d4330566431c9c0d)
 - 2026-12-29 · 首页首屏绘制（render_draft，1 次额度）因云浏览器 held 无法执行；工具草稿已完成自查（cocoa 底 + 烛焰歌词条签名字段、ready/working/result-playing 三态、Play/Pause 切换、aria-disabled 未就绪态）待浏览器恢复后用该草稿绘制。 — why: 2026-12-29 design turn：render_draft 返回 owner_browser_unavailable:cloud_browser_held；契约 check_design 已通过，仅剩绘图一步。 (from run_78660489-918-design)
 - 2026-12-29 · 设计阶段的 render_draft 也被 cloud_browser_held 挡住（站长未开额外浏览器额度），首屏截图自证推迟；契约已用 check_design + self_check_draft 双通道验证通过。 — why: run 设计（2026-12-29 前后）：render_draft 返回 owner_browser_unavailable:cloud_browser_held，与既有云浏览器故障同源，恢复后补截图。 (from run_cb2bbfcb-323-design)
 - 2026-12-29 · 2026-12-29 00:06 复查确认：网站语音生成所需的三项配置（接口密钥、接口地址、模型名）已全部在站内配置好并绑定生效（12-18 就已存好）。可以进入下一步：等平台的浏览器通道恢复后，做免费 20 秒真实生成验收——人声唱对名字、歌词逐句同步；正式购买链接重测也随通道恢复一并做。平台侧故障当日已报 3 次，运维已收到，不重复报。 — why: 自动复查条件已满足，记录结论避免每小时重复核对同一件事；下一步只剩浏览器通道恢复后的真实生成验收。 (from dijiang:turn_5d26dc2429f44c94afbb)

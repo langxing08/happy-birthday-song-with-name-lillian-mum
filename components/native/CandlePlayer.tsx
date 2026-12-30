@@ -1,9 +1,11 @@
 "use client";
 
-// The candle player: play/pause, a seek bar and five birthday candles that
-// light as the song passes each lyric line. Presentational on purpose — the
-// free lane and the studio lane each wire their own audio element and hand
-// it down. Every word comes from lib/ui-strings.ts.
+// The candle player: one play/pause toggle that reads Pause while playing,
+// a seek bar with the time beside it, and twenty birthday candles that
+// burn down one per second as the ~20-second preview plays. Under
+// reduced motion the candles give way to a plain progress line.
+// Presentational — the tool wires the audio element and hands it down.
+// Every word comes from lib/ui-strings.ts.
 
 import type { UiStrings } from "../../lib/ui-strings";
 
@@ -12,12 +14,10 @@ type Props = {
   playing: boolean;
   position: number;
   duration: number;
-  fractions?: number[];
   onToggle: () => void;
   onSeek: (fraction: number) => void;
+  candles?: number;
 };
-
-const DEFAULT_FRACTIONS = [0, 0.2, 0.4, 0.6, 0.8];
 
 function fmt(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
@@ -31,27 +31,37 @@ export default function CandlePlayer({
   playing,
   position,
   duration,
-  fractions = DEFAULT_FRACTIONS,
   onToggle,
   onSeek,
+  candles = 20,
 }: Props) {
   const progress = duration > 0 ? Math.min(1, Math.max(0, position / duration)) : 0;
+  const marks = Array.from({ length: candles }, (_, index) => index);
   return (
     <div className="ss-player">
       <div className="ss-candles" aria-hidden="true">
-        {fractions.map((fraction, index) => (
-          <span key={`${fraction}-${index}`} className={`ss-candle${progress >= fraction ? " is-lit" : ""}`}>
+        {marks.map((index) => (
+          <span
+            key={index}
+            className={`ss-candle${duration > 0 && position >= ((index + 1) * duration) / candles ? " is-out" : ""}`}
+          >
             <span className="ss-candle-flame" />
             <span className="ss-candle-stick" />
           </span>
         ))}
       </div>
+      <div className="ss-progress-line" aria-hidden="true">
+        <span style={{ width: `${progress * 100}%` }} />
+      </div>
       <div className="ss-player-row">
         <button type="button" className="ss-play" onClick={onToggle} aria-label={playing ? t.pause : t.play}>
-          <span aria-hidden="true">{playing ? "❙❙" : "▶"}</span>
+          <span aria-hidden="true" className="ss-play-glyph">
+            {playing ? "❙❙" : "▶"}
+          </span>
+          <span className="ss-play-word">{playing ? t.pause : t.play}</span>
         </button>
         <input
-          className="ss-seek"
+          className="ss-seek-range"
           type="range"
           min={0}
           max={1000}

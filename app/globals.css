@@ -3,10 +3,11 @@
 
 /* ============================================================
    Happy Birthday Song with Name — the site's own look.
-   Candlelight Stage: deep berry ground, ivory type, one
-   candle-gold accent, teal secondary. Geometry (container,
-   spacing, type scale, control sizes) stays the layout kit's;
-   this sheet carries the palette and the site's own parts.
+   Candle Night: the deep berry stage everywhere (never white
+   cards), ivory type, one candle-gold accent, rose-quiet
+   secondary. Geometry (container, spacing, type scale, control
+   sizes) stays the layout kit's; this sheet carries the palette
+   and the site's own parts.
    ============================================================ */
 
 :root {
@@ -14,21 +15,24 @@
      (components/native/recipe-styles.ts): Candlelight Stage — berry
      ground, ivory ink, candle-gold accent, teal secondary. */
   --gold: var(--accent);
-  --accent-press: #6e1d4f;
-  --accent-soft: #fdeccd;
-  /* Deep gold for link ink on white cards: gold itself fails 4.5:1. */
-  --accent-deep: #9c6405;
---ink-muted: color-mix(in srgb, var(--on-accent) 72%, var(--surface));
-  --text-on-dark: var(--text-on-ground); /* ink painted directly on the plum ground */
+  --accent-press: #F0B833; /* pressed gold; card bullets and sample labels on berry */
+  --accent-soft: #5C1B45; /* deep berry tint for hovers/fills on dark (never cream) */
+  --accent-deep: #FFC940; /* link-hover ink on dark surfaces: gold passes contrast there */
+  --well: #5C1B45; /* input wells: a tone darker than the berry card */
+  --ink-muted: color-mix(in srgb, var(--text) 72%, var(--surface)); /* light rose on berry */
+  --text-on-dark: var(--text); /* ink painted directly on the plum ground */
   --ground-muted: color-mix(in srgb, var(--text-on-dark) 72%, var(--background));
-  /* Control edges sit on the white tool card and must hold 3:1 there
-     (WCAG 1.4.11): a dusty candle-rose for quiet edges, a deeper
-     berry-rose for fields, deepening to the brand berry on hover. */
-  --control-line: #ad7b96;
-  --field-line: #8a4f70;
-  --field-line-deep: #6e1d4f;
+  /* Control edges sit on the berry card and must hold 3:1 there
+     (WCAG 1.4.11): a light candle-rose for edges, lightening further
+     on hover — deepening would vanish into the card. */
+  --control-line: #B78BAB;
+  --field-line: #B78BAB;
+  --field-line-deep: #E0B4D2;
   --flame: var(--gold);
   --flame-core: #FFE29A;
+  /* The paywall cards (components/Paywall.tsx) paint from these two. */
+  --radius-control: var(--radius);
+  --type-heading: "Baloo 2", "Nunito Sans", system-ui, sans-serif;
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
 }
 
@@ -46,17 +50,15 @@ body {
 .ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
 .ss-upgrade-panel, .ss-lyric-sheet, .ss-sample-card, .ss-checkout-notice,
 .ss-song-sheet, .ss-gift-note {
-  /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
-     ink family: root --text follows the page ground, so every painted
-     context re-states the ink it sits on. --on-accent is that same berry. */
-  --text: var(--on-accent);
+  /* Painted surfaces are berry now (the card family): the ink stays the
+     recipe's ivory, one step quieter for small print. The featured plan
+     card re-states its own ink below (it paints the deep ground). */
   color: var(--text);
   --text-muted: var(--ink-muted);
 }
-/* Bullet glyphs follow their ground: gold on the red ground, raspberry inside cards. */
+/* Bullet glyphs follow their ground: gold everywhere — on the plum ground
+   and inside the berry cards alike (one accent family). */
 .ss-points > li::before { color: var(--gold); }
-.ss-tool .ss-points > li::before, .ss-band .ss-points > li::before,
-.ss-plan .ss-points > li::before, .ss-footer .ss-points > li::before { color: var(--accent-press); }
 /* Sections painted on the ribbon red soften their small print to ivory;
    cards re-scope the ink back to berry (rule above). */
 main { --text-muted: var(--ground-muted); }
@@ -122,19 +124,18 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   text-decoration: none;
 }
 .ss-header .ss-header-nav a:hover {
-  background: var(--accent-soft);
+  color: var(--gold);
 }
 .ss-header .ss-header-nav a[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--background); /* deep berry on the soft chip: ~9:1, the kit's accent gold is 1.8:1 here */
-  /* Size the pill to its words: enough side padding that the label clears the
-     fully-rounded cap (the cap curves in ~13-15px at the label's corner height). */
-  padding: 0.3em 1.1em;
-  border-radius: 999px;
+  /* Quiet chrome: the current page is gold text with a gold underline,
+     not a pill — the accent belongs to the tool, not to the nav. */
+  color: var(--gold);
+  padding: 0;
+  border-radius: 0;
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--accent-deep);
-  text-underline-offset: 3px;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
 }
 .ss-footer {
   background: var(--surface);
@@ -165,14 +166,14 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   font-size: 14px;
 }
 
-/* The tool card: a clean white card — soft 20px corners, generous kit
-   padding — so the hero tool reads as one composed form. On the berry
-   ground the white fill is the lift; the card carries no border or
-   shadow at rest. The gold accent is kept for the picked states and
-   the main action only, never as a rim. */
+/* The tool card: the berry surface card — soft 20px corners, generous kit
+   padding — so the hero tool reads as one composed form. The card is one
+   tone step up from the plum ground and carries no border or shadow at
+   rest (Candle Night: never a white card). Gold stays for the picked
+   states and the main action only, never as a rim. */
 .ss-tool {
-  background: #ffffff;
-  border-radius: 20px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
 }
 
 /* Same taste rule for the FAQ: the kit's hairline rules above and between
@@ -288,7 +289,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   padding: 10px 14px;
   border: 1px solid var(--field-line);
   border-radius: var(--radius-small);
-  background: var(--surface);
+  background: var(--well);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
@@ -1137,7 +1138,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   margin: 6px 0 0;
   font-size: 13px;
   line-height: 1.45;
-  color: var(--ss-ink-soft, #5b5560);
+  color: var(--ink-muted);
   text-align: left;
 }
 
@@ -1155,7 +1156,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   display: inline-flex;
   align-items: center;
   appearance: none;
-  background: color-mix(in srgb, var(--accent-soft) 32%, #ffffff);
+  background: var(--surface-alt);
   border: 1px solid var(--control-line);
   border-radius: 999px;
   padding: 8px 16px;
@@ -1300,7 +1301,7 @@ input.ss-radio:checked {
   align-items: center;
   padding: 8px 14px 8px 12px;
   min-height: 44px;
-  background: color-mix(in srgb, var(--accent-soft) 32%, #ffffff);
+  background: var(--surface-alt);
   border: 1px solid var(--control-line);
   border-radius: 999px;
   font-size: 0.9rem;
@@ -1594,6 +1595,30 @@ main article p {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+/* The pricing contract's intro price: Pro's headline figure is the first
+   month's $2.49 with the regular $4.99 struck beside it, and each card's
+   body copy reads as one muted paragraph. On a phone the cards stack in
+   the comp's order — Free, Birthday Pass, Pro. */
+.ss-plan-was {
+  font-size: 0.55em;
+  font-weight: 600;
+  color: var(--text-muted);
+  vertical-align: 0.16em;
+  margin-right: 0.2em;
+}
+
+.ss-plan-desc {
+  margin: 0;
+  font-size: var(--step-0, 1rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .ss-pricing .ss-plan:nth-child(2) { order: 3; }
+  .ss-pricing .ss-plan:nth-child(3) { order: 2; }
 }
 
 /* /funny-birthday-song-generator/: the variant's steps and its example

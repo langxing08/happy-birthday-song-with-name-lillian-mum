@@ -1,9 +1,11 @@
-// /api/pay/* — the 2026-12-20 pricing contract on the owner's payment
-// platform, Waffo: the free browser lane plus four one-time song tiers
-// (personalized $3.99, custom-lyrics $9.99, premium-studio $19.99,
-// gift-pack-3 $24.99 — metered in song credits spent on the owner's fal.ai
-// key). Legacy grants (pro, pro-annual, pack, full-mp3, vocal-single,
-// vocal-pack) are kept for every earlier buyer, not sold.
+// /api/pay/* — the 2026-12-29 pricing contract on the owner's payment
+// platform, Waffo: the Birthday Pass ($6.99 once, one full song that never
+// expires) and Pro ($4.99 a month for 30 full songs, $2.49 the first month
+// for new customers). A full song is rendered by Web Audio in the visitor's
+// own browser — the Worker never renders audio and never meters a render.
+// Legacy grants (full-mp3, song-1, song-3, personalized, custom-lyrics,
+// premium-studio, gift-pack-3, vocal-single, vocal-pack, pro-7-legacy,
+// pro-annual, pack) are kept for every earlier buyer, not sold.
 // Contract for every route here: a handler never
 // answers 5xx on its own contract sample. Missing keys or a provider outage
 // degrade to a graceful 200/3xx/4xx with a disabled or pending indicator —
@@ -59,49 +61,12 @@ export const PLAN_ALIASES = {
 // itself no longer accepts them.
 export const SOLD_TIERS = ["birthday-pass", "pro"];
 export const ENTRY_TIER = "birthday-pass";
-// Which lane each owned tier buys: one lane since 2026-12-29 — the
-// visitor's own browser, where Web Audio renders the full song. A legacy
-// credit buyer's grant maps to the same lane — what they paid for, kept
-// whole. A tier absent here renders no full song (free, full-mp3).
-export const SONG_LANES = {
-  "birthday-pass": "browser",
-  pro: "browser",
-  "song-1": "browser",
-  "song-3": "browser",
-  personalized: "browser",
-  "gift-pack-3": "browser",
-  "custom-lyrics": "browser",
-  "premium-studio": "browser",
-  "vocal-single": "browser",
-  "vocal-pack": "browser",
-  pack: "browser",
-};
-// The lane's connection state, from the env alone: the browser lane needs
-// no provider key to render — a purchase depends only on the Waffo checkout
+// A purchase's readiness, from the env alone: every tier renders in the
+// visitor's own browser, so a purchase depends only on the Waffo checkout
 // keys being bound. Without them the pages hide the purchase entry (ready:
 // false on /api/pay/plan) and the checkout route answers 503 honestly.
-export function laneConnected(env, lane) {
-  if (lane === "browser") return Boolean(waffoCreds(env).keysBound);
-  return false;
-}
-
-// The cloud sample allowance: 2 renders per account per day, counted on
-// the contract's usage_counts table (UTC day window). An anonymous caller
-// reads 0 credits / 2 samples — the contract's free-tier answer.
-export const SAMPLE_DAILY_LIMIT = 2;
-export async function samplesLeftToday(env, account) {
-  if (!account?.key || !env.DB) return SAMPLE_DAILY_LIMIT;
-  try {
-    const day = new Date().toISOString().slice(0, 10);
-    const row = await env.DB.prepare(
-      "SELECT count FROM usage_counts WHERE key = ? AND route = 'song_sample' AND day = ?",
-    )
-      .bind(account.key, day)
-      .first("count");
-    return Math.max(0, SAMPLE_DAILY_LIMIT - Number(row ?? 0));
-  } catch {
-    return SAMPLE_DAILY_LIMIT;
-  }
+export function checkoutConnected(env) {
+  return Boolean(waffoCreds(env).keysBound);
 }
 
 function json(obj, status = 200, headers = {}) {
@@ -287,7 +252,15 @@ export async function entitlement(env, request) {
         .first();
       let tier = row?.tier || "free";
       const renewsAt = row?.renews_at ?? null;
-      if ((tier === "pro" || tier === "pro-annual") && renewsAt && renewsAt < Date.now()) tier = "free";
+      const tdef = TIERS[tier];
+      // Any subscription (the sold Pro and the legacy monthly/yearly grants)
+      // lapses once its renewal date passes; one-time credits never do.
+      if (
+        (tdef?.period === "monthly" || tdef?.period === "month" || tdef?.period === "year") &&
+        renewsAt &&
+        renewsAt < Date.now()
+      )
+        tier = "free";
       // Credit tiers (the four sold one-time tiers and the legacy vocal
       // tiers) all carry vocal_credits on the plans row; pack_credits is the
       // legacy pack's column alone; subscriptions meter by month, not credits.
@@ -347,9 +320,14 @@ export async function meteredUnitsRemaining(env, ent) {
   // Every one-time credit tier (sold and legacy) draws a lifetime balance.
   if (TIERS[ent.tier]?.vocal_credits != null || ent.tier === "pack")
     return Math.max(0, (ent.credits || 0) - (await unitsUsed(env, ent.key, "lifetime")));
-  if (ent.tier === "pro" || ent.tier === "pro-annual") {
+  if (
+    TIERS[ent.tier]?.period === "monthly" ||
+    TIERS[ent.tier]?.period === "month" ||
+    TIERS[ent.tier]?.period === "year"
+  ) {
+    const perMonth = TIERS[ent.tier].songs_per_month ?? TIERS[ent.tier].cloud_generations_per_month ?? 0;
     const used = await unitsUsed(env, ent.key, monthBucket());
-    return Math.max(0, (TIERS[ent.tier].cloud_generations_per_month || 0) - used);
+    return Math.max(0, perMonth - used);
   }
   return 0;
 }
@@ -433,7 +411,7 @@ export async function payPlan(request, env) {
     // A tier whose lane's key is missing is not buyable: the pages hide its
     // purchase entry and say so honestly (the PRD's not-connected state),
     // while the route itself keeps answering the contract's 503s.
-    ready: laneConnected(env, SONG_LANES[id]),
+    ready: checkoutConnected(env),
   }));
   const plans = Object.fromEntries(
     Object.entries(TIERS).map(([id, tier]) => [
@@ -452,29 +430,24 @@ export async function payPlan(request, env) {
   );
   try {
     const account = await entitlement(env, request);
-    // A credit buyer's whole balance is spendable in their tier's lane (the
-    // gift pack's three songs are personalized songs), so `remaining` fills
-    // every sold tier of the lane they own — 0 for the lanes they did not
-    // buy, 0 everywhere once the credits are spent.
+    // One full song is the contract's metered unit; it renders in the
+    // visitor's own browser, so this is the allowance the caller owns —
+    // 0 signed out or on the free tier, the bought credits or the month's
+    // quota for a buyer.
     const pool = await meteredUnitsRemaining(env, account).catch(() => 0);
-    // The caller's own numbers live inside `remaining` (the contract's
-    // credits / samples-left-today); the tiers and plans above stay per-tier.
     return json({
       tier: account.tier,
+      limits: { full_songs_remaining: Math.max(0, Math.floor(pool)) },
       tiers,
-      remaining: {
-        credits: pool,
-        samplesToday: await samplesLeftToday(env, account).catch(() => SAMPLE_DAILY_LIMIT),
-      },
       plans,
     });
   } catch {
     // No database or an unreadable row: an anonymous caller's honest answer —
-    // the contract's free tier with nothing owned and 2 samples left today.
+    // the contract's free tier with nothing owned.
     return json({
       tier: "free",
+      limits: { full_songs_remaining: 0 },
       tiers,
-      remaining: { credits: 0, samplesToday: SAMPLE_DAILY_LIMIT },
       plans,
     });
   }
@@ -808,7 +781,7 @@ export async function payPortal(request, env) {
           order_id: row.id,
           tier: tierId,
           status: "paid",
-          songs_remaining: TIERS[tierId]?.vocal_credits ?? TIERS[tierId]?.pack_credits ?? 0,
+          songs_remaining: TIERS[tierId]?.vocal_credits ?? TIERS[tierId]?.pack_credits ?? TIERS[tierId]?.songs_per_month ?? TIERS[tierId]?.cloud_generations_per_month ?? 0,
         };
       });
     } catch {

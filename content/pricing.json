@@ -15,7 +15,7 @@
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
@@ -128,7 +128,7 @@
     {
       "id": "payments",
       "title": "Payment notes",
-      "body": "Payments run through Stripe with verified payment methods. Cards carry the prices and quotas; refund terms are in the FAQ and the refund policy."
+      "body": "Payments run through Waffo, the site's card checkout host, with verified payment methods — cards, Apple Pay and Google Pay. The product entries carry the prices and quotas; refund terms are in the FAQ and the refund policy."
     }
   ],
   "faq": [

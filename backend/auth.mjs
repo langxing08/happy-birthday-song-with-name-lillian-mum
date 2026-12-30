@@ -205,12 +205,15 @@ export async function authMe(request, env) {
     return json({ error: "auth_required", signed_in: false, email: null }, 401);
   }
   let rendersRemaining = 0;
+  let tier = "free";
   try {
     const ent = await entitlement(env, request);
     rendersRemaining = await meteredUnitsRemaining(env, ent);
+    tier = ent.tier;
   } catch { /* the session itself still answers */ }
   return json({
     signedIn: true,
+    tier,
     user: {
       id: session.account_id,
       email: session.email,

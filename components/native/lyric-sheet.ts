@@ -1,26 +1,16 @@
-// The lyric sheet builder: the one shared word-source for the free song
-// (SongMaker) and the lyrics page (relationship-style-lyrics), so both
-// always agree on what the song says. The dear line follows the picked
-// relationship ("dear Mum, sweet Emma") and always carries the visitor's
-// typed name; the style changes the words around it (classic sings the
-// standard four lines, funny gets its own verse); a line about them
-// becomes the closing detail line. The words come from ui-strings, the
-// relationship values from the tool spec's fixed option list.
+// The lyric sheet builder: the one shared word-source for the home tool,
+// the lyrics page and the funny generator, so every page agrees on what
+// the song says. The dear line sings the relationship's salutation word
+// ("dear colleague, sweet Emma") and always carries the typed name; the
+// style shapes the verse around it; the visitor's feeling line is quoted
+// back as the dedication. Words come from ui-strings; the relationship
+// values are the tool spec's fixed option list.
 
 import { formatMessage } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 
 // The tool spec's relationship options, in the order they are offered.
-export const RELATIONSHIPS = [
-  "friend",
-  "mother",
-  "father",
-  "sister",
-  "brother",
-  "daughter",
-  "son",
-  "grandmother",
-] as const;
+export const RELATIONSHIPS = ["friend", "family", "partner", "colleague", "child"] as const;
 
 export type Relationship = (typeof RELATIONSHIPS)[number];
 
@@ -29,28 +19,44 @@ export function asRelationship(raw: unknown): Relationship | "" {
   return (RELATIONSHIPS as readonly string[]).includes(value) ? (value as Relationship) : "";
 }
 
-// The salutation a relationship sings with ("Mum", "Grandma") — the warm
-// word on the dear line, from the same string table the chips show.
+/** The chip label a relationship shows ("Family member"). */
 export function relLabel(rel: string, t: UiStrings): string {
   switch (rel) {
     case "friend":
       return t.relFriend;
-    case "mother":
-      return t.relMum;
-    case "father":
-      return t.relDad;
-    case "sister":
-      return t.relSister;
-    case "brother":
-      return t.relBrother;
-    case "daughter":
-      return t.relDaughter;
-    case "son":
-      return t.relSon;
-    case "grandmother":
-      return t.relGrandma;
+    case "family":
+      return t.relFamily;
+    case "partner":
+      return t.relPartner;
+    case "colleague":
+      return t.relColleague;
+    case "child":
+      return t.relChild;
     default:
       return "";
+  }
+}
+
+/** The word the song sings on the dear line — the relationship itself. */
+export function salutationWord(rel: string): string {
+  return rel;
+}
+
+/** The relationship's own couplet — the two lines only this bond sings. */
+export function relCouplet(rel: string, t: UiStrings): [string, string] | undefined {
+  switch (rel) {
+    case "friend":
+      return [t.relLineFriend1, t.relLineFriend2];
+    case "family":
+      return [t.relLineFamily1, t.relLineFamily2];
+    case "partner":
+      return [t.relLinePartner1, t.relLinePartner2];
+    case "colleague":
+      return [t.relLineColleague1, t.relLineColleague2];
+    case "child":
+      return [t.relLineChild1, t.relLineChild2];
+    default:
+      return undefined;
   }
 }
 
@@ -58,44 +64,63 @@ function lowerFirst(word: string): string {
   return word ? word.charAt(0).toLowerCase() + word.slice(1) : word;
 }
 
-// The sheet: the four melodic lines, then the optional detail line. The
-// dear line always carries the name; with a relationship picked it
-// salutes beside it, so the sheet holds both ("dear Mum, sweet Emma").
-export function lyricSheet(
-  name: string,
-  style: string,
-  rel: string,
-  detail: string,
-  t: UiStrings,
-): string[] {
-  const who = relLabel(rel, t);
-  const dearLine = who
-    ? formatMessage(t.lyricLine3Rel, { who, name })
-    : formatMessage(t.lyricLine3, { name });
-  const lines =
-    style === "funny"
-      ? [
-          formatMessage(t.lyricFunny1, { name }),
-          formatMessage(t.lyricFunny2, {}),
-          dearLine,
-          formatMessage(t.lyricFunny4, {}),
-        ]
-      : style === "rock"
-        ? [
-            formatMessage(t.lyricRock1, { name }),
-            formatMessage(t.lyricRock2, {}),
-            dearLine,
-            formatMessage(t.lyricRock4, {}),
-          ]
-      : [
-          formatMessage(t.lyricLine1, {}),
-          formatMessage(t.lyricLine2, {}),
-          dearLine,
-          formatMessage(t.lyricLine4, {}),
-        ];
-  const trimmed = detail.trim();
-  if (trimmed) {
-    lines.push(formatMessage(t.lyricDetailLine, { name, detail: lowerFirst(trimmed) }));
+/** The verse a style brings: its first, second and last lines. */
+function verse(style: string, t: UiStrings): [string, string, string] {
+  switch (style) {
+    case "funny":
+      return [t.lyricFunny1, t.lyricFunny2, t.lyricFunny4];
+    case "rock":
+      return [t.lyricRock1, t.lyricRock2, t.lyricRock4];
+    default:
+      return [t.lyricLine1, t.lyricLine2, t.lyricLine4];
   }
+}
+
+/** The style's own flavour line, sung after the verse (classic keeps the
+ * standard four lines and adds none). */
+function styleFlavour(style: string, t: UiStrings): string | "" {
+  switch (style) {
+    case "pop":
+      return t.lyricPop;
+    case "edm":
+      return t.lyricEdm;
+    case "lullaby":
+      return t.lyricLullaby;
+    case "jazz":
+      return t.lyricJazz;
+    case "acoustic":
+      return t.lyricAcoustic;
+    case "funny":
+      return t.lyricFunnyExtra;
+    case "rock":
+      return t.lyricRockExtra;
+    default:
+      return "";
+  }
+}
+
+/** The composed full song's sheet: the style's verse, the dear line
+ * carrying salutation and name, the style's flavour line, the
+ * relationship's couplet and the quoted feeling. */
+export function fullSheet(name: string, style: string, rel: string, feeling: string, t: UiStrings): string[] {
+  const [first, second, last] = verse(style, t);
+  const salutation = salutationWord(rel);
+  const dearLine = salutation
+    ? formatMessage(t.lyricLine3Rel, { who: salutation, name })
+    : formatMessage(t.lyricLine3, { name });
+  const lines = [first, second, dearLine, last];
+  const flavour = styleFlavour(style, t);
+  if (flavour) lines.push(flavour);
+  const couplet = relCouplet(rel, t);
+  if (couplet) lines.push(couplet[0], couplet[1]);
+  const trimmed = feeling.trim();
+  if (trimmed) lines.push(formatMessage(t.lyricFeelingLine, { name, detail: lowerFirst(trimmed) }));
   return lines;
+}
+
+/** The free preview's sung lines: the style's verse with the name-only
+ * dear line (the preview never sings the relationship). */
+export function previewSheet(name: string, style: string, t: UiStrings): string[] {
+  const [first, second, last] = verse(style, t);
+  return [first, second, formatMessage(t.lyricLine3, { name }), last];
 }

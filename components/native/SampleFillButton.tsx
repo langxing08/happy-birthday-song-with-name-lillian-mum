@@ -13,11 +13,11 @@ import type { UiStrings } from "../../lib/ui-strings";
 // The sample's recipient token to the maker's spec value; unknown tokens
 // leave the dear line on the plain name.
 const WHO_TO_REL: Record<string, string> = {
-  mum: "mother",
-  dad: "father",
+  mum: "family",
+  dad: "family",
   friend: "friend",
-  child: "daughter",
-  grandma: "grandmother",
+  child: "child",
+  grandma: "family",
 };
 
 export function SampleFillButton({

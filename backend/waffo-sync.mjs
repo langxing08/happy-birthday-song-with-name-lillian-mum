@@ -34,9 +34,13 @@ const STORE_QUERY_AUDIT = {
 
 const ADMIN_TOKEN = "9f3c1b7a-4d2e-4f8a-b6c5-2e8d7a1c4f90";
 
+// The 2026-12-29/30 pricing contract (read_plan("pricing.md")): one one-time
+// tier and one subscription tier. kind picks the Waffo product surface
+// (onetime-product vs subscription-product actions); billingPeriod is only
+// read for kind "subscription" ("monthly" | "yearly").
 const BASELINE_TIERS = [
-  { tier: "song-1", name: "One custom song", amount: "6.00" },
-  { tier: "song-3", name: "Three custom songs", amount: "12.00" },
+  { tier: "birthday-pass", name: "Birthday Pass — one full personalized song", amount: "6.99", kind: "onetime" },
+  { tier: "pro", name: "Pro — personalized birthday songs, monthly", amount: "4.99", kind: "subscription", billingPeriod: "monthly" },
 ];
 
 function json(obj, status = 200) {
@@ -162,7 +166,7 @@ async function webhooksOf(creds, storeId) {
 // price, or a same-tier duplicate. foreign: another shipsite_project_id —
 // reported, never touched.
 function classify(rows, projectId) {
-  const tiers = new Map(BASELINE_TIERS.map((b) => [b.tier, b]));
+  const tiers = new Map(BASELINE_TIERS.filter((b) => b.kind !== "subscription").map((b) => [b.tier, b]));
   const byTier = new Map();
   const stale = [];
   const foreign = [];
@@ -202,7 +206,12 @@ async function createBaselineProduct(creds, storeId, projectId, b) {
     prices: { USD: { amount: b.amount, taxIncluded: false, taxCategory: "saas" } },
     metadata: { shipsite_project_id: projectId, shipsite_tier_id: b.tier },
   };
-  const res = await signedPost(creds, "/v1/actions/onetime-product/create-product", payload);
+  let path = "/v1/actions/onetime-product/create-product";
+  if (b.kind === "subscription") {
+    path = "/v1/actions/subscription-product/create-product";
+    payload.billingPeriod = b.billingPeriod === "yearly" ? "yearly" : "monthly";
+  }
+  const res = await signedPost(creds, path, payload);
   let product = null;
   const d = res.data?.data;
   if (d && typeof d === "object") {
@@ -216,8 +225,11 @@ async function createBaselineProduct(creds, storeId, projectId, b) {
   return { res, product };
 }
 
-async function activateProduct(creds, id) {
-  return signedPost(creds, "/v1/actions/onetime-product/update-status", { id, status: "active" });
+async function activateProduct(creds, id, kind = "onetime") {
+  const path = kind === "subscription"
+    ? "/v1/actions/subscription-product/update-status"
+    : "/v1/actions/onetime-product/update-status";
+  return signedPost(creds, path, { id, status: "active" });
 }
 
 // Buyer subscriptions of the store (id/status only, no personal data). Used
@@ -245,19 +257,27 @@ async function activeBuyerSubscriptions(creds, storeId) {
 // Never hard-deleted: archived (update-status inactive) only when the store
 // has no active buyer subscription; otherwise kept, with the reason recorded.
 async function handleSubs(out, creds, storeId, subs, projectId, apply) {
-  const baselineTiers = new Set(BASELINE_TIERS.map((b) => b.tier));
+  // The subscription baseline now exists (pro $4.99/monthly), so baseline
+  // membership + price decide keep vs archive.
+  const subBaseline = BASELINE_TIERS.filter((b) => b.kind === "subscription");
   const rows = [];
+  const subKept = new Map();
   let buyers = null;
   for (const p of subs) {
     const meta = metaOf(p);
     const ours = meta.shipsite_project_id === projectId;
-    const stale = ours && !baselineTiers.has(meta.shipsite_tier_id);
+    const b = subBaseline.find((x) => x.tier === meta.shipsite_tier_id);
+    const price = usdPriceOf(p);
+    const wrongPrice = b !== undefined && (price === null || Number(price) !== Number(b.amount));
+    const stale = ours && (b === undefined || wrongPrice);
     const row = {
       id: p?.id ?? null,
       tier: meta.shipsite_tier_id ?? null,
       status: p?.status ?? null,
-      disposition: !ours ? "untouched_foreign_project" : stale ? "stale_tier" : "kept",
+      price,
+      disposition: !ours ? "untouched_foreign_project" : b === undefined ? "stale_tier" : wrongPrice ? "wrong_price" : "kept",
     };
+    if (row.disposition === "kept") subKept.set(row.tier, p);
     if (apply && stale) {
       if (!buyers) buyers = await activeBuyerSubscriptions(creds, storeId);
       if (!buyers.known) {
@@ -279,6 +299,7 @@ async function handleSubs(out, creds, storeId, subs, projectId, apply) {
     rows.push(row);
   }
   out.subscriptionProducts = rows;
+  return { kept: subKept };
 }
 
 // Delete (owner explicitly authorized the hard delete of this project's
@@ -323,7 +344,7 @@ async function auditEnv(env, mode, storeId, projectId, apply, testKept) {
     out.errors.push(`list failed: ${verbatim(res)}`);
     return out;
   }
-  await handleSubs(out, creds, storeId, subs, projectId, apply);
+  const subsKept = (await handleSubs(out, creds, storeId, subs, projectId, apply)).kept ?? new Map();
   const orders = await orderedProductIds(creds, storeId);
   out.orderLink = orders.known ? orders.field : `unknown${orders.error ? ` (${orders.error})` : ""}`;
   if (orders.error) out.errors.push(orders.error);
@@ -353,11 +374,11 @@ async function auditEnv(env, mode, storeId, projectId, apply, testKept) {
     }
   }
 
-  // 2. Kept products must be active for checkout to find them.
+  // 2. Kept products must be active for checkout to find them (both kinds).
   for (const b of BASELINE_TIERS) {
-    const p = kept.get(b.tier);
+    const p = b.kind === "subscription" ? subsKept.get(b.tier) : kept.get(b.tier);
     if (p && String(p.status).toLowerCase() !== "active" && apply) {
-      const r = await activateProduct(creds, p.id);
+      const r = await activateProduct(creds, p.id, b.kind);
       const ok = !r.unbound && r.status >= 200 && r.status < 300 && !r.data?.errors;
       out.actions.push({ id: p.id, reason: "kept_inactive", disposition: ok ? "activated" : "activate_failed", detail: ok ? "update-status active ok" : verbatim(r) });
       if (!ok) out.errors.push(`activate ${p.id}: ${verbatim(r)}`);
@@ -377,8 +398,9 @@ async function auditEnv(env, mode, storeId, projectId, apply, testKept) {
       const twin = testKept?.get?.(b.tier);
       let published = false;
       if (twin?.id) {
-        let r = await signedPost(creds, "/v1/actions/onetime-product/publish-product", { id: twin.id });
-        if (r.unbound) r = await signedPost(credsFor(env, "test"), "/v1/actions/onetime-product/publish-product", { id: twin.id });
+        const pubPath = b.kind === "subscription" ? "/v1/actions/subscription-product/publish-product" : "/v1/actions/onetime-product/publish-product";
+        let r = await signedPost(creds, pubPath, { id: twin.id });
+        if (r.unbound) r = await signedPost(credsFor(env, "test"), pubPath, { id: twin.id });
         if (!r.unbound && r.status >= 200 && r.status < 300 && !r.data?.errors) {
           published = true;
           out.actions.push({ tier: b.tier, disposition: "published_from_test", detail: `publish-product ${twin.id} ok` });
@@ -396,22 +418,32 @@ async function auditEnv(env, mode, storeId, projectId, apply, testKept) {
         continue;
       }
       out.actions.push({ tier: b.tier, disposition: "created", id: c.product.id, detail: `create-product ok (${mode})` });
-      const a = await activateProduct(creds, c.product.id);
+      const a = await activateProduct(creds, c.product.id, b.kind);
       const ok = !a.unbound && a.status >= 200 && a.status < 300 && !a.data?.errors;
       out.actions.push({ tier: b.tier, disposition: ok ? "activated" : "activate_failed", id: c.product.id, detail: ok ? "update-status active ok" : verbatim(a) });
       if (!ok) out.errors.push(`activate ${c.product.id}: ${verbatim(a)}`);
     }
   }
 
-  // 4. Final state, straight from a fresh read.
+  // 4. Final state, straight from a fresh read (both product kinds).
   const final = await listOnetime(creds, storeId);
-  if (final.res.status === 200 && Array.isArray(final.res.data?.data?.onetimeProducts)) {
-    const keptFinal = classify(final.res.data.data.onetimeProducts, projectId);
-    out.finalProducts = final.res.data.data.onetimeProducts.map((p) => {
+  const finalOnetime = Array.isArray(final.res?.data?.data?.onetimeProducts) ? final.res.data.data.onetimeProducts : null;
+  const finalSubs = Array.isArray(final.res?.data?.data?.subscriptionProducts) ? final.res.data.data.subscriptionProducts : [];
+  if (final.res.status === 200 && finalOnetime) {
+    const keptFinal = classify(finalOnetime, projectId);
+    const keptSubFinal = new Map();
+    for (const p of finalSubs) {
+      const meta = metaOf(p);
+      if (meta.shipsite_project_id !== projectId) continue;
+      const b = BASELINE_TIERS.find((x) => x.kind === "subscription" && x.tier === meta.shipsite_tier_id);
+      if (b && Number(usdPriceOf(p)) === Number(b.amount)) keptSubFinal.set(b.tier, p);
+    }
+    out.finalProducts = [...finalOnetime, ...finalSubs].map((p) => {
       const meta = metaOf(p);
       if (meta.shipsite_project_id !== projectId) return publicProduct(p, "untouched_foreign_project");
       const b = BASELINE_TIERS.find((x) => x.tier === meta.shipsite_tier_id);
-      if (b && Number(usdPriceOf(p)) === Number(b.amount) && keptFinal.kept.get(b.tier)?.id === p.id) return publicProduct(p, "kept");
+      const keptFirst = b ? (b.kind === "subscription" ? keptSubFinal.get(b.tier) : keptFinal.kept.get(b.tier)) : null;
+      if (b && Number(usdPriceOf(p)) === Number(b.amount) && keptFirst?.id === p.id) return publicProduct(p, "kept");
       const acted = out.actions.find((x) => x.id === p.id);
       if (acted) return publicProduct(p, acted.disposition, acted.detail);
       if (out.actions.some((x) => x.id === p.id || (x.tier === meta.shipsite_tier_id && x.disposition === "created") )) return publicProduct(p, acted?.disposition ?? "created");
@@ -419,7 +451,8 @@ async function auditEnv(env, mode, storeId, projectId, apply, testKept) {
     });
     out.tierResolution = Object.fromEntries(
       BASELINE_TIERS.map((b) => {
-        const match = final.res.data.data.onetimeProducts.find(
+        const pool = b.kind === "subscription" ? finalSubs : finalOnetime;
+        const match = pool.find(
           (p) => metaOf(p).shipsite_project_id === projectId && metaOf(p).shipsite_tier_id === b.tier && String(p.status).toLowerCase() === "active" && Number(usdPriceOf(p)) === Number(b.amount)
         );
         return [b.tier, match ? { id: match.id, price: usdPriceOf(match) } : null];

@@ -11,7 +11,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
 import { SampleFillButton } from "./SampleFillButton";
-import { lyricSheet } from "./lyric-sheet";
+import { fullSheet } from "./lyric-sheet";
 
 type GuideSection = {
   id?: string;
@@ -35,7 +35,7 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
   const sections = (content.sections ?? []) as GuideSection[];
-  const sheet = lyricSheet(SAMPLE_NAME, "funny", "", "", t);
+  const sheet = fullSheet(SAMPLE_NAME, "funny", "", "", t);
 
   return (
     <>

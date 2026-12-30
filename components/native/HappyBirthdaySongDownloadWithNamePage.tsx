@@ -10,7 +10,8 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
-import NameChips from "./NameChips";
+import { SampleFillButton } from "./SampleFillButton";
+import { previewSheet } from "./lyric-sheet";
 
 type GuideSection = {
   id?: string;
@@ -51,7 +52,17 @@ export default function HappyBirthdaySongDownloadWithNamePage({ content, config 
               </div>
             </>
           }
-          examples={<NameChips t={t} />}
+          examples={
+            <div className="ss-sample" data-shipsite-sample="">
+              <p className="ss-sample-label">{t.tryExample}</p>
+              {previewSheet("Emma", "classic", t).map((line) => (
+                <p key={line} className="ss-sample-line">
+                  {line}
+                </p>
+              ))}
+              <SampleFillButton t={t} name="Emma" style="classic" who="" />
+            </div>
+          }
         >
           <SongMaker uiStrings={t} initialName="Emma" initialStyle="classic" />
         </HeroTool>

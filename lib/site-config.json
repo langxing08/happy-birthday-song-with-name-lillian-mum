@@ -133,7 +133,7 @@
     "path": "/privacy/",
     "contentKey": "privacy",
     "title": "Privacy Policy – Happy Birthday Song with Name",
-    "description": "How Happy Birthday Song with Name handles your data: previews are made in your browser, accounts hold only an email address, and payments run through Stripe.",
+    "description": "How Happy Birthday Song with Name handles your data: previews are made in your browser, accounts hold only an email address, and payments run through Waffo's hosted checkout.",
     "index": false,
     "canonical": "/privacy/",
     "navLabel": "Privacy",

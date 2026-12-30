@@ -68,9 +68,13 @@ export function PurchasesArea({ t }: { t: UiStrings }) {
   }
 
   const label = (tier: string) =>
-    tier === "song-1"
-      ? t.purchasesSkuSong1
-      : tier === "song-3"
+    tier === "pro"
+      ? t.purchasesSkuPro
+      : tier === "birthday-pass"
+        ? t.purchasesSkuPass
+        : tier === "song-1"
+          ? t.purchasesSkuSong1
+          : tier === "song-3"
         ? t.purchasesSkuSong3
         : tier === "personalized"
           ? t.purchasesSkuPersonalized
