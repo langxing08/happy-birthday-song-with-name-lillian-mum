@@ -53,7 +53,7 @@ export async function handleContact(request, env) {
       )
         .bind(dedupKey)
         .first();
-      if (seen) return json(200, { ok: true, sent: true });
+      if (seen) return json(200, { ok: true });
     } catch {
       // The key column may not exist yet (migration pending); store without it.
     }
@@ -89,7 +89,7 @@ export async function handleContact(request, env) {
           .bind(dedupKey)
           .first()
           .catch(() => null);
-        if (seen) return json(200, { ok: true, sent: true });
+        if (seen) return json(200, { ok: true });
         throw insertError;
       }
       if (dedupKey && /no such column/i.test(msg)) {
@@ -102,6 +102,5 @@ export async function handleContact(request, env) {
     console.error(`contact-store-failed:${error?.message ?? "unknown"}`);
     return json(500, { error: "storage_failed" });
   }
-  // Contract sample: { "sent": true } (ok kept for the page's own client).
-  return json(200, { ok: true, sent: true });
+  return json(200, { ok: true });
 }

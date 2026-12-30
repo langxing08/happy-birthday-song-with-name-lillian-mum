@@ -1107,16 +1107,25 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* When the row is too narrow to hold the whole name beside the account
-   area's 10rem floor (a 320px phone), the name wraps into whole lines
-   instead of ellipsizing to a few letters: the brand stays legible, the
-   row grows one or two lines tall and nothing overflows. */
-@container ss-nav (width < 560px) {
+/* On a phone the name never wraps (a wrapped header word is the finding):
+   it keeps its one line and its ellipsis, and the room it needs comes from
+   dropping the account area's 10rem floor, which lets those secondary
+   controls fold into tidy right-aligned word lines beneath it. The nav's
+   own links are already collapsed into the header menu by the kit's fold
+   well above this width. */
+@container ss-nav not (min-width:560px) {
+  .ss-header .ss-header-row > .ss-brand:first-child > span.ss-brand-name,
   .ss-header .ss-header-row > .ss-brand > span:not(.ss-brand-mark) {
-    white-space: normal;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
     overflow-wrap: normal;
     word-break: keep-all;
+    -webkit-hyphens: none;
     hyphens: none;
+  }
+  .ss-header .ss-header-actions > [data-shipsite-account] {
+    min-inline-size: 0;
   }
 }
 .ss-header-actions > [data-shipsite-account] {
