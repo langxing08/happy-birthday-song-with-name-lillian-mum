@@ -1,55 +1,49 @@
 {
-  "title": "Contact Happy Birthday Song with Name",
-  "description": "Write to the owner of Happy Birthday Song with Name through the message form: wrong results, missing names, paid song questions or privacy requests.",
-  "h1": "Contact Happy Birthday Song with Name",
-  "heroText": "The message form on this page goes straight to the site's owner. Say what you were making and what went wrong or what you need, and you will get a personal reply.",
-  "ctas": [
-    {
-      "label": "Back to the song maker",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Contact Us",
+  "description": "Write to Happy Birthday Song with Name about a song that sounds wrong, a missing feature, a purchase or your data.",
+  "h1": "Contact Us",
+  "heroText": "Write to us through the form below and we will read every message. Tell us what you were making and what went wrong or what you hoped for, and we will reply from this site's own mailbox.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What visitors write about",
-      "body": "Every message is read. Pick the kind that matches yours and include what is listed, so it can be acted on in one reply.",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One short message is easiest to act on. Whatever the topic, include the name you typed and the style you chose.",
       "items": [
         {
-          "title": "A result that sounds wrong",
-          "body": "A name sung badly, a tune that breaks, a download that fails. Include the name you typed, the style you picked, and what you expected to hear."
+          "title": "A song that sounds wrong",
+          "body": "Tell us the exact spelling you entered and what you expected to hear — that is what we need to reproduce it."
         },
         {
-          "title": "A missing name, language or feature",
-          "body": "Say what you tried to type and what happened. Requests for languages and styles shape what gets built next."
+          "title": "A missing feature or idea",
+          "body": "Say what you tried to do and where the tool stopped you. Ideas have shaped this site before."
         },
         {
-          "title": "A paid song or billing question",
-          "body": "For a custom song order, include what you ordered, when, and the email on the order. Refund and cancellation questions are answered on the [refund page](/refund/) first."
+          "title": "A purchase or billing question",
+          "body": "Include the plan you bought and what the charge looked like. Refund cases start on the [Refund & Cancellation Policy](/refund/) page."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed and the input it came from. The [privacy policy](/privacy/) explains what is and is not stored."
+          "title": "Privacy or deletion requests",
+          "body": "Say what you want removed and under which address you signed up."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Two things, said once: recordings of real artists' songs, which this site does not make or sell, and questions about songs ordered on another website. Everything else about this site, the form reaches the right person."
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot record songs with famous voices, recover files deleted from your own device, or settle disputes between you and a chat app over a shared file. We also cannot take song requests written for someone else's account."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ContactPage",
-        "name": "Contact Happy Birthday Song with Name",
+        "@type": "Article",
+        "headline": "Contact Us",
+        "url": "https://songwithnames.com/contact/",
         "publisher": {
           "@type": "Organization",
-          "name": "Happy Birthday Song with Name",
-          "url": "https://songwithnames.com/"
+          "name": "Happy Birthday Song with Name"
         }
       }
     ]

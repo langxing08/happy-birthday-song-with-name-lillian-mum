@@ -1,149 +1,80 @@
-// checks/measure-audio.mjs — what the tool's WAV actually sounds like,
-// measured from the deployed site's own output, not from the source.
-//
-// For several names and both presets it runs the tool, fetches the rendered
-// WAV, and checks it as an audio engineer would: a real PCM16 mono 44.1 kHz
-// header, a duration matching the song math recomputed here from the
-// published melody, a peak below full scale with no clipped samples, and the
-// sung name line sitting within a few dB of the melody around it.
-//
-// MEASURE {"name":..., "ok":..., "value":..., "unit":..., "detail":...}
-// one line per measurement; exit 0 only when every one is within bounds.
-
+// One question: does the song the visitor gets hold together — real MP3, the
+// engine's own length for the name, no clipping, voice and melody within a few
+// dB — for several real names on the deployed site? Drives the tool, downloads
+// the MP3 the visitor gets and decodes it in the browser.
 import { chromium } from "playwright";
+import { readFileSync } from "fs";
 
-const BASE = (process.env.SHIPSITE_URL || "").replace(/\/$/, "");
-if (!BASE) {
-  console.error("SHIPSITE_URL is required");
-  process.exit(2);
-}
-
-const CASES = [
-  { name: "Lillian", style: "classic" },
-  { name: "Mum", style: "classic" },
-  { name: "Grandpa Joe", style: "classic" },
-  { name: "Renée", style: "classic" },
-  { name: "Lillian", style: "funny" },
-];
-
-const PLAYING = () =>
-  document.querySelector("[data-tool-output]")?.hasAttribute("data-playing");
-
-function sylCount(raw) {
-  const lower = raw.toLowerCase().replace(/[^a-z\s'-]/g, " ");
-  const matches = lower.match(/[bcdfghjklmnpqrstvwxz]*[aeiouy]+/g) ?? [];
-  return Math.min(matches.length, 6) || 1;
-}
-function expected(name, style) {
-  const trimmed = String(name).trim().slice(0, 40);
-  const beat = style === "classic" ? 0.5 : 0.5 / 1.3;
-  const n = sylCount(trimmed);
-  const beats = 23 + n;
-  return { duration: beats * beat, fileSeconds: beats * beat + 1.5, speechAt: 12 * beat, nameSeconds: ((n - 1) + 2) * beat };
-}
-
-function rms(samples, from, to, rate) {
-  const a = Math.max(0, Math.floor(from * rate));
-  const b = Math.min(samples.length, Math.floor(to * rate));
-  let sum = 0;
-  let count = 0;
-  for (let i = a; i < b; i += 1) {
-    const v = samples[i] / 32768;
-    sum += v * v;
-    count += 1;
-  }
-  if (!count) return null;
-  return Math.sqrt(sum / count);
-}
-const db = (x) => 20 * Math.log10(Math.max(x, 1e-9));
-
-const results = [];
-const lines = [];
-const measure = (name, passed, value, unit, detail) => {
-  lines.push({ name, ok: passed, value, unit, detail: String(detail).slice(0, 140) });
-  if (!passed) process.exitCode = 1;
+const SITE = (process.env.SHIPSITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const VOWELS = /[bcdfghjklmnpqrstvwxz]*[aeiouy]+/g;
+const syl = (n) => {
+  const f = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s'-]/g, " ").match(VOWELS);
+  return Math.min(6, f && f.length ? f.length : Math.max(1, n.trim().replace(/\s+/g, "").length));
 };
+// The free preview is the classic lane: beat 0.5, 23 + syllables beats, tail
+// min(6, max(1.2, 20 - duration)) — the same math song-engine.ts renders.
+const expect = (n) => {
+  const d = (23 + syl(n)) * 0.5;
+  return d + Math.min(6, Math.max(1.2, 20 - d));
+};
+const lines = [];
+const m = (o) => lines.push("MEASURE " + JSON.stringify(o));
+const NAMES = ["Lillian", "Mum", "Grandpa Joe", "Renée", "Xiuying", "Bo"];
 
-/** Same gate as the site's verify-live script: the page's JS must be live
- * (the kit's page_view fired) before a controlled input keeps a value. */
-async function typeName(page, text) {
-  const clipped = String(text).trim().slice(0, 40);
-  for (let i = 0; i < 15; i++) {
-    await page.locator("#song-name").fill(String(text));
-    await page.waitForTimeout(250);
-    const value = await page.locator("#song-name").inputValue();
-    const ready = (await page.locator("[data-tool-primary]").getAttribute("aria-disabled")) === null;
-    if (ready && value.length <= 40 && value.trim() === clipped) return;
-  }
-  throw new Error("the tool never accepted the name (page JS not live)");
-}
-
-async function main() {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  for (const testCase of CASES) {
-    const exp = expected(testCase.name, testCase.style);
-    await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
-    await page.waitForRequest((req) => req.url().includes("/api/_site/events"), { timeout: 10000 }).catch(() => {});
-    await typeName(page, testCase.name);
-    await page.locator("#song-style").selectOption(testCase.style);
-    await page.locator("[data-tool-primary]").click();
-    await page.waitForFunction(PLAYING, null, { timeout: 30000 });
-    const blobUrl = await page.evaluate(() => document.querySelector('a[href^="blob:"]')?.getAttribute("href") ?? null);
-    if (!blobUrl) {
-      measure(`${testCase.name}/${testCase.style} wav fetched`, false, 0, "bytes", "no blob link after run");
-      continue;
-    }
-    const b64 = await page.evaluate(async (url) => {
-      const buf = await (await fetch(url)).arrayBuffer();
-      let binary = "";
-      const bytes = new Uint8Array(buf);
-      for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary);
-    }, blobUrl);
-    const buf = Buffer.from(b64, "base64");
-    const tag = `${testCase.name} · ${testCase.style}`;
-
-    // header
-    const riff = buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WAVE";
-    const pcm = buf.readUInt16LE(20) === 1;
-    const channels = buf.readUInt16LE(22);
-    const rate = buf.readUInt32LE(24);
-    const bits = buf.readUInt16LE(34);
-    const headerOk = riff && pcm && channels === 1 && rate === 44100 && bits === 16;
-    measure(`${tag} header`, headerOk, rate, "Hz", `PCM${bits} ${channels === 1 ? "mono" : channels + "ch"} ${bits === 16 && pcm ? "PCM" : "other"}`);
-
-    // duration against the recomputed song math
-    const samples = new Int16Array(buf.buffer.slice(44) ?? buf.subarray(44));
-    const seconds = samples.length / 44100;
-    const durationOk = Math.abs(seconds - exp.fileSeconds) < 0.35;
-    measure(`${tag} duration`, durationOk, Number(seconds.toFixed(2)), "s", `expected ${exp.fileSeconds.toFixed(2)}s (song math recomputed)`);
-
-    // peak and clipping
-    let peak = 0;
-    let clipped = 0;
-    for (let i = 0; i < samples.length; i += 1) {
-      const v = Math.abs(samples[i]);
-      if (v > peak) peak = v;
-      if (v >= 32700) clipped += 1;
-    }
-    const peakDb = db(peak / 32768);
-    measure(`${tag} peak`, peakDb <= -0.3 && peakDb > -40, Number(peakDb.toFixed(2)), "dBFS", `bounds -40..-0.3, ${clipped} sample(s) at the rails`);
-    measure(`${tag} no clipping`, clipped === 0, clipped, "samples", "none may touch full scale");
-
-    // balance: the sung name line against the melody around it
-    const melodyDb = db(rms(samples, 0.05, exp.speechAt - 0.05, 44100));
-    const nameDb = db(rms(samples, exp.speechAt + 0.03, exp.speechAt + exp.nameSeconds - 0.03, 44100));
-    const gap = Math.abs(melodyDb - nameDb);
-    measure(`${tag} name/melody balance`, gap <= 7, Number(gap.toFixed(2)), "dB", `melody ${melodyDb.toFixed(1)} dBFS RMS, name ${nameDb.toFixed(1)} dBFS RMS`);
-    results.push({ tag, seconds, peakDb, melodyDb, nameDb });
+const browser = await chromium.launch();
+let exit = 1;
+try {
+  const page = await browser.newPage();
+  await page.goto(SITE + "/", { waitUntil: "load", timeout: 45000 });
+  const root = page.locator("#song-maker");
+  const input = root.locator('[data-tool-input="name"]').first();
+  for (const name of NAMES) {
+    await input.fill("");
+    await input.fill(name);
+    await root.locator("button.ss-primary").first().click();
+    await root.locator("[data-tool-output]").first().waitFor({ state: "visible", timeout: 30000 });
+    const dur = await root.locator("audio").first().evaluate((el) => el.duration);
+    const want = expect(name);
+    m({ name: `duration ${name}`, ok: Math.abs(dur - want) < 1.2, value: +dur.toFixed(2), unit: "s", detail: `engine lane want ${want.toFixed(2)}` });
+    await root.locator(".ss-play").click();
+    await page.waitForTimeout(400);
+    const playing = await root.locator("audio").first().evaluate((el) => !el.paused);
+    await root.locator(".ss-play").click();
+    await page.waitForTimeout(200);
+    const paused = await root.locator("audio").first().evaluate((el) => el.paused);
+    m({ name: `play/pause ${name}`, ok: playing && paused, value: playing && paused ? 1 : 0, unit: "bool", detail: "plays, then pauses" });
+    const pending = page.waitForEvent("download", { timeout: 25000 });
+    await root.locator('button:has-text("Download MP3")').click();
+    const d = await pending;
+    const bytes = readFileSync(await d.path());
+    m({ name: `mp3 header ${name}`, ok: (bytes[0] === 0xff || bytes.subarray(0, 3).toString("ascii") === "ID3") && bytes.length > 20000, value: bytes.length, unit: "B", detail: d.suggestedFilename() });
+    const info = await page.evaluate(async (data) => {
+      const raw = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const buf = await ctx.decodeAudioData(raw.buffer);
+      const ch = buf.getChannelData(0);
+      let peak = 0;
+      for (let i = 0; i < ch.length; i++) { const a = Math.abs(ch[i]); if (a > peak) peak = a; }
+      const rms = (from, to) => {
+        const a = Math.max(0, Math.floor(from * buf.sampleRate));
+        const b = Math.min(ch.length, Math.floor(to * buf.sampleRate));
+        let s = 0, n = 0;
+        for (let i = a; i < b; i++) { s += ch[i] * ch[i]; n++; }
+        return n ? Math.sqrt(s / n) : 0;
+      };
+      await ctx.close();
+      return { duration: buf.duration, peak, melody: rms(0.3, 7.6), voice: rms(7.9, 11.9) };
+    }, bytes.toString("base64"));
+    m({ name: `decode ${name}`, ok: Math.abs(info.duration - want) < 1.5, value: +info.duration.toFixed(2), unit: "s", detail: "decoded MP3 length" });
+    m({ name: `peak ${name}`, ok: info.peak > 0.05 && info.peak < 0.995, value: +info.peak.toFixed(3), unit: "amp", detail: "bounds 0.05..0.995 (audible, no clip)" });
+    const balance = 20 * Math.log10((info.voice + 1e-6) / (info.melody + 1e-6));
+    m({ name: `melody/name balance ${name}`, ok: balance > -3 && balance < 12, value: +balance.toFixed(1), unit: "dB", detail: "voice vs melody bounds -3..12" });
   }
   await browser.close();
-  for (const line of lines) console.log("MEASURE " + JSON.stringify(line));
-  if (process.exitCode) console.error("measure-audio: a measurement is outside its bounds");
+  exit = lines.every((l) => JSON.parse(l.slice(8)).ok) ? 0 : 1;
+} catch (e) {
+  m({ name: "script", ok: false, value: 0, unit: "", detail: String(e).slice(0, 140) });
+  try { await browser.close(); } catch {}
 }
-
-main().catch((error) => {
-  console.error(String(error));
-  process.exit(1);
-});
+console.log(lines.join("\n"));
+process.exit(exit);

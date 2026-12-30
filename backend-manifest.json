@@ -138,12 +138,12 @@
       "method": "GET",
       "path": "/api/pay/checkout",
       "implementation": "handler",
-      "description": "Creates the tier's Waffo checkout (plan=personalized $3.99, custom-lyrics $9.99, premium-studio $19.99 or gift-pack-3 $24.99) and 302s to the hosted page; with the Waffo keys unbound every request 302s back with checkout=unavailable (the page's honest banner), never raw JSON or a 5xx. The purchase is granted by the webhook after verified payment.",
+      "description": "Creates the tier's Waffo checkout (plan=song-unlock $4.95 or birthday-pass $9.95) and 302s to the hosted page; with the Waffo keys unbound every request 302s back with checkout=unavailable (the page's honest banner), never raw JSON or a 5xx. The purchase is granted by the webhook after verified payment.",
       "samples": [
         {
           "request": {
             "query": {
-              "plan": "personalized"
+              "plan": "song-unlock"
             }
           },
           "response": {
@@ -203,7 +203,7 @@
       "method": "GET",
       "path": "/api/pay/plan",
       "implementation": "handler",
-      "description": "Read-only entitlement for the session cookie: { tier, tiers, remaining, plans } — free for any visitor (0 songs on the free tier; a $3.99 personalized song, a $9.99 custom-lyrics song, a $19.99 premium-studio song or the $24.99 gift pack adds credits). Probe-safe.",
+      "description": "Read-only entitlement for the session cookie: { tier, tiers, remaining, plans } — free for any visitor (0 credits on the free tier; the $4.95 song-unlock adds one full song, the $9.95 birthday-pass adds ten, credits never expire). Probe-safe.",
       "samples": [
         {
           "request": {
@@ -212,16 +212,12 @@
           "response": {
             "tier": "free",
             "tiers": [
-              { "id": "personalized", "name": "Personalized song", "period": "one_time", "price_usd": 3.99, "songs": 1, "ready": true },
-              { "id": "custom-lyrics", "name": "Custom Lyrics song", "period": "one_time", "price_usd": 9.99, "songs": 1, "ready": true },
-              { "id": "premium-studio", "name": "Premium Studio song", "period": "one_time", "price_usd": 19.99, "songs": 1, "ready": true },
-              { "id": "gift-pack-3", "name": "Gift Pack", "period": "one_time", "price_usd": 24.99, "songs": 3, "ready": true }
+              { "id": "song-unlock", "name": "Unlock One Song", "period": "one_time", "price_usd": 4.95, "vocal_credits": 1, "ready": true },
+              { "id": "birthday-pass", "name": "Birthday Pass", "period": "one_time", "price_usd": 9.95, "vocal_credits": 10, "ready": true }
             ],
             "remaining": {
-              "personalized": 0,
-              "custom-lyrics": 0,
-              "premium-studio": 0,
-              "gift-pack-3": 0
+              "song-unlock": 0,
+              "birthday-pass": 0
             },
             "plans": {
               "free": {
@@ -283,10 +279,10 @@
               {
                 "id": "…",
                 "status": "active",
-                "price": "3.99",
+                "price": "4.95",
                 "currency": "USD",
                 "project": "…",
-                "tier": "personalized",
+                "tier": "song-unlock",
                 "legacy": false
               }
             ]
@@ -300,88 +296,6 @@
         "products",
         "catalog"
       ]
-    },
-    {
-      "method": "POST",
-      "path": "/api/songs/render",
-      "auth": true,
-      "implementation": "handler",
-      "description": "The paid-song contract's render route: POST { name, tier, relationship?, about? } for a signed-in credit buyer (or a guest buyer's active order) queues ONE sung song on the owner's fal.ai key — the lyrics are identity-aware on the personalized lane, written by the owner's LLM key on the custom lanes (brief-cached, so the same brief never pays twice) — and answers { song_id, status } while the job runs; GET /api/songs/:id polls it to delivery. Errors: 401 not_signed_in, 400 name_required, 400 unknown_tier, 403 no_credits naming the entry tier, 429 rate_limited (6/min/account), 503 fal_not_connected while FAL_KEY/FAL_BASE_URL are missing, 503 llm_not_connected when a custom lane's LLM_API_KEY is missing.",
-      "samples": [
-        {
-          "name": "render queued",
-          "request": {
-            "method": "POST",
-            "body": {
-              "name": "Lillian",
-              "tier": "custom_lyrics",
-              "relationship": "friend",
-              "about": "loves gardening"
-            }
-          },
-          "response": {
-            "song_id": "song_9f2",
-            "status": "rendering"
-          }
-        }
-      ],
-      "responseKeys": [
-        "song_id",
-        "status"
-      ]
-    },
-    {
-      "method": "GET",
-      "path": "/api/songs/:id",
-      "auth": true,
-      "implementation": "handler",
-      "description": "Polls the buyer's song: { song_id, status, audio_url, lyrics } — status rendering|done|failed; audio_url the same-origin buyer-only path once done; lyrics the sheet the model sang. Unknown ids and another buyer's ids answer the same 404 not_found (no existence oracle). A still-rendering poll waits briefly on the queue before answering.",
-      "samples": [
-        {
-          "name": "delivered song",
-          "request": {
-            "params": {
-              "id": "song_9f2"
-            },
-            "query": {}
-          },
-          "response": {
-            "song_id": "song_9f2",
-            "status": "done",
-            "audio_url": "/api/songs/song_9f2/audio",
-            "lyrics": "Happy birthday to you\nHappy birthday to you\nHappy birthday dear Lillian\nTo our friend, loved more than words can say\nHappy birthday to you"
-          }
-        }
-      ],
-      "responseKeys": [
-        "song_id",
-        "status",
-        "audio_url",
-        "lyrics"
-      ]
-    },
-    {
-      "method": "GET",
-      "path": "/api/songs/:id/audio",
-      "auth": true,
-      "implementation": "handler",
-      "description": "Streams the delivered MP3 out of the site's own R2 bucket (SONGS, key <song_id>.mp3, 7-day lifecycle) to its owning buyer only; everyone else reads 404 not_found. There is no public bucket path.",
-      "samples": [
-        {
-          "name": "buyer audio",
-          "request": {
-            "params": {
-              "id": "song_9f2"
-            },
-            "query": {}
-          },
-          "response": {
-            "status": 200,
-            "contentType": "audio/mpeg"
-          }
-        }
-      ],
-      "responseKeys": []
     },
     {
       "method": "POST",

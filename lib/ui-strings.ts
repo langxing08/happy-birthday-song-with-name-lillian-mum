@@ -21,9 +21,9 @@ const primary = {
   brandHome: "Happy Birthday Song with Name — home",
 
   // Song maker fields (free lane: server sung preview)
-  fieldName: "Name or title",
+  fieldName: "Recipient name",
   fieldNameWho: "Who’s this song for?",
-  namePlaceholder: "Lillian, Mum, Uncle Ray…",
+  namePlaceholder: "Type their name, e.g. Emma",
   fieldStyle: "Style",
   styleClassic: "Classic",
   styleFunny: "Funny",
@@ -31,7 +31,7 @@ const primary = {
   stylePreviewAria: "Hear the {style} style",
   stylePreviewPlaying: "Playing…",
   stylePreviewError: "Style preview unavailable right now — try again in a moment.",
-  singAction: "Sing the free preview",
+  singAction: "Generate & play",
   singMicro: "No email. No sign-up. Sung right here in your browser.",
   singNotReady: "Type a name to sing",
   singError: "The song didn't come out this time — try again in a moment.",
@@ -68,7 +68,7 @@ const primary = {
 
   // Downloads, copy, share
   downloadWav: "Download WAV",
-  downloadMp3: "Download audio",
+  downloadMp3: "Download MP3",
   downloadLyrics: "Download lyrics",
   copyLyrics: "Copy lyrics",
   copied: "Copied",
@@ -94,7 +94,8 @@ const primary = {
   relationshipHint: "This is what changes the “dear” line.",
   aboutHint: "A short line about them goes into the free preview's last line — a hobby, a running joke, anything true.",
   whoCaption: "Pick who it’s for — optional.",
-  relMum: "Mum",
+  relMum: "Mom",
+  relMom: "Mom",
   relDad: "Dad",
   relGrandma: "Grandma",
   relGrandpa: "Grandpa",
@@ -108,20 +109,20 @@ const primary = {
   aboutChars: "{count} of 140",
 
   // The paid lane (a purchased song credit, server-rendered)
-  creditsLeftOne: "1 full song credit is ready on this account.",
-  creditsLeftMany: "{count} full song credits are ready on this account.",
+  creditsLeftOne: "1 full song is ready to render on this account.",
+  creditsLeftMany: "{count} full songs are ready on this account.",
   paidWorking: "Singing your full song…",
   paidStageLyrics: "Writing your lyrics…",
   paidStageQueue: "In the singing queue…",
   paidStageSing: "Singing the words…",
   paidStageMix: "Finishing your file…",
-  errNotSignedIn: "Sign in to use a song credit — your free sung preview still works.",
-  errNoCredits: "No song credits on this account — your free sung preview still works.",
+  errNotSignedIn: "Sign in to unlock the full song — your free 20-second preview still works.",
+  errNoCredits: "No full songs left on this pass — unlock another below.",
   errRateLimited: "Too many songs from this connection right now — try again in a minute.",
   errNotConnected: "The singing studio isn't connected right now — please try again soon.",
   errRender: "The song studio didn't answer — nothing was charged. Try again in a moment.",
   signInLink: "Sign in with Google",
-  studioCaption: "The full sung song for {name} — every line below is sung in order.",
+  studioCaption: "The full song for {name} — all five verses play in order, and the dear lines are sung.",
   promptLine: "Up to 40 characters.",
   relPick: "Choose…",
   resultHint: "Press play to hear a real sung preview.",
@@ -130,19 +131,22 @@ const primary = {
     "The singing service is busy right now, so this is a quick synthetic preview built in your browser — try again soon for the real sung version.",
 
   // The limit moment (the free lane's daily cap, met where it happened)
-  limitTitle: "That’s today’s free previews used",
-  limitFreeLine: "Free preview: 20 seconds, their name, who it’s for and your line, sung",
-  limitPaidLine: "With a credit: a full-length song, words fitted to them",
-  limitWorkaround: "Come back tomorrow for another free preview, or use a song credit for the full song now.",
+  limitTitle: "Your free preview is unlimited — the full song is one unlock away",
+  limitFreeLine: "Free: a 20-second preview with the name sung, as often as you like",
+  limitPaidLine: "With a song unlock: the full ~90-second song, greeting sung in, MP3",
+  limitWorkaround: "Your free 20-second preview still works — unlock the full song any time.",
 
   // The result moment's offer — the pricing contract's entry offer
-  offerTitle: "Make it a full gift song",
-  offerBullet1: "Full-length songs, two to three minutes",
-  offerBullet2: "Words that change with who it is for",
-  offerBullet3: "Original lyrics from one line you write about them",
-  offerButton: "Get the Personalized Song — $6",
-  offerTerms: "One-time $6. Your song never expires — no subscription.",
-  offerPack: "Three songs for three people: the Gift Pack, $12 (about $4 a song).",
+  offerTitle: "Make it the full birthday song",
+  offerBullet1: "The full ~90-second song, the name sung throughout",
+  offerBullet2: "Classic or Funny style — and your greeting sung in",
+  offerBullet3: "Full synced lyrics and the full MP3 download",
+  offerButton: "Unlock the full song — $4.95",
+  offerTerms: "One-time $4.95 — no subscription. Your song never expires.",
+  passTag: "Best value",
+  passTitle: "Birthday Pass — $9.95 · 10 full songs",
+  passButton: "Get the Birthday Pass — $9.95",
+  passTerms: "One-time $9.95 — ten full songs, the same everything, never expire.",
   offerNotNow: "Not now",
 
   // Voice language — the browser voice that sings the name line
@@ -200,7 +204,27 @@ const primary = {
   lyricRock1: "Happy birthday, hey {name}, rock with me",
   lyricRock2: "Loudest birthday song in history",
   lyricRock4: "Blow out the candles, one two three",
+  lyricFull3L1: "May your day be bright and happy",
+  lyricFull3L2: "May your year be gentle and kind",
+  lyricFull3L4: "May your dreams come true this year",
+  lyricFull4L1: "Candles glowing on the table",
+  lyricFull4L2: "Friends and family gathered near",
+  lyricFull4L4: "May your smiles be many this year",
+  lyricFull5L1: "Blow the candles, make a wish now",
+  lyricFull5L2: "Keep the joy the whole year through",
+  lyricFull5L4: "Happy birthday — we love you",
   lyricDetailLine: "Here's to {name}, who {detail}!",
+  styleFunnyNote: "The Funny style sings in the full version — the free preview plays your song in the Classic style.",
+  styleRockNote: "The Rock style sings in the full version — the free preview plays your song in the Classic style.",
+  salutationLockedNote: "Your greeting for {who} sings in the full version.",
+  stageCompose: "Composing the tune…",
+  stageVoice: "Singing the name…",
+  stageMix: "Finishing the mix…",
+  fullStageVoice: "Singing every verse…",
+  fullAction: "Render the full version",
+  fullActionUses: "Render the full version — uses 1 of your {count} songs",
+  fullActionOne: "Render the full version — uses your last song",
+  fullDone: "Full version rendered — the MP3 and every verse are below.",
   sampleButton: "Hear a real voice sing it (10s)",
   sampleWorking: "Warming up the singer…",
   sampleStop: "Stop the sample",
@@ -213,13 +237,18 @@ const primary = {
   // Pricing page — the two sold tiers, prices straight from the contract.
   // The four legacy labels below stay: orders granted under the earlier
   // plan still show their own names in the purchases list.
-  buySong1: "Get 1 Custom Song — $6",
-  buySong3: "Get 3 Custom Songs — $12",
+  buySong1: "Unlock One Song — $4.95",
+  buySong3: "Get the Birthday Pass — $9.95",
+  buySongUnlock: "Unlock One Song — $4.95",
+  buyBirthdayPass: "Get the Birthday Pass — $9.95 (10 full songs)",
   buyPersonalized: "Get the Personalized Song — $3.99",
   buyCustomLyrics: "Get the Custom Lyrics Song — $9.99",
   buyPremiumStudio: "Get the Premium Studio Song — $19.99",
   buyGiftPack: "Get the Gift Pack — $24.99",
   buyTerms: "One-time payment. Your songs never expire — no subscription.",
+  planFreeName: "Free preview",
+  planFreeBody:
+    "The 20-second preview with the name sung in — play it right here, download it and share it, no sign-up. The first lyric lines show on the sheet.",
   planFreeAction: "Make a free song",
 
   // Purchases (one-time buys, no subscription: manage = sign in / restore)
@@ -243,6 +272,8 @@ const primary = {
   purchasesLookupFailed: "Purchases could not be loaded right now — try the manage link above.",
   purchasesSkuSong1: "1 Custom Song",
   purchasesSkuSong3: "3 Custom Songs",
+  purchasesSkuSongUnlock: "Unlock One Song",
+  purchasesSkuBirthdayPass: "Birthday Pass — 10 songs",
   purchasesSkuPersonalized: "Personalized Song",
   purchasesSkuCustomLyrics: "Custom Lyrics Song",
   purchasesSkuPremiumStudio: "Premium Studio Song",
@@ -298,10 +329,36 @@ export type UiStrings = Record<UiStringKey, string>;
 // called from the server-rendered samples section, and both sides must
 // share one source so the filled value is always a real select option.
 export function relLabelFor(t: UiStrings, who: string): string {
-  if (who === "dad") return t.relDad;
-  if (who === "friend") return t.relFriend;
-  if (who === "child") return t.relChild;
-  return t.relMum;
+  // The tool spec's relationship values, with the older sample tokens kept
+  // mapping to their nearest chip, so old sample links keep filling a real
+  // option.
+  switch (who) {
+    case "mom":
+    case "mum":
+    case "mother":
+      return t.relMom;
+    case "dad":
+    case "father":
+      return t.relDad;
+    case "sister":
+      return t.relSister;
+    case "brother":
+      return t.relBrother;
+    case "friend":
+      return t.relFriend;
+    case "grandma":
+    case "grandmother":
+      return t.relGrandma;
+    case "grandpa":
+    case "grandfather":
+      return t.relGrandpa;
+    case "child":
+    case "daughter":
+    case "son":
+      return t.relChild;
+    default:
+      return t.relMum;
+  }
 }
 
 export function styleLabelFor(t: UiStrings, style: string): string {

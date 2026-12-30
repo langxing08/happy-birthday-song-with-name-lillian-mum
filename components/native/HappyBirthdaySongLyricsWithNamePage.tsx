@@ -27,12 +27,12 @@ type LyricSection = {
 /** The verse words with their {Name} slots drawn as a gold pill — the same
  *  mark the tool sings on the home page, so the slot reads at a glance. */
 function VerseWords({ text }: { text: string }) {
-  const parts = text.split("{Name}");
+  const parts = text.split("[NAME]");
   return (
     <>
       {parts.map((part, index) => (
         <Fragment key={index}>
-          {index > 0 ? <span className="ss-lyric-name">{"{Name}"}</span> : null}
+          {index > 0 ? <span className="ss-lyric-name">{"[NAME]"}</span> : null}
           {part}
         </Fragment>
       ))}
@@ -54,8 +54,8 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config }:
   const faq = (content.faq ?? []) as { question: string; answer: string }[];
   const sections = (content.sections ?? []) as LyricSection[];
   const byId = (id: string) => sections.find((section) => section.id === id);
-  const lyrics = byId("lyrics");
-  const variations = byId("variations");
+  const lyrics = byId("lyrics-full");
+  const variations = byId("song-history");
   const howTo = byId("how-to-use");
   const ctas = (content.ctas ?? []) as { label: string; href: string; primary?: boolean }[];
   const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
@@ -81,6 +81,7 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config }:
           </div>
         </header>
 
+        <article>
         {lyrics ? (
           <Section id={lyrics.id} title={lyrics.title} lead={lyrics.body} className="ss-narrow">
             {lyrics.table ? (
@@ -165,6 +166,7 @@ export default function HappyBirthdaySongLyricsWithNamePage({ content, config }:
             ) : null}
           </div>
         </Section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

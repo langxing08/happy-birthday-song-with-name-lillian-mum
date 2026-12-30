@@ -1,0 +1,172 @@
+{
+  "title": "About the Happy Birthday Song with Name",
+  "description": "How this happy birthday song with name is made, where the tune comes from, and what the free and full versions give you.",
+  "h1": "About the Happy Birthday Song with Name",
+  "heroText": "This site turns one of the best-known tunes in the world into a personal birthday song: you type a name, pick a style, and the song sings that name in your browser. This page explains where the tune comes from, how the tool works, and what the free and full versions give you.",
+  "ctas": [
+    {
+      "label": "Make a song with a name",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-the-tune-comes-from",
+      "title": "Where the tune comes from",
+      "body": "Happy Birthday to You is one of the most recognized songs in the English language, according to Guinness World Records. Its melody was first published in 1893 as a classroom song called Good Morning to All, written by sisters Patty and Mildred J. Hill in Louisville, Kentucky ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You)).",
+      "items": [
+        {
+          "title": "A school song became a birthday song",
+          "body": "The melody with birthday lyrics first appeared in print in 1912, and the words follow the same four lines we still sing: the birthday person's name sits in the third line."
+        },
+        {
+          "title": "The copyright fight ended in 2016",
+          "body": "Warner Chappell Music collected licensing fees for decades. A federal judge ruled the claim invalid in 2015, and in 2016 the company settled for $14 million; the song is now in the public domain in the United States and the European Union ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
+        }
+      ]
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How the tool works",
+      "body": "Type the birthday person's name or title, choose the classic or funny style, and the tool sings the song with that name. Everything happens in your browser: nothing is uploaded, and the result plays right on the page.",
+      "steps": [
+        {
+          "title": "Type the name",
+          "body": "Any name or title works, from Emma to Grandma. The song's third line carries the name, just as the traditional happy birthday lyrics do."
+        },
+        {
+          "title": "Pick a style",
+          "body": "The classic style sings the familiar tune straight. The funny style plays the same melody with a playful arrangement."
+        },
+        {
+          "title": "Play, download or share",
+          "body": "The finished song plays with synchronized lyrics, and you can download it or share it from the page."
+        }
+      ]
+    },
+    {
+      "id": "free-and-full",
+      "title": "The free preview and the full song",
+      "body": "Every song is free to try: you hear the first 20 seconds right away, with the opening lines of the lyrics highlighted as they are sung. The full version sings the whole song and gives you the mp3 download.",
+      "items": [
+        {
+          "title": "Unlock one song",
+          "body": "A single payment unlocks one full 90-second song in either style, with the complete lyrics."
+        },
+        {
+          "title": "Birthday Pass",
+          "body": "Ten full songs for one payment, so a whole family's birthdays are covered."
+        },
+        {
+          "title": "Where the numbers live",
+          "body": "Exact prices and what each option includes are on [the pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "Honest limits, so you know before you try.",
+      "items": [
+        {
+          "title": "No custom melodies",
+          "body": "The tool sings the traditional Happy Birthday to You tune. It does not compose new melodies or add a recorded singer's vocals."
+        },
+        {
+          "title": "No photos",
+          "body": "The song is audio only. Pictures are not part of it, and nothing you type is sent anywhere."
+        },
+        {
+          "title": "No storage",
+          "body": "When you close the page, the song is gone unless you downloaded it. Keep the mp3 download if you want to play it at the party."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Happy Birthday Song with Name is an independent site run by its owner. There is no company behind it: the owner built the tool because everyone deserves a birthday song that says their name, and answers messages through [the contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I play the song at a party or use it in a video?",
+      "answer": "Yes. The melody and lyrics of Happy Birthday to You are in the public domain in the United States and the European Union since the 2016 settlement, so a song you make here is yours to play and share. The tool itself adds nothing that changes that."
+    },
+    {
+      "question": "How does the tool sing my name?",
+      "answer": "Your browser's built-in speech engine says the name, and the tune is composed around it in real time. That is why it runs without a server and why the name is heard clearly in the song's third line."
+    },
+    {
+      "question": "How long is the full song?",
+      "answer": "A full song runs about 90 seconds: all four happy birthday lyrics lines, sung twice with the name in the middle. The free preview covers the first 20 seconds so you can hear the voice and style before anything is paid."
+    },
+    {
+      "question": "Does the song work in other languages?",
+      "answer": "The tool sings in English. The melody has traveled widely, though: the base happy birthday lyrics have been translated into at least 18 languages, and the tune is recognized around the world ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
+    },
+    {
+      "question": "Why is the site called what it is called?",
+      "answer": "Because the whole site does one thing: a happy birthday song with the name you type. The homepage keeps the tool one screen away, and the guide walks through the whole thing step by step."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About the Happy Birthday Song with Name",
+        "description": "Where the happy birthday tune comes from, how the name-singing tool works, and what the free and full versions give.",
+        "url": "https://songwithnames.com/about-happy-birthday-song-with-name/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I play the song at a party or use it in a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The melody and lyrics of Happy Birthday to You are in the public domain in the United States and the European Union since the 2016 settlement, so a song you make here is yours to play and share."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the tool sing my name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your browser's built-in speech engine says the name, and the tune is composed around it in real time. That is why it runs without a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long is the full song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full song runs about 90 seconds: all four lyric lines, sung twice with the name in the middle. The free preview covers the first 20 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the song work in other languages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool sings in English. The melody's base lyrics have been translated into at least 18 languages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,9 +1,12 @@
-// /api/pay/* — the 2026-12-20 pricing contract on the owner's payment
-// platform, Waffo: the free browser lane plus four one-time song tiers
-// (personalized $3.99, custom-lyrics $9.99, premium-studio $19.99,
-// gift-pack-3 $24.99 — metered in song credits spent on the owner's fal.ai
-// key). Legacy grants (pro, pro-annual, pack, full-mp3, vocal-single,
-// vocal-pack) are kept for every earlier buyer, not sold.
+// /api/pay/* — the site's pricing contract on the owner's payment platform,
+// Waffo: the free browser lane (a 20-second classic preview sung in the
+// visitor's own browser, no account) plus two one-time tiers — song-unlock
+// $4.95 (one full song) and birthday-pass $9.95 (ten full songs). A full
+// song is rendered in the visitor's browser too; buying a tier meters the
+// full-song credits on the caller's usage row (POST /api/pay/use). Legacy
+// grants (song-1, song-3, personalized, custom-lyrics, premium-studio,
+// gift-pack-3, pro, pro-annual, pack, full-mp3, vocal-single, vocal-pack)
+// are kept for every earlier buyer, not sold.
 // Contract for every route here: a handler never
 // answers 5xx on its own contract sample. Missing keys or a provider outage
 // degrade to a graceful 200/3xx/4xx with a disabled or pending indicator —
@@ -18,16 +21,17 @@ const LEGACY_TIERS = {
   "full-mp3": { id: "full-mp3", name: "Full MP3 download", period: "one_time", price_usd: 3.99 },
 };
 
-// The 2026-12-29 pricing contract: the numbers the Worker enforces and the
-// pages read back from /api/pay/plan — one source of truth. The metered unit
-// is one song: a full-length birthday song for the visitor's brief — the
-// site's text model writes the lyric sheet, the owner's fal.ai key sings
-// it. Entry offer: the $6 song-1.
+// The site's pricing contract: the numbers the Worker enforces and the
+// pages read back from /api/pay/plan — one source of truth. The metered
+// unit is one song: one full-length birthday song for the visitor's brief,
+// written and sung in their own browser. Entry offer: the $4.95 song-unlock.
 export const TIERS = {
-  free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0 },
-  "song-1": { id: "song-1", name: "One custom song", period: "one_time", price_usd: 6, vocal_credits: 1, credits_never_expire: true },
-  "song-3": { id: "song-3", name: "Three custom songs", period: "one_time", price_usd: 12, vocal_credits: 3, credits_never_expire: true },
-  // Retired for the song-1/song-3 contract — grants kept, not sold.
+  free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0, preview_seconds: 20, styles: ["classic"], salutation: false, lyrics: "first_lines" },
+  "song-unlock": { id: "song-unlock", name: "Unlock One Song", period: "one_time", price_usd: 4.95, vocal_credits: 1, credits_never_expire: true, preview_seconds: 90, styles: ["classic", "funny", "rock"], salutation: true, lyrics: "full" },
+  "birthday-pass": { id: "birthday-pass", name: "Birthday Pass", period: "one_time", price_usd: 9.95, vocal_credits: 10, credits_never_expire: true, preview_seconds: 90, styles: ["classic", "funny", "rock"], salutation: true, lyrics: "full" },
+  // Retired for the song-unlock/birthday-pass contract — grants kept, not sold.
+  "song-1": { id: "song-1", name: "One custom song", period: "one_time", price_usd: 6, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "song-3": { id: "song-3", name: "Three custom songs", period: "one_time", price_usd: 12, vocal_credits: 3, credits_never_expire: true, legacy: true },
   personalized: { id: "personalized", name: "Personalized song", period: "one_time", price_usd: 3.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
   "custom-lyrics": { id: "custom-lyrics", name: "Custom Lyrics song", period: "one_time", price_usd: 9.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
   "premium-studio": { id: "premium-studio", name: "Premium Studio song", period: "one_time", price_usd: 19.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
@@ -43,8 +47,11 @@ export const TIERS = {
 // Checkout accepts the contract's sku spelling and a few long-hand
 // spellings of the two sold tiers; legacy ids are grants, not sales.
 export const PLAN_ALIASES = {
-  "song-1": "song-1", song_1: "song-1", song1: "song-1", one: "song-1", single: "song-1",
-  "song-3": "song-3", song_3: "song-3", song3: "song-3", three: "song-3",
+  "song-unlock": "song-unlock", song_unlock: "song-unlock", unlock: "song-unlock", one_song: "song-unlock", single: "song-unlock",
+  "birthday-pass": "birthday-pass", birthday_pass: "birthday-pass", pass: "birthday-pass",
+  // The retired contract's spellings walk to the nearest tier on sale.
+  "song-1": "song-unlock", song_1: "song-unlock", song1: "song-unlock", one: "song-unlock",
+  "song-3": "birthday-pass", song_3: "birthday-pass", song3: "birthday-pass", three: "birthday-pass",
   personalized: "personalized", identity: "personalized", song: "personalized",
   "custom-lyrics": "custom-lyrics", custom_lyrics: "custom-lyrics", lyrics: "custom-lyrics",
   "premium-studio": "premium-studio", premium: "premium-studio", premium_studio: "premium-studio",
@@ -53,14 +60,16 @@ export const PLAN_ALIASES = {
 // The tiers checkout is allowed to charge, entry offer first. The retired
 // tiers stay in PLAN_ALIASES and TIERS so every earlier buyer's grant
 // resolves — checkout itself no longer accepts them.
-export const SOLD_TIERS = ["song-1", "song-3"];
-export const ENTRY_TIER = "song-1";
+export const SOLD_TIERS = ["song-unlock", "birthday-pass"];
+export const ENTRY_TIER = "song-unlock";
 // Which render lane each owned tier buys: the 2026-12 contract has one
 // product and one lane — the studio lane, where the owner's LLM key writes
 // the lyric sheet and the owner's fal.ai key sings it. A legacy credit
 // buyer's grant maps to the same lane — what they paid for, kept whole. A
 // tier absent here renders no cloud song (free, full-mp3, subs).
 export const SONG_LANES = {
+  "song-unlock": "browser",
+  "birthday-pass": "browser",
   "song-1": "studio",
   "song-3": "studio",
   personalized: "studio",
@@ -77,6 +86,10 @@ export const SONG_LANES = {
 // and say so honestly (the PRD's not-connected state), the route answers
 // 503 fal_not_connected / llm_not_connected.
 export function laneConnected(env, lane) {
+  // The browser lane renders in the visitor's own browser — nothing external
+  // to connect. What gates a purchase is the payment platform being bound:
+  // a tier whose checkout cannot charge is not shown for sale.
+  if (lane === "browser") return waffoCreds(env).keysBound;
   const fal = Boolean(env?.FAL_KEY && String(env.FAL_KEY).trim() && String(env?.FAL_BASE_URL || "").startsWith("https://"));
   if (lane === "studio") {
     return fal && Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim() && env?.LLM_BASE_URL && String(env.LLM_BASE_URL).trim());
@@ -372,6 +385,47 @@ export async function consumeMeteredUnit(env, ent) {
   }
 }
 
+// POST /api/pay/use — spends one full-song credit on the caller's metering
+// row before the browser renders a full song, and walks one back on failure
+// ({action:"refund"}). Full songs are for signed-in buyers with a credit
+// balance (a guest buyer spends on their buyer cookie). Atomic: a spend
+// never goes below zero and a refund floors at zero, so replayed refunds
+// cannot mint credits.
+export async function payUse(request, env) {
+  if (!env.DB) return json({ ok: false, error: "db_missing" }, 503);
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    body = {};
+  }
+  const action = body?.action === "refund" ? "refund" : body?.action === "use" ? "use" : null;
+  if (!action) return json({ ok: false, error: "bad_action" }, 400);
+  const ent = await entitlement(env, request).catch(() => null);
+  if (!ent?.key) {
+    // The full song needs sign-in + a purchase (the owner's rule); the free
+    // 20-second preview never calls this route.
+    return json({ ok: false, error: "sign_in_required" }, 401);
+  }
+  const bucket = TIERS[ent.tier]?.vocal_credits != null || ent.tier === "pack" ? "lifetime" : monthBucket();
+  if (action === "refund") {
+    try {
+      await env.DB.prepare(
+        "UPDATE usage_quota SET metered_units_used = MAX(metered_units_used - 1, 0) WHERE visitor_key = ? AND period_start = ? AND metered_units_used > 0"
+      )
+        .bind(ent.key, bucket)
+        .run();
+    } catch {
+      return json({ ok: false, error: "meter_unavailable" }, 503);
+    }
+    return json({ ok: true, remaining: await meteredUnitsRemaining(env, ent).catch(() => 0) });
+  }
+  const pool = await meteredUnitsRemaining(env, ent).catch(() => 0);
+  if (pool <= 0) return json({ ok: false, error: "no_credits", remaining: 0 }, 402);
+  await consumeMeteredUnit(env, ent);
+  return json({ ok: true, remaining: pool - 1 });
+}
+
 // Writes the purchased tier into the buyer's plans row, for a signed-in
 // account identity ("acct:<id>" in the order's metadata — set by checkout
 // for a signed-in visitor). A guest buyer's grant stays on their order and
@@ -444,6 +498,10 @@ export async function payPlan(request, env) {
         songs: tier.vocal_credits ?? 0,
         cloud_generations_per_month: tier.cloud_generations_per_month ?? 0,
         credits_never_expire: tier.credits_never_expire === true,
+        preview_seconds: tier.preview_seconds ?? null,
+        styles: tier.styles ?? null,
+        salutation: tier.salutation ?? null,
+        lyrics: tier.lyrics ?? null,
         sold: SOLD_TIERS.includes(id),
         legacy: tier.legacy === true,
       },

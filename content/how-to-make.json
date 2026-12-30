@@ -1,0 +1,162 @@
+{
+  "title": "How to Make a Birthday Song with Name (Free Guide)",
+  "description": "A short, honest guide to making a birthday song with a name sung in it: spelling, style, salutation, the free 20-second preview and sharing the file.",
+  "h1": "How to Make a Birthday Song with Name",
+  "heroText": "Making a birthday song with a name in it takes about a minute: you type the name, choose a style, and the tool sings the happy birthday to you tune with that name inside. This guide covers the choices that make the result sound right, and where the free version ends.",
+  "ctas": [
+    {
+      "label": "Make a song now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "The five steps",
+      "body": "Everything happens on one page, on your device. Follow the steps in order and you will have a playable song before the kettle boils.",
+      "steps": [
+        {
+          "title": "1. Type the name",
+          "body": "Use the spelling that sounds right read aloud. The song sings exactly what you type, so 'Katie' and 'Katy' can sound different."
+        },
+        {
+          "title": "2. Choose who the song is from",
+          "body": "The salutation changes with this: a song from 'your friends' lands differently from one from 'Mum and Dad'."
+        },
+        {
+          "title": "3. Pick the style",
+          "body": "Classic keeps the tune plain and warm. Funny adds silly flourishes around the same melody — right for office parties and kids."
+        },
+        {
+          "title": "4. Generate and listen",
+          "body": "The song is composed in your browser, no upload and no wait. The 20-second free preview plays with the first lyric lines highlighted in time."
+        },
+        {
+          "title": "5. Play, download or share",
+          "body": "Keep the preview file free, or unlock the full 90-second song with a one-time plan when the name and style are right."
+        }
+      ]
+    },
+    {
+      "id": "pronunciation",
+      "title": "Getting the name pronunciation right",
+      "body": "The singing voice reads the name as written, so spelling is the whole game here. A name pronounced differently from its spelling — 'Saoirse', 'Sean', 'Xochitl' — will not sound the way you say it.",
+      "items": [
+        {
+          "title": "Spell it phonetically",
+          "body": "If the standard spelling reads wrong, type the sound instead: 'Siobhan' as 'Shiv-awn' sings closer to real life."
+        },
+        {
+          "title": "Preview before you gift",
+          "body": "The free preview exists for exactly this: hear the name pronunciation in the first seconds, and retype if it misses."
+        },
+        {
+          "title": "Titles work too",
+          "body": "You are not limited to names — 'Grandma', 'Captain' or 'the birthday girl' all sing fine."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "For Emma's ninth birthday: type 'Emma', choose 'from your classmates', pick the funny style, and generate. The preview opens with the classic tune, Emma's name lands in the first lines, and the goofy arrangement makes the classroom laugh. Download the preview free, or unlock the full song if you want all 90 seconds at the party."
+    },
+    {
+      "id": "limits",
+      "title": "What the free version does and does not give",
+      "body": "Free, with no sign-up: generate, listen to the 20-second preview, download that preview, and share it. Behind a one-time payment: the full 90-second song and the complete synced lyrics. There is no subscription — see [what the plans cost](/pricing/). If you want the words themselves first, the [lyrics with name page](/happy-birthday-song-lyrics-with-name/) shows how the lines change with the name."
+    },
+    {
+      "id": "start",
+      "title": "Try it while it's fresh",
+      "body": "You know the three choices now. [Open the tool](/) and make the first song in under a minute."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does the whole thing take?",
+      "answer": "About a minute: type the name, pick the style, generate. The preview starts playing seconds after you press the button because the song is made on your own device."
+    },
+    {
+      "question": "Can I make the song say something custom?",
+      "answer": "You choose the salutation — who the song is from — and that line changes with your choice. The rest follows the birthday tune everyone knows."
+    },
+    {
+      "question": "Do I need an account to follow this guide?",
+      "answer": "No. Every step up to and including downloading the 20-second preview works without an account. Only the full-length unlock needs a purchase."
+    },
+    {
+      "question": "What if the name is pronounced strangely?",
+      "answer": "Spell it the way it sounds, not the way it is officially written. The free preview lets you check the pronunciation before you share or pay for anything."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Make a Birthday Song with Name",
+        "url": "https://songwithnames.com/how-to-make-a-birthday-song-with-name/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://songwithnames.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to Make a Birthday Song with Name",
+            "item": "https://songwithnames.com/how-to-make-a-birthday-song-with-name/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does the whole thing take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About a minute: type the name, pick the style, generate. The preview starts playing seconds after you press the button because the song is made on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make the song say something custom?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You choose the salutation — who the song is from — and that line changes with your choice. The rest follows the birthday tune everyone knows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to follow this guide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every step up to and including downloading the 20-second preview works without an account. Only the full-length unlock needs a purchase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the name is pronounced strangely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Spell it the way it sounds, not the way it is officially written. The free preview lets you check the pronunciation before you share or pay for anything."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

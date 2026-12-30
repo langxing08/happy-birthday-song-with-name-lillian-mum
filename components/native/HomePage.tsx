@@ -18,11 +18,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // (the row's narrow share). It is read from the same sections array, so if
   // the owner reorders the array the panel keeps travelling with its slot.
   const upgrade = content.sections.find((section) => section.id === "when-to-upgrade");
+  // The try-it section IS the closing band at the end of the page, and the
+  // faq section is the FAQ block below; both are drawn there, not in this map.
+  const tryIt = content.sections.find((section) => section.id === "try-it");
 
   // Sections render in the content array's order; each drawing slot is a
   // treatment on that slot's own section.
   const body = content.sections.map((section) => {
-    if (section.id === "when-to-upgrade") return null;
+    if (section.id === "when-to-upgrade" || section.id === "try-it" || section.id === "faq") return null;
     if (section.id === "languages") {
       return (
         <Section
@@ -67,7 +70,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </Section>
       );
     }
-    return null;
+    // A prose-only slot keeps its own anchor: the section renders at the
+    // reading measure with its body as the lead.
+    return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
   });
 
   return (
@@ -91,13 +96,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <Faq items={faq} />
           </Section>
         ) : null}
-        <Section className="ss-closing" band>
+        <Section id="try-it" className="ss-closing" band>
+          {tryIt?.body ? <p className="ss-closing-line">{tryIt.body}</p> : null}
           <div className="ss-closing-action">
             {ctas.map((cta) => (
               <a
                 key={cta.href}
                 className={cta.primary ? "ss-primary" : "ss-quiet-link"}
-                href={cta.href}
+                href={cta.primary && cta.href === "/" ? "#song-maker" : cta.href}
               >
                 {cta.label}
               </a>

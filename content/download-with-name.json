@@ -1,0 +1,202 @@
+{
+  "title": "Happy Birthday Song Download with Name - Free",
+  "description": "Download a happy birthday song with a name sung in it, free. Make it in your browser, keep the 20-second preview as an audio file, no sign-up.",
+  "h1": "Happy Birthday Song Download with Name",
+  "heroText": "You can download a birthday song that sings your name, free and without an account. Type the name on the home page tool, hear the 20-second preview straight away, and keep that preview as an audio file. The full 90-second version is a one-time unlock.",
+  "ctas": [
+    {
+      "label": "Make and download my song",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Unlock the full song",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-download-works",
+      "title": "How the free download works",
+      "body": "The song is composed on your device, so the download is instant — there is no email link and nothing to wait for. Once the preview is generated, the result card shows play, download and share.",
+      "steps": [
+        {
+          "title": "Type the name",
+          "body": "The name is sung inside the song, spelled exactly as you enter it."
+        },
+        {
+          "title": "Pick a style and who it is from",
+          "body": "Classic for a warm version, funny for a silly one; the salutation changes with who the song is from."
+        },
+        {
+          "title": "Generate and listen",
+          "body": "The 20-second preview plays in seconds, with the opening lyric lines highlighted beside the player."
+        },
+        {
+          "title": "Download the preview",
+          "body": "Save the audio file to your device and send it wherever the birthday person is."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "Free download vs the full song",
+      "body": "The free download is the 20-second preview — a real audio file of the song opening with the name in it. The full version runs 90 seconds with the complete synced lyrics, and unlocks for a one-time payment described on [the pricing page](/pricing/).",
+      "table": {
+        "caption": "What each version gives you",
+        "columns": [
+          "Free preview",
+          "Full version"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Length",
+              "20 seconds"
+            ],
+            "status": "working",
+            "recordKey": "dl-length",
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://songwithnames.com/pricing/"
+          },
+          {
+            "cells": [
+              "Download",
+              "Yes, no sign-up"
+            ],
+            "status": "working",
+            "recordKey": "dl-download",
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://songwithnames.com/pricing/"
+          },
+          {
+            "cells": [
+              "Lyrics shown",
+              "First lines"
+            ],
+            "status": "working",
+            "recordKey": "dl-lyrics",
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://songwithnames.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "sharing",
+      "title": "Where the file works",
+      "body": "A downloaded audio file plays anywhere an ordinary sound file does: in a WhatsApp or Messenger chat, as a story, or on a speaker at the party. Because the name is sung in the audio itself, it survives every app you send it through.",
+      "image": {
+        "src": "/images/party-table-candles.png",
+        "alt": "A woman blowing out birthday candles at a party table",
+        "credit": "Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-blowing-birthday-candles-9543834/"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Get your song",
+      "body": "The tool lives on the home page. [Open it, type the name](/), and the download button appears with the preview."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the download really free with no sign-up?",
+      "answer": "Yes. The 20-second preview downloads as an audio file with no account and no payment. The 90-second full song needs a one-time unlock."
+    },
+    {
+      "question": "What format is the downloaded file?",
+      "answer": "It is a standard audio file that plays in any player and sends through any chat app, so you do not need special software to use it."
+    },
+    {
+      "question": "Can I download more than one name?",
+      "answer": "Yes. Generate a preview for each person and download each one free. If you want full-length songs for a whole family, the ten-song Birthday Pass is the cheaper way."
+    },
+    {
+      "question": "Does the person I send it to need this site?",
+      "answer": "No. The download is a self-contained audio file — they just press play wherever they received it."
+    },
+    {
+      "question": "Why is the free download only 20 seconds?",
+      "answer": "The preview is a taste of the full 90-second song so you can check the name and style before paying anything. Unlocking the full version includes its complete download."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Happy Birthday Song Download with Name",
+        "url": "https://songwithnames.com/happy-birthday-song-download-with-name/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://songwithnames.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Happy Birthday Song Download with Name",
+            "item": "https://songwithnames.com/happy-birthday-song-download-with-name/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the download really free with no sign-up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The 20-second preview downloads as an audio file with no account and no payment. The 90-second full song needs a one-time unlock."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What format is the downloaded file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a standard audio file that plays in any player and sends through any chat app, so you do not need special software to use it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download more than one name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Generate a preview for each person and download each one free. If you want full-length songs for a whole family, the ten-song Birthday Pass is the cheaper way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the person I send it to need this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download is a self-contained audio file — they just press play wherever they received it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the free download only 20 seconds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The preview is a taste of the full 90-second song so you can check the name and style before paying anything. Unlocking the full version includes its complete download."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

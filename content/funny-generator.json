@@ -1,141 +1,86 @@
 {
-  "title": "Funny Birthday Song Generator – Free, In Your Browser",
-  "description": "Make a funny happy birthday song with any name, free, right in your browser. Choose the funny style, type the name, play it and download the MP3.",
+  "title": "Funny Birthday Song Generator - Free with Any Name",
+  "description": "Turn any name into a funny birthday song in seconds. The generator runs free in your browser — hear a 20-second preview, no sign-up needed.",
   "h1": "Funny Birthday Song Generator",
-  "heroText": "Type a name and this free birthday song generator sings the Happy Birthday tune with that name in it, in the funny style. It is built and sung on your own device, nothing is uploaded, and there is no sign-up. Play it, download the MP3, or share it straight from the page. Want the whole song written about your person, not just the name sung in? That is the custom song, from $6.",
+  "heroText": "Type a name, pick the funny style, and this generator sings a silly birthday song with the name right in it. It runs free in your browser and the 20-second preview plays straight away — no sign-up to hear it.",
   "ctas": [
     {
-      "label": "Make a funny song",
+      "label": "Generate the funny song",
       "href": "/funny-birthday-song-generator/",
       "primary": true
     },
     {
-      "label": "Get a custom song",
+      "label": "See what the full song costs",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-type",
-      "title": "What the generator needs from you",
-      "body": "Two inputs and it sings. Everything happens in your browser, so the result is ready in seconds and the audio file never leaves your device.",
+      "id": "what-it-does",
+      "title": "What the funny style does",
+      "body": "The funny style keeps the happy birthday tune everyone knows and adds a playful, tongue-in-cheek arrangement around it. Your typed name is sung in the middle of it, along with the cheeky salutation the style brings.",
       "items": [
         {
-          "title": "A name or a title",
-          "body": "Type any name, or a title like Mom, Dad or Boss. The voice sings it exactly as you spell it, so type it the way you want it heard."
+          "title": "Same tune, sillier clothes",
+          "body": "The melody is the one every guest recognizes; the funny style dresses it with goofy flourishes instead of a straight performance."
         },
         {
-          "title": "Classic or funny",
-          "body": "The funny style bends the tune everyone knows and plays it for laughs. The classic style plays it straight, for a room that wants the real thing."
+          "title": "The name is the punchline",
+          "body": "The song sings the name you type exactly as spelled, so a nickname like 'Bobo' lands funnier than a formal one."
         },
         {
-          "title": "Nothing else",
-          "body": "No account, no sign-up, no daily count. Use it once or twenty times, free."
+          "title": "Your salutation, your roast level",
+          "body": "You choose who the song is from, so it can be a gentle tease from a friend or a full family roast."
         }
       ]
     },
     {
-      "id": "where-it-laughs",
-      "title": "Where the funny version lands best",
-      "body": "A funny birthday song with a name in it works because it is about one person, in front of everyone. These are the moments people use it for.",
+      "id": "ideas",
+      "title": "When a funny birthday song lands best",
+      "body": "A silly song works when the room is already laughing. These are the moments people reach for it most.",
       "items": [
         {
-          "title": "The cake moment",
-          "body": "Play it as the candles come out instead of the room singing. The wobble in the tune gets the laugh before the name does."
+          "title": "Office birthdays",
+          "body": "Play it when the cake comes out and let the whole team hear the birthday person serenaded by name."
         },
         {
-          "title": "The group chat",
-          "body": "Download the MP3 and drop it in the family or work chat on the morning itself. It arrives as a file, so it plays anywhere."
+          "title": "Kids' parties",
+          "body": "Children love hearing their own name sung back at them, and the goofy arrangement keeps the party moving."
         },
         {
-          "title": "The desk serenade",
-          "body": "Send it to a colleague with the volume up on their end. It takes a name, so it works for the office person nobody made a plan for."
+          "title": "Long-distance friends",
+          "body": "Download the file and send it in a chat — it arrives as a voice note that sings, which beats a plain text message."
         }
       ]
     },
     {
-      "id": "free-or-custom",
-      "title": "Free song or custom song",
-      "body": "The browser song is free and runs entirely on your own device, with no daily count. A custom song is written and sung for your person, and it is sold, never given free.",
-      "table": {
-        "caption": "Free browser song versus paid custom songs",
-        "columns": [
-          "Free browser song",
-          "1 Custom Song",
-          "3 Custom Songs"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Price",
-              "Free",
-              "$6 once"
-            ],
-            "status": "working",
-            "recordKey": "funny-free-vs-paid-price",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Lyrics",
-              "The classic Happy Birthday words, with the name sung in",
-              "Full lyrics written from the name, relationship and one detail"
-            ],
-            "status": "working",
-            "recordKey": "funny-free-vs-paid-lyrics",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Where it is made",
-              "On your device",
-              "On our server with the vocal engine"
-            ],
-            "status": "working",
-            "recordKey": "funny-free-vs-paid-where",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Expiry",
-              "Never",
-              "Never expires"
-            ],
-            "status": "working",
-            "recordKey": "funny-free-vs-paid-expiry",
-            "observedAt": "2026-12-29"
-          }
-        ],
-        "lastCheckedAt": "2026-12-29"
-      }
+      "id": "free-vs-full",
+      "title": "The free preview and the full song",
+      "body": "The preview is the first 20 seconds, free with no sign-up. The full 90-second funny song, with the complete lyrics, unlocks with a one-time plan — a single song or a ten-song pass, both listed on [the pricing page](/pricing/). Some services record every card by hand in a studio and charge per delivery, the way [HappyBirthdayToYou](https://happybirthdaytoyou.com/) does (read 2026-12-15); this generator renders yours instantly in your browser instead, so you hear the result before you spend anything."
     },
     {
-      "id": "try-it-now",
-      "title": "Make someone's birthday funnier",
-      "body": "The tool is at the top of this page. Type the name, pick funny, press play."
+      "id": "try-it",
+      "title": "Make one now",
+      "body": "Scroll back up, type the name, switch the style to funny, and press generate. The preview answers in seconds."
     }
   ],
   "faq": [
     {
-      "question": "Is this funny birthday song generator really free?",
-      "answer": "Yes. The funny and classic versions are built on your own device, so they cost nothing and there is no sign-up or daily limit. What is paid is the custom song: full lyrics written for your person and sung by the vocal engine, 1 song for $6 or 3 for $12."
+      "question": "Is the funny birthday song generator really free?",
+      "answer": "Yes. Generating and listening to the 20-second preview is free and needs no account. Only the full 90-second song with complete lyrics is behind the one-time plan."
     },
     {
-      "question": "How do I save the song?",
-      "answer": "Play it first, then use the download button on the result to save the MP3 to your device. From there you can send it in any chat or play it from your files. The [download page](/happy-birthday-song-download-with-name/) walks through it step by step."
+      "question": "Will it sing an unusual name or nickname?",
+      "answer": "It sings the name exactly as you spell it, so nicknames, shortened forms and made-up pet names all work. If a spelling sounds wrong when spoken, try the more common spelling."
     },
     {
-      "question": "Will the voice say my name right?",
-      "answer": "The voice reads the name the way you spell it. If your name has an unusual spelling, try the common spelling of the sound, like Ann for Annh. You can play it back as many times as you like before you download."
+      "question": "Can I share the funny song?",
+      "answer": "Yes. The result card gives you play, download and share, so you can send the audio file in a chat or play it from this page at the party."
     },
     {
-      "question": "Does the free version upload my name anywhere?",
-      "answer": "No. The free song is composed and sung entirely in your browser, and the audio file stays on your device. Only a paid custom song sends your input to our server, because the lyrics and vocals are made there."
-    },
-    {
-      "question": "Funny or classic, which one should I pick?",
-      "answer": "Pick funny for friends, colleagues and anyone who enjoys a joke at their own party. Pick classic for grandparents, formal parties, or a room that just wants to sing along. You can make both and keep the better one."
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The song is made on your device in the browser, so it works on a modern phone or computer and nothing is uploaded anywhere."
     }
   ],
   "schema": {
@@ -145,32 +90,70 @@
         "@type": "SoftwareApplication",
         "name": "Funny Birthday Song Generator",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser)",
+        "operatingSystem": "Web",
+        "url": "https://songwithnames.com/funny-birthday-song-generator/",
         "offers": [
           {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free browser song"
-          },
-          {
-            "@type": "Offer",
-            "price": "6",
-            "priceCurrency": "USD",
-            "description": "1 Custom Song, one-time"
-          },
-          {
-            "@type": "Offer",
-            "price": "12",
-            "priceCurrency": "USD",
-            "description": "3 Custom Songs, one-time"
+            "description": "Free 20-second preview"
           }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name",
-          "url": "https://songwithnames.com/"
-        }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://songwithnames.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Funny Birthday Song Generator",
+            "item": "https://songwithnames.com/funny-birthday-song-generator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the funny birthday song generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Generating and listening to the 20-second preview is free and needs no account. Only the full 90-second song with complete lyrics is behind the one-time plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it sing an unusual name or nickname?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It sings the name exactly as you spell it, so nicknames, shortened forms and made-up pet names all work. If a spelling sounds wrong when spoken, try the more common spelling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share the funny song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The result card gives you play, download and share, so you can send the audio file in a chat or play it from this page at the party."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The song is made on your device in the browser, so it works on a modern phone or computer and nothing is uploaded anywhere."
+            }
+          }
+        ]
       }
     ]
   }

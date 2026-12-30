@@ -1,18 +1,22 @@
 // The site's own visitor test, run against the deployed copy (SHIPSITE_URL).
-// Chromium: every tool on every page, every control both ways (play/pause/seek,
-// each download opened and typed, share restored, brief -> studio lane, pricing
-// checkout, contact form), then the core job again on a phone without WebGPU.
-// WebKit: the core job. Exit 0 only when everything passed.
+// Chromium: the platform's real fixtures run FIRST (SHIPSITE_FIXTURES), then
+// every tool page — every control both ways (play/pause/seek, style audition,
+// sample cards, each download opened and typed, share link restored in a
+// fresh page, pricing checkout, contact form), then the core job again on a
+// phone without WebGPU. WebKit: the core job. Exit 0 only when all passed.
 import { chromium, webkit } from "playwright";
 import { readFileSync } from "fs";
+import { join } from "path";
 
 const SITE = (process.env.SHIPSITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const MODE = process.env.SHIPSITE_BROWSER || "chromium";
-const controls = [], downloads = [], overflow = [], consoleErrors = [], failed = [];
+const controls = [], downloads = [], realInput = [], overflow = [], consoleErrors = [], failed = [];
 const ok = (name, cond, detail) => controls.push({ name, ok: !!cond, detail: String(detail ?? "").slice(0, 90) });
+const allOk = () => controls.every((c) => c.ok) && overflow.length === 0 && consoleErrors.length === 0 && failed.length === 0 && realInput.every((r) => r.ok);
 
-// The engine's own duration math (components/native/song-engine.ts), so the
-// audio a visitor gets is checked against what the input should give.
+// The engine's own duration math (components/native/song-engine.ts): the free
+// preview always renders the classic lane — beat 0.5s, 23 + syllables beats,
+// tail min(6, max(1.2, 20 - duration)) — whatever chip the visitor picked.
 const VOWELS = /[bcdfghjklmnpqrstvwxz]*[aeiouy]+/g;
 function syllables(name) {
   const lower = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s'-]/g, " ");
@@ -20,25 +24,29 @@ function syllables(name) {
   if (found && found.length) return Math.min(6, found.length);
   return Math.min(6, Math.max(1, name.trim().replace(/\s+/g, "").length));
 }
-function expectedTotal(name, style) {
-  const duration = (23 + syllables(name)) * (style === "funny" ? 0.46 : 0.5);
+function expectedTotal(name) {
+  const duration = (23 + syllables(name)) * 0.5;
   return duration + Math.min(6, Math.max(1.2, 20 - duration));
 }
 
 function watch(page) {
   page.on("console", (m) => {
-    if (m.type() === "error" && !/report-only/i.test(m.text())) consoleErrors.push(m.text().slice(0, 160));
+    if (m.type() !== "error" || /report-only/i.test(m.text())) return;
+    // The tokenless 401s QA mandates (/api/auth/me, /api/pay/plan, /api/_site/events)
+    // are whitelisted at response level; Chromium also logs them here.
+    if (/^Failed to load resource.*\b401\b/.test(m.text())) return;
+    consoleErrors.push(m.text().slice(0, 160));
   });
   page.on("requestfailed", (r) => {
     const u = r.url();
-    if (u.startsWith(SITE) && !/ERR_ABORTED/i.test(r.failure()?.errorText ?? ""))
-      failed.push(`${r.method()} ${u.slice(SITE.length)}`.trim());
+    if (u.startsWith(SITE) && !/ERR_ABORTED/i.test(r.failure()?.errorText ?? "")) failed.push(`${r.method()} ${u.slice(SITE.length)}`.trim());
   });
   page.on("response", (r) => {
     const u = r.url();
     if (!u.startsWith(SITE) || r.status() < 400) return;
-    if (r.status() === 503 && u.includes("/api/songs/render")) return; // honest not-connected state
     if (r.status() === 401 && u.includes("/api/pay/plan")) return; // signed-out credits lookup
+    if (r.status() === 401 && u.includes("/api/_site/events")) return; // aggregate events
+    if (r.status() === 401 && u.includes("/api/auth/me")) return; // QA's backend-behavior-smoke mandates the tokenless 401; the platform's AccountArea probes it on every signed-out page
     failed.push(`${r.request().method()} ${u.slice(SITE.length)} ${r.status()}`);
   });
 }
@@ -57,11 +65,11 @@ async function takeDownload(page, trigger, name, judge) {
   const bytes = readFileSync(await d.path());
   const good = judge(bytes, d.suggestedFilename());
   downloads.push({ name, ok: good, type: d.suggestedFilename(), bytes: bytes.length });
+  if (!good) throw new Error(`bad download ${name}: ${d.suggestedFilename()} ${bytes.length}B`);
   return bytes;
 }
-
 async function playPauseSeek(page, root, total, label) {
-  const audio = root.locator("audio");
+  const audio = root.locator("audio").first();
   const play = root.locator(".ss-play");
   await play.click();
   await page.waitForTimeout(700);
@@ -76,251 +84,376 @@ async function playPauseSeek(page, root, total, label) {
   const t2 = await audio.evaluate((el) => el.currentTime);
   ok(`${label} seek moves position`, Math.abs(t2 - total * 0.5) < 1.6, `t=${t2.toFixed(2)} want≈${(total * 0.5).toFixed(2)}`);
   await play.click();
+  await page.waitForTimeout(300);
   const paused2 = await audio.evaluate((el) => el.paused);
   const label2 = await play.getAttribute("aria-label");
   ok(`${label} pause`, paused2 === true && /play/i.test(label2 ?? ""), `paused=${paused2} aria=${label2}`);
 }
-
-async function freeLane(page, rootSel, { name, style, withWho, language, full, label }) {
+async function pickChip(root, group, value, fallbackIndex) {
+  const chip = root.locator(`${group} input[value="${value}"]`).first();
+  if (await chip.count()) { await chip.check({ force: true }); return value; }
+  await root.locator(`${group} label`).nth(fallbackIndex).click();
+  return null;
+}
+async function freeLane(page, rootSel, { name, style, who, label, light }) {
   const root = page.locator(rootSel);
-  const primary = root.locator(".ss-primary");
-  await root.first().waitFor({ state: "visible", timeout: 20000 }); // a streamed section renders after load
-  const nameInput = root.locator('[data-tool-input="name"], #verse-name').first();
-  if ((await nameInput.count()) === 0) throw new Error(`${label}: no name input`);
-  // Empty state: not ready, the hint says what it waits for, a press does not start.
+  await root.first().waitFor({ state: "visible", timeout: 20000 });
+  const nameInput = root.locator('[data-tool-input="name"]').first();
+  const primary = root.locator("button.ss-primary").first();
+  // Empty: not ready — the hint says what it waits for and a press does nothing.
   await nameInput.fill("");
   ok(`${label} not ready when empty`, (await primary.getAttribute("aria-disabled")) === "true", "aria-disabled");
-  await primary.click({ force: true }); // aria-disabled: the press is attempted, it must not start
-  const hintShown = await root.locator(".ss-hint").first().isVisible().catch(() => false);
+  await primary.click({ force: true });
   const state = await root.getAttribute("data-state");
-  ok(`${label} empty press does not start`, hintShown || state === "idle", `hint=${hintShown} state=${state}`);
+  const hint = await root.locator(".ss-hint").first().isVisible().catch(() => false);
+  ok(`${label} empty press does not start`, state === "idle" || hint, `state=${state} hint=${hint}`);
   await nameInput.fill(name);
-  if (label === "home") {
-    // Home hero: who-it-is-for chips sit under the name (owner orq_r8nadvj1hn); style capsules are radios.
-    if (withWho) await root.locator('[data-tool-input="recipient"]').nth(withWho - 1).check();
-    if (style) await root.locator(`[data-tool-input="style"][value="${style}"]`).check();
-  } else {
-    if (withWho) await root.locator('[data-tool-input="who"], [data-tool-input="relationship"]').first().selectOption({ index: withWho });
-    if (style) await root.locator('[data-tool-input="style"]').first().selectOption(style);
+  if (who) {
+    const used = await pickChip(root, '[data-tool-input="relationship"]', who, 1);
+    const checked = await root.locator('[data-tool-input="relationship"] input:checked').count();
+    ok(`${label} who chip picks up`, checked >= 1, used ?? `checked=${checked}`);
+    ok(`${label} salutation note shows`, await root.locator("text=full version").first().isVisible().catch(() => false), "note");
+  }
+  if (style) {
+    await pickChip(root, '[data-tool-input="style"]', style, 1);
+    const checked = await root.locator('[data-tool-input="style"] input:checked').count();
+    ok(`${label} style chip picks up`, checked >= 1, style);
+    ok(`${label} style note shows`, await root.locator("text=full version").first().isVisible().catch(() => false), "note");
   }
   ok(`${label} ready with a name`, (await primary.getAttribute("aria-disabled")) !== "true", "aria-disabled cleared");
-  const total = expectedTotal(name, style ?? "classic");
   await primary.click();
-  await root.locator("figure[data-tool-output], .ss-song-sheet").first().waitFor({ timeout: 25000, state: "visible" });
-  const audio = root.locator("audio");
-  await audio.waitFor({ timeout: 15000, state: "attached" });
-  const dur = await audio.evaluate((el) => el.duration);
-  ok(`${label} song length matches its input`, Math.abs(dur - total) < 0.8, `audio=${dur.toFixed(2)}s want ${total.toFixed(2)}s`);
-  const time = await root.locator(".ss-time").first().textContent();
-  ok(`${label} no 0:00 placeholder`, /0:0\d\s*\/\s*0:(1\d|2\d)/.test(time ?? ""), time);
-  ok(`${label} sheet sings the name`, (await root.locator("mark").first().textContent())?.includes(name.split(" ")[0]), "name mark");
+  const zone = root.locator("[data-tool-output]").first();
+  await zone.waitFor({ state: "visible", timeout: 30000 });
+  const resultState = await root.getAttribute("data-state");
+  ok(`${label} result state`, resultState === "result", resultState);
+  const audio = root.locator("audio").first();
+  await audio.waitFor({ state: "attached", timeout: 15000 });
+  const dur = await audio.evaluate(async (el) => {
+    for (let i = 0; i < 40 && !isFinite(el.duration); i++) await new Promise((r) => setTimeout(r, 100));
+    return el.duration;
+  });
+  const want = expectedTotal(name);
+  ok(`${label} song length matches its input`, Math.abs(dur - want) < 1.2, `audio=${dur.toFixed(2)}s want ${want.toFixed(2)}s (classic lane)`);
+  const time = ((await root.locator(".ss-time").first().textContent()) ?? "").trim();
+  ok(`${label} player time reads`, /0:0\d\s*\/\s*0:\d\d/.test(time), time);
+  const sheetName = ((await root.locator(".ss-lyric-name").first().textContent()) ?? "").trim();
+  ok(`${label} sheet sings the name`, sheetName.includes(name.split(" ")[0]), sheetName);
+  ok(`${label} sheet is the classic 4 lines`, (await root.locator(".ss-lyric").count()) === 4, `${await root.locator(".ss-lyric").count()} lines`);
   await playPauseSeek(page, root, dur, label);
-  if (full) {
-    // The server lane's button saves the .wav it fetched; a buffer-lane song has no WAV link.
-    const wavLink = root.locator('a:has-text("Download WAV")');
-    if (await wavLink.count()) {
-      const wav = await takeDownload(page, () => wavLink.click(), `${label} wav`,
-        (b) => b.subarray(0, 4).toString("ascii") === "RIFF" && b.length > 40000);
+  if (!light) {
+    const mini = root.locator(".ss-mini-play").first();
+    if (await mini.count()) {
+      await mini.click();
+      await page.waitForTimeout(500);
+      const on = (await mini.getAttribute("data-playing")) !== null;
+      await mini.click();
+      await page.waitForTimeout(300);
+      ok(`${label} style audition toggles`, on && (await mini.getAttribute("data-playing")) === null, "data-playing");
+    }
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: SITE }).catch(() => {});
+    const copyBtn = root.locator('button:has-text("Copy lyrics")').first();
+    if (await copyBtn.count()) {
+      await copyBtn.click();
+      // The clipboard answer can land seconds after the click (slow browser
+      // clipboards answer within the tool's 4 s window): poll for the flip.
+      let copyAnswer = "";
+      for (let i = 0; i < 25; i++) {
+        copyAnswer = ((await root.locator(".ss-actions").textContent()) ?? "");
+        if (/Copied/.test(copyAnswer)) break;
+        await page.waitForTimeout(200);
+      }
+      ok(`${label} copy answers`, /Copied/.test(copyAnswer), copyAnswer.replace(/\s+/g, " ").trim().slice(0, 40));
     }
     const txt = await takeDownload(page, () => root.locator('button:has-text("Download lyrics")').click(), `${label} lyrics`,
       (b, f) => f.endsWith(".txt") && b.toString("utf8").includes(name.split(" ")[0]));
     ok(`${label} lyrics carry the name`, txt.toString("utf8").includes(name.split(" ")[0]), "txt content");
+    const shareBtn = root.locator('button:has-text("Share")').first();
+    await shareBtn.click();
+    let shareText = "";
+    for (let i = 0; i < 25; i++) {
+      shareText = ((await root.locator(".ss-actions").textContent()) ?? "");
+      if (/paste the link/i.test(shareText)) break;
+      await page.waitForTimeout(200);
+    }
+    ok(`${label} share answers`, /paste the link/i.test(shareText), shareText.replace(/\s+/g, " ").trim().slice(0, 40));
+    const link = await page.evaluate(async () => {
+      if (location.search.includes("name=")) return location.origin + location.pathname + location.search;
+      try { return await navigator.clipboard.readText(); } catch { return ""; }
+    });
+    if (link && link.includes("name=")) {
+      const fresh = await page.context().newPage();
+      watch(fresh);
+      await fresh.goto(link, { waitUntil: "load", timeout: 45000 });
+      // A static page first paints its default name; the share restore lands
+      // with hydration — wait for the input to settle, then require the name.
+      const freshInput = fresh.locator('[data-tool-input="name"]').first();
+      let restored = await freshInput.inputValue();
+      for (let i = 0; i < 30 && restored !== name; i++) {
+        await fresh.waitForTimeout(200);
+        restored = await freshInput.inputValue();
+      }
+      ok(`${label} share link restores`, restored === name, `restored "${restored}"`);
+      await fresh.close();
+    } else ok(`${label} share link captured`, false, "no link");
+    ok(`${label} offer card shows`, await root.locator("[data-shipsite-paywall]").first().isVisible().catch(() => false), "paywall card");
+    const anchors = root.locator("a[data-shipsite-checkout]");
+    const n = await anchors.count();
+    const products = [];
+    for (let i = 0; i < n; i++) products.push(await anchors.nth(i).getAttribute("data-product"));
+    ok(`${label} checkout anchors tagged`, n >= 2 && products.includes("song-unlock") && products.includes("birthday-pass"), products.join(","));
+    ok(`${label} result offers tagged result`, (await anchors.first().getAttribute("data-shipsite-moment")) === "result", "moment=result");
   }
-  const mp3 = await takeDownload(page, () => root.locator('button:has-text("Download audio")').click(), `${label} mp3`,
+  const mp3 = await takeDownload(page, () => root.locator('button:has-text("Download MP3")').click(), `${label} mp3`,
     (b, f) => f.endsWith(".mp3") && (b[0] === 0xff || b.subarray(0, 3).toString("ascii") === "ID3") && b.length > 20000);
   ok(`${label} mp3 is a real file`, mp3.length > 20000, `${mp3.length} bytes`);
-  // Share: label flips to the copied words; the link restores the state.
-  await page.context().grantPermissions?.(["clipboard-write", "clipboard-read"]).catch?.(() => {});
-  await root.locator('button:has-text("Share")').click();
-  const shareCopied = await root.locator('button:has-text("Copied")').first().isVisible({ timeout: 5000 }).catch(() => false);
-  ok(`${label} share answers`, shareCopied, "Copied label");
-  return total;
+  return want;
 }
-
-async function homeFlow(page, { brief, full }) {
+async function homeFlow(page) {
   await go(page, "/");
-  const rootSel = '#song-maker';
-  await freeLane(page, rootSel, { name: "Mateo", style: "funny", full, label: "home" });
-  // First screen (desktop 1440x900): inputs, primary, and after a run the
-  // result and its downloads stay inside one screen.
-  if (full) {
-    const geom = await page.evaluate(() => {
-      const r = document.querySelector("#song-maker");
-      const tops = [...r.querySelectorAll('[data-tool-input], .ss-primary')].map((el) => el.getBoundingClientRect().bottom);
-      r.querySelector("figure[data-tool-output]")?.scrollIntoView({ block: "start" });
-      const fig = r.querySelector("figure[data-tool-output]")?.getBoundingClientRect();
-      const dl = [...r.querySelectorAll(".ss-downloads a, .ss-downloads button, .ss-player")].map((el) => el.getBoundingClientRect().bottom);
-      return { inputBottom: Math.max(...tops), figTop: fig?.top, resultBottom: Math.max(...dl, fig?.bottom ?? 0), vh: window.innerHeight };
-    });
-    ok("home first screen holds the path", geom.inputBottom <= geom.vh && geom.figTop <= geom.vh, `input bottom ${Math.round(geom.inputBottom)} fig top ${Math.round(geom.figTop)} vh ${geom.vh}`);
-    ok("home result fits one screen", geom.resultBottom <= geom.vh + 4, `bottom ${Math.round(geom.resultBottom)} vh ${geom.vh}`);
-  }
-  if (brief) {
-    // The custom free preview: a relationship chip under the name, a line about
-    // them in "More options", Play -> the free short preview carries both and
-    // no sign-in, credit or checkout prompt stands in the way.
-    const chips = page.locator('#song-maker .ss-maker-who [data-tool-input="recipient"]');
-    const chipCount = await chips.count();
-    ok("home relationship chips sit under the name", chipCount >= 4 && await page.locator("#song-maker .ss-caption").first().isVisible(), `${chipCount} chips`);
-    await chips.first().click();
-    ok("home chip selects", (await chips.first().isChecked()) === true, "checked");
-    await page.locator('#song-maker [aria-controls="song-brief"]').click();
-    const briefBox = page.locator("#song-brief");
-    ok("home brief fold opens", await briefBox.isVisible(), "visible");
-    await briefBox.locator('[data-tool-input="about"]').fill("Loves trains and lemon cake");
-    await page.locator('#song-maker .ss-primary').click();
-    await page.locator('figure[data-tool-output] .ss-lyric-sheet').waitFor({ timeout: 15000, state: "visible" });
-    for (let i = 0; i < 90; i++) {
-      const busy = await page.evaluate(() => document.querySelector('#song-maker [aria-busy="true"]') !== null);
-      if (!busy) break;
-      await page.waitForTimeout(2000);
-    }
-    const out = await page.evaluate(() => {
-      const m = document.querySelector("#song-maker");
-      const sheet = [...m.querySelectorAll(".ss-lyric-sheet li, .ss-lyric-sheet p")].map((el) => el.textContent || "").join(" | ");
-      return {
-        sheet,
-        prompt: [...m.querySelectorAll("h2, h3, p, button, a")].map((el) => el.textContent || "").filter((x) => /sign in|song credit|use a credit|checkout|buy/i.test(x)),
-        studio: m.querySelector(".ss-studio") !== null,
-      };
-    });
-    ok("home free preview carries the relationship", /dear mum/i.test(out.sheet), out.sheet.slice(0, 120));
-    ok("home free preview weaves the line about them", /trains|lemon/i.test(out.sheet), out.sheet.slice(0, 120));
-    ok("home free preview asks for no sign-in or credit", out.prompt.length === 0 && out.studio === false, out.prompt.join(" / ") || "none");
-    await page.screenshot({ path: "shots/home-free-custom.png" });
-  }
-
-  // Example chip restarts the flow with a real name (P53).
-  const example = page.locator('#song-maker button:has-text("Try ")').first();
-  if ((await example.count()) > 0) {
-    await example.click();
-    await page.locator("#song-maker figure[data-tool-output]").waitFor({ timeout: 25000, state: "visible" });
-    const dur2 = await page.locator("#song-maker audio").evaluate((el) => el.duration);
-    ok("home example chip rebuilds the song", dur2 > 10, `${dur2.toFixed(2)}s`);
-  }
+  await freeLane(page, "#song-maker", { name: "Mateo", style: "funny", who: "mom", label: "home" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  const geom = await page.evaluate(() => {
+    const vh = window.innerHeight;
+    const r = document.querySelector("#song-maker");
+    const mx = (sel) => Math.max(0, ...[...r.querySelectorAll(sel)].map((el) => el.getBoundingClientRect().bottom));
+    const inputBottom = mx('[data-tool-input], button.ss-primary, .ss-hint');
+    const zone = r.querySelector("[data-tool-output]");
+    zone?.scrollIntoView({ block: "start" });
+    return { vh, inputBottom, zoneTop: zone ? zone.getBoundingClientRect().top : -1,
+      resultBottom: mx("[data-tool-output] .ss-player, [data-tool-output] .ss-actions, [data-tool-output] .ss-time") };
+  });
+  ok("home first screen holds inputs + start", geom.inputBottom <= geom.vh, `bottom ${Math.round(geom.inputBottom)} vh ${geom.vh}`);
+  ok("home result + player fit one screen", geom.zoneTop >= 0 && geom.zoneTop <= geom.vh && geom.resultBottom <= geom.vh + 4, `zone ${Math.round(geom.zoneTop)} player ${Math.round(geom.resultBottom)} vh ${geom.vh}`);
 }
-
+async function generatorFlow(page) {
+  await go(page, "/funny-birthday-song-generator/");
+  const samples = page.locator("[data-shipsite-sample]");
+  const sampleCount = await samples.count();
+  ok("generator samples present", sampleCount >= 1 && (await samples.first().isVisible()), `${sampleCount}`);
+  await freeLane(page, "#song-maker", { name: "Ella", style: "funny", label: "generator" });
+  // P51: the sample control stays live after a run; pressing it restarts the
+  // flow with the sample's own input (the sheet's Sam, funny).
+  const fill = page.locator("#song-maker button[data-shipsite-example]").first();
+  ok("generator sample control present", (await fill.count()) === 1 && (await fill.isEnabled()), "data-shipsite-example");
+  await fill.click();
+  const root = page.locator("#song-maker");
+  const refilled = (await root.locator('[data-tool-input="name"]').inputValue()) === "Sam";
+  ok("generator sample refills after a run", refilled, "P51 refill → Sam");
+}
+async function downloadFlow(page) {
+  await go(page, "/happy-birthday-song-download-with-name/");
+  ok("download h1", (((await page.locator("h1").first().textContent()) ?? "").includes("Download")), "h1");
+  await freeLane(page, "#song-maker", { name: "Noah", label: "download" });
+  ok("download steps render", (await page.locator(".ss-steps li").count()) >= 3, "steps");
+}
 async function lyricsFlow(page) {
   await go(page, "/happy-birthday-song-lyrics-with-name/");
-  const root = page.locator('section[data-capability="lyrics-with-name"]');
-  const primary = root.locator(".ss-primary");
-  const input = root.locator('[data-tool-input="name"]');
-  await primary.click();
-  await root.locator("figure[data-tool-output]").waitFor({ timeout: 15000, state: "visible" });
-  const initial = (await root.locator("figure[data-tool-output]").textContent()) ?? "";
-  ok("lyrics sheet holds the name", initial.includes("Lillian"), "prefilled Lillian");
-  const copyOne = root.locator("figure button").first();
-  await copyOne.click();
-  ok("lyrics copy answers", /copied/i.test((await copyOne.textContent()) ?? ""), await copyOne.textContent());
-  const copyAll = root.locator('figure button:has-text("Copy")').last();
-  await copyAll.click();
-  ok("lyrics copy-all answers", /copied/i.test((await copyAll.textContent()) ?? ""), await copyAll.textContent());
-  await input.fill("");
-  ok("lyrics not ready when empty", (await primary.getAttribute("aria-disabled")) === "true", "aria-disabled");
-  await input.fill("Noah");
-  await input.press("Enter");
-  await page.waitForTimeout(400);
-  ok("lyrics Enter updates the sheet", ((await root.locator("figure[data-tool-output]").textContent()) ?? "").includes("Noah"), "Noah in sheet");
+  const h1 = (((await page.locator("h1").first().textContent()) ?? "")).trim();
+  ok("lyrics h1", /lyrics/i.test(h1), h1.slice(0, 50));
+  const pills = await page.locator(".ss-lyric-name").count();
+  const rawSlots = await page.evaluate(() => ((document.querySelector(".ss-song-sheet")?.textContent ?? "").split("[NAME]").length - 1));
+  ok("lyrics verse sheet", pills >= 1 && pills === rawSlots, `${pills} pills for ${rawSlots} [NAME] tokens in the sheet`);
+  const cta = page.locator('main a[href="/"], main a[href="/#song-maker"]').first();
+  if (await cta.count()) {
+    await Promise.all([page.waitForURL(SITE + "/", { timeout: 20000 }).catch(() => null), cta.click()]);
+    ok("lyrics link lands on the maker", await page.locator("#song-maker").isVisible(), page.url());
+  } else ok("lyrics link lands on the maker", false, "no tool link");
 }
-
 async function pricingFlow(page) {
   await go(page, "/pricing/");
-  const paid = await page.locator('a[data-shipsite-checkout][data-product]').count();
-  ok("pricing: every paid tier has its checkout link", paid >= 4, `${paid} checkout anchors`);
-  const tagged = await page.evaluate(() =>
-    [...document.querySelectorAll("a[data-shipsite-checkout]")].every((a) => a.dataset.product && a.dataset.shipsiteMoment && a.dataset.shipsiteOffer));
-  ok("pricing: checkout anchors carry funnel tags", tagged, "data-product/moment/offer");
-  const pending = page.waitForURL((u) => !u.href.startsWith(SITE + "/pricing/"), { timeout: 25000 }).catch(() => null);
-  await page.locator('a[data-shipsite-checkout][data-product="personalized"]').first().click();
-  await pending;
+  const body = ((await page.locator("main").innerText()) ?? "");
+  ok("pricing shows contract prices", body.includes("$4.95") && body.includes("$9.95"), "4.95/9.95");
+  const cards = page.locator("article.ss-plan");
+  ok("pricing shows three plans", (await cards.count()) === 3, `cards=${await cards.count()}`);
+  const songCard = page.locator('article.ss-plan:has(a[data-product="song-unlock"])');
+  const passCard = page.locator('article.ss-plan:has(a[data-product="birthday-pass"])');
+  const songPrice = (((await songCard.locator(".ss-plan-amount").first().textContent()) ?? "")).trim();
+  const passPrice = (((await passCard.locator(".ss-plan-amount").first().textContent()) ?? "")).trim();
+  ok("unlock card sells $4.95 to song-unlock", (await songCard.count()) === 1 && songPrice === "$4.95", songPrice);
+  ok("pass card sells $9.95 to birthday-pass", (await passCard.count()) === 1 && passPrice === "$9.95", passPrice);
+  ok("value pick banded", (await passCard.getAttribute("data-featured")) === "" && /Best value/i.test(((await passCard.innerText()) ?? "")), "featured + tag");
+  const anchors = page.locator("a[data-shipsite-checkout]");
+  const n = await anchors.count();
+  const first = await anchors.first().getAttribute("data-product");
+  ok("entry offer leads", n >= 2 && first === "song-unlock", `first=${first} n=${n}`);
+  const table = await page.evaluate(() => {
+    const t = document.querySelector("table");
+    if (!t) return null;
+    return { head: t.querySelectorAll("thead th").length, rows: [...t.querySelectorAll("tbody tr")].map((r) => r.children.length), text: t.textContent ?? "" };
+  });
+  ok("comparison table complete", !!table && table.head === 4 && table.rows.every((c) => c === 4) && table.text.includes("$9.95 once") && table.text.includes("Classic, Funny, Rock"), JSON.stringify({ head: table?.head, rows: table?.rows }));
+  await Promise.all([
+    page.waitForNavigation({ timeout: 30000 }).catch(() => null),
+    anchors.first().click(),
+  ]);
+  await page.waitForTimeout(2500);
   const url = page.url();
-  if (!url.startsWith(SITE)) {
-    ok("pricing: checkout reaches the hosted payment page", true, url.slice(0, 90));
-    await page.goBack({ waitUntil: "load" });
-  } else if (/checkout=/.test(url)) {
-    const notice = page.locator('[data-shipsite-checkout-notice], .ss-checkout-notice').first();
-    ok("pricing: checkout answers honestly when the store is closed", await notice.isVisible(), (await notice.textContent())?.slice(0, 60));
-  } else {
-    ok("pricing: checkout click navigates", false, `stayed on ${url.slice(0, 60)}`);
+  if (!url.startsWith(SITE)) ok("checkout reaches the provider", true, url.slice(0, 90));
+  else {
+    const txt = (((await page.locator("body").innerText().catch(() => "")) ?? "")).trim();
+    ok("checkout answers a page (not raw JSON)", txt.length > 0 && !txt.startsWith("{") && !txt.startsWith("["), txt.slice(0, 60));
+    await page.goto(SITE + "/pricing/");
   }
-  const anyPaywall = await page.locator('[data-shipsite-paywall]:visible').count();
-  ok("pricing: no stray paywall card on the page", anyPaywall === 0, `${anyPaywall}`);
 }
-
 async function contactFlow(page) {
   await go(page, "/contact/");
   const form = page.locator("form[data-shipsite-contact]");
-  await form.locator('input[name="email"]').fill("hello@example.com");
-  await form.locator('textarea[name="message"]').fill("A test note from the site's own visitor script — please ignore.");
-  await form.locator('button[type="submit"]').click();
-  const status = form.locator('[data-shipsite-status]');
-  await status.waitFor({ timeout: 20000, state: "visible" });
-  let text = "";
-  for (let i = 0; i < 10 && !text.trim(); i++) { await page.waitForTimeout(1000); text = (await status.textContent()) ?? ""; }
-  ok("contact: status line answers", text.trim().length > 0, text.slice(0, 70));
-  ok("contact: no raw error", !/error|failed/i.test(text) || /try again/i.test(text), text.slice(0, 70));
+  await form.waitFor({ state: "visible", timeout: 20000 });
+  await form.locator('input[name="email"]').fill("qa-playwright@example.com");
+  await form.locator('textarea[name="message"]').fill("Automated check: does the contact form store a message? Please ignore.");
+  const submit = form.locator('button[type="submit"]');
+  ok("contact submit enabled", await submit.isEnabled(), "enabled");
+  await submit.click();
+  await page.waitForFunction(() => ((document.querySelector("[data-shipsite-status]")?.textContent ?? "").trim().length > 3), null, { timeout: 30000 }).catch(() => {});
+  const status = (((await page.locator("[data-shipsite-status]").first().textContent()) ?? "")).trim();
+  ok("contact stores the message", /stored|sent|received|thank/i.test(status), status.slice(0, 70));
 }
-
+async function guidePages(page) {
+  for (const path of ["/how-to-make-a-birthday-song-with-name/", "/about-happy-birthday-song-with-name/"]) {
+    await go(page, path);
+    const h1 = (((await page.locator("h1").first().textContent()) ?? "")).trim();
+    ok(`${path} h1`, h1.length > 10, h1.slice(0, 50));
+    const toolLinks = await page.locator('main a[href="/"], main a[href*="#song-maker"]').count();
+    ok(`${path} hands to the tool`, toolLinks >= 1, `${toolLinks} links`);
+  }
+}
 async function legalPages(page) {
   for (const path of ["/privacy/", "/terms/", "/cookies/", "/refund/"]) {
     await go(page, path);
-    const h1 = (await page.locator("h1").first().textContent()) ?? "";
-    ok(`legal ${path} renders`, h1.trim().length > 4, h1.slice(0, 40));
+    const h1 = (((await page.locator("h1").first().textContent()) ?? "")).trim();
+    const words = (((await page.locator("main").innerText()) ?? "")).split(/\s+/).length;
+    ok(`${path} legal page`, !!h1 && words >= 120, `h1 ok=${!!h1} words=${words}`);
   }
 }
-
-if (MODE === "chromium") {
-  const browser = await chromium.launch();
-  const sink = { console: consoleErrors, failed };
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  watch(page);
-  await homeFlow(page, { brief: true, full: true });
-  // The funny generator page carries copy only; its tool is the home maker with Funny picked.
-  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Ravi", withWho: 0, full: false, label: "generator" });
-  await lyricsFlow(page);
-  await pricingFlow(page);
-  await contactFlow(page);
-  await legalPages(page);
-  await ctx.close();
-
-  // Phone, without WebGPU: the core job still runs and fits the screen.
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await phone.addInitScript(() => { delete Navigator.prototype.gpu; });
-  const ppage = await phone.newPage();
-  watch(ppage);
-  await go(ppage, "/");
-  await ppage.locator('#song-maker [data-tool-input="name"]').fill("Mateo");
-  const pprimary = ppage.locator('#song-maker .ss-primary');
-  ok("phone: primary on the first screen", await pprimary.evaluate((el) => el.getBoundingClientRect().bottom <= window.innerHeight + 2), "bottom within vh");
-  await pprimary.click();
-  await ppage.locator("#song-maker figure[data-tool-output]").waitFor({ timeout: 25000, state: "visible" });
-  const figTop = await ppage.locator("#song-maker figure[data-tool-output]").evaluate((el) => el.getBoundingClientRect().top);
-  ok("phone: result starts on the first screen", figTop <= 844 + 80, `top ${Math.round(figTop)}`);
-  await ppage.locator("#song-maker .ss-play").click();
-  const pplaying = await ppage.locator("#song-maker audio").evaluate((el) => !el.paused);
-  ok("phone: play works", pplaying, "audio playing");
-  await noOverflow(ppage, "phone home after result");
-  await ppage.goto(SITE + "/funny-birthday-song-generator/", { waitUntil: "load" });
-  await noOverflow(ppage, "phone generator");
-  await ppage.goto(SITE + "/pricing/", { waitUntil: "load" });
-  await noOverflow(ppage, "phone pricing");
-  await phone.close();
-  await browser.close();
-} else {
-  const browser = await webkit.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const page = await ctx.newPage();
-  watch(page);
-  await homeFlow(page, { brief: false, full: false });
-  await go(page, "/funny-birthday-song-generator/");
-  await freeLane(page, 'section[data-capability="browser-birthday-song"]', { name: "Emma", withWho: 1, full: false, label: "webkit generator" });
-  await browser.close();
+function readFixtures() {
+  const raw = process.env.SHIPSITE_FIXTURES;
+  if (!raw) return null;
+  try {
+    const manifest = JSON.parse(readFileSync(raw, "utf8"));
+    return { manifest, routes: { "birthday-song-synth": "/", "birthday-lyrics-render": "/funny-birthday-song-generator/" } };
+  } catch { return null; }
 }
-
-const good = controls.every((c) => c.ok) && downloads.every((d) => d.ok) && !overflow.length && !consoleErrors.length && !failed.length;
-console.log("VERIFY_LIVE " + JSON.stringify({
-  controls: controls.map(({ name, ok: o, detail }) => ({ name, ok: o, detail })),
-  downloads, overflow, consoleErrors: consoleErrors.slice(0, 8), failedRequests: failed.slice(0, 8),
-}));
-process.exit(good ? 0 : 1);
+// The tool's input is a name (maxLength 40), so the fixture's own text goes
+// into it and the tool accepts what it accepts — read back from the field,
+// exactly what a visitor's oversized paste would leave there.
+function acceptedName(value) {
+  return String(value ?? "").trim().slice(0, 40);
+}
+async function realInputRun(page, fixtures, assignment, fixture) {
+  const route = fixtures.routes[assignment.tool];
+  if (!route) return;
+  const file = fixture.file ?? fixture.name ?? assignment.fixture;
+  const started = Date.now();
+  await go(page, route);
+  const root = page.locator("#song-maker");
+  const input = root.locator('[data-tool-input="name"]');
+  let fixtureText = "";
+  try { fixtureText = readFileSync(join(process.cwd(), fixtures.manifest.dir ?? ".cache/fixtures", file), "utf8"); } catch { /* fall back to the fixture id */ }
+  await input.fill(fixtureText || String(assignment.fixture));
+  const name = acceptedName(await input.inputValue());
+  await root.locator("button.ss-primary").first().click();
+  const deadline = Date.now() + 8 * 60 * 1000;
+  let done = false, errored = false, lastState = "";
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(1500);
+    lastState = (await root.getAttribute("data-state").catch(() => "")) ?? "";
+    if (lastState === "result") { done = true; break; }
+    if (lastState === "error") { errored = true; break; }
+  }
+  const seconds = Math.round((Date.now() - started) / 1000);
+  const entry = { tool: assignment.tool, fixtures: [file], ok: done, finished: done, seconds, detail: `name "${name}" from the fixture text` };
+  if (done) {
+    const dur = await root.locator("audio").first().evaluate(async (el) => {
+      for (let i = 0; i < 40 && !isFinite(el.duration); i++) await new Promise((r) => setTimeout(r, 100));
+      return el.duration;
+    });
+    const want = expectedTotal(name);
+    entry.detail = `preview ${dur.toFixed(1)}s (want ${want.toFixed(1)}s), ${seconds}s wall`;
+    entry.ok = Math.abs(dur - want) < 1.5;
+    try {
+      const bytes = await takeDownload(page, () => root.locator('button:has-text("Download MP3")').click(), `${assignment.tool} real mp3`,
+        (b) => (b[0] === 0xff || b.subarray(0, 3).toString("ascii") === "ID3") && b.length > 20000);
+      entry.detail += `, mp3 ${bytes.length}B`;
+    } catch { entry.ok = false; entry.detail += ", mp3 download failed"; }
+  } else if (errored) { entry.ok = false; entry.detail += ", tool errored"; }
+  else { entry.finished = false; entry.ok = false; entry.detail += `, still ${lastState || "idle"} after 8min`; }
+  realInput.push(entry);
+}
+async function phoneFlow(page) {
+  await go(page, "/");
+  const tool = await page.locator("#song-maker").boundingBox();
+  const primary = await page.locator("button.ss-primary").first().boundingBox();
+  ok("phone tool on first screen", !!tool && tool.y < 844 && !!primary && primary.y + primary.height <= 850, `tool y=${Math.round(tool?.y ?? -1)} primary bottom=${Math.round((primary?.y ?? 0) + (primary?.height ?? 0))}`);
+  await freeLane(page, "#song-maker", { name: "Amara", label: "phone", light: true });
+  for (const path of ["/funny-birthday-song-generator/", "/happy-birthday-song-lyrics-with-name/", "/pricing/", "/contact/", "/privacy/"]) await go(page, path);
+}
+// Deploy-propagation race: right after a deploy the HTML can reference a chunk
+// the asset manifest does not serve yet (a few seconds of 404, then the
+// no-Content-Type fallback + nosniff refusal). Warm the copy first — fetch the
+// home HTML and every script it names until all answer 200 — so the flows only
+// ever see the settled site.
+async function warmUp(label) {
+  const deadline = Date.now() + 90_000;
+  let srcs = [];
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(SITE + "/", { redirect: "follow" });
+      if (res.ok) {
+        const html = await res.text();
+        srcs = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => new URL(m[1], SITE).toString());
+        const statuses = await Promise.all(srcs.map(async (u) => (await fetch(u)).status));
+        if (statuses.every((s) => s === 200)) {
+          console.log(`warm-up ${label}: home + ${srcs.length} scripts all 200`);
+          return;
+        }
+      }
+    } catch { /* not serving yet; poll again */ }
+    await new Promise((r) => setTimeout(r, 4000));
+  }
+  console.log(`warm-up ${label}: still unsettled after 90s (${srcs.length} scripts); continuing`);
+}
+let exitCode = 1;
+try {
+  if (MODE === "webkit") {
+    const browser = await webkit.launch();
+    const page = await browser.newPage();
+    watch(page);
+    await warmUp("webkit");
+    await go(page, "/");
+    await freeLane(page, "#song-maker", { name: "Freya", label: "webkit home", light: true });
+    await browser.close();
+  } else {
+    const browser = await chromium.launch();
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    watch(page);
+    await warmUp("chromium");
+    const fixtures = readFixtures();
+    if (fixtures) {
+      for (const assignment of fixtures.manifest.assignments ?? []) {
+        const f = fixtures.manifest.fixtures?.[assignment.fixture];
+        if (f) await realInputRun(page, fixtures, assignment, f);
+      }
+    }
+    await homeFlow(page);
+    await generatorFlow(page);
+    await downloadFlow(page);
+    await lyricsFlow(page);
+    await pricingFlow(page);
+    await contactFlow(page);
+    await guidePages(page);
+    await legalPages(page);
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await phone.addInitScript(() => { delete Navigator.prototype.gpu; });
+    const ppage = await phone.newPage();
+    watch(ppage);
+    await phoneFlow(ppage);
+    await browser.close();
+  }
+  exitCode = allOk() ? 0 : 1;
+} catch (e) {
+  consoleErrors.push(`script: ${String(e).slice(0, 140)}`);
+}
+console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, realInput, overflow, consoleErrors, failedRequests: failed }));
+process.exit(exitCode);

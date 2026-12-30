@@ -1,57 +1,41 @@
 {
-  "title": "Terms of Service – Happy Birthday Song with Name",
-  "description": "The terms for using Happy Birthday Song with Name: the free browser song, one-time custom song purchases, acceptable use and liability.",
+  "title": "Terms of Service",
+  "description": "The terms for using Happy Birthday Song with Name: free previews, one-time plan purchases, and what you may do with the songs you make.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the free browser song and the custom songs sold on this site. By using the site you agree to them.",
-  "ctas": [
-    {
-      "label": "Questions? Contact us",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "By using Happy Birthday Song with Name you agree to the terms on this page. They are short: the tool is free to try, full songs are one-time purchases, and the songs you make are yours to share with the people you made them for.",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is composed and sung in your own browser and is provided as is, with no promise of a particular voice quality, since it uses your device's speech voices. Paid custom songs are sung by the ACE-Step model served via the fal.ai platform."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The generator is provided as-is for personal, non-commercial celebrations. You agree not to abuse the service, attempt to break it, or use it to harass anyone — our [Acceptable Use Policy](/aup/) spells out the details."
     },
     {
-      "id": "orders-and-payment",
-      "title": "Orders and payment",
-      "body": "Custom songs are one-time purchases: 1 Custom Song for $6, or 3 Custom Songs for $12. Songs bought never expire. A custom song is made after your payment is verified, and refunds and cancellations follow the [refund policy](/refund/)."
+      "id": "purchases",
+      "title": "Purchases",
+      "body": "Full-length songs are sold as one-time plans at the prices shown on [the pricing page](/pricing/): Unlock One Song and the Birthday Pass. Each is a single payment with no renewal. Refunds and cancellations follow the [Refund & Cancellation Policy](/refund/)."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site to make songs for real people in your life. Do not use it to harass anyone, to impersonate a public figure, or to break the [acceptable use policy](/aup/). We may refuse service for misuse."
-    },
-    {
-      "id": "the-songs-you-make",
+      "id": "your-songs",
       "title": "The songs you make",
-      "body": "A song you make or buy here is yours to play, share and post. It is composed or written for you and is not a recording of any artist's track."
+      "body": "Songs you generate are for you and the person you made them for. Share them, send them, play them at the party. You may not resell them or present the service as your own product."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "The site is provided without warranties to the extent permitted by law, and the owner is not liable for losses arising from its use. If a law where you live gives you rights these terms cannot waive, those rights apply."
-    },
-    {
-      "id": "breaches-termination",
-      "title": "Breaches and termination",
-      "body": "If you breach these terms or our [Acceptable Use Policy](/aup/) — including by submitting any of the prohibited content listed there — we may refuse the order and refund it, remove the content, and suspend or terminate your access to the service. If your access ends for a breach you are not entitled to a refund for songs already delivered in breach of these terms. You may stop using the site at any time; sections covering refunds, liability and acceptable use survive termination."
+      "id": "changes",
+      "title": "Changes",
+      "body": "We may update these terms as the service changes; the current version always lives on this page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Terms of Service",
+        "@type": "Article",
+        "headline": "Terms of Service",
+        "url": "https://songwithnames.com/terms/",
         "publisher": {
           "@type": "Organization",
-          "name": "Happy Birthday Song with Name",
-          "url": "https://songwithnames.com/"
+          "name": "Happy Birthday Song with Name"
         }
       }
     ]

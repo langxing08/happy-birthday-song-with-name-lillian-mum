@@ -1,0 +1,218 @@
+{
+  "title": "Happy Birthday Song Lyrics with Name – Free to Copy & Sing",
+  "description": "The Happy Birthday lyrics with any name filled in, plus how to sing long names without stumbling. Copy the words, or make a free 20-second song that sings the name.",
+  "h1": "Happy Birthday Song Lyrics with Name",
+  "heroText": "Here are the four lines everyone knows, with the birthday person's name in the right spot. Copy them into a card or sing them at the table — or skip the singing and make a free personalized birthday song that does it for you.",
+  "ctas": [
+    {
+      "label": "Make the song with a name",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try the funny version",
+      "href": "/funny-birthday-song-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "lyrics-full",
+      "title": "The lyrics with a name",
+      "body": "Only one line changes from the version you already know: line three carries the name. Swap in whoever you are celebrating.",
+      "items": [
+        {
+          "title": "Worked example: Emma",
+          "body": "With the name filled in, line three becomes \"Happy birthday, dear Emma\" — seven syllables that fit the tune exactly as written."
+        },
+        {
+          "title": "Long names",
+          "body": "Hold the word \"dear\" a little and fit the name into one stretched beat, so \"Happy birthday, dear Alexandria\" lands without rushing."
+        },
+        {
+          "title": "Sung version",
+          "body": "Type the name into the tool on the [home page](/) and it sings the words in a free 20-second preview, no sign-up."
+        }
+      ],
+      "table": {
+        "caption": "Happy Birthday song lyrics with the name in place",
+        "columns": [
+          "Line",
+          "Lyrics"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-1",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+          },
+          {
+            "cells": [
+              "2",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-2",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+          },
+          {
+            "cells": [
+              "3",
+              "Happy birthday, dear [NAME]"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-3",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+          },
+          {
+            "cells": [
+              "4",
+              "Happy birthday to you"
+            ],
+            "status": "working",
+            "recordKey": "lyrics-line-4",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "song-history",
+      "title": "Where the song came from",
+      "body": "The tune is older than the words. Two facts explain why you can sing, print and send it freely today."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use these lyrics",
+      "body": "Three ways senders put these words to work, from quickest to most personal.",
+      "steps": [
+        {
+          "title": "Copy them into a message",
+          "body": "Paste the four lines into a card, an email or a chat, with the name in line three. It takes ten seconds and always reads as personal, because the name sits inside the song itself."
+        },
+        {
+          "title": "Sing them at the table",
+          "body": "Lines one, two and four are identical, so the room only has to learn the name line. Start it yourself and the rest joins by line two — that is how the song has spread for over a century."
+        },
+        {
+          "title": "Let the tool sing it",
+          "body": "Type the name into the tool on the home page and it sings a 20-second preview with the name in it, free and with no sign-up. The result card shows the words lighting up line by line, so the birthday person can follow along."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about the lyrics",
+      "body": "What senders ask before they copy, sing or send."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I copy these happy birthday lyrics with a name for a card?",
+      "answer": "Yes, freely. The song's melody was written in 1893 by the Hill sisters as \"Good Morning to All\", and the birthday words carry no copyright claim today ([Happy Birthday to You history](https://en.wikipedia.org/wiki/Happy_Birthday_to_You)). Printing the words on a card or pasting them into a message raises no permission question."
+    },
+    {
+      "question": "How do I sing the lyrics with a long name?",
+      "answer": "Hold the word \"dear\" slightly and fit the whole name into the one stretched beat where the name goes, the way the melody has always been notated. For very long names, singing the first name only sounds natural and keeps the tune intact."
+    },
+    {
+      "question": "Can I get the lyrics with my own name sung, not just written?",
+      "answer": "Yes. Type the name into the tool on the home page and it sings a free 20-second preview with the name inside the song, together with lyrics that highlight line by line as they are sung. No sign-up is needed."
+    },
+    {
+      "question": "Is there a funny version of the lyrics?",
+      "answer": "Yes. The tool can sing the name through a funny birthday song instead of the classic tune, and the funny style comes with the one-time full-version unlock. Try the classic preview free first."
+    },
+    {
+      "question": "Is the song still under copyright?",
+      "answer": "No. A 2015 court ruling struck down the copyright claim and Warner/Chappell settled in 2016, placing the song in the public domain in the United States and the European Union ([Wikipedia: Happy Birthday to You](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Happy Birthday Song Lyrics with Name",
+        "url": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/",
+        "description": "The Happy Birthday lyrics with any name filled in, how to sing long names, and where the song comes from.",
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name",
+          "url": "https://songwithnames.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I copy these happy birthday lyrics with a name for a card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, freely. The song's melody was written in 1893 by the Hill sisters as \"Good Morning to All\", and the birthday words carry no copyright claim today. Printing the words on a card or pasting them into a message raises no permission question."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I sing the lyrics with a long name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hold the word \"dear\" slightly and fit the whole name into the one stretched beat where the name goes, the way the melody has always been notated. For very long names, singing the first name only sounds natural and keeps the tune intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get the lyrics with my own name sung, not just written?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Type the name into the tool on the home page and it sings a free 20-second preview with the name inside the song, together with lyrics that highlight line by line as they are sung. No sign-up is needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a funny version of the lyrics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool can sing the name through a funny birthday song instead of the classic tune, and the funny style comes with the one-time full-version unlock. Try the classic preview free first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the song still under copyright?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A 2015 court ruling struck down the copyright claim and Warner/Chappell settled in 2016, placing the song in the public domain in the United States and the European Union."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

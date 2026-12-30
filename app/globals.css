@@ -3,24 +3,30 @@
 
 /* ============================================================
    Happy Birthday Song with Name — the site's own look.
-   Candlelight Stage: deep berry ground, ivory type, one
-   candle-gold accent, teal secondary. Geometry (container,
-   spacing, type scale, control sizes) stays the layout kit's;
-   this sheet carries the palette and the site's own parts.
+   Pale rose ground, white cards and ivory panels, berry ink,
+   one berry accent with white ink on it, soft gold fills.
+   Geometry (container, spacing, type scale, control sizes)
+   stays the layout kit's; this sheet carries the palette and
+   the site's own parts.
    ============================================================ */
 
 :root {
   /* Derived + site-specific tokens. The base palette is the recipe's
-     (components/native/recipe-styles.ts): Candlelight Stage — berry
-     ground, ivory ink, candle-gold accent, teal secondary. */
+     (components/native/recipe-styles.ts): pale rose ground, white
+     surfaces, deep berry ink and a berry accent with white ink on it. */
   --gold: var(--accent);
   --accent-press: #6e1d4f;
   --accent-soft: #fdeccd;
   /* Deep gold for link ink on white cards: gold itself fails 4.5:1. */
   --accent-deep: #9c6405;
---ink-muted: color-mix(in srgb, var(--on-accent) 72%, var(--surface));
-  --text-on-dark: var(--text-on-ground); /* ink painted directly on the plum ground */
-  --ground-muted: color-mix(in srgb, var(--text-on-dark) 72%, var(--background));
+  /* Muted ink for this design's light surfaces: the berry ink mixed toward
+     the card surface it sits on (white cards, ivory panels). */
+  --ink-muted: color-mix(in srgb, var(--text) 72%, var(--surface));
+  /* Ink on the accent-filled fills (chips, pills, the skip link): white on
+     the berry accent. --text-muted is the site's muted small print. */
+  --text-on-dark: var(--on-accent);
+  --ground-muted: color-mix(in srgb, var(--on-accent) 72%, var(--accent));
+  --text-muted: var(--ink-muted);
   /* Control edges sit on the white tool card and must hold 3:1 there
      (WCAG 1.4.11): a dusty candle-rose for quiet edges, a deeper
      berry-rose for fields, deepening to the brand berry on hover. */
@@ -32,24 +38,21 @@
   --ease: cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-/* The page ground. The recipe paints the ink (body color) and leaves the
-   ground to the site: this is the deep berry every page sits on, with the
-   ivory cards and bands laid over it. */
+/* The page ground: the recipe paints the ink (body color) and leaves the
+   ground to the site — the pale rose every page sits on, with the white
+   cards and ivory bands laid over it. */
 body {
   background: var(--background);
 }
 
-/* Painted contexts re-scope the ink: inside a card or band the ink is berry
-   (and the kit's muted small print follows it); on the red ground text
-   inherits the ivory ink, and the kit's muted falls back to it. */
+/* Painted surfaces here are light (white cards, ivory bands, pale panels):
+   they carry the page's berry ink, and their muted small print mixes that
+   ink toward the surface they sit on. No ink re-scope: root --text already
+   is the berry ink these surfaces want. */
 .ss-tool, .ss-header, .ss-footer, .ss-plan, .ss-contact-card,
 .ss-var-card, .ss-steps li, .ss-band, .ss-contact-points li, .ss-aside-card,
 .ss-upgrade-panel, .ss-lyric-sheet, .ss-sample-card, .ss-checkout-notice,
 .ss-song-sheet, .ss-gift-note {
-  /* Painted surfaces (ivory cards, the gold featured plan) carry the berry
-     ink family: root --text follows the page ground, so every painted
-     context re-states the ink it sits on. --on-accent is that same berry. */
-  --text: var(--on-accent);
   color: var(--text);
   --text-muted: var(--ink-muted);
 }
@@ -57,9 +60,8 @@ body {
 .ss-points > li::before { color: var(--gold); }
 .ss-tool .ss-points > li::before, .ss-band .ss-points > li::before,
 .ss-plan .ss-points > li::before, .ss-footer .ss-points > li::before { color: var(--accent-press); }
-/* Sections painted on the ribbon red soften their small print to ivory;
-   cards re-scope the ink back to berry (rule above). */
-main { --text-muted: var(--ground-muted); }
+/* The page ground is the pale rose the recipe paints, so main's small print
+   keeps the root muted ink; nothing re-scopes it. */
 /* One room between the hero and the first section, like the kit's own
    section + section rule: the hero already carries the section's bottom
    padding (frame.css), so the next plain section does not add its top
@@ -126,7 +128,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 .ss-header .ss-header-nav a[aria-current="page"] {
   background: var(--accent-soft);
-  color: var(--background); /* deep berry on the soft chip: ~9:1, the kit's accent gold is 1.8:1 here */
+  color: var(--text); /* deep berry on the soft gold chip: ~13:1 */
   /* Size the pill to its words: enough side padding that the label clears the
      fully-rounded cap (the cap curves in ~13-15px at the label's corner height). */
   padding: 0.3em 1.1em;
@@ -787,15 +789,15 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 .ss-doc-back a {
   display: inline-block;
   padding: 10px 2px;
-  /* The document sits on the berry page ground, so the way back to the tool
-     takes the on-dark ink, not the on-accent ink of a filled button. */
-  color: var(--text-on-dark);
+  /* The document sits on the pale page ground, so the way back to the tool
+     takes the deep berry ink of the site's other quiet links. */
+  color: var(--accent-deep);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .ss-doc-back a:hover {
-  color: #FFFFFF;
+  color: var(--ink);
 }
 
 /* The contact page: the working form where the eye lands, the three
@@ -923,7 +925,7 @@ main .ss-index-list a:where(:hover, [aria-current]) {
    the kit's 80ch column, wherever the frame does not already cap them. */
 .ss-faq-item p,
 .ss-hero-intro p {
-  max-width: 80ch;
+  max-width: min(80ch, 42.5rem);
 }
 
 @media (max-width: 900px) {
@@ -1142,10 +1144,8 @@ main .ss-index-list a:where(:hover, [aria-current]) {
 }
 
 .ss-chips-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -1555,15 +1555,15 @@ input.ss-radio:checked {
    the frame does not already cap it (contact topics keep their 62ch). */
 main section p,
 main article p {
-  max-width: 78ch;
+  /* px-bounded: ch scales with the element's own font-size, so an 18px
+     lead would run ~90 characters wide on this cap alone. */
+  max-width: min(78ch, 42.5rem);
 }
 
 /* Plan cards separate by tone, not by outline: the kit draws a 1px line,
    so plain cards lose it and read as ivory panels on the ground. The
-   featured card keeps one strong edge — a gold ring on the berry ground —
-   and the site's one primary button (gold fill) instead of a fourth
-   button look: its ink re-scopes to the ivory family that reads on the
-   berry card, its check marks and bullets to gold. */
+   featured card keeps one strong edge — a gold ring on the pale card —
+   and its check marks and bullets take the gold. */
 .ss-plan {
   border-color: transparent;
 }
@@ -1572,8 +1572,6 @@ main article p {
   border-color: var(--gold);
   box-shadow: none;
   background: var(--background);
-  --text: var(--text-on-dark);
-  --text-muted: var(--ground-muted);
 }
 
 .ss-plan[data-featured] .ss-plan-features > li::before { color: var(--gold); }
@@ -1813,7 +1811,7 @@ main article p {
   text-align: left;
   font-weight: 600;
   padding: 0 0 10px;
-  color: var(--on-accent);
+  color: var(--text);
 }
 
 .ss-table-note {

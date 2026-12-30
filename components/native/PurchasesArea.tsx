@@ -21,6 +21,15 @@ export function PurchasesArea({ t }: { t: UiStrings }) {
 
   const load = useCallback(async () => {
     try {
+      // The portal endpoint answers 401 for signed-out visitors (the
+      // backend contract). Ask who we are first, so a signed-out page
+      // never fires it and never logs a console error.
+      const me = await fetch("/api/auth/me", { headers: { accept: "application/json" }, cache: "no-store" });
+      if (!me.ok) {
+        setPhase("signedOut");
+        setOrders(null);
+        return;
+      }
       const res = await fetch("/api/pay/portal", { headers: { accept: "application/json" } });
       if (res.status === 401) {
         setPhase("signedOut");

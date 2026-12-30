@@ -1,7 +1,7 @@
 // /pricing/ — the plans and the one honest comparison. The visitor deciding
 // whether to pay lands on prices first: three plan cards side by side — the
-// free browser song ($0), 1 Custom Song ($6 once, the pricing contract's
-// entry offer) and 3 Custom Songs ($12 once, the value pick, carrying the
+// free browser song ($0), Unlock One Song ($4.95 once, the pricing contract's
+// entry offer) and the Birthday Pass ($9.95 once, the value pick, carrying the
 // site's gold band) — each paid card carrying its own checkout link
 // (data-shipsite-checkout) that charges that card's tier through
 // /api/pay/checkout. One-time buys: no billing toggle and no subscription,
@@ -42,56 +42,63 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
   // The cards read the way buyers expect: three plans side by side, each led
   // by its real price — the contract's number, the amount checkout charges.
-  // The $2.99 single is the entry tier, so its card takes the gold fill and
-  // its button names the price; the pack stands beside it as the comparison.
-  // Every price on the page is said once, on its card, and equals
-  // /api/pay/plan's number.
+  // The $4.95 single is the entry tier; the $9.95 Birthday Pass stands beside
+  // it as the value pick. Every price on the page is said once, on its card,
+  // and equals /api/pay/plan's number.
   const body: ReactNode[] = [];
   sections.forEach((section) => {
     if (section.id === "plans") {
       const items = section.items ?? [];
-      // The tiers behind each content item, in the content's own order: the
-      // free browser song first, then the contract's two one-time tiers.
-      // The $12 triple is the value pick, so its card carries the gold band;
-      // the $6 single beside it is the pricing contract's entry offer. Every
+      // Tier identity comes from the item itself, never its position: the
+      // content lists the two paid plans by name, each followed by its price.
+      // The free card in front is the browser preview the tool gives everyone
+      // (20 seconds, name sung in, download, share) — the contract's free tier.
+      // The Birthday Pass is the value pick, so its card carries the gold band
+      // and the tag; the $4.95 single beside it is the entry offer. Every
       // card's checkout link charges that card's tier, and every price on
       // the page is the contract's number — the same /api/pay/plan answers.
-      const tiers: (string | null)[] = [null, "song-1", "song-3"];
-      const buys = [t.planFreeAction, t.buySong1, t.buySong3];
-      const priceOf: Record<string, string> = { "song-1": "$6", "song-3": "$12" };
-      const price = (tier: string | null) => (tier ? (priceOf[tier] ?? "$0") : "$0");
-      const nameOf = (title: string) => title.replace(/\s*—\s*\$\d+(?:\.\d{2})?\s*$/, "").trim();
+      const tierOf = (title: string): string | null =>
+        /birthday\s*pass/i.test(title) ? "birthday-pass" : /one\s*song/i.test(title) ? "song-unlock" : null;
+      const priceOf: Record<string, string> = { "song-unlock": "$4.95", "birthday-pass": "$9.95" };
+      const buyLabel = (tier: string | null) =>
+        tier === "song-unlock" ? t.buySongUnlock : tier === "birthday-pass" ? t.buyBirthdayPass : t.planFreeAction;
+      const nameOf = (title: string) => title.replace(/\s*—\s*\$[\d.]+.*$/, "").trim();
+      const checkout = (tier: string) => (
+        <a
+          className="ss-primary ss-plan-checkout"
+          href={`/api/pay/checkout?plan=${tier}`}
+          data-shipsite-checkout=""
+          data-product={tier}
+          data-shipsite-cta=""
+          data-shipsite-moment="page"
+          data-shipsite-offer={tier}
+          rel="nofollow"
+        >
+          {buyLabel(tier)}
+        </a>
+      );
       body.push(
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
           <Plans>
-            {items.map((item, index) => {
-              const tier = tiers[index] ?? null;
+            <PlanCard
+              key="free"
+              name={t.planFreeName}
+              price="$0"
+              features={[t.planFreeBody]}
+              action={<a className="ss-quiet-link" href="/#song-maker">{buyLabel(null)}</a>}
+            />
+            {items.map((item) => {
+              const tier = tierOf(item.title);
               return (
                 <PlanCard
-                  key={tier ?? "free"}
+                  key={tier ?? item.title}
                   name={nameOf(item.title)}
-                  price={price(tier)}
+                  price={tier ? (priceOf[tier] ?? "$0") : "$0"}
                   period={tier ? "once" : undefined}
                   features={[item.body]}
-                  featured={tier === "song-3"}
-                  action={
-                    tier ? (
-                      <a
-                        className="ss-primary ss-plan-checkout"
-                        href={`/api/pay/checkout?plan=${tier}`}
-                        data-shipsite-checkout=""
-                        data-product={tier}
-                        data-shipsite-cta=""
-                        data-shipsite-moment="page"
-                        data-shipsite-offer={tier}
-                        rel="nofollow"
-                      >
-                        {buys[index]}
-                      </a>
-                    ) : (
-                      <a className="ss-quiet-link" href="/#song-maker">{buys[index]}</a>
-                    )
-                  }
+                  featured={tier === "birthday-pass"}
+                  children={tier === "birthday-pass" ? <p className="ss-pass-tag">{t.passTag}</p> : undefined}
+                  action={tier ? checkout(tier) : <a className="ss-quiet-link" href="/#song-maker">{buyLabel(tier)}</a>}
                 />
               );
             })}

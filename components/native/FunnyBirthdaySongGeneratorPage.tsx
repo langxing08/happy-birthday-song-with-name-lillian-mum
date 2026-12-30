@@ -10,7 +10,6 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import SongMaker from "./SongMaker";
-import { SampleFillButton } from "./SampleFillButton";
 import { lyricSheet } from "./lyric-sheet";
 
 type GuideSection = {
@@ -50,13 +49,21 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
               {sheet.map((line) => (
                 <p key={line} className="ss-sample-line">{line}</p>
               ))}
-              <SampleFillButton t={t} name={SAMPLE_NAME} style="funny" who="" />
             </div>
           }
         >
-          <SongMaker uiStrings={t} initialName={SAMPLE_NAME} initialStyle="funny" />
+          <SongMaker
+            uiStrings={t}
+            initialName={SAMPLE_NAME}
+            initialStyle="funny"
+            capability="birthday-lyrics-render"
+            exampleName={SAMPLE_NAME}
+            exampleStyle="funny"
+            exampleWho="none"
+          />
         </HeroTool>
 
+        <article>
         {sections.map((section) => {
           if (section.table) {
             const table = section.table;
@@ -108,6 +115,7 @@ export default function FunnyBirthdaySongGeneratorPage({ content, config }: Nati
             <Faq items={faq} />
           </Section>
         ) : null}
+        </article>
 
         <Section className="ss-closing" band>
           <div className="ss-closing-action">

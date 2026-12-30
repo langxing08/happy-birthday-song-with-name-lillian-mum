@@ -13,11 +13,14 @@ import type { UiStrings } from "../../lib/ui-strings";
 // The sample's recipient token to the maker's spec value; unknown tokens
 // leave the dear line on the plain name.
 const WHO_TO_REL: Record<string, string> = {
-  mum: "mother",
-  dad: "father",
+  mum: "mom",
+  dad: "dad",
   friend: "friend",
-  child: "daughter",
-  grandma: "grandmother",
+  sister: "sister",
+  brother: "brother",
+  grandma: "grandma",
+  grandpa: "grandpa",
+  child: "",
 };
 
 export function SampleFillButton({
@@ -36,6 +39,7 @@ export function SampleFillButton({
       type="button"
       className="ss-secondary"
       data-shipsite-sample=""
+      data-shipsite-example=""
       data-sample-fill={`${style}:${who}`}
       onClick={() => {
         window.dispatchEvent(
