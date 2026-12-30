@@ -16,6 +16,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-30 · This build (plan v2, tree ver_ea8ba9ec) is the in-browser product: SongMaker renders preview AND full song client-side (song-engine.tsx Web Audio); the Worker only sells/meters (song-unlock $4.95, birthday-pass $9.95, /a — why: Verified in code (SongMaker.tsx calls renderSong/renderFullSong client-side; only /api/pay endpoints) and tool-specs.json (execution client, privacy in-browser); prevents a false "privacy fix" that would contradict the running tool. (from run_14df4b17-1d6)
 - 2026-12-29 · 网站的歌声服务（FAL）三项设置已齐备、都已接通，可以启动真实生成验收：人声唱对名字、歌词逐句同步。 — why: 复查确认生成服务的前置已全部满足，下一步是真实生成验收。 (from dijiang:turn_07f951acefb24bdba216)
 - 2026-12-28 · 站点的 AI 生成服务接入配置（FAL 三项）已全部就位多年无需再向站长索要；真实生成验收已于 2026-12-27 通过（未登录免费定制短版交付 20 秒音频、歌词含 dear Mum、身份/风格参数生效）。剩余唯一未验项：程序化点击播放后的逐句歌词高亮（待云浏览器恢复后补验）。 — why: 自动复查确认生成服务的三项接入配置均已就位，验收主体工作已完成，避免后续运行重复催办或重复索要配置。 (from dijiang:turn_772dfcd8aef147a09a9c)
 - 2026-12-26 · 首页工具区新布局已在正式站上线：身份一排芯片（Mum/Dad/Friend/Child）、Classic/Funny/Rock 风格试听、More options 收纳、贴士卡文案齐全。演唱服务所需的三项站点密钥均由站长添加完毕，真实生成验收（人声唱对名字、歌词逐句同步、失败文案）可由站长本地浏览器开始。 — why: 密钥配置缺口已消除，真实生成验收不再被配置挡住，避免重复检查与上报。 (from dijiang:turn_9cfc028aa81b4dee8fc1)
@@ -27,6 +28,9 @@ _(none yet)_
 - 2026-12-16 · 域名可注册性实测（站长 2026-12-15 在 namebeta 核对）：birthsong.app、namebirthday.com、songwithnames.com、songwithyourname.com 可注册；songwithname.com、namedgift.com、birthdaysong.app 已被注册。域名购买决策由站长做，我们只调研不购买。 — why: 后续域名购买、绑定与品牌决策都要用这份实测事实，避免重复查询或推荐已被注册的域名。 (from dijiang:turn_0744918d421b4ab6bad7)
 
 ## Open issues
+- 2026-12-30 · 设计阶段首页首屏草稿已交付四态（ready/working/result-playing/result-paused）并通过源码自查；浏览器渲染始终因站长云浏览器额度（cloud_browser_held）无法执行，属记录在案的 advisory，不阻塞。 — why: 两次 render_draft 均返回 owner_browser_unavailable:cloud_browser_held；草稿静态自查通过，唯一 advisory（.ss-link 缺 hover/focus）已于本轮修复。 (from run_e50d3b8f-ad4-design)
+- 2026-12-30 · 2026-12-30 复查：网站演唱服务的三项接入配置（fal.ai 密钥/服务地址/模型）在站点配置记录里显示为"未登记"，但 12-27/12-28 多次复核确认三项均已绑定且真实生成验收已通过——这是记录状态与实际不符，非站长可修；今日平台侧故障报告已达当日上限，结论已在案，无需再报。站长已决定 fal.ai 自购自配（"晚点自己购买和配置，不用等我，不要催、不要重复提醒"），后续运行不得把这项当新问题反复上报或向站长索要。 — why: 避免每小时自动复查把同一记录不一致反复当新故障上报或催站长配置 fal.ai，尊重站长"不催、不重复提醒"的决定。 (from dijiang:turn_f1a6d4330566431c9c0d)
+- 2026-12-29 · 首页首屏绘制（render_draft，1 次额度）因云浏览器 held 无法执行；工具草稿已完成自查（cocoa 底 + 烛焰歌词条签名字段、ready/working/result-playing 三态、Play/Pause 切换、aria-disabled 未就绪态）待浏览器恢复后用该草稿绘制。 — why: 2026-12-29 design turn：render_draft 返回 owner_browser_unavailable:cloud_browser_held；契约 check_design 已通过，仅剩绘图一步。 (from run_78660489-918-design)
 - 2026-12-29 · 设计阶段的 render_draft 也被 cloud_browser_held 挡住（站长未开额外浏览器额度），首屏截图自证推迟；契约已用 check_design + self_check_draft 双通道验证通过。 — why: run 设计（2026-12-29 前后）：render_draft 返回 owner_browser_unavailable:cloud_browser_held，与既有云浏览器故障同源，恢复后补截图。 (from run_cb2bbfcb-323-design)
 - 2026-12-29 · 2026-12-29 00:06 复查确认：网站语音生成所需的三项配置（接口密钥、接口地址、模型名）已全部在站内配置好并绑定生效（12-18 就已存好）。可以进入下一步：等平台的浏览器通道恢复后，做免费 20 秒真实生成验收——人声唱对名字、歌词逐句同步；正式购买链接重测也随通道恢复一并做。平台侧故障当日已报 3 次，运维已收到，不重复报。 — why: 自动复查条件已满足，记录结论避免每小时重复核对同一件事；下一步只剩浏览器通道恢复后的真实生成验收。 (from dijiang:turn_5d26dc2429f44c94afbb)
 - 2026-12-28 · 歌曲生成的三项服务配置（fal.ai 的访问密钥、服务地址、模型名）已全部就位（2026-12-28 16:11 复核确认）。歌曲生成后端可以接入真实生成并做验收：人声唱对名字、歌词逐句同步。 — why: 自动复查确认三项配置齐备，通知后端工程师可以开工准备真实生成验收。 (from dijiang:turn_0728ee85a273442bb823)
@@ -35,6 +39,7 @@ _(none yet)_
 - 2026-12-28 · 2026-12-28 复查：定制生日歌工具依赖的语音生成服务三项配置均已就位，真实生成验收（人声唱对名字、歌词逐句同步）已解锁，可开始执行。 — why: 自动复查确认接入齐备，通知继续执行真实生成验收。 (from dijiang:turn_7cc19fc59ab5448b85c8)
 
 ## Lessons
+- 2026-12-30 · 本站渲染依赖站长 Cloudflare 浏览器：owner_browser_unavailable:cloud_browser_held 时 render_draft 被拒，可顺延（契约验证才是交付门槛，self_check_draft 是草稿把关方式）；self_check_draft 不接受已存草稿的整段 html，需 edits 或 fresh:true。 — why: 2026-12-29 设计阶段：render_draft 两次被 held 拒绝，草稿经 self_check_draft 两轮修控件状态后 clear，check_design passes。 (from run_3b1bdd7b-17e-design)
 - 2026-12-26 · New D1 columns on this site must be written schema-tolerantly: backend/vocal.mjs inserts try the full-column INSERT and fall back to the old-column INSERT on failure, with storeAudio writes .catch(()=>null); never assume — why: 2026-12-26 production incident: migrations 0011/0012 were never applied to remote production D1, so vocal_jobs lacked relationship/about and a mis-ordered ?11 placeholder turned every POST /api/vocal into a bare 500; fixed by positional bindings + try/catch 9- (from run_3f7005f5-d37)
 - 2026-12-26 · 2026-12-26 核验：ver_66e7b8d2-82f（hero 工具区重排+身份芯片+定制免费短版+三项后端修复）已真实上线 songwithnames.com，生产 fetch_page 抓到新 hero 文本结构（Who is it for 芯片 Mum/Dad/Friend/Child、More options、Tip: describe a scene…、Style Classic/Funny/Rock ▶），定价 $3 — why: 避免重复核查 hero 上线状态；k4/k5 剩余项只在浏览器可用时补做 (from dijiang:turn_4e544d6469964c86bb31)
 - 2026-12-22 · self_check_draft 的空编辑必须包含完整的 SEARCH/REPLACE 五行格式（含 ======= 行），且 SEARCH 行须是草稿中真实存在的一行替换为自身；空字符串块会被拒。 — why: 本轮连续三次因「block 1 is not closed / html is required」被拒后用「同文替换」才真正跑通检查。 (from run_62ea0fa1-a69-design)

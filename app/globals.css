@@ -1430,6 +1430,65 @@ input.ss-radio:checked {
   content: "✓ ";
 }
 
+/* The form's two groups — the name block, then the dedication block — read
+   as separate sections of one card. */
+.ss-form-section {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 0 0;
+}
+
+/* The free preview unlocks its lines as it sings them: every line the song
+   has not reached yet carries a small lock, and the locked row under the
+   sheet says what unlocks the rest. */
+.ss-lyric-sheet li:not(.is-sung):not(.is-now):not(.ss-lyric-locked)::before {
+  content: "🔒";
+  margin-inline-end: 6px;
+  font-size: 0.72em;
+  opacity: 0.55;
+}
+.ss-lyric-locked {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  border-top: 1px dashed color-mix(in srgb, var(--text-muted) 40%, transparent);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* The unlock card after the free preview ends: what the full version adds,
+   and — for a signed-out visitor — the sign-in step on the way to it. */
+.ss-unlock-card {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-soft) 55%, #ffffff);
+}
+.ss-unlock-title {
+  margin: 0;
+  font-size: 1rem;
+}
+.ss-unlock-body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.ss-unlock-cta {
+  justify-self: start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 /* The tip card beside the play action: real advice, not decoration. */
 /* The tip card: a quiet always-there note — light ground, a brand bar on
    its leading edge, one small icon — set a step below the body text. */

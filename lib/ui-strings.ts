@@ -23,11 +23,16 @@ const primary = {
   // Song maker fields (free lane: server sung preview)
   fieldName: "Name or title",
   fieldNameWho: "Who’s this song for?",
-  namePlaceholder: "Lillian, Mum, Uncle Ray…",
+  namePlaceholder: "Mateo",
   fieldStyle: "Style",
   styleClassic: "Classic",
   styleFunny: "Funny",
   styleRock: "Rock",
+  stylePop: "Pop",
+  styleEdm: "EDM",
+  styleLullaby: "Lullaby",
+  styleJazz: "Jazz",
+  styleAcoustic: "Acoustic",
   stylePreviewAria: "Hear the {style} style",
   stylePreviewPlaying: "Playing…",
   stylePreviewError: "Style preview unavailable right now — try again in a moment.",
@@ -103,8 +108,12 @@ const primary = {
   relFriend: "Friend",
   relChild: "Child",
   relColleague: "Colleague",
-  fieldAbout: "One line about them (optional)",
-  aboutPlaceholder: "Loves gardening, trains for half-marathons, boss of the BBQ…",
+  fieldSay: "What do you want to say? (optional)",
+  sayPlaceholder: "Happy 60th — we all miss your Sunday BBQs!",
+  sayHint: "This is woven into the free preview's last line.",
+  sayHintSignedOut: "Sign in and it is woven into the full-version lyrics.",
+  relSectionTitle: "For someone special? (optional)",
+  relSectionHint: "Skip it and the song sings just the name.",
   aboutChars: "{count} of 140",
 
   // The paid lane (a purchased song credit, server-rendered)
@@ -144,6 +153,13 @@ const primary = {
   offerTerms: "One-time $6. Your song never expires — no subscription.",
   offerPack: "Three songs for three people: the Gift Pack, $12 (about $4 a song).",
   offerNotNow: "Not now",
+
+  // The unlock moment: the free 20-second preview has finished playing
+  unlockTitle: "Sign in and unlock the full version",
+  unlockBody:
+    "The free preview sings the first lines. Sign in free to unlock the full-length song — every verse sung, lyrics in sync.",
+  unlockCta: "Sign in with Google",
+  lyricLocked: "Locked — sign in and unlock to hear this line",
 
   // Voice language — the browser voice that sings the name line
   fieldLanguage: "Voice language",
@@ -305,9 +321,24 @@ export function relLabelFor(t: UiStrings, who: string): string {
 }
 
 export function styleLabelFor(t: UiStrings, style: string): string {
-  if (style === "funny") return t.styleFunny;
-  if (style === "rock") return t.styleRock;
-  return t.styleClassic;
+  switch (style) {
+    case "funny":
+      return t.styleFunny;
+    case "rock":
+      return t.styleRock;
+    case "pop":
+      return t.stylePop;
+    case "edm":
+      return t.styleEdm;
+    case "lullaby":
+      return t.styleLullaby;
+    case "jazz":
+      return t.styleJazz;
+    case "acoustic":
+      return t.styleAcoustic;
+    default:
+      return t.styleClassic;
+  }
 }
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written

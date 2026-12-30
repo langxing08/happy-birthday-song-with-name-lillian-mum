@@ -3,7 +3,7 @@
 // fetches. The maker and the studio lane both consume it; every word a
 // visitor reads stays in lib/ui-strings.ts.
 
-export type SongStyle = "classic" | "funny" | "rock";
+export type SongStyle = "classic" | "funny" | "pop" | "rock" | "edm" | "lullaby" | "jazz" | "acoustic";
 export type LanguageCode = "en" | "es" | "fr" | "de" | "hi" | "zh";
 const LANGUAGES: readonly LanguageCode[] = ["en", "es", "fr", "de", "hi", "zh"];
 const LANG_TAGS: Record<LanguageCode, string> = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", hi: "hi-IN", zh: "zh-CN" };
@@ -40,6 +40,26 @@ const L3_HEAD: Note[] = [[587.33, 0.75], [587.33, 0.25], [1174.66, 1], [987.77, 
 const L4: Note[] = [[1046.5, 0.75], [1046.5, 0.25], [987.77, 1], [783.99, 1], [880, 1], [783.99, 2]];
 /** The name sings on a small descent after "dear". */
 const NAME_PITCHES = [739.99, 659.25, 587.33, 523.25, 440, 392];
+
+/** How each style sounds: the per-style knobs the renderer reads, so all
+ * eight styles stay one engine with different settings. */
+type StyleConfig = {
+  beat: number;
+  wave: OscillatorType;
+  pitchMul: number;
+  echoTime: number;
+  wobble: number;
+};
+const STYLE_CONFIG: Record<SongStyle, StyleConfig> = {
+  classic: { beat: 0.5, wave: "triangle", pitchMul: 1, echoTime: 0.27, wobble: 0 },
+  funny: { beat: 0.46, wave: "square", pitchMul: 1.5, echoTime: 0.17, wobble: 28 },
+  rock: { beat: 0.42, wave: "sawtooth", pitchMul: 1, echoTime: 0.12, wobble: 0 },
+  pop: { beat: 0.48, wave: "triangle", pitchMul: 1, echoTime: 0.22, wobble: 12 },
+  edm: { beat: 0.36, wave: "square", pitchMul: 1, echoTime: 0.15, wobble: 0 },
+  lullaby: { beat: 0.62, wave: "sine", pitchMul: 1, echoTime: 0.31, wobble: 0 },
+  jazz: { beat: 0.44, wave: "triangle", pitchMul: 1, echoTime: 0.24, wobble: 18 },
+  acoustic: { beat: 0.52, wave: "sine", pitchMul: 1, echoTime: 0.26, wobble: 0 },
+};
 
 type Syl = { vowel: "a" | "e" | "i" | "o" | "u" };
 
@@ -202,10 +222,16 @@ async function bufferToMp3(buffer: AudioBuffer): Promise<Blob> {
 }
 
 /** Render the whole song offline and hand back its WAV and its timeline. */
-async function renderSong(rawName: string, style: SongStyle, language: LanguageCode): Promise<BuiltSong> {
+async function renderSong(
+  rawName: string,
+  style: SongStyle,
+  language: LanguageCode,
+  options?: { auditionSeconds?: number },
+): Promise<BuiltSong> {
   if (typeof OfflineAudioContext === "undefined") throw new Error("no-webaudio");
   const name = rawName.trim().slice(0, 40);
-  const beat = style === "classic" ? 0.5 : 0.46;
+  const cfg = STYLE_CONFIG[style];
+  const beat = cfg.beat;
   // The fallback sings the picked relationship ("dear Mum") where the server lane
   // does; otherwise it sings the name.
   const syls = syllabify(name);
@@ -225,7 +251,12 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
   // sung part, then a soft bell chord that rings the song out to about
   // twenty seconds total.
   const tail = Math.min(6, Math.max(1.2, 20 - duration));
-  const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * (duration + tail)), sampleRate);
+  // A style audition renders just its first seconds; the free song renders
+  // the whole ~20-second piece.
+  const length = options?.auditionSeconds
+    ? Math.min(options.auditionSeconds, duration + tail)
+    : duration + tail;
+  const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * length), sampleRate);
 
   const master = ctx.createGain();
   master.gain.value = 0.85;
@@ -243,7 +274,7 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
   level.connect(ctx.destination);
 
   const echo = ctx.createDelay(1);
-  echo.delayTime.value = style === "funny" ? 0.17 : 0.27;
+  echo.delayTime.value = cfg.echoTime;
   const echoFeedback = ctx.createGain();
   echoFeedback.gain.value = 0.24;
   const echoOut = ctx.createGain();
@@ -259,8 +290,8 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
     times[index] = t;
     const dur = note[1] * beat;
     const osc = ctx.createOscillator();
-    osc.type = style === "funny" ? "square" : "triangle";
-    osc.frequency.value = note[0] * (style === "funny" ? 1.5 : 1);
+    osc.type = cfg.wave;
+    osc.frequency.value = note[0] * cfg.pitchMul;
     const env = ctx.createGain();
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(0.21, t + 0.02);
@@ -270,11 +301,11 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
     osc.connect(env);
     env.connect(master);
     env.connect(echo);
-    if (style === "funny") {
+    if (cfg.wobble > 0) {
       const wobble = ctx.createOscillator();
       wobble.frequency.value = 8;
       const wobbleGain = ctx.createGain();
-      wobbleGain.gain.value = 28;
+      wobbleGain.gain.value = cfg.wobble;
       wobble.connect(wobbleGain);
       wobbleGain.connect(osc.detune);
       wobble.start(t);
@@ -288,7 +319,7 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
   let voiceAt = times[line3At + L3_HEAD.length];
   nameNotes.forEach((note, index) => {
     const dur = note[1] * beat;
-    scheduleSyllable(ctx, master, echo, syls[index].vowel, note[0] * (style === "funny" ? 1.5 : 1), voiceAt, dur);
+    scheduleSyllable(ctx, master, echo, syls[index].vowel, note[0] * cfg.pitchMul, voiceAt, dur);
     voiceAt += dur;
   });
 
@@ -316,7 +347,7 @@ async function renderSong(rawName: string, style: SongStyle, language: LanguageC
   return {
     url: URL.createObjectURL(bufferToWav(buffer)),
     duration,
-    totalDuration: duration + tail,
+    totalDuration: length,
     thresholds: [
       times[0],
       times[line2At],

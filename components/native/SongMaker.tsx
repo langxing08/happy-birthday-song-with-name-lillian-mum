@@ -21,8 +21,18 @@ import type { BuiltSong, SongStyle } from "./song-engine";
 import { asRelationship, lyricSheet, relLabel, RELATIONSHIPS } from "./lyric-sheet";
 import { useChunkBroken } from "./useChunkBroken";
 
-// The three styles the tool offers; each has its own verse in the lyric sheet.
-const STYLES: SongStyle[] = ["classic", "funny", "rock"];
+// The eight styles the tool offers; each drives its own STYLE_CONFIG sound,
+// and each chip's play mark auditions it with a 2-second render.
+const STYLES: SongStyle[] = [
+  "classic",
+  "funny",
+  "rock",
+  "pop",
+  "edm",
+  "lullaby",
+  "jazz",
+  "acoustic",
+];
 
 type Props = {
   uiStrings: UiStrings;
@@ -35,7 +45,9 @@ type Phase = "idle" | "working" | "done" | "error";
 export default function SongMaker({ uiStrings: t, initialName = "", initialStyle = "classic" }: Props) {
   const [name, setName] = useState(initialName);
   const [relationship, setRelationship] = useState("");
-  const [style, setStyle] = useState<SongStyle>(initialStyle === "funny" ? "funny" : "classic");
+  const [style, setStyle] = useState<SongStyle>(
+    (STYLES as string[]).includes(initialStyle) ? (initialStyle as SongStyle) : "classic",
+  );
   const [detail, setDetail] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [song, setSong] = useState<BuiltSong | null>(null);
@@ -49,6 +61,9 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
   const [stylePreview, setStylePreview] = useState<SongStyle | null>(null);
   const [sample, setSample] = useState<"idle" | "working" | "playing" | "auth" | "limit" | "error">("idle");
   const chunkBroken = useChunkBroken();
+  const [pickedNone, setPickedNone] = useState(false);
+  const [previewEnded, setPreviewEnded] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -136,6 +151,16 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
     void audio.play().catch(() => setPlaying(false));
   }, [song]);
 
+  // The say-hint and the unlock card follow the session: a signed-in
+  // visitor's words are woven into the full-version lyrics server-side, a
+  // signed-out visitor hears them in the free preview's detail line only.
+  useEffect(() => {
+    fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" } })
+      .then((res) => res.json().catch(() => null))
+      .then((data: { signedIn?: boolean } | null) => setSignedIn(Boolean(data?.signedIn)))
+      .catch(() => setSignedIn(false));
+  }, []);
+
   const onToggle = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !song) return;
@@ -163,7 +188,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
         return;
       }
       setStylePreview(pick);
-      renderSong(EXAMPLE_NAMES[0] ?? "Mateo", pick, "en")
+      renderSong(EXAMPLE_NAMES[0] ?? "Mateo", pick, "en", { auditionSeconds: 2 })
         .then((built) => {
           audio.src = built.url;
           return audio.play();
@@ -263,9 +288,9 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
       // A card that names no style keeps the visitor's own pick: a chip
       // never resets a style the visitor chose.
       const pick =
-        fill.style === "funny" ? "funny"
-          : fill.style === "classic" ? "classic"
-            : styleRef.current;
+        typeof fill.style === "string" && (STYLES as string[]).includes(fill.style)
+          ? (fill.style as SongStyle)
+          : styleRef.current;
       if (typeof fill.style === "string") setStyle(pick);
       setName(fill.name);
       const rel = asRelationship(fill.relationship);
@@ -283,7 +308,8 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
     if (params.get("credit")) setStartToken((token) => token + 1);
     const shared = params.get("name");
     if (!shared) return;
-    const pick = params.get("style") === "funny" ? "funny" : "classic";
+    const styleParam = params.get("style") ?? "";
+    const pick = (STYLES as string[]).includes(styleParam) ? (styleParam as SongStyle) : "classic";
     setName(shared);
     setStyle(pick);
     const who = asRelationship(params.get("who"));
@@ -357,9 +383,9 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                 data-tool-input="name"
               />
             </Field>
-            <div className="ss-chips-group">
-              <span className="ss-chips-label">{t.fieldRelationship}</span>
-              <div className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship} data-tool-input="relationship">
+            <section className="ss-form-section" aria-label={t.relSectionTitle}>
+              <span className="ss-chips-label">{t.relSectionTitle}</span>
+              <div className="ss-chips-row" role="radiogroup" aria-label={t.relSectionTitle} data-tool-input="relationship">
                 {RELATIONSHIPS.map((rel) => {
                   const label = relLabel(rel, t);
                   const on = relationship === rel;
@@ -371,7 +397,10 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                         name="song-relationship"
                         value={rel}
                         checked={on}
-                        onChange={() => setRelationship(rel)}
+                        onChange={() => {
+                          setRelationship(rel);
+                          setPickedNone(false);
+                        }}
                       />
                       <span>{label}</span>
                     </label>
@@ -383,26 +412,30 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                     type="radio"
                     name="song-relationship"
                     value=""
-                    checked={relationship === ""}
-                    onChange={() => setRelationship("")}
+                    checked={relationship === "" && pickedNone}
+                    onChange={() => {
+                      setRelationship("");
+                      setPickedNone(true);
+                    }}
                   />
                   <span>{t.relNone}</span>
                 </label>
               </div>
-              <p className="ss-field-hint">{t.relationshipHint}</p>
-            </div>
-            <Field label={t.fieldAbout} htmlFor="song-detail">
+              <p className="ss-field-hint">{t.relSectionHint}</p>
+            </section>
+            <Field label={t.fieldSay} htmlFor="song-detail">
               <input
                 id="song-detail"
                 className="ss-input"
                 type="text"
                 value={detail}
                 maxLength={140}
-                placeholder={t.briefFoldHint}
+                placeholder={t.sayPlaceholder}
                 onChange={(event) => setDetail(event.target.value)}
                 data-tool-input="detail"
               />
             </Field>
+            <p className="ss-field-hint">{signedIn ? t.sayHint : t.sayHintSignedOut}</p>
             <p className="ss-field-hint">{t.tipCard}</p>
             <div className="ss-style-group">
               <span className="ss-chips-label">{t.fieldStyle}</span>
@@ -472,7 +505,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                 onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}
                 onEnded={() => {
                   setPlaying(false);
-                  setPosition(0);
+                  setPreviewEnded(true);
                 }}
               />
               <CandlePlayer
@@ -490,6 +523,9 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                     {withNameMark(line)}
                   </li>
                 ))}
+                <li className="ss-lyric-locked" title={t.lyricLocked}>
+                  <span aria-hidden="true">🔒</span> {t.lyricLocked}
+                </li>
               </ol>
               <div className="ss-result-actions">
                 <button type="button" className="ss-secondary" onClick={tryAnotherStyle}>
@@ -539,6 +575,25 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                   </p>
                 ) : null}
               </div>
+              {previewEnded ? (
+                <aside
+                  className="ss-unlock-card"
+                  data-unlock-state={signedIn ? "signed-in" : "signed-out"}
+                  data-tool-output="unlock"
+                >
+                  <h3 className="ss-unlock-title">{t.unlockTitle}</h3>
+                  <p className="ss-unlock-body">{t.unlockBody}</p>
+                  {signedIn ? null : (
+                    <a
+                      className="ss-unlock-cta"
+                      href="/api/auth/google/start?returnTo=%2F"
+                      data-shipsite-google-login="true"
+                    >
+                      {t.unlockCta}
+                    </a>
+                  )}
+                </aside>
+              ) : null}
               {showOffer ? (
                 <OfferCard
                   moment="result"

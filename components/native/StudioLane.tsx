@@ -278,14 +278,11 @@ export default function StudioLane({
   // The studio lane writes its lyric sheet with the owner's text model
   // inside the submit POST: the honest stage line for that window is
   // "Writing your lyrics…".
-  const stageLine =
-    phase === "scheduling"
-      ? t.paidStageLyrics
-      : phase === "singing"
-        ? t.paidStageSing
-        : phase === "mixing"
-          ? t.paidStageMix
-          : "";
+  const stageLabels = [t.paidStageLyrics, t.paidStageQueue, t.paidStageSing, t.paidStageMix];
+  // Four visible stages: lyrics → queue → singing → finishing. By the time
+  // the provider is singing, the queue stage has passed.
+  const stageIndex = phase === "scheduling" ? 0 : phase === "singing" ? 2 : 3;
+  const stageLine = stageLabels[stageIndex];
   const fractions = song && song.lines.length ? song.lines.map((_, index) => index / song.lines.length) : [0, 0.25, 0.5, 0.75];
 
   if (phase === "idle") {
@@ -315,7 +312,20 @@ export default function StudioLane({
 
       {phase === "scheduling" || phase === "singing" || phase === "mixing" ? (
         <div className="ss-stage" role="status">
-          <p className="ss-stage-line">{stageLine}</p>
+          <ol className="ss-stages" aria-label={stageLine}>
+            {stageLabels.map((label, index) => {
+              const state = index < stageIndex ? " is-done" : index === stageIndex ? " is-now" : "";
+              return (
+                <li
+                  key={label}
+                  className={`ss-stage-chip${state}`}
+                  aria-current={index === stageIndex ? "step" : undefined}
+                >
+                  {label}
+                </li>
+              );
+            })}
+          </ol>
           <progress className="ss-progress" aria-label={stageLine} />
         </div>
       ) : null}
