@@ -1,54 +1,59 @@
 {
   "title": "Privacy Policy – Happy Birthday Song with Name",
-  "description": "What Happy Birthday Song with Name collects and stores: nothing for the free browser song, your typed input for a custom song, payment details never.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built to collect as little as possible. The free birthday song runs on your device, and the only data that ever reaches our server is what you type into a paid custom song.",
+  "description": "How Happy Birthday Song with Name handles your data: previews are made in your browser, accounts hold only an email address, and payments run through Stripe.",
+  "h1": "Privacy policy",
+  "heroText": "This page says what data this site holds and why. The short version: your free preview never leaves your browser.",
   "ctas": [
     {
-      "label": "Contact about your data",
+      "label": "Contact the owner",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "free-song",
-      "title": "The free browser song",
-      "body": "The free song is composed and sung entirely in your browser. The name you type, the audio it produces and the MP3 you download never leave your device. We receive nothing from a free use — no name, no file, no counter, and no account is created."
+      "id": "collected",
+      "title": "What we collect",
+      "body": "Two things only, and each has one job.",
+      "items": [
+        {
+          "title": "Your account email",
+          "body": "Held only if you sign in to make full songs. It identifies your account and receives billing notices. We do not send marketing to it unless you ask us to."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details go to Stripe, our payment processor, and never touch our servers. We see only the payment status and the email attached to the charge."
+        }
+      ]
     },
     {
-      "id": "custom-songs",
-      "title": "Custom songs",
-      "body": "A custom song is made on our servers, so the input you type there — the name, the relationship and your one detail line — is sent to the site's server to produce the lyrics and vocals. It is used to make your song and is not sold or shared with advertisers."
+      "id": "previews",
+      "title": "Your songs",
+      "body": "The free 20-second preview is composed and played entirely in your browser; the name you type is not sent anywhere. Full songs are made for your signed-in account and kept so you can download them again. Ask us through [the contact form](/contact/) to delete your account and its songs."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "We use a small number of cookies to keep you signed in and to measure how pages are used. The detail is in the [cookie policy](/cookies/)."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device (the free browser song) never sends your files anywhere: they stay in your browser's memory and are gone when you close the tab. A finished custom song is kept just long enough for you to play and download it, then removed; order records are kept as described below."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments for custom songs are handled by our payment provider. Card details go to the provider, not to this site; we keep the order record needed to deliver your song and handle refunds under the [refund policy](/refund/)."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices and requests",
-      "body": "You can use the whole free tool without giving any personal data. To ask what is stored about a custom song order, or to have it deleted, write through the [contact form](/contact/) and say which order it concerns."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Privacy Policy",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name",
-          "url": "https://songwithnames.com/"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name",
+      "url": "https://songwithnames.com/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name"
+    }
   }
 }

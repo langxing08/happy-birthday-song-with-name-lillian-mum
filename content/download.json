@@ -1,0 +1,132 @@
+{
+  "title": "Happy Birthday Song Download with Name – Free MP3",
+  "description": "Download a happy birthday song with a name in it. The 20-second preview is a free download with no sign-up; full-length songs come with a plan.",
+  "h1": "Happy birthday song download with name",
+  "heroText": "Make the song on the home page, then keep it: the 20-second preview is a free download with no sign-up, and full-length songs download too on a plan.",
+  "ctas": [
+    {
+      "label": "Make and download your song",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See full-version plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-download",
+      "title": "What downloads free",
+      "body": "After the preview plays, the download button saves it as an MP3 file with the name sung through the tune. No account, no watermark, yours to send.",
+      "items": [
+        {
+          "title": "What the free MP3 contains",
+          "body": "The 20-second preview: the birthday tune in your chosen style with the name sung in it. It is a preview length, not the full song."
+        }
+      ]
+    },
+    {
+      "id": "full-song",
+      "title": "Full-length song downloads",
+      "body": "A full song carries your feeling or message through the lyrics and runs the whole tune, and it downloads as its own MP3. That is what Pro (30 full songs a month) and the one-time Birthday Pass (one full song) are for."
+    },
+    {
+      "id": "how-to-save",
+      "title": "Saving and sending it",
+      "body": "The file is an ordinary MP3, so it goes anywhere audio goes.",
+      "steps": [
+        {
+          "title": "Make the preview",
+          "body": "Type the name, pick a style, and play the free 20-second preview on the home page."
+        },
+        {
+          "title": "Download it",
+          "body": "Use the download button under the player to save the MP3 to your device."
+        },
+        {
+          "title": "Send it",
+          "body": "Attach it to a message, drop it in a group chat, or set it as an alarm on the morning itself."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Where a downloaded song lands best",
+      "body": "Files beat links when the birthday person is offline on the day, when you are stitching a video montage, or when the wifi at the restaurant is hopeless. For a last-minute toast at the table, playing it straight from the page is faster."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the download really a free download?",
+      "answer": "Yes, for the 20-second preview: no sign-up, no payment, an MP3 saved straight to your device. Full-length song downloads are part of a paid plan."
+    },
+    {
+      "question": "What file format do I get?",
+      "answer": "MP3. It plays on every phone and computer and attaches to any messaging app."
+    },
+    {
+      "question": "Can I put the song in a video?",
+      "answer": "Yes, the MP3 drops into any video editor. The free preview gives you 20 seconds to work with; a full song gives the whole tune."
+    },
+    {
+      "question": "Can I download songs with other names too?",
+      "answer": "As many as you like. Each name gets its own preview, free. Pro adds 30 full songs a month if you are singing for a whole family or a team."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Happy birthday song download with name",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free 20-second preview download, no sign-up"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the download really a free download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for the 20-second preview: no sign-up, no payment, an MP3 saved straight to your device. Full-length song downloads are part of a paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file format do I get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP3. It plays on every phone and computer and attaches to any messaging app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I put the song in a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the MP3 drops into any video editor. The free preview gives you 20 seconds to work with; a full song gives the whole tune."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download songs with other names too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As many as you like. Each name gets its own preview, free. Pro adds 30 full songs a month if you are singing for a whole family or a team."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,129 +1,110 @@
 {
-  "title": "Happy Birthday Song Lyrics with Name – Custom Verses",
-  "description": "Full happy birthday song lyrics with name slots you can customise: verses for Mum, Dad, friends and partners, plus the free tool that sings the name for you.",
+  "title": "Happy Birthday Song Lyrics with Name – Sing Along Free",
+  "description": "Happy Birthday song lyrics with name filled in — the four classic lines, verses to personalize, the song's story, and a free tool that sings any name.",
   "h1": "Happy Birthday Song Lyrics with Name",
-  "heroText": "The verses below are the ones this site's tool sings, with the name dropped in where you see {Name}. Read them, pick the variation that fits your person, then hear the words sung on the free maker — or jump straight to the [song maker](/).",
+  "heroText": "The lyrics take one small change: the third line becomes \"Happy birthday, dear [NAME]\". Below are the lines to sing, verses to add, and a free tool that sings the name for you if you would rather not.",
   "ctas": [
     {
-      "label": "Sing these lyrics with a name",
+      "label": "Hear the Name Sung Free",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See Full-Song Plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "lyrics",
-      "title": "The core lyrics",
-      "body": "Every version starts from this classic frame, sung to the tune everyone knows. Swap {Name} for the person you are singing to, and hear it sung rather than read.",
+      "id": "lyrics-full",
+      "title": "The Lyrics, With a Name Filled In",
+      "body": "This is the personalized birthday song in its plainest form — swap in the name of whoever is blowing out the candles and sing.",
       "items": [
         {
-          "title": "How the name fits",
-          "body": "The greeting line is built for one name, and the tool sings exactly what you type — so spell it the way it should be heard."
+          "title": "The four classic lines",
+          "body": "Happy birthday to you\nHappy birthday to you\nHappy birthday, dear [NAME]\nHappy birthday to you."
         },
         {
-          "title": "One song, three jobs",
-          "body": "The first verse greets, the second wishes, the third is from you. Keep that order in any version you write yourself."
+          "title": "Fitting any name to the tune",
+          "body": "Sing the name across the two notes of the third line. \"Dear Em-ma\" fits evenly; \"dear Al-ex-an-der\" runs the syllables across them — exactly how crowds have always stretched long names."
+        },
+        {
+          "title": "A verse of your own",
+          "body": "After the four lines, add one in the same melody: \"Happy birthday, dear [NAME], here's to your best year yet — cake, candles, and everyone glad we get you.\""
         }
-      ],
-      "table": {
-        "caption": "Verse by verse, with the name slots",
-        "columns": [
-          "Verse",
-          "Words"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Opening",
-              "Happy birthday to you, happy birthday to you, happy birthday dear {Name}, happy birthday to you."
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Second verse — the wish",
-              "We're so glad you were born, on this day we adorn, happy birthday dear {Name}, may your year be your best one."
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Third verse — from me",
-              "From me to you, this small song says it true: happy birthday dear {Name}, no one quite compares to you."
-            ],
-            "status": "working"
-          }
-        ],
-        "lastCheckedAt": "2026-12-29"
-      }
+      ]
     },
     {
-      "id": "variations",
-      "title": "Variations by relationship",
-      "body": "The same melody carries a different song depending on who {Name} is to you. These are the variations the tool writes into the verses.",
+      "id": "about-the-song",
+      "title": "Where the Song Came From",
+      "body": "The tune is older than the words. Two sisters from Kentucky wrote the melody in 1893 as a classroom greeting song called \"Good Morning to All\" ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You)).",
       "items": [
         {
-          "title": "For Mum or Dad",
-          "body": "Warm and grateful. The wish verse becomes thanks for the years of care, and the personal line names something only a child would say."
+          "title": "From classroom song to birthday standard",
+          "body": "Patty Hill ran a kindergarten and her sister Mildred composed. The Happy Birthday words appeared in print by 1912, and the song spread because anyone could sing it to anyone."
         },
         {
-          "title": "For a friend",
-          "body": "Light and teasing. The wish verse celebrates your history together — the trips, the late nights, the group chat."
-        },
-        {
-          "title": "For a partner",
-          "body": "Romantic without being soppy. The greeting stays classic; the personal line carries the one detail that makes them smile."
-        },
-        {
-          "title": "Funny style",
-          "body": "Same tune, joking words: gentle roasts about their age and their habits. Nothing mean — it should get a laugh at the table, not a silence."
-        },
-        {
-          "title": "Any relationship",
-          "body": "Whatever you pick, the tool keeps the name through every verse, so the song is unmistakably theirs. Need a sillier take? The [funny birthday song generator](/funny-birthday-song-generator/) writes whole joke verses from the name."
+          "title": "Free to sing, free to use",
+          "body": "A publisher collected licensing fees for decades. In 2016 Warner/Chappell settled for $14 million and a court declared the song public domain in the United States ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
         }
       ]
     },
     {
       "id": "how-to-use",
-      "title": "How to get these lyrics sung with a name",
-      "body": "You do not need to copy the words by hand — the maker does it in three steps.",
+      "title": "Get It Sung With a Name",
+      "body": "If singing yourself is not the plan, the tool on this site's home page does it for you in four steps.",
       "steps": [
         {
-          "title": "Open the maker",
-          "body": "It is on the [home page](/). Nothing to install, no account to create."
+          "title": "Type the name",
+          "body": "Open the [birthday song maker](/) and type the name exactly as you want it sung."
         },
         {
-          "title": "Type the name and relationship",
-          "body": "The tool writes the lyrics into the verses automatically: the name lands in the greeting line, and the relationship shapes the wish and the personal verse."
+          "title": "Choose a style",
+          "body": "Tap a style card to hear its short preview — Classic for grandma, Funny for your best friend, Lullaby for a one-year-old."
         },
         {
-          "title": "Play and download",
-          "body": "Hear the full happy birthday song sung in seconds, straight from your browser. Keep the audio file, or upgrade to the studio AI vocal version on the [pricing page](/pricing/) if you want a real singing voice."
+          "title": "Play the free preview",
+          "body": "No sign-up needed. The song sings the name over the tune in your browser, and you can download or share the result."
+        },
+        {
+          "title": "Unlock the full song",
+          "body": "Sign in and the full version adds a salutation and a feeling line you write, woven into the lyrics. Plans are on the [pricing page](/pricing/)."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/party-table-candles.png",
+        "alt": "Birthday candles glowing on a party table",
+        "credit": "Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-blowing-birthday-candles-9543834/"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Lyrics Questions",
+      "body": "The questions people ask about the words, the tune and the song's rights, answered once."
     }
   ],
   "faq": [
     {
-      "question": "Can I copy these lyrics for a card or a speech?",
-      "answer": "Yes. The tune is the traditional birthday song and the verses here are written for personal use — read them aloud, write them in a card, or post them. The tool simply saves you the typing and sings the result."
+      "question": "Is the Happy Birthday song still under copyright?",
+      "answer": "No. After the 2016 court settlement the song is public domain in the United States, so singing it, writing your own verse, or sharing a recording are all fine ([Wikipedia](https://en.wikipedia.org/wiki/Happy_Birthday_to_You))."
     },
     {
-      "question": "How do I make a birthday song mp3 download with the name?",
-      "answer": "Make the free song in the browser and use its download button — you get an audio file you can send in any chat. The steps are on the [birthday song download page](/happy-birthday-song-download-with-name/)."
+      "question": "Which name should I put in the lyrics?",
+      "answer": "The one the birthday person goes by. Aunts get \"Aunt Maria\", friends get nicknames. If you will also have the tool sing it, type the same name both places."
     },
     {
-      "question": "Does the name have to be spelled a certain way?",
-      "answer": "Spell it the way it should be sung. Nicknames work fine — Baba, Momo, Chief — and the tool sings exactly what you type, so check the spelling before you press play."
+      "question": "Can I download the song with the name in it?",
+      "answer": "Yes. The tool's result comes with a download button, so the audio file lands on your device ready to send. The [download guide](/happy-birthday-song-download-with-name/) walks through it."
     },
     {
-      "question": "Can I add my own line to the lyrics?",
-      "answer": "The free tool keeps the standard verses. The paid custom song takes one extra line from you — up to 140 characters — and the studio vocal sings a full song built around it. Details are on the [pricing page](/pricing/)."
+      "question": "How do I make a funny version?",
+      "answer": "Pick the Funny style before you generate, or read the [funny birthday song generator](/funny-birthday-song-generator/) page for jokes that land at a party."
     },
     {
-      "question": "Is singing happy birthday with a real name still copyright trouble?",
-      "answer": "No. The melody is the traditional happy birthday song, and these verses are original words written for this site. You can sing happy birthday with any name in the verses freely."
+      "question": "What if I have never made a song before?",
+      "answer": "It takes about a minute: type a name, tap a style, press the one button. The [step-by-step guide](/how-to-make-a-birthday-song-with-name/) covers every choice in detail."
     }
   ],
   "schema": {
@@ -131,80 +112,47 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/#article",
         "headline": "Happy Birthday Song Lyrics with Name",
-        "description": "Custom verses for the traditional birthday tune, with the name dropped into every line.",
-        "author": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name"
-        },
+        "url": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/",
         "publisher": {
           "@type": "Organization",
           "name": "Happy Birthday Song with Name",
           "url": "https://songwithnames.com/"
-        },
-        "mainEntityOfPage": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://songwithnames.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Lyrics",
-            "item": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/"
-          }
-        ]
+        }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://songwithnames.com/happy-birthday-song-lyrics-with-name/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I copy these lyrics for a card or a speech?",
+            "name": "Is the Happy Birthday song still under copyright?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tune is the traditional birthday song and the verses here are written for personal use — read them aloud, write them in a card, or post them. The tool simply saves you the typing and sings the result."
+              "text": "No. After the 2016 court settlement the song is public domain in the United States, so singing it, writing your own verse, or sharing a recording are all fine."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I make a birthday song mp3 download with the name?",
+            "name": "Which name should I put in the lyrics?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Make the free song in the browser and use its download button — you get an audio file you can send in any chat. The steps are on the download page."
+              "text": "The one the birthday person goes by. Aunts get \"Aunt Maria\", friends get nicknames."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the name have to be spelled a certain way?",
+            "name": "Can I download the song with the name in it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Spell it the way it should be sung. Nicknames work fine — Baba, Momo, Chief — and the tool sings exactly what you type, so check the spelling before you press play."
+              "text": "Yes. The tool's result comes with a download button, so the audio file lands on your device ready to send."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I add my own line to the lyrics?",
+            "name": "How do I make a funny version?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free tool keeps the standard verses. The paid custom song takes one extra line from you — up to 140 characters — and the studio vocal sings a full song built around it. Details are on the pricing page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is singing happy birthday with a real name still copyright trouble?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The melody is the traditional happy birthday song, and these verses are original words written for this site. You can sing happy birthday with any name in the verses freely."
+              "text": "Pick the Funny style before you generate, or read the funny birthday song generator page for jokes that land at a party."
             }
           }
         ]

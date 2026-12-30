@@ -27,6 +27,7 @@ _(none yet)_
 - 2026-12-16 · 域名可注册性实测（站长 2026-12-15 在 namebeta 核对）：birthsong.app、namebirthday.com、songwithnames.com、songwithyourname.com 可注册；songwithname.com、namedgift.com、birthdaysong.app 已被注册。域名购买决策由站长做，我们只调研不购买。 — why: 后续域名购买、绑定与品牌决策都要用这份实测事实，避免重复查询或推荐已被注册的域名。 (from dijiang:turn_0744918d421b4ab6bad7)
 
 ## Open issues
+- 2026-12-29 · 首页首屏绘制（render_draft，1 次额度）因云浏览器 held 无法执行；工具草稿已完成自查（cocoa 底 + 烛焰歌词条签名字段、ready/working/result-playing 三态、Play/Pause 切换、aria-disabled 未就绪态）待浏览器恢复后用该草稿绘制。 — why: 2026-12-29 design turn：render_draft 返回 owner_browser_unavailable:cloud_browser_held；契约 check_design 已通过，仅剩绘图一步。 (from run_78660489-918-design)
 - 2026-12-29 · 设计阶段的 render_draft 也被 cloud_browser_held 挡住（站长未开额外浏览器额度），首屏截图自证推迟；契约已用 check_design + self_check_draft 双通道验证通过。 — why: run 设计（2026-12-29 前后）：render_draft 返回 owner_browser_unavailable:cloud_browser_held，与既有云浏览器故障同源，恢复后补截图。 (from run_cb2bbfcb-323-design)
 - 2026-12-29 · 2026-12-29 00:06 复查确认：网站语音生成所需的三项配置（接口密钥、接口地址、模型名）已全部在站内配置好并绑定生效（12-18 就已存好）。可以进入下一步：等平台的浏览器通道恢复后，做免费 20 秒真实生成验收——人声唱对名字、歌词逐句同步；正式购买链接重测也随通道恢复一并做。平台侧故障当日已报 3 次，运维已收到，不重复报。 — why: 自动复查条件已满足，记录结论避免每小时重复核对同一件事；下一步只剩浏览器通道恢复后的真实生成验收。 (from dijiang:turn_5d26dc2429f44c94afbb)
 - 2026-12-28 · 歌曲生成的三项服务配置（fal.ai 的访问密钥、服务地址、模型名）已全部就位（2026-12-28 16:11 复核确认）。歌曲生成后端可以接入真实生成并做验收：人声唱对名字、歌词逐句同步。 — why: 自动复查确认三项配置齐备，通知后端工程师可以开工准备真实生成验收。 (from dijiang:turn_0728ee85a273442bb823)
@@ -35,6 +36,7 @@ _(none yet)_
 - 2026-12-28 · 2026-12-28 复查：定制生日歌工具依赖的语音生成服务三项配置均已就位，真实生成验收（人声唱对名字、歌词逐句同步）已解锁，可开始执行。 — why: 自动复查确认接入齐备，通知继续执行真实生成验收。 (from dijiang:turn_7cc19fc59ab5448b85c8)
 
 ## Lessons
+- 2026-12-30 · 本站渲染依赖站长 Cloudflare 浏览器：owner_browser_unavailable:cloud_browser_held 时 render_draft 被拒，可顺延（契约验证才是交付门槛，self_check_draft 是草稿把关方式）；self_check_draft 不接受已存草稿的整段 html，需 edits 或 fresh:true。 — why: 2026-12-29 设计阶段：render_draft 两次被 held 拒绝，草稿经 self_check_draft 两轮修控件状态后 clear，check_design passes。 (from run_3b1bdd7b-17e-design)
 - 2026-12-26 · New D1 columns on this site must be written schema-tolerantly: backend/vocal.mjs inserts try the full-column INSERT and fall back to the old-column INSERT on failure, with storeAudio writes .catch(()=>null); never assume — why: 2026-12-26 production incident: migrations 0011/0012 were never applied to remote production D1, so vocal_jobs lacked relationship/about and a mis-ordered ?11 placeholder turned every POST /api/vocal into a bare 500; fixed by positional bindings + try/catch 9- (from run_3f7005f5-d37)
 - 2026-12-26 · 2026-12-26 核验：ver_66e7b8d2-82f（hero 工具区重排+身份芯片+定制免费短版+三项后端修复）已真实上线 songwithnames.com，生产 fetch_page 抓到新 hero 文本结构（Who is it for 芯片 Mum/Dad/Friend/Child、More options、Tip: describe a scene…、Style Classic/Funny/Rock ▶），定价 $3 — why: 避免重复核查 hero 上线状态；k4/k5 剩余项只在浏览器可用时补做 (from dijiang:turn_4e544d6469964c86bb31)
 - 2026-12-22 · self_check_draft 的空编辑必须包含完整的 SEARCH/REPLACE 五行格式（含 ======= 行），且 SEARCH 行须是草稿中真实存在的一行替换为自身；空字符串块会被拒。 — why: 本轮连续三次因「block 1 is not closed / html is required」被拒后用「同文替换」才真正跑通检查。 (from run_62ea0fa1-a69-design)

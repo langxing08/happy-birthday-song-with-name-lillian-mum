@@ -20,13 +20,20 @@ const LEGACY_TIERS = {
 
 // The 2026-12-29 pricing contract: the numbers the Worker enforces and the
 // pages read back from /api/pay/plan — one source of truth. The metered unit
-// is one song: a full-length birthday song for the visitor's brief — the
-// site's text model writes the lyric sheet, the owner's fal.ai key sings
-// it. Entry offer: the $6 song-1.
+// is one full song: rendered by Web Audio in the visitor's own browser (the
+// free 20-second preview never touches the server). Entry offer: the $6.99
+// Birthday Pass, one full song that never expires. Pro is $4.99 a month for
+// 30 full songs, $2.49 the first month for new customers.
 export const TIERS = {
-  free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0 },
-  "song-1": { id: "song-1", name: "One custom song", period: "one_time", price_usd: 6, vocal_credits: 1, credits_never_expire: true },
-  "song-3": { id: "song-3", name: "Three custom songs", period: "one_time", price_usd: 12, vocal_credits: 3, credits_never_expire: true },
+  free: { id: "free", name: "Free", period: "none", price_usd: 0, vocal_credits: 0,
+    entitlements: ["A real 20-second preview with any name you type", "Plays right in your browser, no sign-in", "60 previews a month, always free"] },
+  "birthday-pass": { id: "birthday-pass", name: "Birthday Pass", period: "one_time", price_usd: 6.99, vocal_credits: 1, credits_never_expire: true,
+    entitlements: ["1 full song, never expires", "All 8 styles: Classic, Funny, Rock, Pop, EDM, Lullaby, Jazz, Acoustic", "Your chosen salutation sung in the song", "MP3 download, yours to send or keep"] },
+  pro: { id: "pro", name: "Pro", period: "monthly", price_usd: 4.99, intro_price_usd: 2.49, songs_per_month: 30,
+    entitlements: ["30 full songs a month", "All 8 styles: Classic, Funny, Rock, Pop, EDM, Lullaby, Jazz, Acoustic", "Your chosen salutation sung in the song", "MP3 downloads, yours to send or keep", "New styles and improvements first"] },
+  // Retired for the birthday-pass/pro contract — grants kept, not sold.
+  "song-1": { id: "song-1", name: "One custom song", period: "one_time", price_usd: 6, vocal_credits: 1, credits_never_expire: true, legacy: true },
+  "song-3": { id: "song-3", name: "Three custom songs", period: "one_time", price_usd: 12, vocal_credits: 3, credits_never_expire: true, legacy: true },
   // Retired for the song-1/song-3 contract — grants kept, not sold.
   personalized: { id: "personalized", name: "Personalized song", period: "one_time", price_usd: 3.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
   "custom-lyrics": { id: "custom-lyrics", name: "Custom Lyrics song", period: "one_time", price_usd: 9.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
@@ -34,54 +41,48 @@ export const TIERS = {
   "gift-pack-3": { id: "gift-pack-3", name: "Gift Pack", period: "one_time", price_usd: 24.99, vocal_credits: 3, credits_never_expire: true, legacy: true },
   "vocal-single": { id: "vocal-single", name: "Studio vocal song", period: "one_time", price_usd: 2.99, vocal_credits: 1, credits_never_expire: true, legacy: true },
   "vocal-pack": { id: "vocal-pack", name: "Studio vocal pack", period: "one_time", price_usd: 9.99, vocal_credits: 5, credits_never_expire: true, legacy: true },
-  // Legacy tiers — granted before 2026-12-18, kept so every earlier buyer
-  // keeps what they paid for; checkout no longer sells them.
-  pro: { id: "pro", name: "Pro", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
+  // The pre-2026-12-29 "pro" ($7 a month, 500 renders) — its grants are
+  // kept whole under pro-7-legacy; migration 0014 renames the earlier
+  // buyers' rows so the new pro's meaning never touches them.
+  "pro-7-legacy": { id: "pro-7-legacy", name: "Pro (legacy)", period: "month", price_usd: 7, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
   "pro-annual": { id: "pro-annual", name: "Pro annual", period: "year", price_usd: 70, cloud_generations_per_month: 500, pack_credits: 0, legacy: true },
   pack: { id: "pack", name: "Credit pack", period: "one_time", price_usd: 3.99, cloud_generations_per_month: 0, pack_credits: 120, credits_never_expire: true, legacy: true },
 };
 // Checkout accepts the contract's sku spelling and a few long-hand
 // spellings of the two sold tiers; legacy ids are grants, not sales.
 export const PLAN_ALIASES = {
-  "song-1": "song-1", song_1: "song-1", song1: "song-1", one: "song-1", single: "song-1",
-  "song-3": "song-3", song_3: "song-3", song3: "song-3", three: "song-3",
-  personalized: "personalized", identity: "personalized", song: "personalized",
-  "custom-lyrics": "custom-lyrics", custom_lyrics: "custom-lyrics", lyrics: "custom-lyrics",
-  "premium-studio": "premium-studio", premium: "premium-studio", premium_studio: "premium-studio",
-  "gift-pack-3": "gift-pack-3", gift_pack: "gift-pack-3", gift_pack_3: "gift-pack-3", gift: "gift-pack-3",
+  "birthday-pass": "birthday-pass", birthday_pass: "birthday-pass", pass: "birthday-pass",
+  pro: "pro", monthly: "pro",
 };
 // The tiers checkout is allowed to charge, entry offer first. The retired
-// tiers stay in PLAN_ALIASES and TIERS so every earlier buyer's grant
-// resolves — checkout itself no longer accepts them.
-export const SOLD_TIERS = ["song-1", "song-3"];
-export const ENTRY_TIER = "song-1";
-// Which render lane each owned tier buys: the 2026-12 contract has one
-// product and one lane — the studio lane, where the owner's LLM key writes
-// the lyric sheet and the owner's fal.ai key sings it. A legacy credit
-// buyer's grant maps to the same lane — what they paid for, kept whole. A
-// tier absent here renders no cloud song (free, full-mp3, subs).
+// tiers stay in TIERS so every earlier buyer's grant resolves — checkout
+// itself no longer accepts them.
+export const SOLD_TIERS = ["birthday-pass", "pro"];
+export const ENTRY_TIER = "birthday-pass";
+// Which lane each owned tier buys: one lane since 2026-12-29 — the
+// visitor's own browser, where Web Audio renders the full song. A legacy
+// credit buyer's grant maps to the same lane — what they paid for, kept
+// whole. A tier absent here renders no full song (free, full-mp3).
 export const SONG_LANES = {
-  "song-1": "studio",
-  "song-3": "studio",
-  personalized: "studio",
-  "gift-pack-3": "studio",
-  "custom-lyrics": "studio",
-  "premium-studio": "studio",
-  "vocal-single": "studio",
-  "vocal-pack": "studio",
-  pack: "studio",
+  "birthday-pass": "browser",
+  pro: "browser",
+  "song-1": "browser",
+  "song-3": "browser",
+  personalized: "browser",
+  "gift-pack-3": "browser",
+  "custom-lyrics": "browser",
+  "premium-studio": "browser",
+  "vocal-single": "browser",
+  "vocal-pack": "browser",
+  pack: "browser",
 };
-// The paid lane's connection state, from the env alone: the studio lane
-// needs the fal key and the owner's LLM key (it writes the lyrics). A lane
-// whose key is missing is not buyable — the pages hide its purchase entry
-// and say so honestly (the PRD's not-connected state), the route answers
-// 503 fal_not_connected / llm_not_connected.
+// The lane's connection state, from the env alone: the browser lane needs
+// no provider key to render — a purchase depends only on the Waffo checkout
+// keys being bound. Without them the pages hide the purchase entry (ready:
+// false on /api/pay/plan) and the checkout route answers 503 honestly.
 export function laneConnected(env, lane) {
-  const fal = Boolean(env?.FAL_KEY && String(env.FAL_KEY).trim() && String(env?.FAL_BASE_URL || "").startsWith("https://"));
-  if (lane === "studio") {
-    return fal && Boolean(env?.LLM_API_KEY && String(env.LLM_API_KEY).trim() && env?.LLM_BASE_URL && String(env.LLM_BASE_URL).trim());
-  }
-  return fal;
+  if (lane === "browser") return Boolean(waffoCreds(env).keysBound);
+  return false;
 }
 
 // The cloud sample allowance: 2 renders per account per day, counted on

@@ -1,59 +1,50 @@
 {
   "title": "Terms of Service – Happy Birthday Song with Name",
-  "description": "The terms for using Happy Birthday Song with Name: the free browser song, one-time custom song purchases, acceptable use and liability.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover the free browser song and the custom songs sold on this site. By using the site you agree to them.",
+  "description": "The terms for using Happy Birthday Song with Name: what the free preview covers, how Pro and Birthday Pass bill, and what you may not do with the songs.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover the free preview and the paid plans. By using the site you accept them.",
   "ctas": [
     {
-      "label": "Questions? Contact us",
-      "href": "/contact/",
+      "label": "See plans and prices",
+      "href": "/pricing/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is composed and sung in your own browser and is provided as is, with no promise of a particular voice quality, since it uses your device's speech voices. Paid custom songs are sung by the ACE-Step model served via the fal.ai platform."
+      "id": "service",
+      "title": "What the service does",
+      "body": "The site composes a birthday tune with a name sung through it. The free 20-second preview needs no account and runs in your browser. Full songs need a paid plan, as the [pricing page](/pricing/) states, and Pro renews monthly until you cancel; refunds follow the [refund policy](/refund/)."
     },
     {
-      "id": "orders-and-payment",
-      "title": "Orders and payment",
-      "body": "Custom songs are one-time purchases: 1 Custom Song for $6, or 3 Custom Songs for $12. Songs bought never expire. A custom song is made after your payment is verified, and refunds and cancellations follow the [refund policy](/refund/)."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site to make songs for real people in your life. Do not use it to harass anyone, to impersonate a public figure, or to break the [acceptable use policy](/aup/). We may refuse service for misuse."
-    },
-    {
-      "id": "the-songs-you-make",
-      "title": "The songs you make",
-      "body": "A song you make or buy here is yours to play, share and post. It is composed or written for you and is not a recording of any artist's track."
+      "id": "use",
+      "title": "What you may do",
+      "body": "Make songs for real people you know, and share or download what your plan allows. Commercial resale of the songs is not covered.",
+      "items": [
+        {
+          "title": "Not allowed",
+          "body": "No songs meant to harass or demean anyone, no automated mass generation, and no reselling the output as a service. The detail is in the [acceptable use policy](/aup/)."
+        }
+      ]
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "The site is provided without warranties to the extent permitted by law, and the owner is not liable for losses arising from its use. If a law where you live gives you rights these terms cannot waive, those rights apply."
-    },
-    {
-      "id": "breaches-termination",
-      "title": "Breaches and termination",
-      "body": "If you breach these terms or our [Acceptable Use Policy](/aup/) — including by submitting any of the prohibited content listed there — we may refuse the order and refund it, remove the content, and suspend or terminate your access to the service. If your access ends for a breach you are not entitled to a refund for songs already delivered in breach of these terms. You may stop using the site at any time; sections covering refunds, liability and acceptable use survive termination."
+      "title": "Honest limits",
+      "body": "The service is offered as is: we aim for correct names in every song, but the singing voice is synthetic and we cannot guarantee every pronunciation. If a result disappoints you, the contact form and the refund policy are your routes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Terms of Service",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name",
-          "url": "https://songwithnames.com/"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Terms of service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name",
+      "url": "https://songwithnames.com/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Happy Birthday Song with Name"
+    }
   }
 }

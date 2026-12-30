@@ -1,0 +1,132 @@
+{
+  "title": "Happy Birthday Song with Name: About the Song",
+  "description": "Where the birthday song came from, how a version that sings your name works, and what Happy Birthday Song with Name does in your browser.",
+  "h1": "About the Happy Birthday Song with a Name",
+  "heroText": "This page explains the song itself, why the name in the third line matters, and how Happy Birthday Song with Name turns that idea into a birthday song with name you can hear in seconds.",
+  "ctas": [
+    {
+      "label": "Make a song with a name now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See full song prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-song-everyone-knows",
+      "title": "The song everyone knows",
+      "body": "Happy Birthday to You is the tune sung at birthdays around the world. Its melody comes from Good Morning to All, a classroom song credited to sisters Mildred and Patty Hill in 1893, and the birthday words settled in around 1912. [Wikipedia's article on the song](https://en.wikipedia.org/wiki/Happy_Birthday_to_You) records both dates, along with the 2016 court settlement that confirmed the song sits in the public domain in the United States.",
+      "items": [
+        {
+          "title": "One short verse",
+          "body": "The whole lyric is four lines, built on the words happy birthday to you repeated three times with the birthday person's name in the third line."
+        },
+        {
+          "title": "Anyone may use the melody",
+          "body": "Since the 2016 settlement the melody and lyric carry no copyright in the US or the EU, so anyone may sing, record or share it."
+        }
+      ]
+    },
+    {
+      "id": "why-the-name-matters",
+      "title": "Why the name matters",
+      "body": "The traditional happy birthday lyrics already leave a space for a name, right in the third line: happy birthday, dear [NAME]. Groups often mumble that line or stretch it to fit, which is exactly the moment the person being celebrated listens hardest for.",
+      "items": [
+        {
+          "title": "A song that says your name",
+          "body": "A version that sings the actual name lands the whole song on one person. That is why birthday song with name versions are shared as messages, not just played at parties."
+        },
+        {
+          "title": "Names that are hard to fit",
+          "body": "Long or short names change the rhythm of the third line, so a recorded version has to decide where each syllable sits. A spoken or sung voice can follow the name instead."
+        }
+      ]
+    },
+    {
+      "id": "how-this-tool-makes-it",
+      "title": "How this tool makes it",
+      "body": "Type a name and a short line about the person, pick a style, and the [tool on the front page](/) builds the birthday tune and sings the name through it right in your browser. Nothing is uploaded, no account is needed to hear a 20-second preview, and the full song with longer happy birthday lyrics needs the paid plan.",
+      "steps": [
+        {
+          "title": "Type the name",
+          "body": "The tool sings the name the way you spell it, so a nickname like Mum, Dad or Mateo all work."
+        },
+        {
+          "title": "Add one line about the person",
+          "body": "An optional sentence about what you want the song to say is woven into the full version."
+        },
+        {
+          "title": "Pick a style and listen",
+          "body": "The 20-second preview plays straight away so you can hear how the name sits in the tune before you decide anything."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What this is and is not",
+      "body": "The songs here are generated in your browser: the melody is synthesised and the name is sung by your device's own speech voice. That makes it instant and free to try, but it is not a studio recording sung by a professional singer.",
+      "items": [
+        {
+          "title": "Where studio versions exist",
+          "body": "Services like HappyBirthdayToYou.com record name songs in studios with real singers and charge per song for them ([their purchase page](https://happybirthdaytoyou.com/purchase.php), read 15 Dec 2026). If you want a produced track, that path exists."
+        },
+        {
+          "title": "What you get here",
+          "body": "A quick, personal song in minutes: hear the preview free, then get the full song as an mp3 download once you choose a plan. The guide to making one walks through the whole thing."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs this site",
+      "body": "Happy Birthday Song with Name is an independent site run by its owner, with no company behind it. The songs are made on your device, so the site never stores your audio or the names you type."
+    },
+    {
+      "id": "make-yours",
+      "title": "Make yours now",
+      "body": "The tool sits on the front page and takes about a minute."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I download the song?",
+      "answer": "Yes. The 20-second preview plays from the page, and the full version comes as an mp3 download you can keep or send. [The download page](/happy-birthday-song-download-with-name/) shows how it works."
+    },
+    {
+      "question": "Is it really free to try?",
+      "answer": "Yes. You type a name, pick a style and hear a 20-second preview without signing up. The full-length song is part of the paid plan, which is what keeps the preview free."
+    },
+    {
+      "question": "Can I use the song for a video or a party?",
+      "answer": "The melody and words of Happy Birthday to You are in the public domain in the US and the EU, so a birthday song built on them carries no licensing fee. Share or play yours however the birthday calls for."
+    },
+    {
+      "question": "How long does the whole thing take?",
+      "answer": "About a minute. The preview plays as soon as you submit a name and a style; if you go on to a full song, it is ready while the page is still open."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About the Happy Birthday Song with a Name",
+        "description": "Where the birthday song came from, why the name in the third line matters, and how a browser makes the name version.",
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
+        },
+        "url": "https://songwithnames.com/about-happy-birthday-song-with-name/",
+        "mainEntityOfPage": "https://songwithnames.com/about-happy-birthday-song-with-name/"
+      }
+    ]
+  }
+}

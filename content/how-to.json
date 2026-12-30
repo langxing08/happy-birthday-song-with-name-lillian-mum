@@ -1,85 +1,93 @@
 {
-  "title": "How to Make a Birthday Song with a Name – 3 Easy Steps",
-  "description": "Learn how to make a birthday song with a name in three steps, free in your browser, then download it or order a fully written custom song.",
-  "h1": "How to Make a Birthday Song with a Name",
-  "heroText": "You do not need an app, an account or any music skill. Type the name, choose a style, and the birthday song with name is made on your own device in seconds. This guide walks through the three steps, then shows how to turn it into a bigger gift with lyrics written just for your person.",
+  "title": "How to Make a Birthday Song with a Name – Free Guide",
+  "description": "Learn how to make a birthday song with a name in it: spell the name so it sings right, choose a style, add your feeling, and get a free 20-second preview.",
+  "h1": "How to make a birthday song with a name",
+  "heroText": "A birthday song with name in it takes about a minute to make once you know the two tricks: how to spell the name so it sings right, and which style fits the person.",
   "ctas": [
     {
-      "label": "Make my song now",
+      "label": "Make your song now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See custom song plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "three-steps",
-      "title": "The three steps",
-      "body": "The whole thing takes under a minute on a phone or a laptop. Nothing is uploaded at any point in the free version.",
+      "id": "steps",
+      "title": "The short method",
+      "body": "The whole thing happens on this site, free, with no sign-up for the preview.",
       "steps": [
         {
-          "title": "Step 1: open the maker and type the name",
-          "body": "Open the song maker on the [home page](/) — it works in the browser, on a phone or a laptop. Type the birthday person's name or a title like Mom or Boss, spelled the way you want it sung."
+          "title": "Spell the name the way it sounds",
+          "body": "The song sings letters and syllables, so write the name as it should be spoken. For Siobhan, type \"Shiv-awn\"; for Xochitl, \"So-chee\"."
         },
         {
-          "title": "Step 2: choose the style",
-          "body": "Pick classic for the tune played straight, or funny for the version bent for laughs. You can make both and keep the better one."
+          "title": "Check the pronunciation",
+          "body": "Play the preview and listen to the name pronunciation first. If a syllable comes out wrong, try doubling a letter or splitting the name with a hyphen, then play again."
         },
         {
-          "title": "Step 3: play, download, share",
-          "body": "Listen once. Happy with it? Save the MP3 to your device and send it in a chat, or play it at the cake. Not happy? Change the spelling or style and try again — retries are free and there is no daily count."
+          "title": "Pick a style to match the person",
+          "body": "Eight styles with short samples: Classic for a formal toast, Funny for a friend who teases back, Lullaby for a toddler, Rock or EDM for a teenager, Jazz or Acoustic for someone mellow, Pop for almost anyone."
+        },
+        {
+          "title": "Add the feeling in one line",
+          "body": "Sign in and the paid plans weave your one-line message, like \"you survived another year of Mondays\", through the full song's words."
+        },
+        {
+          "title": "Play, then download or share",
+          "body": "The free 20-second preview plays instantly; download it as an MP3 or share it from the page."
         }
       ]
     },
     {
-      "id": "spelling-tips",
-      "title": "Getting the name to sound right",
-      "body": "The one thing that separates a good name song from a clumsy one is spelling. These fixes cover almost every case.",
+      "id": "worked-example",
+      "title": "A worked example: singing for Priya",
+      "body": "Type \"Priya\", choose Acoustic, play the preview. It sings \"Happy birthday dear Priya\" cleanly, so no respelling is needed. Add the feeling \"ten years of friendship and counting\", sign in on a plan, and the full song sings the friendship line through the verses. Total time: under two minutes."
+    },
+    {
+      "id": "what-others-do",
+      "title": "How other services make them",
+      "body": "For contrast: SongVow writes original personalised songs from your stories, professionally produced, starting at $39 ([as read 15 Dec 2026](https://songvow.com/)), and HappyBirthdayToYou.com records the recipient's name sung by professionals in studios ([as read 15 Dec 2026](https://happybirthdaytoyou.com/purchase.php)). This site's way trades the studio voice for instant, free results in your browser, and the paid plans keep the price near a birthday card."
+    },
+    {
+      "id": "pronunciation-tricks",
+      "title": "Name pronunciation tricks that always help",
+      "body": "Most mispronunciations come from spelling, not from the tool.",
       "items": [
         {
-          "title": "Type the sound, not the letters",
-          "body": "The voice reads phonetically, so Sean should be typed Shawn, and Xochil is best typed So-chee. Say the name out loud, then write what you said."
+          "title": "Split hard names with a hyphen",
+          "body": "\"Jean-claude\" sings both parts; \"Jeanclaude\" slurs them."
         },
         {
-          "title": "Short names sing better",
-          "body": "A long first and last name can crowd the line. Try the first name alone, or the nickname the person actually answers to."
+          "title": "Spell foreign names phonetically",
+          "body": "Write \"Kath-leen\" if \"Cathleen\" sings wrong. The tool sings what it reads."
         },
         {
-          "title": "Test before the party",
-          "body": "Make it a day early and play it to one person who knows the name. Thirty seconds of checking beats a wince in front of the room."
+          "title": "Keep nicknames short",
+          "body": "\"Bob\" lands better in the tune than \"Robert-bartholomew\"; save the full name for the spoken toast."
         }
       ]
-    },
-    {
-      "id": "bigger-gift",
-      "title": "When you want more than the name sung in",
-      "body": "The classic Happy Birthday lyrics are fixed — the same short verse every time — so a name song carries the personal weight in the singing, not the words. A custom song goes further: you type the name, your relationship to the person, and one detail about them in a line of up to 140 characters, and full birthday song lyrics are written around it, then sung by the vocal engine. Custom songs are sold, not free: 1 song for $6 or 3 for $12, each a one-time purchase that never expires. The [pricing page](/pricing/) has the details."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to install anything to make a birthday song with a name?",
-      "answer": "No. It runs in the browser on your phone or laptop, on the site's home page. The song is composed with your device's own audio, and nothing is uploaded, so there is no app and no account."
+      "question": "How long does the song take to make?",
+      "answer": "About a minute: type the name, pick a style, play the free 20-second preview. Respelling an unusual name adds one extra try."
     },
     {
-      "question": "Can the song be a birthday song in hindi?",
-      "answer": "As far as your device goes, yes. The free version sings with the speech voices installed on your device, so a Hindi name comes out in Hindi when a Hindi voice is installed. Type the name as it sounds and play it back to check before downloading."
+      "question": "Is it free to make a birthday song with a name?",
+      "answer": "The preview is: free, no sign-up, and you can download it as an MP3. Full-length songs with your own message in the lyrics come with a paid plan."
     },
     {
-      "question": "How long is the song?",
-      "answer": "It is a short song, built around the classic Happy Birthday verse with the name sung in it — the length of the tune everyone knows. A custom song is longer, with verses written from your detail line."
+      "question": "Can the song say how old the person is turning?",
+      "answer": "Type the number or the line in the feeling field, for example \"thirty and thriving\", and the full version works it into the lyrics. The free preview sings the name only."
     },
     {
-      "question": "Is a song made this way really mine to share?",
-      "answer": "Yes. The audio file is created on your device from the name you typed, and you can send it, play it at a party or post it. It is not a recording of any artist's track."
+      "question": "Does it work for names from any language?",
+      "answer": "It sings what you type, so any name works when spelt phonetically in English letters. Play the preview to check the pronunciation before you share it."
     },
     {
-      "question": "What if I want the lyrics changed, not just the name?",
-      "answer": "That is the custom song. The [how-to on this page](/how-to-make-a-birthday-song-with-name/) covers the free version; for lyrics written from your person's name, relationship and one detail, see [custom song plans](/pricing/)."
+      "question": "Can I make one song for many people at once?",
+      "answer": "Make one per person, each with its own name and style. On Pro that is up to 30 full songs a month, which covers a classroom or a team."
     }
   ],
   "schema": {
@@ -87,16 +95,61 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "How to Make a Birthday Song with a Name",
-        "author": {
-          "@type": "Organization",
-          "name": "Happy Birthday Song with Name"
-        },
+        "headline": "How to make a birthday song with a name",
         "publisher": {
           "@type": "Organization",
           "name": "Happy Birthday Song with Name",
           "url": "https://songwithnames.com/"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Happy Birthday Song with Name"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does the song take to make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About a minute: type the name, pick a style, play the free 20-second preview. Respelling an unusual name adds one extra try."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free to make a birthday song with a name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The preview is: free, no sign-up, and you can download it as an MP3. Full-length songs with your own message in the lyrics come with a paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the song say how old the person is turning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type the number or the line in the feeling field, for example \"thirty and thriving\", and the full version works it into the lyrics. The free preview sings the name only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for names from any language?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It sings what you type, so any name works when spelt phonetically in English letters. Play the preview to check the pronunciation before you share it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make one song for many people at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Make one per person, each with its own name and style. On Pro that is up to 30 full songs a month, which covers a classroom or a team."
+            }
+          }
+        ]
       }
     ]
   }
