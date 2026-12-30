@@ -588,6 +588,20 @@ main .ss-index-list a:where(:hover, [aria-current]) {
   justify-content: center;
   margin-top: 20px;
 }
+@media (max-width: 700px) {
+  /* The closing band reads from the page's one content edge on phones, like
+     every other section block (measured-layout: centered row sat 52px right). */
+  .ss-closing-action {
+    justify-content: flex-start;
+  }
+  /* Its 660px body auto-centres (28px of margin at 390px) — on phones let it
+     span the container so the CTA row starts on the shared edge. */
+  .ss-closing .ss-body {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 .ss-closing .ss-head {
   text-align: center;
 }
@@ -2025,11 +2039,17 @@ body .ss-drop { border-color: var(--field-line); }
    loads after frame.css, so these equal-specificity rules win on phones;
    at desktop widths the kit's one-line rule still applies. */
 @media (max-width: 479px) {
-  .ss-header-row > .ss-brand { max-inline-size: 48%; white-space: normal; }
+  /* The brand takes the room between the mark and the actions instead of a
+     fixed share: the -webkit-box clamp let the flex row crush it to 40px at
+     320px, clipping "Birthday" (measured-layout: text exceeded its field). */
+  .ss-header-row > .ss-brand {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+    white-space: normal;
+  }
   .ss-header-row .ss-brand-name {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    display: block;
     white-space: normal;
     overflow-wrap: anywhere;
     text-wrap: balance;
