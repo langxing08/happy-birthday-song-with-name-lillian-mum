@@ -29,7 +29,7 @@
     {
       "id": "payments",
       "title": "Payments",
-      "body": "Payments for custom songs are handled by our payment provider. Card details go to the provider, not to this site; we keep the order record needed to deliver your song and handle refunds under the [refund policy](/refund/)."
+      "body": "Payments for custom songs are handled by our payment provider. Card details go to the provider, not to this site; we keep the order record needed to deliver your song and handle refunds under the [refund policy](/refund/); sales are governed by the [terms of service](/terms/), and what the site keeps on your device is described in the [cookie policy](/cookies/)."
     },
     {
       "id": "your-choices",

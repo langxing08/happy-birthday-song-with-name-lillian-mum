@@ -1219,6 +1219,18 @@ input.ss-radio:checked {
   box-shadow: inset 0 0 0 3px var(--surface);
 }
 
+/* The chip label paints the picked state straight from the native checked
+   input, so a click that lands before React hydrates is seen at once — the
+   same paint as .is-on, so the label never flips between two appearances
+   (UX check: pre-hydration chip clicks on "/" read back as dead). */
+.ss-chip:has(input.ss-radio:checked),
+.ss-style-chip:has(input.ss-radio:checked) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
 .ss-chip.is-on {
   background: var(--accent);
   color: var(--on-accent); /* the primary button's ink: white on gold would fail contrast */

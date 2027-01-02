@@ -52,6 +52,9 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const detailInputRef = useRef<HTMLInputElement | null>(null);
+  const relGroupRef = useRef<HTMLDivElement | null>(null);
+  const styleGroupRef = useRef<HTMLDivElement | null>(null);
   const styleAudioRef = useRef<HTMLAudioElement | null>(null);
   const sampleAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -68,6 +71,34 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
     () => (clean ? lyricSheet(clean, style, relationship, detail, t) : []),
     [clean, detail, relationship, style, t],
   );
+
+  // A click or a keystroke that lands before React hydrates still changes the
+  // real input — a native radio toggles, typed text lands — and a controlled
+  // input would have that undone by the hydration pass, reading back as a
+  // dead click. So the fields are uncontrolled: on mount the state adopts
+  // what the DOM already carries, and after that every programmatic fill
+  // (a sample card, a shared link) is written back into the DOM.
+  const fieldsAdopted = useRef(false);
+  useEffect(() => {
+    if (!fieldsAdopted.current) {
+      fieldsAdopted.current = true;
+      if (nameInputRef.current && nameInputRef.current.value !== name) setName(nameInputRef.current.value);
+      if (detailInputRef.current && detailInputRef.current.value !== detail) setDetail(detailInputRef.current.value);
+      const rel = relGroupRef.current?.querySelector<HTMLInputElement>("input.ss-radio:checked");
+      if (rel && rel.value !== relationship) setRelationship(rel.value);
+      const pick = styleGroupRef.current?.querySelector<HTMLInputElement>("input.ss-radio:checked");
+      if (pick && pick.value !== style) setStyle(pick.value as SongStyle);
+      return;
+    }
+    if (nameInputRef.current && nameInputRef.current.value !== name) nameInputRef.current.value = name;
+    if (detailInputRef.current && detailInputRef.current.value !== detail) detailInputRef.current.value = detail;
+    relGroupRef.current?.querySelectorAll<HTMLInputElement>("input.ss-radio").forEach((input) => {
+      input.checked = input.value === relationship;
+    });
+    styleGroupRef.current?.querySelectorAll<HTMLInputElement>("input.ss-radio").forEach((input) => {
+      input.checked = input.value === style;
+    });
+  }, [name, detail, relationship, style]);
 
   const withNameMark = useCallback(
     (line: string) => {
@@ -347,7 +378,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                 id="song-name"
                 className="ss-input"
                 type="text"
-                value={name}
+                defaultValue={initialName}
                 maxLength={40}
                 placeholder={t.namePlaceholder}
                 onChange={(event) => setName(event.target.value)}
@@ -359,7 +390,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
             </Field>
             <div className="ss-chips-group">
               <span className="ss-chips-label">{t.fieldRelationship}</span>
-              <div className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship} data-tool-input="relationship">
+              <div ref={relGroupRef} className="ss-chips-row" role="radiogroup" aria-label={t.fieldRelationship} data-tool-input="relationship">
                 {RELATIONSHIPS.map((rel) => {
                   const label = relLabel(rel, t);
                   const on = relationship === rel;
@@ -370,7 +401,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                         type="radio"
                         name="song-relationship"
                         value={rel}
-                        checked={on}
+                        defaultChecked={on}
                         onChange={() => setRelationship(rel)}
                       />
                       <span>{label}</span>
@@ -383,7 +414,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                     type="radio"
                     name="song-relationship"
                     value=""
-                    checked={relationship === ""}
+                    defaultChecked={relationship === ""}
                     onChange={() => setRelationship("")}
                   />
                   <span>{t.relNone}</span>
@@ -393,20 +424,22 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
             </div>
             <Field label={t.fieldAbout} htmlFor="song-detail">
               <input
+                ref={detailInputRef}
                 id="song-detail"
                 className="ss-input"
                 type="text"
-                value={detail}
+                defaultValue=""
                 maxLength={140}
-                placeholder={t.briefFoldHint}
+                placeholder={t.detailPlaceholder}
                 onChange={(event) => setDetail(event.target.value)}
                 data-tool-input="detail"
               />
             </Field>
+            <p className="ss-field-hint">{t.briefFoldHint}</p>
             <p className="ss-field-hint">{t.tipCard}</p>
             <div className="ss-style-group">
               <span className="ss-chips-label">{t.fieldStyle}</span>
-              <div className="ss-style-row" role="radiogroup" aria-label={t.fieldStyle} data-tool-input="style">
+              <div ref={styleGroupRef} className="ss-style-row" role="radiogroup" aria-label={t.fieldStyle} data-tool-input="style">
                 {STYLES.map((pick) => {
                   const label = styleLabelFor(t, pick);
                   const on = style === pick;
@@ -417,7 +450,7 @@ export default function SongMaker({ uiStrings: t, initialName = "", initialStyle
                         type="radio"
                         name="song-style"
                         value={pick}
-                        checked={on}
+                        defaultChecked={on}
                         onChange={() => setStyle(pick)}
                         aria-label={label}
                       />

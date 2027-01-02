@@ -38,6 +38,11 @@
       "id": "what-we-cannot-help-with",
       "title": "What this site cannot help with",
       "body": "Two things, said once: recordings of real artists' songs, which this site does not make or sell, and questions about songs ordered on another website. Everything else about this site, the form reaches the right person."
+    },
+    {
+      "id": "site-policies",
+      "title": "Site policies",
+      "body": "The rules that govern this site and anything you make or order on it: the [cookie policy](/cookies/), the [privacy policy](/privacy/), the [terms of service](/terms/) and the [refund and cancellation policy](/refund/)."
     }
   ],
   "schema": {

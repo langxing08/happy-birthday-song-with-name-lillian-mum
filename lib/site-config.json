@@ -127,7 +127,7 @@
       ],
       "copyContractRef": "copy:88e52209d3ece0c4683bb83b3c90bb7dc167f91cc59aed980c1b0766796007a1",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
+      "lastModified": "2027-01-02"
     },
     {
       "path": "/happy-birthday-song-download-with-name/",
@@ -1881,6 +1881,7 @@
     }
   ],
   "footerNote": "Happy Birthday Song with Name is an independent site run by its owner, not affiliated with any song publisher. Free songs are made in your browser; custom songs are one-time purchases that never expire.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-P74FFHC4LL",
     "clarity": "zu8kfgst0k",

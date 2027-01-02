@@ -88,6 +88,9 @@ const primary = {
 
   // The full gift-song brief (the paid lane's fields, optional)
   briefFold: "More options — a line about them",
+  // A placeholder must stay short enough to read whole on a 555px phone:
+  // the full sentence lives in the field hint below, never in the box.
+  detailPlaceholder: "Loves camping, always laughing…",
   briefFoldHint:
     "A line about them is woven into the free 20-second preview. A song credit, if you want one, turns it into a full-length song.",
   fieldRelationship: "Who is it for",
