@@ -2,7 +2,7 @@
   "title": "Privacy Policy – Happy Birthday Song with Name",
   "description": "What Happy Birthday Song with Name collects and stores: nothing for the free browser song, your typed input for a custom song, payment details never.",
   "h1": "Privacy Policy",
-  "heroText": "This site is built to collect as little as possible. The free birthday song runs on your device, and the only data that ever reaches our server is what you type into a paid custom song.",
+  "heroText": "This site is built to collect as little as possible. To sing your free birthday song, the name, style and relationship you type are sent to our server and its singing service, where a real AI singer performs them. A custom song sends the same input plus your detail line. Nothing is sold or shared.",
   "ctas": [
     {
       "label": "Contact about your data",
@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "free-song",
-      "title": "The free browser song",
-      "body": "The free song is composed and sung entirely in your browser. The name you type, the audio it produces and the MP3 you download never leave your device. We receive nothing from a free use — no name, no file, no counter, and no account is created."
+      "title": "The free song",
+      "body": "To make the free song, the name, style and relationship you type are sent to our server and forwarded to its singing service, where a real AI singer performs them and the audio is created. We use that input only to make your song — it is never sold or shared — and no account is created."
     },
     {
       "id": "custom-songs",
@@ -24,7 +24,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device (the free browser song) never sends your files anywhere: they stay in your browser's memory and are gone when you close the tab. A finished custom song is kept just long enough for you to play and download it, then removed; order records are kept as described below."
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. The name, style and relationship you type for a free song are used to sing it and are not kept as a profile; a finished custom song is kept just long enough for you to play and download it, then removed; order records are kept as described below."
     },
     {
       "id": "payments",

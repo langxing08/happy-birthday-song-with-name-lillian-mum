@@ -2,7 +2,7 @@
   "title": "Cookie Policy – Happy Birthday Song with Name",
   "description": "How this site uses cookies and local storage: what the free birthday song maker keeps on your device and what we never store.",
   "h1": "Cookie Policy",
-  "heroText": "This page explains what this site stores on your device and why. The short answer: the free birthday song maker runs in your browser and keeps almost nothing, and we use no advertising trackers.",
+  "heroText": "This page explains what this site stores on your device and why. The short answer: the site keeps almost nothing on your device, and we use no advertising trackers.",
   "ctas": [],
   "sections": [
     {
@@ -23,7 +23,7 @@
     {
       "id": "what-we-never-store",
       "title": "What we never store",
-      "body": "Nothing you type into the free tool is uploaded, so no name, detail line or wish from the browser path ever reaches a server or a cookie. Paid custom songs are different: making one requires sending your input to our server, and that is covered by the [Privacy Policy](/privacy/), not this page."
+      "body": "To sing your free song, the name, style and relationship you type are sent to our server and its singing service, as the [Privacy Policy](/privacy/) describes; none of it is stored in a cookie. Paid custom songs send the same input plus your detail line and your order details."
     },
     {
       "id": "controlling-cookies",

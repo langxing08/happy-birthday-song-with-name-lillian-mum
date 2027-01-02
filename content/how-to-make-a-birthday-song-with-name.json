@@ -2,7 +2,7 @@
   "title": "How to Make a Birthday Song with Name (Free, Instant)",
   "description": "Type a name, pick classic or funny, then play or download a birthday song with the name in it — free in your browser, with a checked example.",
   "h1": "How to Make a Birthday Song with Name",
-  "heroText": "You can make a birthday song with any name free, right here in your browser: type the name, generate, play it and download it. No account, no install, nothing to pay. The generator lives on our home page, so you can do it as you read — every step below takes seconds.",
+  "heroText": "You can make a birthday song with any name free, right here on this site: type the name, generate, play it and download it. No account, no install, nothing to pay. The generator lives on our home page, so you can do it as you read — every step below takes seconds.",
   "ctas": [
     {
       "label": "Make a Song Now — It's Free",
@@ -18,7 +18,7 @@
     {
       "id": "type-the-name",
       "title": "Step 1 — Type the name",
-      "body": "Open the [generator on the home page](/) and enter the birthday person's name. Any name works: the song is synthesized locally in your browser, so there is no name library to run out of and no name that returns empty-handed. If you can type it, the tool can sing it."
+      "body": "Open the [generator on the home page](/) and enter the birthday person's name. Any name works: the song is sung by a real AI singer on our servers, so there is no name library to run out of and no name that returns empty-handed. If you can type it, the tool can sing it."
     },
     {
       "id": "classic-or-funny",
@@ -47,11 +47,42 @@
       "items": [
         {
           "title": "What came out",
-          "body": "The classic rendition played straight in the browser, with Emma sung clearly in place of the name in the verse. The download button saved the audio file, ready to send. Total time from typing the name to a saved song: well under a minute."
+          "body": "The classic rendition played straight on the page, with Emma sung clearly in place of the name in the verse. The download button saved the audio file, ready to send. Total time from typing the name to a saved song: well under a minute."
         },
         {
           "title": "What this tells you",
-          "body": "Whatever name you type follows the same path: it goes into the tool, the song is generated locally with that name sung, and you can play it back before you download. If Emma's name came through clearly, check yours does too before sending it."
+          "body": "Whatever name you type follows the same path: it goes into the tool, a real AI singer on our servers sings that name inside the song, and you can play it back before you download. If Emma's name came through clearly, check yours does too before sending it."
+        }
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "A real example, start to finish",
+      "body": "One complete run, every screen described, so you know what to expect before you touch the tool.",
+      "items": [
+        {
+          "title": "1 — Typing the name",
+          "body": "Open the [generator on the home page](/). The first box asks \"Who's this song for?\" — type Grandpa Joe. That alone is enough for the free song. Below it sits an optional row asking whether to add a relationship word (Mum, Dad, a friend); leave it alone and the song sings just the name."
+        },
+        {
+          "title": "2 — Choosing Classic",
+          "body": "Under the name box, a row of style chips includes Classic, Funny and Rock. Press Classic: the chip fills in, and the song will use the traditional melody. Not sure yet? The small play marker beside each style plays a short taste of it before you commit."
+        },
+        {
+          "title": "3 — Pressing play",
+          "body": "Press the make-my-song button. A short status line shows while the singer works — a few seconds — then the result card replaces it: a play button, the lyrics with the name line picked out (\"Happy Birthday dear Grandpa Joe\"), and the download buttons. Press play."
+        },
+        {
+          "title": "4 — Hearing the sung preview",
+          "body": "What success sounds like: a real voice singing the Happy Birthday verse with Grandpa Joe in the greeting line — not a robot reading words. The name arrives where a name belongs, at speaking pace, said the way it's spelled. The free preview runs 20 seconds, and the words show line by line in time with the singing."
+        },
+        {
+          "title": "5 — Downloading and saving the MP3",
+          "body": "Under the player, the MP3 download saves the audio file. On a computer it lands in your Downloads folder; on a phone, your browser offers to save it to Files. Name the file for the person — grandpa-joe.mp3 beats download(1).mp3 when you go looking for it tonight."
+        },
+        {
+          "title": "6 — Sending it in a chat",
+          "body": "Open your chat — WhatsApp, iMessage, the family group — attach the file the way you'd attach a photo, add one line of your own (\"Happy birthday, Grandpa Joe\"), and send. Success looks like: the recipient taps it once and the song plays out loud immediately, name sung right, no app and no internet needed."
         }
       ]
     },
@@ -82,20 +113,58 @@
           "body": "Names like Siobhan or Aoife are said differently from how they're spelled. Fix: try a spelling that matches the sound (Shiv-awn, Ee-fa) for the song, and keep the correct spelling for the card."
         }
       ]
+    },
+    {
+      "id": "if-it-doesnt-work",
+      "title": "If it doesn't work",
+      "body": "Three problems cover almost every stuck run, each with a fix that takes seconds.",
+      "items": [
+        {
+          "title": "The name sings oddly",
+          "body": "If the singer swallows or bends the name, respell it phonetically: Sean becomes Shawn, Siobhan becomes Shiv-awn. Inside the song the sound is what matters — keep the true spelling for the card."
+        },
+        {
+          "title": "The audio doesn't play",
+          "body": "Tap play once more, and check the device isn't muted or on silent — a phone with the ring switch down will run the player without a sound. Raise the volume while it plays and it should come through."
+        },
+        {
+          "title": "The file won't save on iPhone",
+          "body": "Use the share sheet: tap the share icon on the result and choose Save to Files — or send the song straight to the chat from the share sheet without saving at all. Files saved that way play offline and attach to messages cleanly."
+        }
+      ]
+    },
+    {
+      "id": "before-you-send",
+      "title": "Check these three before you send",
+      "body": "Thirty seconds, three points, and the song is safe to send.",
+      "items": [
+        {
+          "title": "1 — The name, heard correctly",
+          "body": "Play the greeting line once and listen for the name exactly as the person says it. It sounds off? Respell it phonetically and preview again — ten seconds well spent."
+        },
+        {
+          "title": "2 — The style, fitting the person",
+          "body": "Classic suits parents, grandparents and mixed groups; funny suits close friends who will laugh first. Pick the one the recipient would play twice."
+        },
+        {
+          "title": "3 — The saved file, playing offline",
+          "body": "Open the saved MP3 from your Files or Downloads — not from the tool — and play it out loud with the internet off. If it plays from the file, it will play on any phone you send it to."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Is it really free?",
-      "answer": "Yes. The browser generator is free with no account, no sign-up and no daily cap — make one song or a dozen, for as many people as you like."
+      "answer": "Yes. The song maker is free with no account, no sign-up and no daily cap — make one song or a dozen, for as many people as you like."
     },
     {
       "question": "Does any name work?",
-      "answer": "Yes. Because the song is synthesized in your browser rather than pulled from a library of pre-made files, there is no list of supported names. Nicknames, rare names and unusual spellings all generate."
+      "answer": "Yes. Because the song is sung fresh by a real AI singer rather than pulled from a library of pre-made files, there is no list of supported names. Nicknames, rare names and unusual spellings all get sung."
     },
     {
-      "question": "Does my name get uploaded anywhere?",
-      "answer": "No. The song is generated locally on your device, so the name you type stays in your browser."
+      "question": "Is my name sent anywhere?",
+      "answer": "To make the song, the name, style and relationship you choose are sent to our server and its singing service, where a real AI singer performs them. They are used only to make your song — never sold or shared."
     },
     {
       "question": "Classic or funny — which should I choose?",

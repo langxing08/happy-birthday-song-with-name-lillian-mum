@@ -99,7 +99,7 @@
         },
         {
           "title": "Play and download",
-          "body": "Hear the full happy birthday song sung in seconds, straight from your browser. Keep the audio file, or upgrade to the studio AI vocal version on the [pricing page](/pricing/) if you want a real singing voice."
+          "body": "Hear the full happy birthday song sung in seconds, straight on the page. Keep the audio file, or upgrade to the studio AI vocal version on the [pricing page](/pricing/) if you want a real singing voice."
         }
       ]
     }
@@ -111,7 +111,7 @@
     },
     {
       "question": "How do I make a birthday song mp3 download with the name?",
-      "answer": "Make the free song in the browser and use its download button — you get an audio file you can send in any chat. The steps are on the [birthday song download page](/happy-birthday-song-download-with-name/)."
+      "answer": "Make the free song on the home page and use its download button — you get an audio file you can send in any chat. The steps are on the [birthday song download page](/happy-birthday-song-download-with-name/)."
     },
     {
       "question": "Does the name have to be spelled a certain way?",
@@ -180,7 +180,7 @@
             "name": "How do I make a birthday song mp3 download with the name?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Make the free song in the browser and use its download button — you get an audio file you can send in any chat. The steps are on the download page."
+              "text": "Make the free song on the home page and use its download button — you get an audio file you can send in any chat. The steps are on the download page."
             }
           },
           {

@@ -2,7 +2,7 @@
   "title": "Funny Birthday Song Generator – Free, In Your Browser",
   "description": "Make a funny happy birthday song with any name, free, right in your browser. Choose the funny style, type the name, play it and download the MP3.",
   "h1": "Funny Birthday Song Generator",
-  "heroText": "Type a name and this free birthday song generator sings the Happy Birthday tune with that name in it, in the funny style. It is built and sung on your own device, nothing is uploaded, and there is no sign-up. Play it, download the MP3, or share it straight from the page. Want the whole song written about your person, not just the name sung in? That is the custom song, from $6.",
+  "heroText": "Type a name and this free birthday song generator sings the Happy Birthday tune with that name in it, in the funny style. A real AI singer on our servers sings it in seconds — the name, style and relationship you type go to our singing service for that, never sold or shared — and there is no sign-up. Play it, download the MP3, or share it straight from the page. Want the whole song written about your person, not just the name sung in? That is the custom song, from $6.",
   "ctas": [
     {
       "label": "Make a funny song",
@@ -19,7 +19,7 @@
     {
       "id": "what-you-type",
       "title": "What the generator needs from you",
-      "body": "Two inputs and it sings. Everything happens in your browser, so the result is ready in seconds and the audio file never leaves your device.",
+      "body": "Two inputs and it sings. A real AI singer sings it on our servers, so the result is ready in seconds and you can play it straight on the page.",
       "items": [
         {
           "title": "A name or a title",
@@ -57,11 +57,11 @@
     {
       "id": "free-or-custom",
       "title": "Free song or custom song",
-      "body": "The browser song is free and runs entirely on your own device, with no daily count. A custom song is written and sung for your person, and it is sold, never given free.",
+      "body": "The song on this page is free, with no daily count. A custom song is written and sung for your person, and it is sold, never given free.",
       "table": {
-        "caption": "Free browser song versus paid custom songs",
+        "caption": "Free sung preview versus paid custom songs",
         "columns": [
-          "Free browser song",
+          "Free sung preview",
           "1 Custom Song",
           "3 Custom Songs"
         ],
@@ -73,8 +73,7 @@
               "$6 once"
             ],
             "status": "working",
-            "recordKey": "funny-free-vs-paid-price",
-            "observedAt": "2026-12-29"
+            "recordKey": "funny-free-vs-paid-price"
           },
           {
             "cells": [
@@ -83,18 +82,16 @@
               "Full lyrics written from the name, relationship and one detail"
             ],
             "status": "working",
-            "recordKey": "funny-free-vs-paid-lyrics",
-            "observedAt": "2026-12-29"
+            "recordKey": "funny-free-vs-paid-lyrics"
           },
           {
             "cells": [
               "Where it is made",
-              "On your device",
+              "On our servers, AI singer",
               "On our server with the vocal engine"
             ],
             "status": "working",
-            "recordKey": "funny-free-vs-paid-where",
-            "observedAt": "2026-12-29"
+            "recordKey": "funny-free-vs-paid-where"
           },
           {
             "cells": [
@@ -103,11 +100,9 @@
               "Never expires"
             ],
             "status": "working",
-            "recordKey": "funny-free-vs-paid-expiry",
-            "observedAt": "2026-12-29"
+            "recordKey": "funny-free-vs-paid-expiry"
           }
-        ],
-        "lastCheckedAt": "2026-12-29"
+        ]
       }
     },
     {
@@ -119,7 +114,7 @@
   "faq": [
     {
       "question": "Is this funny birthday song generator really free?",
-      "answer": "Yes. The funny and classic versions are built on your own device, so they cost nothing and there is no sign-up or daily limit. What is paid is the custom song: full lyrics written for your person and sung by the vocal engine, 1 song for $6 or 3 for $12."
+      "answer": "Yes. The funny and classic versions are sung by a real AI singer, so they cost nothing and there is no sign-up or daily limit. What is paid is the custom song: full lyrics written for your person and sung by the vocal engine, 1 song for $6 or 3 for $12."
     },
     {
       "question": "How do I save the song?",
@@ -131,7 +126,7 @@
     },
     {
       "question": "Does the free version upload my name anywhere?",
-      "answer": "No. The free song is composed and sung entirely in your browser, and the audio file stays on your device. Only a paid custom song sends your input to our server, because the lyrics and vocals are made there."
+      "answer": "To make the free song, the name, style and relationship you choose are sent to our server and its singing service, where a real AI singer performs them. They are used only to make your song — never sold or shared. A paid custom song sends the same input plus your detail line."
     },
     {
       "question": "Funny or classic, which one should I pick?",
@@ -151,7 +146,7 @@
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free browser song"
+            "description": "Free sung preview"
           },
           {
             "@type": "Offer",

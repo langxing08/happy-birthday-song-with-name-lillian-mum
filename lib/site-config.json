@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Happy Birthday Song with Name – Free Song Maker",
-      "description": "Make a happy birthday song with name sung right in your browser. Free, no sign-up: play, download and share a birthday song for any name in seconds.",
+      "description": "Make a happy birthday song with name sung by a real AI singer. Free, no sign-up: play, download and share a birthday song for any name in seconds.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -76,7 +76,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Personalized Birthday Song Pricing & Plans",
-      "description": "Free in-browser birthday songs, or a studio AI vocal singing a full personalized song. One-time prices from $6 per song — no subscription, credits never expire.",
+      "description": "Free birthday songs with any name sung by a real AI singer, or a studio AI vocal singing a full personalized song. One-time prices from $6 per song — no subscription, credits never expire.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -104,8 +104,8 @@
     {
       "path": "/funny-birthday-song-generator/",
       "contentKey": "funny-generator",
-      "title": "Funny Birthday Song Generator – Free, In Your Browser",
-      "description": "Make a funny happy birthday song with any name, free, right in your browser. Choose the funny style, type the name, play it and download the MP3.",
+      "title": "Funny Birthday Song Generator – Free, Instant",
+      "description": "Make a funny happy birthday song with any name, free, in seconds. Choose the funny style, type the name, play it and download the MP3.",
       "index": true,
       "canonical": "/funny-birthday-song-generator/",
       "navLabel": "Funny",
@@ -133,7 +133,7 @@
       "path": "/happy-birthday-song-download-with-name/",
       "contentKey": "download-by-name",
       "title": "Happy Birthday Song Download with Name – Free MP3 Maker",
-      "description": "Get a happy birthday song download with a name in it. Type the name, let your browser sing it, and save the MP3 free — no sign-up needed.",
+      "description": "Get a happy birthday song download with a name in it. Type the name, hear it sung by a real AI singer, and save the MP3 free — no sign-up needed.",
       "index": true,
       "canonical": "/happy-birthday-song-download-with-name/",
       "navLabel": "Get MP3",
@@ -161,7 +161,7 @@
       "path": "/how-to-make-a-birthday-song-with-name/",
       "contentKey": "how-to",
       "title": "How to Make a Birthday Song with a Name – 3 Easy Steps",
-      "description": "Learn how to make a birthday song with a name in three steps, free in your browser, then download it or order a fully written custom song.",
+      "description": "Learn how to make a birthday song with a name in three steps, free with no sign-up, then download it or order a fully written custom song.",
       "index": true,
       "canonical": "/how-to-make-a-birthday-song-with-name/",
       "navLabel": "How-to",
@@ -245,7 +245,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Happy Birthday Song with Name",
-      "description": "What Happy Birthday Song with Name collects and stores: nothing for the free browser song, your typed input for a custom song, payment details never.",
+      "description": "What Happy Birthday Song with Name collects and stores: your typed name, style and relationship to sing the free song, your input plus order details for a custom song, payment details never.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -273,7 +273,7 @@
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service – Happy Birthday Song with Name",
-      "description": "The terms for using Happy Birthday Song with Name: the free browser song, one-time custom song purchases, acceptable use and liability.",
+      "description": "The terms for using Happy Birthday Song with Name: the free song, one-time custom song purchases, acceptable use and liability.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -484,7 +484,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "Your name, sung in a birthday song.",
-      "lede": "Type a name and hear a birthday song that sings it — free, in your browser, no sign-up."
+      "lede": "Type a name and hear a birthday song that sings it — free, no sign-up, sung by a real AI singer."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -1043,7 +1043,7 @@
     {
       "id": "free-browser-birthday-song",
       "title": "Birthday Song with Name",
-      "jtbd": "Synthesise the Happy Birthday tune with Web Audio in the chosen style (classic or funny) and sing the visitor's typed name or title through it with the browser speech engine, then play, download or share the result from the page.",
+      "jtbd": "Send the visitor's typed name, style and relationship to the site's server and singing service, where a real AI vocal model sings the name inside the Happy Birthday tune, then play, download or share the result from the page.",
       "inputs": [
         {
           "id": "name",
@@ -1207,13 +1207,13 @@
         }
       ],
       "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The free song is made entirely on the visitor's own device; nothing entered is uploaded."
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The free song is sung on the site's servers: the name, style and relationship entered are sent to the server and its singing service and used only to make the song."
     },
     {
       "id": "relationship-style-lyrics",
       "title": "Named Lyrics Renderer",
-      "jtbd": "Compose and render in the visitor's browser a short birthday song whose lyrics and salutation change with the chosen relationship and style, then play, download or share it, with no server call.",
+      "jtbd": "Write the song's lyrics and salutation from the chosen relationship and style, sing them with the vocal engine on the server, and let the visitor play, download or share the result from the page.",
       "inputs": [
         {
           "id": "name",
@@ -1323,8 +1323,8 @@
         }
       ],
       "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Lyrics are composed locally; no server call, nothing stored."
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The lyrics are written and sung on the server for the visitor's song; nothing is stored."
     },
     {
       "id": "studio-custom-song",
@@ -1436,7 +1436,7 @@
       ],
       "execution": "server",
       "privacy": "upload-ephemeral",
-      "privacyNote": "The name, relationship, detail and style are sent to the site's server only when the visitor buys the $6 custom song; the free browser song never uploads anything."
+      "privacyNote": "The name, relationship, detail and style are sent to the site's server and its singing service for both the free song and a bought custom song; they are used only to make the song."
     }
   ],
   "runtimeRequirements": {
@@ -1880,7 +1880,7 @@
       ]
     }
   ],
-  "footerNote": "Happy Birthday Song with Name is an independent site run by its owner, not affiliated with any song publisher. Free songs are made in your browser; custom songs are one-time purchases that never expire.",
+  "footerNote": "Happy Birthday Song with Name is an independent site run by its owner, not affiliated with any song publisher. Free songs are sung by a real AI singer; custom songs are one-time purchases that never expire.",
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-P74FFHC4LL",

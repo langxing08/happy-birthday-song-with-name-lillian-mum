@@ -32,7 +32,7 @@ const primary = {
   stylePreviewPlaying: "Playing…",
   stylePreviewError: "Style preview unavailable right now — try again in a moment.",
   singAction: "Sing the free preview",
-  singMicro: "No email. No sign-up. Sung right here in your browser.",
+  singMicro: "No email. No sign-up. A real AI singer sings it in seconds.",
   singNotReady: "Type a name to sing",
   singError: "The song didn't come out this time — try again in a moment.",
   working: "Singing your song…",

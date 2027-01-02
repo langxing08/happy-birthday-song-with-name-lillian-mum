@@ -2,7 +2,7 @@
   "title": "Happy Birthday Song with Name – Free Song Maker",
   "description": "Make a happy birthday song with name sung right in your browser. Free, no sign-up: play, download and share a birthday song for any name in seconds.",
   "h1": "Happy Birthday Song with Name",
-  "heroText": "Type a name and hear it sung. This free happy birthday song with name maker builds the tune and sings your person's name right in your browser — no sign-up, no app, nothing uploaded. Play it, download it, or send it before the candles are lit.",
+  "heroText": "Type a name and hear it sung. This free happy birthday song with name maker has a real AI singer on our servers sing your person's name — no sign-up, no app. Your name, style and relationship go to our singing service to make it; they are never sold or shared. Play it, download it, or send it before the candles are lit.",
   "ctas": [
     {
       "label": "Make a birthday song",
@@ -35,22 +35,22 @@
         },
         {
           "title": "Play, download, share",
-          "body": "The song is made on your own device, so it starts in seconds. Keep the audio file, share it in a chat, or play it straight from the page."
+          "body": "The song is sung on our servers, so it starts in seconds. Keep the audio file, share it in a chat, or play it straight from the page."
         }
       ]
     },
     {
       "id": "languages",
       "title": "Any name, one tune",
-      "body": "The Happy Birthday tune is the same in every country; the singing voice comes from your own device, so it follows the voices you already have installed.",
+      "body": "The Happy Birthday tune is the same in every country; the singing voice is a real AI singer on our servers, so the name comes out sung on any device.",
       "items": [
         {
           "title": "Names in English letters",
           "body": "Type the name as you would write it in a card — Lily, Papa, Aunt Radha — and the song sings it back inside the verses."
         },
         {
-          "title": "Your device's voice",
-          "body": "The singing uses your browser's built-in speech voice, so nothing is sent anywhere and no account is needed. Free use stays entirely on your device."
+          "title": "A real AI singer",
+          "body": "The singing is done by a real AI singer on our servers. Your typed name, style and relationship are sent to the singing service for that, used only to make your song — never sold or shared. No account is needed."
         },
         {
           "title": "Melody first",
@@ -61,13 +61,13 @@
     {
       "id": "when-to-upgrade",
       "title": "Want a real singer?",
-      "body": "The free version is a clear device voice. If you want a studio-grade AI vocal singing the full custom song — lyrics written from the name, the relationship and one detail you add — the paid plans deliver it as an MP3 in minutes. [Compare the plans](/pricing/)."
+      "body": "The free version sings the name inside the classic tune with our AI singer. If you want a studio-grade AI vocal singing the full custom song — lyrics written from the name, the relationship and one detail you add — the paid plans deliver it as an MP3 in minutes. [Compare the plans](/pricing/)."
     }
   ],
   "faq": [
     {
       "question": "Is the birthday song really free?",
-      "answer": "Yes. The song you hear on this page is made in your browser, so it costs nothing and there is no account or daily limit. The paid plans only add a studio-quality AI vocal singing a full custom song as an MP3."
+      "answer": "Yes. The song you hear on this page is sung by a real AI singer on our servers, so it costs nothing and there is no account or daily limit. The paid plans only add a studio-quality AI vocal singing a full custom song as an MP3."
     },
     {
       "question": "Can I download the song?",
@@ -138,7 +138,7 @@
             "name": "Is the birthday song really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The song you hear on this page is made in your browser, so it costs nothing and there is no account or daily limit. The paid plans only add a studio-quality AI vocal singing a full custom song as an MP3."
+              "text": "Yes. The song you hear on this page is sung by a real AI singer on our servers, so it costs nothing and there is no account or daily limit. The paid plans only add a studio-quality AI vocal singing a full custom song as an MP3."
             }
           },
           {

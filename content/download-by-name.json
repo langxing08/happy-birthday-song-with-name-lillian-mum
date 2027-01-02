@@ -2,7 +2,7 @@
   "title": "Happy Birthday Song Download with Name – Free MP3 Maker",
   "description": "Get a happy birthday song download with a name in it. Type the name, let your browser sing it, and save the MP3 free — no sign-up needed.",
   "h1": "Happy Birthday Song Download with Name – Free MP3",
-  "heroText": "Type the birthday person's name and the song is sung with it right on this page, then saved as an MP3 to your device. The happy birthday song download with a name is free here because it is made on your own device: nothing is uploaded and there is no sign-up. A studio-style custom song with lyrics written for your person starts at $6.",
+  "heroText": "Type the birthday person's name and the song is sung with it right on this page, then saved as an MP3 to your device. The happy birthday song download with a name is free here: no sign-up, and the name, style and relationship you type go only to our singing service to make your song — never sold or shared. A studio-style custom song with lyrics written for your person starts at $6.",
   "ctas": [
     {
       "label": "Download my MP3",
@@ -19,7 +19,7 @@
     {
       "id": "get-your-mp3",
       "title": "Get your MP3 in three steps",
-      "body": "From typing to a saved file takes under a minute. The song is made locally, so there is nothing to wait for.",
+      "body": "From typing to a saved file takes under a minute. The song is sung on our servers, so there is nothing to wait for.",
       "steps": [
         {
           "title": "Type the name",
@@ -63,15 +63,15 @@
   "faq": [
     {
       "question": "Is the birthday song download with a name free?",
-      "answer": "Yes. The song is composed and sung on your own device, so it costs nothing and there is no daily count. The only paid products on this site are custom songs with lyrics written for your person, from $6 once."
+      "answer": "Yes. The song is sung by our AI singer, so it costs nothing and there is no daily count. The only paid products on this site are custom songs with lyrics written for your person, from $6 once."
     },
     {
       "question": "What format is the download?",
       "answer": "MP3. It plays in WhatsApp, iMessage, Instagram, or any music player, and it works on phones and laptops alike. Save it from the download button under the player."
     },
     {
-      "question": "Why does the voice sound like my phone's screen reader?",
-      "answer": "Because it is your device's own speech voice, reading the name inside the tune. That is why the song is free and instant: nothing is sent to a server. For a produced singer's voice, order a custom song."
+      "question": "What does the voice sound like?",
+      "answer": "A real AI singer sings the name inside the tune — a sung voice, not a screen reader. That is why any name works, spelled the way it sounds. For a studio-grade vocal on a full custom song with lyrics written for your person, see the custom songs."
     },
     {
       "question": "Can I send the MP3 straight to the birthday person?",
@@ -79,7 +79,7 @@
     },
     {
       "question": "Can I get a birthday song in hindi or another language?",
-      "answer": "The free version sings with the voices installed on your device, so a name in Hindi comes out in Hindi if your device has a Hindi voice. Type the name in its own script or spelling and listen once to check."
+      "answer": "The free version is sung in English by our AI singer. Type a name in another language the way it sounds in English letters and it comes out sung. Listen once to check."
     }
   ],
   "schema": {

@@ -2,7 +2,7 @@
   "title": "How to Make a Birthday Song with a Name – 3 Easy Steps",
   "description": "Learn how to make a birthday song with a name in three steps, free in your browser, then download it or order a fully written custom song.",
   "h1": "How to Make a Birthday Song with a Name",
-  "heroText": "You do not need an app, an account or any music skill. Type the name, choose a style, and the birthday song with name is made on your own device in seconds. This guide walks through the three steps, then shows how to turn it into a bigger gift with lyrics written just for your person.",
+  "heroText": "You do not need an app, an account or any music skill. Type the name, choose a style, and the birthday song with name is sung in seconds by a real AI singer. This guide walks through the three steps, then shows how to turn it into a bigger gift with lyrics written just for your person.",
   "ctas": [
     {
       "label": "Make my song now",
@@ -19,7 +19,7 @@
     {
       "id": "three-steps",
       "title": "The three steps",
-      "body": "The whole thing takes under a minute on a phone or a laptop. Nothing is uploaded at any point in the free version.",
+      "body": "The whole thing takes under a minute on a phone or a laptop. In the free version, the name, style and relationship you type are sent to our server and its singing service, where a real AI singer performs them; they are never sold or shared.",
       "steps": [
         {
           "title": "Step 1: open the maker and type the name",
@@ -63,11 +63,11 @@
   "faq": [
     {
       "question": "Do I need to install anything to make a birthday song with a name?",
-      "answer": "No. It runs in the browser on your phone or laptop, on the site's home page. The song is composed with your device's own audio, and nothing is uploaded, so there is no app and no account."
+      "answer": "No. It runs in your browser on the site's home page, with the singing done by a real AI singer on our servers from the name you type — no app and no account."
     },
     {
       "question": "Can the song be a birthday song in hindi?",
-      "answer": "As far as your device goes, yes. The free version sings with the speech voices installed on your device, so a Hindi name comes out in Hindi when a Hindi voice is installed. Type the name as it sounds and play it back to check before downloading."
+      "answer": "The free version sings in English. Type a Hindi name the way it sounds in English letters — the AI singer sings whatever you type — and play it back to check before downloading."
     },
     {
       "question": "How long is the song?",
@@ -75,7 +75,7 @@
     },
     {
       "question": "Is a song made this way really mine to share?",
-      "answer": "Yes. The audio file is created on your device from the name you typed, and you can send it, play it at a party or post it. It is not a recording of any artist's track."
+      "answer": "Yes. The audio file is created for you from the name you typed, and you can send it, play it at a party or post it. It is not a recording of any artist's track."
     },
     {
       "question": "What if I want the lyrics changed, not just the name?",

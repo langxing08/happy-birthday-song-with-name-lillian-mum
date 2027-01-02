@@ -2,7 +2,7 @@
   "title": "Terms of Service – Happy Birthday Song with Name",
   "description": "The terms for using Happy Birthday Song with Name: the free browser song, one-time custom song purchases, acceptable use and liability.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the free browser song and the custom songs sold on this site. By using the site you agree to them.",
+  "heroText": "These terms cover the free song and the custom songs sold on this site. By using the site you agree to them.",
   "ctas": [
     {
       "label": "Questions? Contact us",
@@ -14,7 +14,7 @@
     {
       "id": "the-service",
       "title": "The service",
-      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is composed and sung in your own browser and is provided as is, with no promise of a particular voice quality, since it uses your device's speech voices. Paid custom songs are sung by the ACE-Step model served via the fal.ai platform."
+      "body": "Happy Birthday Song with Name makes short birthday songs with a name sung in them. The free version is sung by a real AI singer on the site's servers: the name, style and relationship you type are sent to the server and its singing service to make it. The free version is provided as is. Paid custom songs are sung by a vocal model served via the fal.ai platform."
     },
     {
       "id": "orders-and-payment",

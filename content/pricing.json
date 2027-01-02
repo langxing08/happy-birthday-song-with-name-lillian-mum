@@ -2,7 +2,7 @@
   "title": "Personalized Birthday Song Pricing & Plans",
   "description": "Free in-browser birthday songs, or a studio AI vocal singing a full personalized song. One-time prices from $6 per song — no subscription, credits never expire.",
   "h1": "Personalized Birthday Song Pricing & Plans",
-  "heroText": "You are buying one gift, not a service: every paid plan here is a one-time purchase, and the free browser song never expires or asks for an account.",
+  "heroText": "You are buying one gift, not a service: every paid plan here is a one-time purchase, and the free song never expires or asks for an account.",
   "ctas": [
     {
       "label": "Get 1 Custom Song – $6",
@@ -27,7 +27,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. An instant birthday song with any name, made in your browser. Classic or funny style, lyrics change with the relationship. Play, download and share free — no account, no watermark, no daily limit. Runs entirely on your device."
+          "body": "$0. An instant birthday song with any name, sung by a real AI singer on our servers. Pick from eight styles, and the lyrics change with the relationship. Play, download and share free — no account, no watermark, no daily limit."
         },
         {
           "title": "1 Custom Song",
@@ -62,7 +62,7 @@
           {
             "cells": [
               "Songs",
-              "No stated cap on browser songs",
+              "No stated cap on free songs",
               "1 song"
             ],
             "status": "working"
@@ -70,7 +70,7 @@
           {
             "cells": [
               "Vocals",
-              "Your device's speech voice",
+              "Sung by our AI singer",
               "Studio AI vocal"
             ],
             "status": "working"
@@ -86,7 +86,7 @@
           {
             "cells": [
               "Audio file",
-              "Browser download",
+              "Download on the page",
               "MP3 download"
             ],
             "status": "working"
@@ -94,7 +94,7 @@
           {
             "cells": [
               "Delivery",
-              "Instant, on your device",
+              "Instant, on the page",
               "Minutes after payment verified"
             ],
             "status": "working"
@@ -115,8 +115,7 @@
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-29"
+        ]
       }
     },
     {
@@ -132,7 +131,7 @@
     },
     {
       "question": "When do I get my song?",
-      "answer": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free browser song is instant."
+      "answer": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free song is instant."
     },
     {
       "question": "Can I get a refund?",
@@ -213,7 +212,7 @@
             "name": "When do I get my song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free browser song is instant."
+              "text": "After your payment is verified, your custom song is generated in the cloud and the MP3 download appears on the page, usually within minutes. The free song is instant."
             }
           },
           {
